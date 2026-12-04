@@ -478,7 +478,7 @@
 var FIREBASE_CONFIG = {
   apiKey: "AIzaSyAWYVG6X0uWse3S-AZv1VKuhPxe3BwR1fg",
   authDomain: "",
-  databaseURL: "https://chatroom-30028-default-rtdb.firebaseio.com",
+  databaseURL: "https://chatroom-30028-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "",
   appId: ""
 };
@@ -2162,6 +2162,14 @@ function runCommand(raw) {
     }
   });
 }
+const RULES_HELP = "Firebase refused this, so the database rules are probably out of date. In Firebase go to Realtime Database → Rules, paste in the newest database-rules.json, and click Publish.";
+function explainRefusal(what) {
+  return __async(this, null, function* () {
+    yield checkStatus();
+    if (mutedUntil) return "You are muted and can't ".concat(what, " right now.");
+    return RULES_HELP;
+  });
+}
 let pollDraft = null;
 function openPollMaker() {
   return __async(this, null, function* () {
@@ -2298,12 +2306,11 @@ $("pollPost").onclick = () => __async(null, null, function* () {
     closeWin("pollWin");
   } catch (e2) {
     if (/permission/i.test(e2.message)) {
-      yield checkStatus();
-      err.textContent = mutedUntil ? "You are muted and can't make polls right now." : "You can only make one poll per hour.";
-    } else {
-      err.textContent = e2.message;
-      $("pollPost").disabled = false;
-    }
+      const last = yield backend.lastPoll(me.uid);
+      const wait2 = last + 36e5 - backend.now();
+      err.textContent = wait2 > 0 ? "You can make your next poll in ".concat(Math.ceil(wait2 / 6e4), " minutes.") : yield explainRefusal("make polls");
+    } else err.textContent = e2.message;
+    $("pollPost").disabled = false;
   }
 });
 const polls = {}, pollEls = {}, pollFetching = {};
@@ -2519,7 +2526,9 @@ function addFind() {
     if (safeUrl(item.cover)) f.cover = item.cover;
     if (safeUrl(item.url)) f.url = item.url;
     if (item.service) f.service = clip(item.service, 30);
-    return backend.addFind(findsWeek, me.uid, n, f);
+    return backend.addFind(findsWeek, me.uid, n, f).catch((err) => __async(null, null, function* () {
+      throw new Error(/permission/i.test(err.message) ? yield explainRefusal("add finds") : "Couldn't add it: " + err.message);
+    }));
   }, { songs: true, defaultSongs: true });
 }
 $("findsAdd").onclick = addFind;
