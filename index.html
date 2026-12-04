@@ -386,9 +386,9 @@
    Only apiKey and databaseURL are needed.
    ========================================================= */
 var FIREBASE_CONFIG = {
-  apiKey: "",
+  apiKey: "AIzaSyAWYVG6X0uWse3S-AZv1VKuhPxe3BwR1fg",
   authDomain: "",
-  databaseURL: "",   // e.g. https://your-project-default-rtdb.europe-west1.firebasedatabase.app
+  databaseURL: "https://chatroom-30028-default-rtdb.firebaseio.com",
   projectId: "",
   appId: ""
 };
@@ -736,7 +736,7 @@ function musicCard(m) {
   return b;
 }
 function firebaseBackend() {
-  const base = CFG.databaseURL.replace(/\/+$/, "");
+  let base = CFG.databaseURL.replace(/\/+$/, "");
   const SKEY = "chat-session";
   const TS = { ".sv": "timestamp" };
   const emailFor = (n) => n.toLowerCase() + "@" + EMAIL_DOMAIN;
@@ -872,10 +872,30 @@ function firebaseBackend() {
       return { uid: s.uid, name: realName };
     });
   }
+  function resolveBase() {
+    return __async(this, null, function* () {
+      const cached = load("chat-db-url", null);
+      if (cached && cached.from === CFG.databaseURL) {
+        base = cached.url;
+        return;
+      }
+      try {
+        const r = yield fetchT(base + "/.json?shallow=true");
+        const j = yield r.json();
+        const m = j && typeof j.error === "string" && j.error.match(/https:\/\/[\w.-]+\.firebasedatabase\.app/);
+        if (m) {
+          base = m[0];
+          save("chat-db-url", { from: CFG.databaseURL, url: base });
+        }
+      } catch (err) {
+      }
+    });
+  }
   return {
     mode: "online",
     restore() {
       return __async(this, null, function* () {
+        yield resolveBase();
         if (!s) return null;
         try {
           yield token();
