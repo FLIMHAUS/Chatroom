@@ -245,6 +245,19 @@
   .popt .openalb { margin-left: 6px; color: #0000ee; font-size: 13px; padding: 0 3px; cursor: pointer; }
   .pfoot { display: flex; align-items: center; justify-content: space-between; padding: 3px 9px 8px; color: #666; }
   .pfoot button { margin-left: 8px; font-weight: bold; }
+  /* vote-skip card */
+  .skipcard .phead { background: #b5501c linear-gradient(180deg, #f29a5b, #d0601f 60%, #b5501c); text-shadow: 1px 1px #6a2a05; }
+  .skipcard .sk-song { padding: 8px 10px 2px; font: bold 13px "Trebuchet MS", Tahoma, sans-serif; color: #1a2a55; word-wrap: break-word; }
+  .skipcard .sk-rule { padding: 0 10px 6px; color: #666; }
+  .skipcard .sk-meter { position: relative; height: 14px; margin: 2px 10px 6px; background: #eef1f6; border: 1px solid #c5d3ea; border-radius: 7px; overflow: hidden; }
+  .skipcard .sk-yes { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #bfe6a8, #79c35a); }
+  .skipcard .sk-no { position: absolute; right: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #f6a6a0, #e0675e); }
+  .skipcard .sk-half { position: absolute; left: 50%; top: -1px; bottom: -1px; border-left: 2px dashed #555; }
+  .skipcard .sk-btns { padding: 0 9px 4px; }
+  .skipcard .sk-btns button { font-weight: bold; margin-right: 6px; }
+  .skipcard .sk-res { padding: 2px 10px 4px; font-weight: bold; }
+  .skipcard .sk-res.ok { color: #2e7d1f; }
+  .skipcard .sk-res.no { color: #a33; }
   .ptype { display: flex; margin-bottom: 10px; }
   .ptype button { flex: 1; font: 11px Tahoma, sans-serif; padding: 5px; border: 1px solid #7f9db9; background: #fff linear-gradient(#fff, #e9e9e2); cursor: pointer; }
   .ptype button:first-child { border-radius: 4px 0 0 4px; }
@@ -475,6 +488,7 @@
             <div class="rb-ctl">
               <button class="xp small" id="radioPauseBtn" type="button">⏸ Pause</button>
               <button class="xp small" id="radioSkipBtn" type="button" title="Skip just for you; the next song rejoins the live station">⏭ Skip</button>
+              <button class="xp small" id="radioVoteBtn" type="button" title="Ask everyone listening to skip this song">🗳 Vote skip</button>
               <button class="xp small" id="radioLive" type="button">● LIVE</button>
               <span class="vol" title="Volume">🔊 <input type="range" id="radioVol" min="0" max="100" value="70"></span>
             </div>
@@ -1431,7 +1445,29 @@ function firebaseBackend() {
     setRadioTracks: (week, uid, n, data) => req("PUT", "radioTracks/".concat(week, "/").concat(uid, "/").concat(n), data),
     listenPolls() {
     },
-    pollsAreLive: false
+    pollsAreLive: false,
+    // ---- radio vote-skip ----
+    setListening: (uid, on) => on ? req("PUT", "radioListen/" + uid, TS) : req("DELETE", "radioListen/" + uid),
+    getListeners: () => req("GET", "radioListen", void 0, false),
+    getRadioSkips: () => req("GET", "radioSkips", void 0, false),
+    getSkipVote: (id) => req("GET", "skipVotes/" + id, void 0, false),
+    castSkipVote: (id, uid, yes) => req("PUT", "skipVotes/".concat(id, "/votes/").concat(uid), !!yes),
+    startSkipVote(vote, msg) {
+      return __async(this, null, function* () {
+        const id = newKey(), up = {};
+        up["skipVotes/" + id] = Object.assign({}, vote, { ts: TS });
+        up["messages/" + newKey()] = Object.assign({}, msg, { skip: id, ts: TS });
+        yield req("PATCH", "", up);
+        return id;
+      });
+    },
+    finishSkipVote(id, result, secs, tally) {
+      const up = {};
+      up["skipVotes/" + id + "/result"] = result;
+      up["skipVotes/" + id + "/n"] = tally.total;
+      if (result === "skip") up["radioSkips/" + id] = secs;
+      return req("PATCH", "", up);
+    }
   };
 }
 function mirror(onReset, onChange, getTree) {
@@ -1759,6 +1795,55 @@ function demoBackend() {
       ph.reset(load(K.polls, {}));
     },
     pollsAreLive: true,
+    setListening(uid, on) {
+      return __async(this, null, function* () {
+        map("demo-listen", uid, on ? Date.now() : null);
+      });
+    },
+    getListeners() {
+      return __async(this, null, function* () {
+        return load("demo-listen", {});
+      });
+    },
+    getRadioSkips() {
+      return __async(this, null, function* () {
+        return load("demo-skips", {});
+      });
+    },
+    getSkipVote(id) {
+      return __async(this, null, function* () {
+        return load("demo-skipvotes", {})[id] || null;
+      });
+    },
+    castSkipVote(id, uid, yes) {
+      return __async(this, null, function* () {
+        guard();
+        const all = load("demo-skipvotes", {});
+        if (!all[id] || all[id].votes && uid in all[id].votes) throw new Error("Permission denied (check the database rules).");
+        all[id].votes = all[id].votes || {};
+        all[id].votes[uid] = !!yes;
+        save("demo-skipvotes", all);
+      });
+    },
+    startSkipVote(vote, msg) {
+      return __async(this, null, function* () {
+        guard();
+        const id = newKey();
+        map("demo-skipvotes", id, Object.assign({}, vote, { ts: Date.now() }));
+        addMsg2("m" + newKey(), Object.assign({}, msg, { skip: id, ts: Date.now() }));
+        return id;
+      });
+    },
+    finishSkipVote(id, result, secs, tally) {
+      return __async(this, null, function* () {
+        const all = load("demo-skipvotes", {});
+        if (!all[id] || all[id].result) throw new Error("Permission denied (check the database rules).");
+        all[id].result = result;
+        all[id].n = tally.total;
+        save("demo-skipvotes", all);
+        if (result === "skip") map("demo-skips", id, secs);
+      });
+    },
     listenFinds(week, cb) {
       fc = { week, cb };
       cb(load("demo-finds", {})[week] || {});
@@ -2209,6 +2294,7 @@ function addMsg(key, m) {
   wrap.appendChild(line);
   if (m.music && m.music.title) wrap.appendChild(musicCard(m.music));
   if (typeof m.poll === "string") wrap.appendChild(pollCard(m.poll));
+  if (typeof m.skip === "string") wrap.appendChild(skipCard(m.skip));
   const msgsInBox = Array.prototype.filter.call(box.children, (c) => c.className === "msg");
   const last = msgsInBox[msgsInBox.length - 1];
   if (!last || +last.dataset.ts <= (m.ts || 0)) box.appendChild(wrap);
@@ -2987,7 +3073,9 @@ const radio = {
   resolving: false,
   quota: false,
   timers: [],
-  settings: { strict: false, shuffle: false }
+  settings: { strict: false, shuffle: false },
+  shift: 0, // seconds the whole station has jumped ahead because of skip votes
+  ticks: 0
 };
 function radioWeeks() {
   const out = [];
@@ -3055,7 +3143,7 @@ function loopOrder(loop) {
 }
 function radioPosition() {
   if (!radio.total) return null;
-  const el = (backend.now() - RADIO_ANCHOR) / 1e3;
+  const el = (backend.now() - RADIO_ANCHOR) / 1e3 + radio.shift;
   const loop = Math.floor(el / radio.total);
   let t = el - loop * radio.total;
   const ord = loopOrder(loop);
@@ -3223,7 +3311,9 @@ function tuneIn() {
       $("radioMain").hidden = false;
       keepOnScreen($("radioWin"));
       radio.paused = false;
+      yield loadRadioSkips();
       radioGoLive();
+      setListening(true);
     } catch (err) {
       $("radioMsg").textContent = err.message;
     }
@@ -3293,9 +3383,11 @@ function radioPause() {
   if (radio.paused) {
     radio.paused = false;
     radioGoLive();
+    setListening(true);
   } else {
     radio.paused = true;
     radio.player.pauseVideo();
+    setListening(false);
   }
   drawRadio();
 }
@@ -3309,7 +3401,15 @@ function radioTick() {
     } catch (err) {
     }
     if (pos && radio.pos && pos.loop === radio.pos.loop && pos.k === radio.pos.k && Math.abs(now - pos.offset) > 6) radio.player.seekTo(pos.offset, true);
+    else if (pos && radio.pos && (pos.loop !== radio.pos.loop || pos.k !== radio.pos.k) && (pos.offset > 1.5 || radio.shiftJumped)) {
+      // the station moved on (a skip vote passed, or the song ran out): follow it
+      radio.shiftJumped = false;
+      radioPlay(pos);
+    }
   }
+  radio.ticks++;
+  if (radio.ticks % 4 === 0) loadRadioSkips();
+  if (radio.ticks % 25 === 1) setListening(true);
   drawRadioProgress();
 }
 const mmss = (s) => {
@@ -3363,6 +3463,7 @@ function drawRadio() {
     $("radioCover").style.visibility = "hidden";
   }
   $("radioPauseBtn").textContent = radio.paused ? "▶ Play" : "⏸ Pause";
+  $("radioVoteBtn").disabled = radio.paused || !radio.live || radio.cur < 0 || typeof skipVotes === "object" && !!activeSkipVote();
   $("radioLive").textContent = radio.live && !radio.paused ? "● LIVE" : "↻ Go live";
   $("radioLive").className = "xp small" + (radio.live && !radio.paused ? " islive" : "");
   $("radioLive").disabled = radio.live && !radio.paused;
@@ -3406,6 +3507,7 @@ function closeRadio() {
   }
   radio.paused = true;
   radio.cur = -1;
+  setListening(false);
   $("radioStart").hidden = false;
   $("radioMain").hidden = true;
   radio.timers.forEach(clearInterval);
@@ -3418,7 +3520,9 @@ $("radioPauseBtn").onclick = radioPause;
 $("radioLive").onclick = () => {
   radio.paused = false;
   radioGoLive();
+  setListening(true);
 };
+$("radioVoteBtn").onclick = startSkipVote;
 $("radioVol").oninput = () => {
   if (radio.player) radio.player.setVolume(+$("radioVol").value);
 };
@@ -3435,6 +3539,285 @@ document.addEventListener("click", (ev) => {
   const c = ev.target.closest && ev.target.closest("[data-close='radioWin']");
   if (c) closeRadio();
 });
+
+// ---------- radio: vote to skip ----------
+// Anyone listening can start a vote. Listeners have 30 seconds: Yes = skip, No = keep.
+// Whoever doesn't vote No in time counts as a Yes. More than 50% Yes skips the song for everyone,
+// by moving the whole live station ahead to the start of the next song (radioSkips).
+var SKIP_VOTE_MS = 3e4, LISTEN_FRESH_MS = 6e4;
+var skipVotes = {}, skipEls = {}, skipMine = {};
+var skipTimer = 0;
+function tunedIn() {
+  return !!(radio.open && radio.player && !radio.paused && radio.cur >= 0);
+}
+function setListening(on) {
+  if (!me || !backend.setListening) return;
+  backend.setListening(me.uid, on && tunedIn()).catch(() => {
+  });
+}
+window.addEventListener("pagehide", () => setListening(false));
+function loadRadioSkips() {
+  return __async(this, null, function* () {
+    const all = yield backend.getRadioSkips().catch(() => null);
+    if (!all) return;
+    let sum = 0;
+    Object.keys(all).forEach((k) => {
+      if (typeof all[k] === "number" && all[k] > 0) sum += all[k];
+    });
+    if (Math.abs(sum - radio.shift) > 0.5) {
+      radio.shift = sum;
+      radio.shiftJumped = true;
+      if (tunedIn() && radio.live) {
+        const pos = radioPosition();
+        radio.shiftJumped = false;
+        if (pos) radioPlay(pos);
+      }
+    }
+  });
+}
+function activeSkipVote() {
+  const now = backend.now();
+  return Object.keys(skipVotes).filter((id) => {
+    const v = skipVotes[id];
+    return v && !v.result && now - v.ts < SKIP_VOTE_MS + 5e3;
+  })[0] || "";
+}
+function trackName(t) {
+  const name = t.it.n === "album" && t.t ? t.t : t.it.f.title;
+  return clip(name + (t.it.f.artist ? " – " + t.it.f.artist : ""), 180);
+}
+function startSkipVote() {
+  return __async(this, null, function* () {
+    if (!tunedIn()) {
+      sysLine("Tune in to the radio first.");
+      return;
+    }
+    if (!radio.live) {
+      sysLine("Press ↻ Go live first: a vote skips the live station for everyone.");
+      return;
+    }
+    if (activeSkipVote()) {
+      sysLine("There's already a skip vote going. Vote on that one!");
+      return;
+    }
+    const pos = radioPosition();
+    const t = pos && radio.tracks[pos.idx];
+    if (!t) return;
+    const left = t.d - pos.offset;
+    if (left < 8) {
+      sysLine("This song is almost over anyway.");
+      return;
+    }
+    $("radioVoteBtn").disabled = true;
+    try {
+      const title = trackName(t);
+      yield backend.startSkipVote(
+        { uid: me.uid, name: me.name, title, trackEnd: Math.round(backend.now() + left * 1e3), votes: (() => {
+          const v = {};
+          v[me.uid] = true;
+          return v;
+        })() },
+        { uid: me.uid, name: me.name, color: me.color || void 0, text: "⏭ wants to skip “".concat(title, "” on the radio. Vote below!") }
+      );
+      setListening(true);
+    } catch (err) {
+      sysLine("Couldn't start the vote: " + (/permission/i.test(err.message) ? "the database rules need updating (publish the new database-rules.json)." : err.message));
+    }
+    drawRadio();
+  });
+}
+function skipCard(id) {
+  const el = document.createElement("div");
+  el.className = "poll skipcard";
+  (skipEls[id] = skipEls[id] || []).push(el);
+  fillSkip(el, id);
+  fetchSkip(id);
+  if (!skipTimer) skipTimer = setInterval(skipLoop, 2e3);
+  return el;
+}
+function fetchSkip(id) {
+  return __async(this, null, function* () {
+    const v = yield backend.getSkipVote(id).catch(() => null);
+    if (v) skipVotes[id] = v;
+    else if (v === null) skipVotes[id] = skipVotes[id] || { gone: true };
+    yield decideSkip(id);
+    drawSkip(id);
+  });
+}
+var listenCache = { at: 0, map: {} };
+function listeners() {
+  return __async(this, null, function* () {
+    if (Date.now() - listenCache.at > 1800) listenCache = { at: Date.now(), map: (yield backend.getListeners().catch(() => null)) || listenCache.map };
+    const now = backend.now(), out = {};
+    Object.keys(listenCache.map).forEach((uid) => {
+      if (now - listenCache.map[uid] < LISTEN_FRESH_MS) out[uid] = 1;
+    });
+    if (tunedIn()) out[me.uid] = 1;
+    return out;
+  });
+}
+function skipTally(v, ls) {
+  const people = Object.assign({}, ls);
+  const votes = v.votes || {};
+  Object.keys(votes).forEach((uid) => {
+    people[uid] = 1;
+  });
+  const total = Math.max(1, v.result && v.n > 0 ? v.n : Object.keys(people).length);
+  let yes = 0, no = 0;
+  Object.keys(votes).forEach((uid) => {
+    if (votes[uid] === true) yes++;
+    else if (votes[uid] === false) no++;
+  });
+  return { total, yes, no, silent: total - yes - no };
+}
+function decideSkip(id) {
+  return __async(this, null, function* () {
+    const v = skipVotes[id];
+    if (!v || v.gone || v.result || v.deciding) return;
+    const ls = yield listeners();
+    v.ls = ls;
+    const t = skipTally(v, ls), now = backend.now(), over = now - v.ts >= SKIP_VOTE_MS;
+    let result = "";
+    if (t.yes * 2 > t.total) result = "skip"; // a clear majority already said yes
+    else if (t.no * 2 >= t.total) result = "keep"; // yes can't get above 50% any more
+    else if (over) result = (t.total - t.no) * 2 > t.total ? "skip" : "keep"; // silence counts as yes
+    if (!result) return;
+    if (now - v.ts > SKIP_VOTE_MS + 6e4) result = "ended"; // nobody was around to count it in time
+    const secs = Math.round((v.trackEnd - now) / 1e3);
+    if (result === "skip" && secs < 1) result = "ended";
+    v.deciding = true;
+    try {
+      yield backend.finishSkipVote(id, result, Math.min(10800, Math.max(1, secs)), t);
+      v.result = result;
+      v.n = t.total;
+      if (result === "skip") yield loadRadioSkips();
+    } catch (err) {
+      // someone else got there first: read what they decided
+      const fresh = yield backend.getSkipVote(id).catch(() => null);
+      if (fresh) skipVotes[id] = fresh;
+      if (fresh && fresh.result === "skip") yield loadRadioSkips();
+    }
+    v.deciding = false;
+  });
+}
+function skipLoop() {
+  const now = backend.now();
+  let busy = false;
+  Object.keys(skipEls).forEach((id) => {
+    skipEls[id] = skipEls[id].filter((el) => document.body.contains(el));
+    if (!skipEls[id].length) return;
+    const v = skipVotes[id];
+    if (!v || !v.gone && !v.result && now - v.ts < SKIP_VOTE_MS + 6e4) {
+      busy = true;
+      fetchSkip(id);
+    }
+  });
+  if (!busy) {
+    clearInterval(skipTimer);
+    skipTimer = 0;
+  }
+  drawRadio();
+}
+function drawSkip(id) {
+  (skipEls[id] || []).forEach((el) => fillSkip(el, id));
+}
+function voteSkip(id, yes) {
+  return __async(this, null, function* () {
+    if (!tunedIn()) {
+      sysLine("Only people listening to the radio can vote. Open 📻 and tune in first.");
+      return;
+    }
+    const v = skipVotes[id];
+    if (!v || v.result || v.votes && me.uid in v.votes || skipMine[id] !== void 0) return;
+    skipMine[id] = yes;
+    drawSkip(id);
+    try {
+      yield backend.castSkipVote(id, me.uid, yes);
+      v.votes = v.votes || {};
+      v.votes[me.uid] = yes;
+      setListening(true);
+    } catch (err) {
+      delete skipMine[id];
+      sysLine("Couldn't vote: " + (/permission/i.test(err.message) ? "you already voted, or the vote is over." : err.message));
+    }
+    yield decideSkip(id);
+    drawSkip(id);
+  });
+}
+function fillSkip(el, id) {
+  const v = skipVotes[id];
+  el.innerHTML = "";
+  const head = document.createElement("div");
+  head.className = "phead";
+  head.innerHTML = "<span>⏭ Vote to skip</span>";
+  el.appendChild(head);
+  if (!v || v.gone) {
+    const n = document.createElement("div");
+    n.className = "empty-note";
+    n.textContent = v ? "This vote was removed." : "Loading vote…";
+    el.appendChild(n);
+    return;
+  }
+  const by = document.createElement("span");
+  by.className = "pby";
+  by.textContent = "by " + (v.name || "");
+  head.appendChild(by);
+  const song = document.createElement("div");
+  song.className = "sk-song";
+  song.textContent = "📻 " + (v.title || "this song");
+  el.appendChild(song);
+  const t = skipTally(v, v.ls || {});
+  const mine = v.votes && me && me.uid in v.votes ? v.votes[me.uid] : skipMine[id];
+  const left = Math.max(0, Math.ceil((v.ts + SKIP_VOTE_MS - backend.now()) / 1e3));
+  const meter = document.createElement("div");
+  meter.className = "sk-meter";
+  meter.title = "Green = yes (incl. people who haven't voted no), red = no. More than half green skips the song.";
+  const yesShare = (t.total - t.no) / t.total, noShare = t.no / t.total;
+  meter.innerHTML = '<div class="sk-yes"></div><div class="sk-no"></div><div class="sk-half"></div>';
+  meter.firstChild.style.width = Math.round(yesShare * 100) + "%";
+  meter.children[1].style.width = Math.round(noShare * 100) + "%";
+  el.appendChild(meter);
+  if (v.result) {
+    const r = document.createElement("div");
+    r.className = "sk-res " + (v.result === "skip" ? "ok" : "no");
+    r.textContent = v.result === "skip" ? "⏭ Skipped! The radio moved on to the next song." : v.result === "ended" ? "The song ended before the vote finished." : "✋ Not skipped: not enough people wanted to.";
+    el.appendChild(r);
+  } else {
+    const rule = document.createElement("div");
+    rule.className = "sk-rule";
+    rule.textContent = "More than half needs to say yes. Not voting No within 30 seconds counts as Yes.";
+    el.appendChild(rule);
+    const btns = document.createElement("div");
+    btns.className = "sk-btns";
+    if (mine === void 0) {
+      const y = document.createElement("button");
+      y.type = "button";
+      y.className = "xp small";
+      y.textContent = "👍 Yes, skip";
+      y.onclick = () => voteSkip(id, true);
+      const n = document.createElement("button");
+      n.type = "button";
+      n.className = "xp small";
+      n.textContent = "👎 No, keep it";
+      n.onclick = () => voteSkip(id, false);
+      btns.appendChild(y);
+      btns.appendChild(n);
+      if (!tunedIn()) {
+        const hint = document.createElement("small");
+        hint.textContent = " tune in to the radio to vote";
+        btns.appendChild(hint);
+      }
+    } else {
+      btns.textContent = "✓ You voted " + (mine ? "Yes" : "No") + " · 🔒 final";
+    }
+    el.appendChild(btns);
+  }
+  const foot = document.createElement("div");
+  foot.className = "pfoot";
+  const tl = t;
+  foot.textContent = "👍 ".concat(tl.yes + (v.result || tl.silent <= 0 ? "" : " (+" + tl.silent + " not voted)"), " · 👎 ").concat(tl.no, " · 🎧 ").concat(tl.total, " listening") + (v.result ? "" : " · ".concat(left, "s left"));
+  el.appendChild(foot);
+}
 function showRadioEntry() {
   const on = laptop();
   $("radioBtn").hidden = !on;
