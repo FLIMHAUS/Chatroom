@@ -44,7 +44,7 @@
     box-shadow: inset -1px -1px #0040c0; text-shadow: none; flex-shrink: 0;
   }
   .tbtn.close { background: #dc6527 radial-gradient(circle at 90% 90%, #cc4600 0%, #dc6527 55%, #cd7546 70%, #ffccb2 90%, #fff 100%); }
-  .menubar { display: flex; padding: 1px 0; border-bottom: 1px solid #d4d0c8; background: #ece9d8; flex-shrink: 0; position: relative; }
+  .menubar { display: flex; flex-wrap: wrap; padding: 1px 0; border-bottom: 1px solid #d4d0c8; background: #ece9d8; flex-shrink: 0; position: relative; }
   .menubar > .mi { position: relative; }
   .menubar > .mi > span { display: block; padding: 2px 7px; cursor: default; }
   .menubar > .mi.open > span { background: #316ac5; color: #fff; }
@@ -140,9 +140,26 @@
   #msgInput { font: 13px Arial, sans-serif; padding: 6px; }
   #sendBtn { min-width: 70px; font-weight: bold; margin-left: 4px; }
 
-  .buddycol { width: 170px; display: flex; flex-direction: column; flex-shrink: 0; margin-left: 4px; }
+  .buddycol { width: 210px; display: flex; flex-direction: column; flex-shrink: 0; margin-left: 4px; }
   .buddyhead { font-weight: bold; padding: 4px 6px; background: #d6dff7 linear-gradient(#fff, #d6dff7); border-bottom: 1px solid #7f9db9; }
-  #buddies { flex: 1; overflow-y: auto; padding: 3px 0; }
+  #buddies { flex: 1 1 40%; overflow-y: auto; padding: 3px 0; min-height: 60px; }
+  .findshead { display: flex; align-items: center; justify-content: space-between; padding: 3px 4px 3px 6px; }
+  #findsList { flex: 1 1 60%; overflow-y: auto; min-height: 80px; }
+  .findswhen { color: #777; font-size: 10px; padding: 3px 6px; border-top: 1px dotted #ccc; }
+  .find { display: flex; align-items: center; padding: 3px 6px; cursor: pointer; border-bottom: 1px dotted #ddd; position: relative; }
+  .find:hover, .find:focus { background: #e8f0ff; outline: none; }
+  .find img, .find .noimg { width: 34px; height: 34px; object-fit: cover; border: 1px solid #aca899; flex-shrink: 0; margin-right: 6px; background: #ddd; }
+  .find .info { flex: 1; min-width: 0; }
+  .find .info b, .find .info span, .find .info small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .find .info span { color: #555; }
+  .find .info small { color: #888; font-size: 10px; }
+  .frm { border: 1px solid #c00; background: #fff; color: #c00; font: bold 9px Tahoma; padding: 0 3px; margin-left: 4px; cursor: pointer; border-radius: 2px; flex-shrink: 0; }
+  #findsWin { width: 360px; }
+  #findsWinList { max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #findsTab { display: none; }
+  .pickmode { display: flex; margin-bottom: 6px; }
+  .pickmode label { margin-right: 14px; }
+  .popt.done { cursor: default; }
   .buddy { display: flex; align-items: center; padding: 2px 8px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .buddy:hover { background: #316ac5; color: #fff !important; }
   .buddy .dot { width: 9px; height: 9px; border-radius: 50%; background: #1fa30b radial-gradient(circle at 30% 30%, #b6f5a0, #1fa30b); border: 1px solid #0d6b05; flex-shrink: 0; margin: 0 7px 0 4px; }
@@ -186,11 +203,8 @@
   #profileWin { width: 410px; }
   .winbody { padding: 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; flex: 1 1 auto; }
   .prof-top { display: flex; align-items: center; margin-bottom: 10px; }
-  .avatar {
-    width: 92px; height: 92px; padding: 4px; border-radius: 5px; flex-shrink: 0; margin-right: 12px;
-    background: #39f linear-gradient(135deg, #f33, #fa0, #ee0, #3c3, #39f, #93f);
-  }
-  .avatar > * { width: 100%; height: 100%; border-radius: 2px; display: flex; align-items: center; justify-content: center; font: bold 40px "Trebuchet MS", sans-serif; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,.4); object-fit: cover; background: #fff; }
+  .avatar { width: 92px; height: 92px; flex-shrink: 0; margin-right: 12px; }
+  .avatar > * { width: 100%; height: 100%; border-radius: 4px; display: flex; align-items: center; justify-content: center; font: bold 40px "Trebuchet MS", sans-serif; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,.4); object-fit: cover; background: #fff; }
   .prof-info { min-width: 0; flex: 1; }
   .prof-name { font: bold 18px "Trebuchet MS", sans-serif; word-wrap: break-word; }
   .prof-status { display: flex; align-items: center; margin-top: 4px; }
@@ -243,6 +257,7 @@
     .statusbar > span:last-child { display: none; }
     .statusbar > span:first-child { margin-right: 0; }
     .menu div { padding: 9px 18px; }
+    #findsTab { display: block; }
   }
   /* stop iPhone zooming into inputs */
   @media (pointer: coarse) {
@@ -334,6 +349,7 @@
       <div data-act="profile" tabindex="0">My Profile…</div>
       <div data-act="settings" tabindex="0">Settings…</div><hr>
       <div data-act="signout" tabindex="0">Sign Off</div></div></div>
+    <div class="mi" id="findsTab"><span tabindex="0">🎧 Finds</span></div>
     <div class="mi"><span tabindex="0">People</span><div class="menu" id="peopleMenu"></div></div>
     <div class="mi" id="modMenu" hidden><span tabindex="0">Mod</span><div class="menu">
       <div data-act="clearall" tabindex="0">Clear chat for everyone…</div>
@@ -361,6 +377,9 @@
     <div class="buddycol sunken" id="buddycol">
       <div class="buddyhead" id="buddyHead">▼ Online (0)</div>
       <div id="buddies"></div>
+      <div class="buddyhead sub findshead"><span>🎧 This week's finds</span><button class="xp small" id="findsAdd" type="button">＋ Add</button></div>
+      <div id="findsList"></div>
+      <div class="findswhen" id="findsWhen"></div>
     </div>
   </div>
   <div class="statusbar"><span id="statusText">Ready</span><span id="statusMode"></span></div>
@@ -377,6 +396,10 @@
 <div class="window float" id="pickerWin" hidden>
   <div class="titlebar"><span class="ico">🎵</span><span class="ttl" id="pickTitle">Find an album</span><button class="tbtn close" data-close="pickerWin">✕</button></div>
   <div class="winbody">
+    <div class="pickmode" id="pickMode" hidden>
+      <label class="row"><input type="radio" name="pmode" id="pmSong" value="song"> Songs</label>
+      <label class="row"><input type="radio" name="pmode" id="pmAlbum" value="album" checked> Albums</label>
+    </div>
     <form class="searchrow" id="pickSearch"><input class="xp" id="pickQuery" placeholder="Search albums or artists…" autocomplete="off"><button class="xp small">Search</button></form>
     <div class="sunken" id="pickResults"><div class="empty-note">Search the music database</div></div>
     <div style="margin-top:8px">Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):</div>
@@ -404,6 +427,17 @@
   </div>
 </div>
 
+<!-- ================= THIS WEEK'S FINDS (phones use this window) ================= -->
+<div class="window float" id="findsWin" hidden>
+  <div class="titlebar"><span class="ico">🎧</span><span class="ttl">This week's finds</span><button class="tbtn close" data-close="findsWin">✕</button></div>
+  <div class="winbody">
+    <div class="hint2" style="margin:0 0 6px">What everyone is listening to this week. Tap one to open it.</div>
+    <div class="sunken" id="findsWinList"></div>
+    <div class="findswhen" id="findsWinWhen"></div>
+    <div class="btnrow"><button class="xp" id="findsWinAdd" type="button">＋ Add a song or album</button><button class="xp" data-close="findsWin" type="button">Close</button></div>
+  </div>
+</div>
+
 <!-- ================= POLL MAKER ================= -->
 <div class="window float" id="pollWin" hidden>
   <div class="titlebar"><span class="ico">📊</span><span class="ttl">Make a poll</span><button class="tbtn close" data-close="pollWin">✕</button></div>
@@ -413,9 +447,10 @@
     <fieldset><legend>Choices (up to 10)</legend>
       <div id="pollOpts"></div>
       <button class="xp small" id="pollAdd" type="button">＋ Add choice</button>
-      <div class="hint2">Press 🎵 to make a choice an album.</div>
+      <div class="hint2">Press 🎵 to make a choice a song or album.</div>
     </fieldset>
-    <div class="field"><label for="pollMax">Each person can vote for</label><select class="xp" id="pollMax"></select></div>
+    <div class="field"><label for="pollMax">Each person can vote for</label><select class="xp" id="pollMax"></select>
+      <div class="hint2" id="pollMusicNote" hidden>🔒 Polls with music: everyone gets one vote, it can't be changed, and results only show after voting.</div></div>
     <div class="err" id="pollErr"></div>
     <div class="btnrow"><button class="xp" data-close="pollWin" type="button">Cancel</button><button class="xp" id="pollPost" type="button">Post poll</button></div>
   </div>
@@ -611,6 +646,10 @@ const myApp = () => MUSIC_APPS[localStorage.getItem(APP_KEY)] ? localStorage.get
 function openMusic(item) {
   const app = MUSIC_APPS[myApp()];
   let url = safeUrl(item.url);
+  if (url && (item.service === "YouTube" || /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(url))) {
+    window.open(url, "_blank");
+    return;
+  }
   if (app.search && item.service !== app.svc && item.title || !url && item.title) {
     const a = app.search ? app : MUSIC_APPS.spotify;
     url = a.search([item.title, item.artist].filter(Boolean).join(" "));
@@ -750,14 +789,41 @@ const ALBUM_SOURCES = [
     }));
   })
 ];
-function searchAlbums(q) {
+const SONG_SOURCES = [
+  (q) => __async(null, null, function* () {
+    const d = yield jsonp("https://api.deezer.com/search?q=".concat(enc(q), "&limit=20&output=jsonp"));
+    if (d.error) throw new Error("deezer error");
+    return (d.data || []).map((r) => ({
+      title: r.title,
+      artist: r.artist && r.artist.name,
+      album: r.album && r.album.title,
+      cover: r.album && r.album.cover_medium,
+      url: r.link,
+      service: "Deezer"
+    }));
+  }),
+  (q) => __async(null, null, function* () {
+    const j = yield jsonp("https://itunes.apple.com/search?term=".concat(enc(q), "&entity=song&limit=20"));
+    return (j.results || []).map((r) => ({
+      title: r.trackName,
+      artist: r.artistName,
+      album: r.collectionName,
+      cover: (r.artworkUrl100 || "").replace("100x100", "300x300"),
+      url: r.trackViewUrl,
+      service: "Apple Music"
+    }));
+  })
+];
+function searchAlbums(q, songs) {
   return __async(this, null, function* () {
+    const sources = songs ? SONG_SOURCES : ALBUM_SOURCES;
     let failed = 0;
-    for (let src of ALBUM_SOURCES) {
+    for (let src of sources) {
       try {
         const res = (yield src(q)).filter((r) => r.title).map((r) => ({
           title: clip(r.title, 120),
           artist: clip(r.artist, 120),
+          album: clip(r.album, 120),
           cover: safeUrl(r.cover),
           url: safeUrl(r.url),
           service: r.service || "",
@@ -769,7 +835,7 @@ function searchAlbums(q) {
         console.warn("album search source failed", err);
       }
     }
-    if (failed === ALBUM_SOURCES.length) throw new Error("all sources failed");
+    if (failed === sources.length) throw new Error("all sources failed");
     return [];
   });
 }
@@ -892,8 +958,9 @@ function firebaseBackend() {
     });
   }
   function stream(path, query, onEvent) {
-    let es = null;
+    let es = null, stopped = false;
     const open = () => {
+      if (stopped) return;
       es = new EventSource("".concat(base, "/").concat(path, ".json").concat(query ? "?" + query : ""));
       es.addEventListener("put", (ev) => onEvent("put", JSON.parse(ev.data)));
       es.addEventListener("patch", (ev) => onEvent("patch", JSON.parse(ev.data)));
@@ -903,6 +970,10 @@ function firebaseBackend() {
       });
     };
     open();
+    return () => {
+      stopped = true;
+      if (es) es.close();
+    };
   }
   const treeEvents = (onReset, onSet) => (type, ev) => {
     const parts = String(ev.path).split("/").filter(Boolean);
@@ -1113,6 +1184,24 @@ function firebaseBackend() {
     },
     vote: (id, uid, choice) => choice ? req("PUT", "polls/".concat(id, "/votes/").concat(uid), choice) : req("DELETE", "polls/".concat(id, "/votes/").concat(uid)),
     getPoll: (id) => req("GET", "polls/" + id, void 0, false),
+    listenFinds(week, cb) {
+      let tree = {};
+      return stream("finds/" + week, "", mirror((all) => {
+        tree = all;
+        cb(tree);
+      }, () => cb(tree), () => tree));
+    },
+    addFind: (week, uid, n, item) => req("PUT", "finds/".concat(week, "/").concat(uid, "/").concat(n), Object.assign({}, item, { ts: TS })),
+    removeFind: (week, uid, n) => req("DELETE", "finds/".concat(week, "/").concat(uid, "/").concat(n)),
+    cleanupFinds(week) {
+      return __async(this, null, function* () {
+        const all = yield req("GET", "finds", void 0, false).catch(() => null);
+        Object.keys(all || {}).forEach((k) => {
+          if (k < week) req("DELETE", "finds/" + k).catch(() => {
+          });
+        });
+      });
+    },
     listenPolls(h) {
       let tree = {};
       stream("polls", "orderBy=%22ts%22&limitToLast=40", mirror((all) => {
@@ -1171,7 +1260,7 @@ function demoBackend() {
     online: "demo-online"
   };
   const ch = "BroadcastChannel" in window ? new BroadcastChannel("demo-chat3") : null;
-  let h = null, ph = null, oc = null;
+  let h = null, ph = null, oc = null, fc = null;
   const current = () => {
     const uid = load(K.session, null);
     const p = uid && load(K.profiles, {})[uid];
@@ -1189,6 +1278,7 @@ function demoBackend() {
     if (ph && ev.t === "poll") ph.set(ev.k, load(K.polls, {})[ev.k] || null);
     if (ph && ev.t === "reset") ph.reset(load(K.polls, {}));
     if (oc && ev.t === "online") oc(onlineList());
+    if (fc && ev.t === "finds") fc.cb(load("demo-finds", {})[fc.week] || {});
   };
   const onlineList = () => {
     const o = load(K.online, {});
@@ -1392,6 +1482,7 @@ function demoBackend() {
         const polls2 = load(K.polls, {});
         if (!polls2[id]) return;
         polls2[id].votes = polls2[id].votes || {};
+        if (polls2[id].locked && (polls2[id].votes[uid] || !choice)) throw new Error("Permission denied (check the database rules).");
         if (choice) polls2[id].votes[uid] = choice;
         else delete polls2[id].votes[uid];
         save(K.polls, polls2);
@@ -1406,6 +1497,40 @@ function demoBackend() {
     listenPolls(handlers) {
       ph = handlers;
       ph.reset(load(K.polls, {}));
+    },
+    listenFinds(week, cb) {
+      fc = { week, cb };
+      cb(load("demo-finds", {})[week] || {});
+      return () => {
+        fc = null;
+      };
+    },
+    addFind(week, uid, n, item) {
+      return __async(this, null, function* () {
+        const f = load("demo-finds", {});
+        f[week] = f[week] || {};
+        f[week][uid] = f[week][uid] || {};
+        f[week][uid][n] = Object.assign({}, item, { ts: Date.now() });
+        save("demo-finds", f);
+        emit({ t: "finds" });
+      });
+    },
+    removeFind(week, uid, n) {
+      return __async(this, null, function* () {
+        const f = load("demo-finds", {});
+        if (f[week] && f[week][uid]) delete f[week][uid][n];
+        save("demo-finds", f);
+        emit({ t: "finds" });
+      });
+    },
+    cleanupFinds(week) {
+      return __async(this, null, function* () {
+        const f = load("demo-finds", {});
+        Object.keys(f).forEach((k) => {
+          if (k < week) delete f[k];
+        });
+        save("demo-finds", f);
+      });
     }
   };
 }
@@ -1452,6 +1577,7 @@ $$(".window").forEach((w) => {
   bar.addEventListener("mousedown", (ev) => {
     if (ev.target.closest("button") || phone()) return;
     const sx = ev.clientX - w.offsetLeft, sy = ev.clientY - w.offsetTop;
+    if (w.id === "mainWin") mainMoved = true;
     const move = (m) => {
       w.style.left = Math.min(window.innerWidth - 60, Math.max(-w.offsetWidth + 80, m.clientX - sx)) + "px";
       w.style.top = Math.min(window.innerHeight - 30, Math.max(0, m.clientY - sy)) + "px";
@@ -1465,15 +1591,25 @@ $$(".window").forEach((w) => {
     ev.preventDefault();
   });
 });
+let mainMoved = false;
+function centerMain() {
+  const m = $("mainWin");
+  if (phone() || mainMoved || m.hidden) return;
+  m.style.left = Math.max(0, (window.innerWidth - m.offsetWidth) / 2) + "px";
+  m.style.top = Math.max(0, (window.innerHeight - m.offsetHeight) / 2) + "px";
+}
 function fitViewport() {
   const m = $("mainWin");
   const vv = window.visualViewport;
   if (phone()) {
     m.style.height = (vv ? vv.height : window.innerHeight) + "px";
     m.style.top = (vv ? vv.offsetTop : 0) + "px";
-  } else if (m.style.height) {
-    m.style.height = "";
-    m.style.top = "";
+  } else {
+    if (m.style.height) {
+      m.style.height = "";
+      m.style.top = "";
+    }
+    centerMain();
   }
   const box = $("messages");
   box.scrollTop = box.scrollHeight;
@@ -1505,6 +1641,11 @@ document.addEventListener("keydown", (ev) => {
 $$(".menubar .mi").forEach((mi) => {
   mi.querySelector("span").addEventListener("click", (ev) => {
     ev.stopPropagation();
+    if (mi.id === "findsTab") {
+      $$(".mi.open").forEach((x) => x.classList.remove("open"));
+      openFindsWin();
+      return;
+    }
     const open = mi.classList.contains("open");
     $$(".mi.open").forEach((x) => x.classList.remove("open"));
     if (!open) mi.classList.add("open");
@@ -1659,6 +1800,7 @@ function enterChat(user) {
       backend.listen({ add: addMsg, remove: removeMsg, reset: resetMsgs });
       backend.listenOnline(renderBuddies);
       setInterval(checkStatus, 6e4);
+      setInterval(startFinds, 6e4);
     }
     $$(".nick").forEach((n) => n.classList.toggle("me", n.dataset.uid === me.uid));
     if (!KAIOS && !phone()) $("msgInput").focus();
@@ -1674,6 +1816,9 @@ function enterChat(user) {
     $("manageModsItem").hidden = !isOwnerName(me.name);
     if (lastPresence) renderBuddies(lastPresence);
     checkStatus();
+    findsWeek = "";
+    startFinds();
+    centerMain();
   });
 }
 let mutedUntil = 0;
@@ -1920,11 +2065,11 @@ document.addEventListener("click", (ev) => {
   if (!(ev.target.closest && ev.target.closest("#emojiPop"))) $("emojiPop").hidden = true;
 });
 $("pollBtn").onclick = () => openPollMaker();
-$("musicBtn").onclick = () => pickAlbum("Share an album in chat", (item) => {
+$("musicBtn").onclick = () => pickAlbum("Share music in chat", (item) => {
   const msg = { uid: me.uid, name: me.name, text: "🎵 ".concat(item.title).concat(item.artist ? " – " + item.artist : ""), music: item };
   if (goodColor(me.color)) msg.color = me.color;
   return backend.send(msg);
-});
+}, { songs: true });
 const COMMANDS = [
   { cmd: "/help", who: "all", info: "show the commands you can use" },
   { cmd: "/poll", who: "all", info: "make a poll (one every hour)" },
@@ -2080,11 +2225,11 @@ function drawPollOpts() {
     alb.textContent = "🎵";
     alb.onclick = () => {
       keepPollText();
-      pickAlbum("Album for choice ".concat(i + 1), (item) => {
+      pickAlbum("Music for choice ".concat(i + 1), (item) => {
         if (!pollDraft) return;
         pollDraft.opts[i] = { album: true, t: item.title, a: item.artist || "", c: item.cover || "", u: item.url || "", s: item.service || "" };
         drawPollOpts();
-      });
+      }, { songs: true });
     };
     const rm = document.createElement("button");
     rm.type = "button";
@@ -2103,6 +2248,10 @@ function drawPollOpts() {
   });
   $("pollAdd").disabled = pollDraft.opts.length >= 10;
   const sel = $("pollMax");
+  const music = pollDraft.opts.some((o) => o.album);
+  if (music) pollDraft.max = 1;
+  sel.disabled = music;
+  $("pollMusicNote").hidden = !music;
   pollDraft.max = Math.min(pollDraft.max || 1, pollDraft.opts.length);
   sel.innerHTML = pollDraft.opts.map((_, i) => '<option value="'.concat(i + 1, '"').concat(i + 1 === pollDraft.max ? " selected" : "", ">").concat(i + 1, " choice").concat(i ? "s" : "", "</option>")).join("");
 }
@@ -2137,7 +2286,9 @@ $("pollPost").onclick = () => __async(null, null, function* () {
     }
     optsObj[i] = x;
   });
-  const poll = { uid: me.uid, name: me.name, q, opts: optsObj, max: Math.min(pollDraft.max || 1, opts.length) };
+  const music = opts.some((o) => o.album);
+  const poll = { uid: me.uid, name: me.name, q, opts: optsObj, max: music ? 1 : Math.min(pollDraft.max || 1, opts.length) };
+  if (music) poll.locked = true;
   const msg = { uid: me.uid, name: me.name, text: "📊 " + q };
   if (goodColor(me.color)) msg.color = me.color;
   $("pollPost").disabled = true;
@@ -2217,14 +2368,16 @@ function fillPoll(el, id) {
     });
   });
   const mine = me ? parsePicks(votes[me.uid], p) : [];
-  el.innerHTML = '<div class="pq">📊 '.concat(esc(p.q), '</div>\n    <div class="pmeta">').concat(p.max > 1 ? "Pick up to ".concat(p.max) : "Pick one", " · ").concat(voters, " vote").concat(voters === 1 ? "" : "s").concat(mine.length ? " · click your pick again to undo" : "", "</div>");
+  const locked = p.locked === true, showResults = !locked || mine.length > 0;
+  const meta = locked ? mine.length ? "🔒 Your vote is in · ".concat(voters, " vote").concat(voters === 1 ? "" : "s") : "🔒 One vote, can't be changed · vote to see the results" : "".concat(p.max > 1 ? "Pick up to ".concat(p.max) : "Pick one", " · ").concat(voters, " vote").concat(voters === 1 ? "" : "s").concat(mine.length ? " · click your pick again to undo" : "");
+  el.innerHTML = '<div class="pq">📊 '.concat(esc(p.q), '</div><div class="pmeta">').concat(meta, "</div>");
   choices.forEach((i) => {
     const o = p.opts[i], pct = voters ? Math.round(counts[i] * 100 / voters) : 0, on = mine.indexOf(i) >= 0;
     const row = document.createElement("div");
-    row.className = "popt" + (on ? " on" : "");
+    row.className = "popt" + (on ? " on" : "") + (locked && mine.length ? " done" : "");
     row.tabIndex = 0;
     row.setAttribute("role", "button");
-    row.innerHTML = '<span class="bar" style="width:'.concat(pct, '%"></span>\n      ').concat(safeUrl(o.c) ? '<img src="'.concat(esc(o.c), '" alt="">') : "", '\n      <span class="pl"><b>').concat(on ? "✓ " : "").concat(esc(o.t), "</b>").concat(o.a ? "<small>".concat(esc(o.a), "</small>") : "", '</span>\n      <span class="pc">').concat(counts[i], " · ").concat(pct, "%</span>");
+    row.innerHTML = "".concat(showResults ? '<span class="bar" style="width:'.concat(pct, '%"></span>') : "", "\n      ").concat(safeUrl(o.c) ? '<img src="'.concat(esc(o.c), '" alt="">') : "", '\n      <span class="pl"><b>').concat(on ? "✓ " : "").concat(esc(o.t), "</b>").concat(o.a ? "<small>".concat(esc(o.a), "</small>") : "", "</span>\n      ").concat(showResults ? '<span class="pc">'.concat(counts[i], " · ").concat(pct, "%</span>") : "");
     hideBrokenImgs(row);
     if (o.u || o.a) {
       const open = document.createElement("span");
@@ -2248,6 +2401,10 @@ function castVote(id, i) {
   const p = polls[id];
   if (!p || !me) return;
   const mine = parsePicks((p.votes || {})[me.uid], p);
+  if (p.locked === true) {
+    if (mine.length) return;
+    if (!confirm('Vote for "'.concat(p.opts[i].t, "\"? You can't change it afterwards."))) return;
+  }
   let next;
   if ((p.max || 1) === 1) next = mine[0] === i ? [] : [i];
   else if (mine.indexOf(i) >= 0) next = mine.filter((x) => x !== i);
@@ -2264,6 +2421,112 @@ function castVote(id, i) {
   else delete p.votes[me.uid];
   drawPollCards(id);
   backend.vote(id, me.uid, val).catch((err) => sysLine("Couldn't vote: " + friendly(err)));
+}
+const WEEK_MS = 7 * 864e5;
+function weekStart(t) {
+  const d = new Date(t);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - d.getUTCDay());
+}
+const weekKey = (t) => new Date(weekStart(t)).toISOString().slice(0, 10);
+let findsWeek = "", findsStop = null, findsTree = {};
+function startFinds() {
+  const wk = weekKey(backend.now());
+  if (wk === findsWeek) {
+    renderFinds();
+    return;
+  }
+  if (findsStop) findsStop();
+  findsWeek = wk;
+  findsTree = {};
+  renderFinds();
+  findsStop = backend.listenFinds(wk, (tree) => {
+    findsTree = tree || {};
+    renderFinds();
+  });
+  if (isMod) backend.cleanupFinds(wk).catch(() => {
+  });
+}
+function findsList() {
+  const out = [];
+  Object.keys(findsTree).forEach((uid) => {
+    const theirs = findsTree[uid] || {};
+    Object.keys(theirs).forEach((n) => {
+      const f = theirs[n];
+      if (f && f.title) out.push(Object.assign({ uid, n }, f));
+    });
+  });
+  return out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+function resetText() {
+  const left = weekStart(backend.now()) + WEEK_MS - backend.now();
+  const d = Math.floor(left / 864e5), h = Math.max(1, Math.ceil(left % 864e5 / 36e5));
+  return d >= 1 ? "New list on Sunday (in ".concat(d, " day").concat(d === 1 ? "" : "s", ")") : "New list in ".concat(h, " hour").concat(h === 1 ? "" : "s");
+}
+function renderFinds() {
+  const list = findsList();
+  [$("findsList"), $("findsWinList")].forEach((box) => {
+    box.innerHTML = "";
+    if (!list.length) {
+      box.innerHTML = '<div class="empty-note">Nothing yet this week. Add what you\'re listening to!</div>';
+      return;
+    }
+    list.forEach((f) => {
+      const row = document.createElement("div");
+      row.className = "find";
+      row.tabIndex = 0;
+      row.title = "Open";
+      row.innerHTML = "".concat(safeUrl(f.cover) ? '<img src="'.concat(esc(f.cover), '" alt="">') : '<span class="noimg"></span>', '\n        <div class="info"><b>').concat(esc(f.title), "</b><span>").concat(esc([f.artist, f.album].filter(Boolean).join(" · ")), "</span><small>added by ").concat(esc(f.name), "</small></div>");
+      hideBrokenImgs(row);
+      row.onclick = () => openMusic(f);
+      row.onkeydown = (ev) => {
+        if (ev.key === "Enter") openMusic(f);
+      };
+      if (me && (f.uid === me.uid || isMod)) {
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "frm";
+        rm.title = "Remove";
+        rm.textContent = "✕";
+        rm.onclick = (ev) => {
+          ev.stopPropagation();
+          if (f.uid !== me.uid && !confirm("Remove ".concat(f.name, "'s find?"))) return;
+          backend.removeFind(findsWeek, f.uid, f.n).catch((err) => sysLine("Couldn't remove: " + friendly(err)));
+        };
+        row.appendChild(rm);
+      }
+      box.appendChild(row);
+    });
+  });
+  $("findsWhen").textContent = $("findsWinWhen").textContent = resetText();
+}
+function addFind() {
+  if (!me) return;
+  const mineNow = findsTree[me.uid] || {};
+  let n = -1;
+  for (let i = 0; i < 5; i++) if (!mineNow[i]) {
+    n = i;
+    break;
+  }
+  if (n < 0) {
+    alert("You've added 5 finds this week. Remove one of yours to add another.");
+    return;
+  }
+  pickAlbum("Add to this week's finds", (item) => {
+    const f = { name: me.name, title: clip(item.title, 120) };
+    ["artist", "album"].forEach((k) => {
+      if (item[k]) f[k] = clip(item[k], 120);
+    });
+    if (safeUrl(item.cover)) f.cover = item.cover;
+    if (safeUrl(item.url)) f.url = item.url;
+    if (item.service) f.service = clip(item.service, 30);
+    return backend.addFind(findsWeek, me.uid, n, f);
+  }, { songs: true, defaultSongs: true });
+}
+$("findsAdd").onclick = addFind;
+$("findsWinAdd").onclick = addFind;
+function openFindsWin() {
+  renderFinds();
+  openWin("findsWin");
 }
 function clearAll() {
   return __async(this, null, function* () {
@@ -2356,18 +2619,32 @@ $("addModForm").addEventListener("submit", (ev) => __async(null, null, function*
   }
 }));
 let pickCb = null;
-function pickAlbum(title, cb) {
+function pickAlbum(title, cb, opts) {
   pickCb = cb;
+  const songs = !!(opts && opts.songs);
+  $("pickMode").hidden = !songs;
+  if (!songs) $("pmAlbum").checked = true;
+  else if (opts.defaultSongs) $("pmSong").checked = true;
+  setPickPlaceholder();
+  $("pickResults").innerHTML = '<div class="empty-note">Search the music database</div>';
   $("pickTitle").textContent = title;
   $("pickErr").textContent = "";
   $("pickUrl").value = "";
   openWin("pickerWin");
   if (!KAIOS) $("pickQuery").focus();
 }
+function setPickPlaceholder() {
+  $("pickQuery").placeholder = $("pmSong").checked ? "Search songs or artists…" : "Search albums or artists…";
+}
+$("pmAlbum").onchange = $("pmSong").onchange = () => {
+  setPickPlaceholder();
+  if ($("pickQuery").value.trim()) $("pickSearch").dispatchEvent(new Event("submit", { cancelable: true }));
+};
 function albumRow(item, n) {
   const li = document.createElement("li");
   li.className = "alb";
-  li.innerHTML = "".concat(n ? '<span class="n">'.concat(n, ".</span>") : "", "\n    ").concat(item.cover ? '<img src="'.concat(esc(safeUrl(item.cover)), '" alt="">') : '<span class="noimg"></span>', '\n    <div class="info"><b>').concat(esc(item.title), "</b><span>").concat(esc(item.artist || "")).concat(item.year ? " · " + esc(item.year) : "", "</span></div>");
+  const sub = [item.artist, item.album, item.year].filter(Boolean).join(" · ");
+  li.innerHTML = "".concat(n ? '<span class="n">'.concat(n, ".</span>") : "", "\n    ").concat(item.cover ? '<img src="'.concat(esc(safeUrl(item.cover)), '" alt="">') : '<span class="noimg"></span>', '\n    <div class="info"><b>').concat(esc(item.title), "</b><span>").concat(esc(sub), "</span></div>");
   hideBrokenImgs(li);
   return li;
 }
@@ -2378,7 +2655,7 @@ function choose(item) {
     closeWin("pickerWin");
     if (cb) {
       try {
-        yield cb({ title: item.title, artist: item.artist || "", album: "", cover: item.cover || "", url: item.url || "", service: item.service || "" });
+        yield cb({ title: item.title, artist: item.artist || "", album: item.album || "", cover: item.cover || "", url: item.url || "", service: item.service || "" });
       } catch (err) {
         alert(err.message);
       }
@@ -2393,7 +2670,7 @@ $("pickSearch").addEventListener("submit", (ev) => __async(null, null, function*
   box.innerHTML = '<div class="empty-note">Searching…</div>';
   if (document.activeElement) document.activeElement.blur();
   try {
-    const res = yield searchAlbums(q);
+    const res = yield searchAlbums(q, !$("pickMode").hidden && $("pmSong").checked);
     box.innerHTML = "";
     if (!res.length) {
       box.innerHTML = '<div class="empty-note">Nothing found. Try other words.</div>';
