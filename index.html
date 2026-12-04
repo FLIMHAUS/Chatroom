@@ -153,6 +153,9 @@
   .find .info b, .find .info span, .find .info small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .find .info span { color: #555; }
   .find .info small { color: #888; font-size: 10px; }
+  .flike { border: 1px solid #c9c7ba; background: #fff; color: #c2185b; font: 11px Tahoma, sans-serif; padding: 1px 5px; margin-left: 4px; cursor: pointer; border-radius: 9px; flex-shrink: 0; white-space: nowrap; }
+  .flike.on { background: #ffe3ef; border-color: #c2185b; font-weight: bold; }
+  .flike:disabled { cursor: default; color: #999; border-color: #ddd; }
   .frm { border: 1px solid #c00; background: #fff; color: #c00; font: bold 9px Tahoma; padding: 0 3px; margin-left: 4px; cursor: pointer; border-radius: 2px; flex-shrink: 0; }
   #findsWin { width: 360px; }
   #findsWinList { max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -431,10 +434,10 @@
 <div class="window float" id="findsWin" hidden>
   <div class="titlebar"><span class="ico">🎧</span><span class="ttl">This week's finds</span><button class="tbtn close" data-close="findsWin">✕</button></div>
   <div class="winbody">
-    <div class="hint2" style="margin:0 0 6px">What everyone is listening to this week. Tap one to open it.</div>
+    <div class="hint2" style="margin:0 0 6px">Everyone's album and song of the week. Tap one to open it, tap ♡ if you enjoyed it.</div>
     <div class="sunken" id="findsWinList"></div>
     <div class="findswhen" id="findsWinWhen"></div>
-    <div class="btnrow"><button class="xp" id="findsWinAdd" type="button">＋ Add a song or album</button><button class="xp" data-close="findsWin" type="button">Close</button></div>
+    <div class="btnrow"><button class="xp" id="findsWinAdd" type="button">＋ Add my album / song</button><button class="xp" data-close="findsWin" type="button">Close</button></div>
   </div>
 </div>
 
@@ -1115,14 +1118,19 @@ function firebaseBackend() {
       }
     },
     // presence of everyone seen recently: [{uid, name, color, ts, off}]
+    // Only the messages use a live connection. Browsers allow ~6 connections per server,
+    // so the online list, finds and polls are refreshed every few seconds instead.
     listenOnline(cb) {
       let map = {};
       const emit = () => cb(Object.keys(map).filter((k) => map[k] && map[k].name).map((k) => ({ uid: k, name: map[k].name, color: map[k].color, ts: map[k].ts || 0, off: !!map[k].off })));
-      stream("online", "", mirror((all) => {
-        map = all;
+      const pull = () => req("GET", "online", void 0, false).then((v) => {
+        map = v || {};
         emit();
-      }, () => emit(), () => map));
-      setInterval(emit, 3e4);
+      }).catch(() => {
+      });
+      pull();
+      setInterval(pull, 3e4);
+      this.refreshOnline = pull;
     },
     removePresence: (uid) => req("DELETE", "online/" + uid),
     isMod(me2) {
@@ -1173,11 +1181,25 @@ function firebaseBackend() {
         return typeof v === "number" ? v : 0;
       });
     },
-    createPoll(poll, msg) {
+    pollCooldownOn() {
+      return __async(this, null, function* () {
+        const v = yield req("GET", "settings/pollCooldown", void 0, false).catch(() => null);
+        return v !== false;
+      });
+    },
+    setPollCooldown: (on) => req("PUT", "settings/pollCooldown", !!on),
+    hasPollPass(uid) {
+      return __async(this, null, function* () {
+        return (yield req("GET", "pollPass/" + uid).catch(() => null)) === true;
+      });
+    },
+    givePollPass: (uid) => req("PUT", "pollPass/" + uid, true),
+    createPoll(poll, msg, usePass) {
       return __async(this, null, function* () {
         const id = newKey(), mid = newKey(), up = {};
         up["polls/" + id] = Object.assign({}, poll, { ts: TS });
         up["lastPoll/" + s.uid] = TS;
+        if (usePass) up["pollPass/" + s.uid] = null;
         up["messages/" + mid] = Object.assign({}, msg, { poll: id, ts: TS });
         yield req("PATCH", "", up);
       });
@@ -1185,14 +1207,39 @@ function firebaseBackend() {
     vote: (id, uid, choice) => choice ? req("PUT", "polls/".concat(id, "/votes/").concat(uid), choice) : req("DELETE", "polls/".concat(id, "/votes/").concat(uid)),
     getPoll: (id) => req("GET", "polls/" + id, void 0, false),
     listenFinds(week, cb) {
-      let tree = {};
-      return stream("finds/" + week, "", mirror((all) => {
-        tree = all;
-        cb(tree);
-      }, () => cb(tree), () => tree));
+      let stopped = false;
+      const pull = () => {
+        if (!stopped) req("GET", "finds/" + week, void 0, false).then((v) => {
+          if (!stopped) cb(v || {});
+        }).catch(() => {
+        });
+      };
+      pull();
+      const t = setInterval(pull, 3e4);
+      this.refreshFinds = pull;
+      return () => {
+        stopped = true;
+        clearInterval(t);
+      };
     },
-    addFind: (week, uid, n, item) => req("PUT", "finds/".concat(week, "/").concat(uid, "/").concat(n), Object.assign({}, item, { ts: TS })),
-    removeFind: (week, uid, n) => req("DELETE", "finds/".concat(week, "/").concat(uid, "/").concat(n)),
+    addFind(week, uid, n, item) {
+      return __async(this, null, function* () {
+        yield req("PUT", "finds/".concat(week, "/").concat(uid, "/").concat(n), Object.assign({}, item, { ts: TS }));
+        if (this.refreshFinds) this.refreshFinds();
+      });
+    },
+    removeFind(week, uid, n) {
+      return __async(this, null, function* () {
+        yield req("DELETE", "finds/".concat(week, "/").concat(uid, "/").concat(n));
+        if (this.refreshFinds) this.refreshFinds();
+      });
+    },
+    likeFind(week, owner, n, liker, on) {
+      return __async(this, null, function* () {
+        yield on ? req("PUT", "finds/".concat(week, "/").concat(owner, "/").concat(n, "/likes/").concat(liker), true) : req("DELETE", "finds/".concat(week, "/").concat(owner, "/").concat(n, "/likes/").concat(liker));
+        if (this.refreshFinds) this.refreshFinds();
+      });
+    },
     cleanupFinds(week) {
       return __async(this, null, function* () {
         const all = yield req("GET", "finds", void 0, false).catch(() => null);
@@ -1202,13 +1249,9 @@ function firebaseBackend() {
         });
       });
     },
-    listenPolls(h) {
-      let tree = {};
-      stream("polls", "orderBy=%22ts%22&limitToLast=40", mirror((all) => {
-        tree = all;
-        h.reset(all);
-      }, (k) => h.set(k, tree[k] || null), () => tree));
-    }
+    listenPolls() {
+    },
+    pollsAreLive: false
   };
 }
 function mirror(onReset, onChange, getTree) {
@@ -1462,11 +1505,35 @@ function demoBackend() {
         return load(K.lastPoll, {})[uid] || 0;
       });
     },
-    createPoll(poll, msg) {
+    pollCooldownOn() {
+      return __async(this, null, function* () {
+        return load("demo-settings", {}).pollCooldown !== false;
+      });
+    },
+    setPollCooldown(on) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st.pollCooldown = !!on;
+        save("demo-settings", st);
+      });
+    },
+    hasPollPass(uid) {
+      return __async(this, null, function* () {
+        return !!load("demo-pollpass", {})[uid];
+      });
+    },
+    givePollPass(uid) {
+      return __async(this, null, function* () {
+        map("demo-pollpass", uid, true);
+      });
+    },
+    createPoll(poll, msg, usePass) {
       return __async(this, null, function* () {
         guard();
         const me2 = current();
-        if (Date.now() - (load(K.lastPoll, {})[me2.uid] || 0) < 36e5) throw new Error("Permission denied (check the database rules).");
+        const cooling = load("demo-settings", {}).pollCooldown !== false && Date.now() - (load(K.lastPoll, {})[me2.uid] || 0) < 36e5;
+        if (cooling && !(usePass && load("demo-pollpass", {})[me2.uid])) throw new Error("Permission denied (check the database rules).");
+        if (usePass) map("demo-pollpass", me2.uid, null);
         const id = newKey();
         const polls2 = load(K.polls, {});
         polls2[id] = Object.assign({}, poll, { ts: Date.now() });
@@ -1498,6 +1565,7 @@ function demoBackend() {
       ph = handlers;
       ph.reset(load(K.polls, {}));
     },
+    pollsAreLive: true,
     listenFinds(week, cb) {
       fc = { week, cb };
       cb(load("demo-finds", {})[week] || {});
@@ -1530,6 +1598,18 @@ function demoBackend() {
           if (k < week) delete f[k];
         });
         save("demo-finds", f);
+      });
+    },
+    likeFind(week, owner, n, liker, on) {
+      return __async(this, null, function* () {
+        const f = load("demo-finds", {});
+        const e = f[week] && f[week][owner] && f[week][owner][n];
+        if (!e) return;
+        e.likes = e.likes || {};
+        if (on) e.likes[liker] = true;
+        else delete e.likes[liker];
+        save("demo-finds", f);
+        emit({ t: "finds" });
       });
     }
   };
@@ -1801,6 +1881,7 @@ function enterChat(user) {
       backend.listenOnline(renderBuddies);
       setInterval(checkStatus, 6e4);
       setInterval(startFinds, 6e4);
+      if (!backend.pollsAreLive) setInterval(refreshPolls, 15e3);
     }
     $$(".nick").forEach((n) => n.classList.toggle("me", n.dataset.uid === me.uid));
     if (!KAIOS && !phone()) $("msgInput").focus();
@@ -2080,6 +2161,8 @@ const COMMANDS = [
   { cmd: "/unban name", who: "mod", info: "remove a ban" },
   { cmd: "/banlist", who: "mod", info: "see who is banned" },
   { cmd: "/clear", who: "mod", info: "delete all messages for everyone" },
+  { cmd: "/pollcooldown on|off", who: "mod", info: "turn the 1-hour wait between polls on or off for everyone" },
+  { cmd: "/pollpass name", who: "mod", info: "let one person make one extra poll without waiting" },
   { cmd: "/mod name", who: "owner", info: "make someone a mod" },
   { cmd: "/unmod name", who: "owner", info: "take mod away from someone" }
 ];
@@ -2106,7 +2189,7 @@ function runCommand(raw) {
   return __async(this, null, function* () {
     const parts = raw.trim().split(/\s+/);
     const cmd = parts[0].toLowerCase(), arg = parts[1] || "", arg2 = parts[2] || "";
-    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist"].indexOf(cmd) >= 0;
+    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass"].indexOf(cmd) >= 0;
     const needOwner = ["/mod", "/unmod"].indexOf(cmd) >= 0;
     if (needMod && !isMod || needOwner && !isOwnerName(me.name)) {
       sysLine("You can't use ".concat(cmd, ". Type /help to see what you can do."));
@@ -2119,7 +2202,20 @@ function runCommand(raw) {
         const t = yield targetFor(arg, cmd);
         showProfile(t.uid);
       } else if (cmd === "/clear") clearAll();
-      else if (cmd === "/ban" || cmd === "/mute") {
+      else if (cmd === "/pollcooldown") {
+        const a = arg.toLowerCase();
+        if (a !== "on" && a !== "off") {
+          const on = yield backend.pollCooldownOn();
+          sysLine("The poll cooldown is ".concat(on ? "ON (1 poll per hour each)" : "OFF (polls any time)", ". Use /pollcooldown on or /pollcooldown off."));
+          return;
+        }
+        yield backend.setPollCooldown(a === "on");
+        announce(a === "on" ? "Polls are limited to one per hour again." : "The poll cooldown is off: everyone can make polls any time.");
+      } else if (cmd === "/pollpass") {
+        const t = yield targetFor(arg, cmd);
+        yield backend.givePollPass(t.uid);
+        sysLine("".concat(t.name, " can now make one extra poll without waiting."));
+      } else if (cmd === "/ban" || cmd === "/mute") {
         const t = yield targetFor(arg, cmd);
         if (t.uid === me.uid) throw new Error("You can't do that to yourself.");
         if (isOwnerName(t.name)) throw new Error("You can't do that to the head mod.");
@@ -2181,13 +2277,27 @@ function openPollMaker() {
     drawPollOpts();
     openWin("pollWin");
     if (!KAIOS) $("pollQ").focus();
-    const last = yield backend.lastPoll(me.uid);
-    const wait2 = last + 36e5 - backend.now();
+    pollDraft.usePass = false;
+    const wait2 = yield pollWait();
     if (wait2 > 0) {
-      const m = Math.ceil(wait2 / 6e4);
-      $("pollCool").textContent = "You can make your next poll in ".concat(m, " minute").concat(m === 1 ? "" : "s", ".");
-      $("pollPost").disabled = true;
+      if (yield backend.hasPollPass(me.uid)) {
+        pollDraft.usePass = true;
+        $("pollCool").className = "err ok";
+        $("pollCool").textContent = "🎟️ A mod gave you a free poll: this one doesn't have to wait.";
+      } else {
+        const m = Math.ceil(wait2 / 6e4);
+        $("pollCool").className = "err";
+        $("pollCool").textContent = "You can make your next poll in ".concat(m, " minute").concat(m === 1 ? "" : "s", ".");
+        $("pollPost").disabled = true;
+      }
     }
+  });
+}
+function pollWait() {
+  return __async(this, null, function* () {
+    if (!(yield backend.pollCooldownOn())) return 0;
+    const last = yield backend.lastPoll(me.uid);
+    return Math.max(0, last + 36e5 - backend.now());
   });
 }
 function keepPollText() {
@@ -2301,13 +2411,12 @@ $("pollPost").onclick = () => __async(null, null, function* () {
   if (goodColor(me.color)) msg.color = me.color;
   $("pollPost").disabled = true;
   try {
-    yield backend.createPoll(poll, msg);
+    yield backend.createPoll(poll, msg, pollDraft.usePass);
     pollDraft = null;
     closeWin("pollWin");
   } catch (e2) {
     if (/permission/i.test(e2.message)) {
-      const last = yield backend.lastPoll(me.uid);
-      const wait2 = last + 36e5 - backend.now();
+      const wait2 = yield pollWait();
       err.textContent = wait2 > 0 ? "You can make your next poll in ".concat(Math.ceil(wait2 / 6e4), " minutes.") : yield explainRefusal("make polls");
     } else err.textContent = e2.message;
     $("pollPost").disabled = false;
@@ -2319,6 +2428,16 @@ function resetPolls(all) {
     polls[k] = all[k];
   });
   Object.keys(pollEls).forEach(drawPollCards);
+}
+function refreshPolls() {
+  Object.keys(pollEls).slice(-12).forEach((id) => {
+    pollEls[id] = (pollEls[id] || []).filter((el) => document.body.contains(el));
+    if (!pollEls[id].length) return;
+    backend.getPoll(id).then((v) => {
+      if (v) setPoll(id, v);
+    }).catch(() => {
+    });
+  });
 }
 function setPoll(k, v) {
   if (v) polls[k] = v;
@@ -2427,7 +2546,9 @@ function castVote(id, i) {
   if (val) p.votes[me.uid] = val;
   else delete p.votes[me.uid];
   drawPollCards(id);
-  backend.vote(id, me.uid, val).catch((err) => sysLine("Couldn't vote: " + friendly(err)));
+  backend.vote(id, me.uid, val).then(() => backend.pollsAreLive ? null : backend.getPoll(id).then((v) => {
+    if (v) setPoll(id, v);
+  })).catch((err) => sysLine("Couldn't vote: " + friendly(err)));
 }
 const WEEK_MS = 7 * 864e5;
 function weekStart(t) {
@@ -2459,10 +2580,10 @@ function findsList() {
     const theirs = findsTree[uid] || {};
     Object.keys(theirs).forEach((n) => {
       const f = theirs[n];
-      if (f && f.title) out.push(Object.assign({ uid, n }, f));
+      if (f && f.title) out.push(Object.assign({ uid, n, likeCount: Object.keys(f.likes || {}).length }, f));
     });
   });
-  return out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return out.sort((a, b) => b.likeCount - a.likeCount || (b.ts || 0) - (a.ts || 0));
 }
 function resetText() {
   const left = weekStart(backend.now()) + WEEK_MS - backend.now();
@@ -2482,12 +2603,35 @@ function renderFinds() {
       row.className = "find";
       row.tabIndex = 0;
       row.title = "Open";
-      row.innerHTML = "".concat(safeUrl(f.cover) ? '<img src="'.concat(esc(f.cover), '" alt="">') : '<span class="noimg"></span>', '\n        <div class="info"><b>').concat(esc(f.title), "</b><span>").concat(esc([f.artist, f.album].filter(Boolean).join(" · ")), "</span><small>added by ").concat(esc(f.name), "</small></div>");
+      const kind = f.n === "album" ? "Album" : f.n === "song" ? "Song" : "";
+      row.innerHTML = "".concat(safeUrl(f.cover) ? '<img src="'.concat(esc(f.cover), '" alt="">') : '<span class="noimg"></span>', '\n        <div class="info"><b>').concat(esc(f.title), "</b><span>").concat(esc([kind, f.artist, f.album].filter(Boolean).join(" · ")), "</span><small>added by ").concat(esc(f.name), "</small></div>");
       hideBrokenImgs(row);
       row.onclick = () => openMusic(f);
       row.onkeydown = (ev) => {
         if (ev.key === "Enter") openMusic(f);
       };
+      const liked = !!(me && f.likes && f.likes[me.uid]);
+      const like = document.createElement("button");
+      like.type = "button";
+      like.className = "flike" + (liked ? " on" : "");
+      like.textContent = (liked ? "♥ " : "♡ ") + f.likeCount;
+      if (me && f.uid === me.uid) {
+        like.disabled = true;
+        like.title = "Likes on your find";
+      } else like.title = liked ? "You enjoyed this (click to undo)" : "I enjoyed listening to this";
+      like.onclick = (ev) => {
+        ev.stopPropagation();
+        if (!me || f.uid === me.uid) return;
+        backend.likeFind(findsWeek, f.uid, f.n, me.uid, !liked).catch((err) => sysLine("Couldn't like: " + friendly(err)));
+        const e = findsTree[f.uid] && findsTree[f.uid][f.n];
+        if (e) {
+          e.likes = e.likes || {};
+          if (liked) delete e.likes[me.uid];
+          else e.likes[me.uid] = true;
+          renderFinds();
+        }
+      };
+      row.appendChild(like);
       if (me && (f.uid === me.uid || isMod)) {
         const rm = document.createElement("button");
         rm.type = "button";
@@ -2508,17 +2652,10 @@ function renderFinds() {
 }
 function addFind() {
   if (!me) return;
-  const mineNow = findsTree[me.uid] || {};
-  let n = -1;
-  for (let i = 0; i < 5; i++) if (!mineNow[i]) {
-    n = i;
-    break;
-  }
-  if (n < 0) {
-    alert("You've added 5 finds this week. Remove one of yours to add another.");
-    return;
-  }
-  pickAlbum("Add to this week's finds", (item) => {
+  pickAlbum("Add your album or song of the week", (item) => {
+    const n = item.kind === "album" ? "album" : "song";
+    const old = (findsTree[me.uid] || {})[n];
+    if (old && old.title && !confirm('You already added "'.concat(old.title, '" as your ').concat(n, " this week. Replace it? (Its likes will be lost.)"))) return;
     const f = { name: me.name, title: clip(item.title, 120) };
     ["artist", "album"].forEach((k) => {
       if (item[k]) f[k] = clip(item[k], 120);
@@ -2664,7 +2801,7 @@ function choose(item) {
     closeWin("pickerWin");
     if (cb) {
       try {
-        yield cb({ title: item.title, artist: item.artist || "", album: item.album || "", cover: item.cover || "", url: item.url || "", service: item.service || "" });
+        yield cb({ title: item.title, artist: item.artist || "", album: item.album || "", cover: item.cover || "", url: item.url || "", service: item.service || "", kind: item.kind || "" });
       } catch (err) {
         alert(err.message);
       }
@@ -2679,7 +2816,8 @@ $("pickSearch").addEventListener("submit", (ev) => __async(null, null, function*
   box.innerHTML = '<div class="empty-note">Searching…</div>';
   if (document.activeElement) document.activeElement.blur();
   try {
-    const res = yield searchAlbums(q, !$("pickMode").hidden && $("pmSong").checked);
+    const songMode = !$("pickMode").hidden && $("pmSong").checked;
+    const res = yield searchAlbums(q, songMode);
     box.innerHTML = "";
     if (!res.length) {
       box.innerHTML = '<div class="empty-note">Nothing found. Try other words.</div>';
@@ -2691,7 +2829,7 @@ $("pickSearch").addEventListener("submit", (ev) => __async(null, null, function*
       const li = albumRow(r);
       li.classList.add("click");
       li.tabIndex = 0;
-      li.onclick = () => choose(r);
+      li.onclick = () => choose(Object.assign({ kind: songMode ? "song" : "album" }, r));
       ul.appendChild(li);
     });
     box.appendChild(ul);
@@ -2712,6 +2850,7 @@ $("pickLink").addEventListener("submit", (ev) => __async(null, null, function* (
     $("pickErr").textContent = "Couldn't read that link. Try the search instead.";
     return;
   }
+  m.kind = /\/album\/|\/release|\/playlist|\/sets\//i.test(m.url) && !/[?&]i=/.test(m.url) ? "album" : "song";
   choose(m);
 }));
 let viewing = null, draft = null;
