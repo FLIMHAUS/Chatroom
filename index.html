@@ -122,7 +122,18 @@
   .chatcol { flex: 1; display: flex; flex-direction: column; min-width: 0; }
   .chatcol > * + * { margin-top: 4px; }
   #messages { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 8px; font: 13px Arial, Helvetica, sans-serif; min-height: 0; }
-  .msg { margin: 2px 0; }
+  .msg { margin: 2px 0; position: relative; }
+  .msg.flash { animation: msgflash 1.6s; }
+  @keyframes msgflash { 0%, 40% { background: #fff3b0; } 100% { background: transparent; } }
+  .rbtn { display: none; border: 1px solid #7f9db9; background: #fff; color: #1f55c6; font: bold 10px Tahoma; padding: 0 4px; margin-left: 6px; cursor: pointer; border-radius: 2px; vertical-align: 1px; }
+  .msg:hover .rbtn, .rbtn:focus { display: inline-block; }
+  .quote { margin: 3px 0 1px 18px; padding: 2px 7px; max-width: 420px; border-left: 3px solid #316ac5; background: #eef3fd; border-radius: 0 4px 4px 0; font-size: 10px; color: #555; cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .quote b { color: #1f55c6; margin-right: 4px; }
+  #replyBar { display: flex; align-items: center; margin: 4px 0 0; padding: 3px 6px; background: #eef3fd; border: 1px solid #b9cbe8; border-left: 3px solid #316ac5; font-size: 11px; }
+  #replyBar[hidden] { display: none; }
+  #replyBar .rq { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #555; }
+  #replyBar .rq b { color: #1f55c6; margin-right: 5px; }
+  #replyBar button { border: 0; background: none; color: #666; cursor: pointer; font-size: 12px; }
   .line { word-wrap: break-word; overflow-wrap: break-word; }
   .line .ts { color: #888; font-size: 11px; }
   .nick { font-weight: bold; color: #d4001b; cursor: pointer; }
@@ -245,6 +256,52 @@
   .popt .openalb { margin-left: 6px; color: #0000ee; font-size: 13px; padding: 0 3px; cursor: pointer; }
   .pfoot { display: flex; align-items: center; justify-content: space-between; padding: 3px 9px 8px; color: #666; }
   .pfoot button { margin-left: 8px; font-weight: bold; }
+  /* events */
+  #eventsWin { width: 450px; }
+  .evtabs button { white-space: nowrap; }
+  .evnav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .evnav b { font: bold 13px "Trebuchet MS", Tahoma, sans-serif; color: #1a2a55; }
+  .evgrid { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; border: 1px solid #7f9db9; }
+  .evgrid th { font-size: 10px; color: #fff; background: #3a6fd8; padding: 3px 0; font-weight: bold; }
+  .evgrid td { height: 30px; border: 1px solid #e1e6ef; text-align: center; vertical-align: top; padding: 2px 0 0; cursor: pointer; position: relative; }
+  .evgrid td.blank { cursor: default; background: #f6f7f9; }
+  .evgrid td:hover:not(.blank) { background: #eef3fd; }
+  .evgrid td span { display: inline-block; min-width: 18px; line-height: 18px; border-radius: 9px; }
+  .evgrid td.past { color: #aaa; }
+  .evgrid td.today span { background: #316ac5; color: #fff; font-weight: bold; }
+  .evgrid td.has { background: #fff6d6; }
+  .evgrid td.has.past { background: #f7f5ee; }
+  .evgrid td.sel { box-shadow: inset 0 0 0 2px #e07b00; }
+  .evgrid td i { display: block; margin: 1px auto 0; width: 6px; height: 6px; border-radius: 3px; background: #e07b00; font-style: normal; font-size: 0; }
+  .evgrid td i.many { width: auto; height: auto; background: none; color: #e07b00; font-size: 9px; font-weight: bold; line-height: 9px; }
+  .evlisthead { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 3px; }
+  .evlist { max-height: 250px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff; }
+  .evcard { display: flex; padding: 7px 8px; border-bottom: 1px solid #e3e7ef; }
+  .evcard:last-child { border-bottom: 0; }
+  .evdate { width: 42px; flex-shrink: 0; margin-right: 9px; text-align: center; border: 1px solid #c5d3ea; border-radius: 4px; overflow: hidden; align-self: flex-start; background: #fff; }
+  .evdate small { display: block; font-size: 9px; text-transform: uppercase; }
+  .evdate small:first-child { background: #d0601f; color: #fff; font-weight: bold; padding: 1px 0; }
+  .evdate b { display: block; font: bold 17px "Trebuchet MS", Tahoma, sans-serif; line-height: 19px; color: #1a2a55; }
+  .evdate small:last-child { color: #666; padding-bottom: 2px; }
+  .evbody { flex: 1; min-width: 0; }
+  .evtitle { font: bold 12px "Trebuchet MS", Tahoma, sans-serif; color: #1a2a55; word-wrap: break-word; }
+  .evtype { display: inline-block; margin: 2px 0; padding: 0 6px; font-size: 10px; border-radius: 8px; background: #e3ecfc; color: #1f55c6; }
+  .evmeta { color: #444; margin: 1px 0; word-wrap: break-word; }
+  .evdesc { color: #333; margin: 3px 0; white-space: pre-wrap; word-wrap: break-word; }
+  .evgoing { color: #2e7d1f; font-size: 10px; margin: 2px 0; }
+  .evbtns { margin-top: 4px; }
+  .evbtns button { margin-right: 5px; }
+  .evbtns button.going { background: #dff3d2 linear-gradient(#ecf9e3, #cdeabb); border-color: #6aa84f; color: #2e6b1a; font-weight: bold; }
+  .evtypes { display: flex; flex-wrap: wrap; margin-bottom: 4px; }
+  .evtypes button { font: 11px Tahoma, sans-serif; padding: 4px 8px; margin: 0 4px 4px 0; border: 1px solid #7f9db9; border-radius: 12px; background: #fff linear-gradient(#fff, #e9e9e2); cursor: pointer; }
+  .evtypes button.on { background: #c1d2ee linear-gradient(#d5e3fb, #b5cbf0); font-weight: bold; color: #0b3a9e; }
+  #evDesc { width: 100%; box-sizing: border-box; resize: vertical; font: 12px Tahoma, sans-serif; }
+  .evhalf { display: inline-block; width: 48%; vertical-align: top; }
+  .evhalf + .evhalf { margin-left: 3%; }
+  .evhalf input { width: 100%; box-sizing: border-box; }
+  .opt { font-weight: normal; color: #888; }
+  .evok { color: #2e7d1f; font-weight: bold; margin: 4px 0; }
+  #eventsWin .winbody { max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   /* vote-skip card */
   .skipcard .phead { background: #b5501c linear-gradient(180deg, #f29a5b, #d0601f 60%, #b5501c); text-shadow: 1px 1px #6a2a05; }
   .skipcard .sk-song { padding: 8px 10px 2px; font: bold 13px "Trebuchet MS", Tahoma, sans-serif; color: #1a2a55; word-wrap: break-word; }
@@ -252,7 +309,7 @@
   .skipcard .sk-meter { position: relative; height: 14px; margin: 2px 10px 6px; background: #eef1f6; border: 1px solid #c5d3ea; border-radius: 7px; overflow: hidden; }
   .skipcard .sk-yes { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #bfe6a8, #79c35a); }
   .skipcard .sk-no { position: absolute; right: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #f6a6a0, #e0675e); }
-  .skipcard .sk-half { position: absolute; left: 50%; top: -1px; bottom: -1px; border-left: 2px dashed #555; }
+  .skipcard .sk-half { position: absolute; left: 60%; top: -1px; bottom: -1px; border-left: 2px dashed #555; }
   .skipcard .sk-btns { padding: 0 9px 4px; }
   .skipcard .sk-btns button { font-weight: bold; margin-right: 6px; }
   .skipcard .sk-res { padding: 2px 10px 4px; font-weight: bold; }
@@ -367,6 +424,7 @@
     .pinbox { font-size: 18px !important; }
     .tbtn { width: 26px; height: 26px; }
     .del { font-size: 12px; padding: 1px 5px; }
+    .rbtn { display: inline-block; font-size: 12px; padding: 1px 5px; }
   }
 
   /* ---------- tiny screens (KaiOS phones, 240x320) ---------- */
@@ -461,8 +519,10 @@
       <div data-act="signout" tabindex="0">Sign Off</div></div></div>
     <div class="mi" id="findsTab"><span tabindex="0">🎧 Finds</span></div>
     <div class="mi" id="radioTab" hidden><span tabindex="0">📻 Radio</span></div>
+    <div class="mi" id="eventsTab"><span tabindex="0">📅 Events</span></div>
     <div class="mi"><span tabindex="0">People</span><div class="menu" id="peopleMenu"></div></div>
     <div class="mi" id="modMenu" hidden><span tabindex="0">Mod</span><div class="menu">
+      <div data-act="evreq" id="evReqItem" tabindex="0">📅 Event requests…</div>
       <div data-act="clearall" tabindex="0">Clear chat for everyone…</div>
       <div data-act="mods" id="manageModsItem" tabindex="0">Manage mods…</div></div></div>
     <div class="mi"><span tabindex="0">Help</span><div class="menu">
@@ -478,7 +538,7 @@
         <div id="radioStart" class="rb-row">
           <span class="rb-logo">📻</span>
           <div class="info"><b>chat Radio</b><span>Everyone's finds from the last 4 weeks, live for everyone.</span><small class="err" id="radioMsg"></small></div>
-          <button class="xp small" id="radioTune" type="button">▶ Tune in</button>
+          <button class="xp small" id="radioTune" type="button" hidden>▶ Play</button>
           <button class="rb-x" type="button" data-close="radioWin" title="Close the radio">✕</button>
         </div>
         <div id="radioMain" hidden>
@@ -488,7 +548,7 @@
             <div class="rb-ctl">
               <button class="xp small" id="radioPauseBtn" type="button">⏸ Pause</button>
               <button class="xp small" id="radioSkipBtn" type="button" title="Skip just for you; the next song rejoins the live station">⏭ Skip</button>
-              <button class="xp small" id="radioVoteBtn" type="button" title="Ask everyone listening to skip this song">🗳 Vote skip</button>
+              <button class="xp small" id="radioVoteBtn" type="button" title="Ask everyone listening to skip this song">Vote skip</button>
               <button class="xp small" id="radioLive" type="button">● LIVE</button>
               <span class="vol" title="Volume">🔊 <input type="range" id="radioVol" min="0" max="100" value="70"></span>
             </div>
@@ -508,10 +568,12 @@
         <button id="emojiBtn" title="Emoticons" type="button">🙂</button>
         <button id="musicBtn" title="Share an album" type="button">🎵</button>
         <button id="radioBtn" title="Radio" type="button" hidden>📻</button>
+        <button id="eventsBtn" title="Events calendar" type="button">📅</button>
         <button id="sndBtn" title="Sounds on/off" type="button">🔔</button>
         <span class="hint">type /help for commands · paste a Spotify / Qobuz / Apple Music link</span>
         <div id="emojiPop" hidden></div>
       </div>
+      <div id="replyBar" hidden><div class="rq"><b id="replyName"></b><span id="replyText"></span></div><button type="button" id="replyCancel" title="Cancel reply">✕</button></div>
       <form class="sendrow" id="sendForm">
         <input class="xp" id="msgInput" maxlength="500" autocomplete="off" placeholder="Type a message…">
         <button class="xp" id="sendBtn">Send</button>
@@ -611,6 +673,40 @@
     <div class="hint2" style="margin:0 0 6px">The YouTube video picked for each find. If one is wrong, click <b>Change video…</b> and paste the right YouTube link (for albums you can paste a playlist link). Click the video name to check it on YouTube.</div>
     <div class="sunken" id="fixList"></div>
     <div class="btnrow"><button class="xp" data-close="fixWin" type="button">Close</button></div>
+  </div>
+</div>
+
+<!-- ================= EVENTS CALENDAR ================= -->
+<div class="window float" id="eventsWin" hidden>
+  <div class="titlebar"><span class="ico">📅</span><span class="ttl">Events</span><button class="tbtn close" data-close="eventsWin">✕</button></div>
+  <div class="winbody">
+    <div class="ptype evtabs"><button type="button" id="evTab_cal" class="on">📅 Calendar</button><button type="button" id="evTab_add">＋ Add event</button><button type="button" id="evTab_req" hidden>🛡 Requests</button></div>
+    <div id="evPane_cal">
+      <div class="evnav"><button class="xp small" type="button" id="evPrev" title="Previous month">◀</button><b id="evMonth"></b><button class="xp small" type="button" id="evNext" title="Next month">▶</button></div>
+      <table class="evgrid" id="evGrid"></table>
+      <div class="evlisthead"><b id="evListTitle">Upcoming events</b><a href="#" class="lnk" id="evShowAll" hidden>show all upcoming</a></div>
+      <div class="sunken evlist" id="evList"></div>
+    </div>
+    <div id="evPane_add" hidden>
+      <div class="hint2" style="margin:0 0 8px">Know about something fun? Send it in. A mod checks every event before it shows up in the calendar.</div>
+      <div class="field"><label for="evTitle">Title</label><input class="xp" id="evTitle" maxlength="100" autocomplete="off"></div>
+      <div class="field"><label>Type</label>
+        <div class="evtypes" id="evTypes"><button type="button" data-type="club" class="on">🪩 Club evening</button><button type="button" data-type="concert">🎤 Concert</button><button type="button" data-type="theater">🎭 Theater</button><button type="button" data-type="custom">✨ Custom…</button></div>
+        <input class="xp" id="evCustom" maxlength="40" autocomplete="off" placeholder="What kind of event?" hidden>
+      </div>
+      <div class="field"><label for="evDesc">Description</label><textarea class="xp" id="evDesc" maxlength="1000" rows="3"></textarea></div>
+      <div class="field evhalf"><label for="evDate">Date</label><input class="xp" id="evDate" type="date" placeholder="YYYY-MM-DD"></div>
+      <div class="field evhalf"><label for="evTime">Time <span class="opt">(optional)</span></label><input class="xp" id="evTime" type="time" placeholder="20:00"></div>
+      <div class="field"><label for="evLoc">Location</label><input class="xp" id="evLoc" maxlength="150" autocomplete="off"></div>
+      <div class="field"><label for="evPrice">Price <span class="opt">(optional)</span></label><input class="xp" id="evPrice" maxlength="40" autocomplete="off" placeholder="e.g. €15, free"></div>
+      <div class="err" id="evErr"></div>
+      <div class="evok" id="evOk" hidden></div>
+      <div class="btnrow"><button class="xp" data-close="eventsWin" type="button">Close</button><button class="xp" id="evSend" type="button">Send request</button></div>
+    </div>
+    <div id="evPane_req" hidden>
+      <div class="hint2" style="margin:0 0 6px">Events people sent in. Approve them to put them in the calendar for everyone.</div>
+      <div class="sunken evlist" id="evReqList"></div>
+    </div>
   </div>
 </div>
 
@@ -1461,6 +1557,19 @@ function firebaseBackend() {
         return id;
       });
     },
+    // ---- events calendar ----
+    getEvents: () => req("GET", "events", void 0, false),
+    getEventRequests: () => req("GET", "eventRequests"),
+    requestEvent: (ev) => req("PUT", "eventRequests/" + newKey(), Object.assign({}, ev, { ts: TS })),
+    approveEvent(id, ev) {
+      const up = {};
+      up["events/" + id] = ev;
+      up["eventRequests/" + id] = null;
+      return req("PATCH", "", up);
+    },
+    rejectEvent: (id) => req("DELETE", "eventRequests/" + id),
+    deleteEvent: (id) => req("DELETE", "events/" + id),
+    setGoing: (id, uid, name) => name ? req("PUT", "events/".concat(id, "/going/").concat(uid), name) : req("DELETE", "events/".concat(id, "/going/").concat(uid)),
     finishSkipVote(id, result, secs, tally) {
       const up = {};
       up["skipVotes/" + id + "/result"] = result;
@@ -1834,6 +1943,48 @@ function demoBackend() {
         return id;
       });
     },
+    getEvents() {
+      return __async(this, null, function* () {
+        return load("demo-events", {});
+      });
+    },
+    getEventRequests() {
+      return __async(this, null, function* () {
+        return load("demo-evreq", {});
+      });
+    },
+    requestEvent(ev) {
+      return __async(this, null, function* () {
+        guard();
+        map("demo-evreq", newKey(), Object.assign({}, ev, { ts: Date.now() }));
+      });
+    },
+    approveEvent(id, ev) {
+      return __async(this, null, function* () {
+        map("demo-events", id, ev);
+        map("demo-evreq", id, null);
+      });
+    },
+    rejectEvent(id) {
+      return __async(this, null, function* () {
+        map("demo-evreq", id, null);
+      });
+    },
+    deleteEvent(id) {
+      return __async(this, null, function* () {
+        map("demo-events", id, null);
+      });
+    },
+    setGoing(id, uid, name) {
+      return __async(this, null, function* () {
+        const all = load("demo-events", {});
+        if (!all[id]) return;
+        all[id].going = all[id].going || {};
+        if (name) all[id].going[uid] = name;
+        else delete all[id].going[uid];
+        save("demo-events", all);
+      });
+    },
     finishSkipVote(id, result, secs, tally) {
       return __async(this, null, function* () {
         const all = load("demo-skipvotes", {});
@@ -2029,6 +2180,11 @@ $$(".menubar .mi").forEach((mi) => {
       openFindsWin();
       return;
     }
+    if (mi.id === "eventsTab") {
+      $$(".mi.open").forEach((x) => x.classList.remove("open"));
+      openEvents();
+      return;
+    }
     if (mi.id === "radioTab") {
       $$(".mi.open").forEach((x) => x.classList.remove("open"));
       openRadio();
@@ -2052,6 +2208,7 @@ $("menubar").addEventListener("click", (ev) => {
   if (act === "mods") openMods();
   if (act === "cmds") showHelp();
   if (act === "poll") openPollMaker();
+  if (act === "evreq") openEvents("req");
   if (act === "ads") openWin("adsWin");
   if (act === "help") sysLine("Paste a link from Spotify, Qobuz, Apple Music, Deezer, Tidal, YouTube Music, SoundCloud or Bandcamp and it shows the song, artist and cover. Choose which app opens them in File → Settings. Click a name to see their profile.");
   if (act.indexOf("u:") === 0) showProfile(act.slice(2));
@@ -2206,6 +2363,7 @@ function enterChat(user) {
     isMod = yield backend.isMod(me);
     document.body.classList.toggle("is-mod", isMod);
     $("modMenu").hidden = !isMod;
+    watchEventRequests();
     $("manageModsItem").hidden = !isOwnerName(me.name);
     if (lastPresence) renderBuddies(lastPresence);
     checkStatus();
@@ -2290,11 +2448,32 @@ function addMsg(key, m) {
     t.className = "text";
     t.innerHTML = ": " + linkify(m.text);
     line.appendChild(t);
+    if (typeof m.skip !== "string") {
+      const rb = document.createElement("button");
+      rb.type = "button";
+      rb.className = "rbtn";
+      rb.title = "Reply";
+      rb.textContent = "↩ Reply";
+      rb.onclick = () => startReply(key, m);
+      line.appendChild(rb);
+    }
+  }
+  if (m.re && typeof m.re.text === "string") {
+    // the message this one replies to, shown smaller above it
+    const q = document.createElement("div");
+    q.className = "quote";
+    q.title = "Show the original message";
+    const qn = document.createElement("b");
+    qn.textContent = String(m.re.name || "");
+    q.appendChild(qn);
+    q.appendChild(document.createTextNode(m.re.text));
+    q.onclick = () => jumpToMsg(m.re.id);
+    wrap.appendChild(q);
   }
   wrap.appendChild(line);
   if (m.music && m.music.title) wrap.appendChild(musicCard(m.music));
   if (typeof m.poll === "string") wrap.appendChild(pollCard(m.poll));
-  if (typeof m.skip === "string") wrap.appendChild(skipCard(m.skip));
+  if (typeof m.skip === "string") wrap.appendChild(skipCard(m.skip, key));
   const msgsInBox = Array.prototype.filter.call(box.children, (c) => c.className === "msg");
   const last = msgsInBox[msgsInBox.length - 1];
   if (!last || +last.dataset.ts <= (m.ts || 0)) box.appendChild(wrap);
@@ -2306,6 +2485,33 @@ function addMsg(key, m) {
   if (me && m.uid !== me.uid && (m.ts || 0) > joinedAt) playSound("msg");
   if (nearBottom || me && m.uid === me.uid) box.scrollTop = box.scrollHeight;
 }
+var replyTo = null;
+function startReply(key, m) {
+  replyTo = { id: key, name: clip(m.name || "", 40), text: clip(m.text.replace(/\s+/g, " "), 140) };
+  $("replyName").textContent = replyTo.name;
+  $("replyText").textContent = replyTo.text;
+  $("replyBar").hidden = false;
+  $("msgInput").focus();
+}
+function cancelReply() {
+  replyTo = null;
+  $("replyBar").hidden = true;
+}
+function jumpToMsg(key) {
+  const el = msgEls[key];
+  if (!el) {
+    sysLine("That message isn't in the chat any more.");
+    return;
+  }
+  el.scrollIntoView({ block: "center" });
+  el.classList.remove("flash");
+  void el.offsetWidth;
+  el.classList.add("flash");
+}
+$("replyCancel").onclick = cancelReply;
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && replyTo) cancelReply();
+});
 function removeMsg(key) {
   const el = msgEls[key];
   if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -2431,8 +2637,10 @@ $("sendForm").addEventListener("submit", (ev) => __async(null, null, function* (
     const msg = { uid: me.uid, name: me.name, text };
     if (goodColor(me.color)) msg.color = me.color;
     if (music) msg.music = music;
+    if (replyTo) msg.re = replyTo;
     yield backend.send(msg);
     input.value = "";
+    cancelReply();
   } catch (err) {
     if (/permission/i.test(err.message)) {
       yield checkStatus();
@@ -3281,7 +3489,7 @@ function loadYouTubeApi() {
 function tuneIn() {
   return __async(this, null, function* () {
     $("radioTune").disabled = true;
-    $("radioMsg").textContent = "Tuning in…";
+    $("radioMsg").textContent = "Starting the radio…";
     try {
       yield loadYouTubeApi();
       if (!radio.player) {
@@ -3314,8 +3522,24 @@ function tuneIn() {
       yield loadRadioSkips();
       radioGoLive();
       setListening(true);
+      // if the browser blocked autoplay, show a Play button instead of silence
+      setTimeout(() => {
+        if (!radio.open || radio.paused || !radio.player || radio.cur < 0) return;
+        let st = -1;
+        try {
+          st = radio.player.getPlayerState();
+        } catch (err) {
+        }
+        if (st !== 1 && st !== 3) {
+          radio.paused = true;
+          setListening(false);
+          drawRadio();
+          $("statusText").textContent = "📻 Your browser blocked autoplay: press ▶ Play on the radio.";
+        }
+      }, 6e3);
     } catch (err) {
       $("radioMsg").textContent = err.message;
+      $("radioTune").hidden = false;
     }
     $("radioTune").disabled = false;
   });
@@ -3494,8 +3718,13 @@ function openRadio() {
       });
     }, 12e4));
   }
+  $("radioTune").hidden = true;
+  if (YT_KEY) $("radioMsg").textContent = "Starting the radio…";
   radioLoad().catch(() => {
-  }).then(() => keepOnScreen($("radioWin")));
+  }).then(() => {
+    keepOnScreen($("radioWin"));
+    if (radio.open && YT_KEY) tuneIn();
+  });
 }
 function closeRadio() {
   radio.open = false;
@@ -3540,9 +3769,330 @@ document.addEventListener("click", (ev) => {
   if (c) closeRadio();
 });
 
+// ---------- events calendar ----------
+// Anyone can send in an event (eventRequests). Mods approve it, which moves it to events.
+// Everyone can see the calendar and say they're going.
+var EV_TYPES = { club: "🪩 Club evening", concert: "🎤 Concert", theater: "🎭 Theater", custom: "✨ Event" };
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+var ev = { events: {}, reqs: {}, month: null, sel: "", type: "club", timer: 0, reqTimer: 0 };
+const pad2 = (n) => ("0" + n).slice(-2);
+const ymd = (d) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+const todayKey = () => ymd(new Date());
+const dayDate = (key) => {
+  const p = key.split("-");
+  return new Date(+p[0], +p[1] - 1, +p[2]);
+};
+const longDay = (key) => {
+  const d = dayDate(key);
+  return WEEKDAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
+};
+function elx(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== void 0) e.textContent = text;
+  return e;
+}
+function validEvent(x) {
+  return x && typeof x.title === "string" && typeof x.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.date);
+}
+function openEvents(tab) {
+  openWin("eventsWin");
+  evTab(tab || "cal");
+  loadEvents();
+  if (!ev.timer) ev.timer = setInterval(() => {
+    if (!$("eventsWin").hidden) loadEvents();
+  }, 3e4);
+}
+function evTab(t) {
+  if (t === "req" && !isMod) t = "cal";
+  ["cal", "add", "req"].forEach((x) => {
+    $("evPane_" + x).hidden = x !== t;
+    $("evTab_" + x).classList.toggle("on", x === t);
+  });
+  $("evTab_req").hidden = !isMod;
+  if (t === "req") loadEventRequests();
+  if (t === "add") {
+    $("evOk").hidden = true;
+    $("evErr").textContent = "";
+  }
+  keepOnScreen($("eventsWin"));
+}
+function loadEvents() {
+  return __async(this, null, function* () {
+    const v = yield backend.getEvents().catch(() => void 0);
+    if (v !== void 0) ev.events = v || {};
+    drawCalendar();
+    drawEventList();
+  });
+}
+function loadEventRequests() {
+  return __async(this, null, function* () {
+    if (!isMod) return;
+    const v = yield backend.getEventRequests().catch(() => void 0);
+    if (v !== void 0) ev.reqs = v || {};
+    drawRequests();
+    drawEvBadge();
+  });
+}
+function watchEventRequests() {
+  drawEvBadge();
+  if (!isMod) return;
+  loadEventRequests();
+  if (!ev.reqTimer) ev.reqTimer = setInterval(loadEventRequests, 6e4);
+}
+function drawEvBadge() {
+  const n = isMod ? Object.keys(ev.reqs).filter((k) => validEvent(ev.reqs[k])).length : 0;
+  $("eventsTab").querySelector("span").textContent = "📅 Events" + (n ? " (" + n + ")" : "");
+  $("evTab_req").textContent = "🛡 Requests" + (n ? " (" + n + ")" : "");
+  $("evReqItem").textContent = "📅 Event requests" + (n ? " (" + n + ")" : "") + "…";
+  $("eventsBtn").title = n ? "Events calendar (" + n + " waiting for approval)" : "Events calendar";
+}
+function sortedEvents(filter) {
+  return Object.keys(ev.events).filter((k) => validEvent(ev.events[k]) && filter(ev.events[k])).sort((a, b) => {
+    const x = ev.events[a], y = ev.events[b];
+    return x.date < y.date ? -1 : x.date > y.date ? 1 : (x.time || "99") < (y.time || "99") ? -1 : 1;
+  });
+}
+function drawCalendar() {
+  if (!ev.month) {
+    const n = new Date();
+    ev.month = new Date(n.getFullYear(), n.getMonth(), 1);
+  }
+  const m = ev.month, today = todayKey(), count = {};
+  sortedEvents(() => true).forEach((k) => {
+    count[ev.events[k].date] = (count[ev.events[k].date] || 0) + 1;
+  });
+  $("evMonth").textContent = MONTHS[m.getMonth()] + " " + m.getFullYear();
+  const first = (m.getDay() + 6) % 7, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+  let html = "<tr>" + ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => "<th>" + d + "</th>").join("") + "</tr><tr>";
+  for (let i = 0; i < first; i++) html += '<td class="blank"></td>';
+  for (let d = 1; d <= days; d++) {
+    const key = ymd(new Date(m.getFullYear(), m.getMonth(), d)), n = count[key] || 0;
+    const cls = [key === today ? "today" : "", key < today ? "past" : "", n ? "has" : "", key === ev.sel ? "sel" : ""].join(" ");
+    html += '<td class="' + cls + '" data-day="' + key + '" title="' + (n ? n + (n === 1 ? " event" : " events") : "") + '"><span>' + d + "</span>" + (n ? n > 1 ? '<i class="many">' + n + "</i>" : "<i></i>" : "") + "</td>";
+    if ((first + d) % 7 === 0 && d < days) html += "</tr><tr>";
+  }
+  const rest = (7 - (first + days) % 7) % 7;
+  for (let i = 0; i < rest; i++) html += '<td class="blank"></td>';
+  $("evGrid").innerHTML = html + "</tr>";
+}
+function drawEventList() {
+  const box = $("evList"), today = todayKey();
+  box.innerHTML = "";
+  let keys;
+  if (ev.sel) {
+    $("evListTitle").textContent = longDay(ev.sel);
+    $("evShowAll").hidden = false;
+    keys = sortedEvents((x) => x.date === ev.sel);
+    if (!keys.length) box.appendChild(elx("div", "empty-note", "Nothing on this day yet."));
+  } else {
+    $("evListTitle").textContent = "Upcoming events";
+    $("evShowAll").hidden = true;
+    keys = sortedEvents((x) => x.date >= today).slice(0, 40);
+    if (!keys.length) box.appendChild(elx("div", "empty-note", "No upcoming events yet. Know of one? Add it!"));
+  }
+  keys.forEach((k) => box.appendChild(eventCard(k, ev.events[k], false)));
+}
+function drawRequests() {
+  const box = $("evReqList");
+  box.innerHTML = "";
+  const keys = Object.keys(ev.reqs).filter((k) => validEvent(ev.reqs[k])).sort((a, b) => ev.reqs[a].date < ev.reqs[b].date ? -1 : 1);
+  if (!keys.length) box.appendChild(elx("div", "empty-note", "No requests right now. 🎉"));
+  keys.forEach((k) => box.appendChild(eventCard(k, ev.reqs[k], true)));
+}
+function eventCard(id, x, isReq) {
+  const card = elx("div", "evcard"), d = dayDate(x.date), past = x.date < todayKey();
+  const date = elx("div", "evdate");
+  date.appendChild(elx("small", "", MONTHS[d.getMonth()].slice(0, 3)));
+  date.appendChild(elx("b", "", String(d.getDate())));
+  date.appendChild(elx("small", "", WEEKDAYS[d.getDay()].slice(0, 3)));
+  card.appendChild(date);
+  const body = elx("div", "evbody");
+  body.appendChild(elx("div", "evtitle", x.title));
+  body.appendChild(elx("span", "evtype", x.type === "custom" && x.custom ? "✨ " + x.custom : EV_TYPES[x.type] || "✨ Event"));
+  const meta = [];
+  if (x.time) meta.push("🕗 " + x.time);
+  if (x.loc) meta.push("📍 " + x.loc);
+  if (x.price) meta.push("💶 " + x.price);
+  if (meta.length) body.appendChild(elx("div", "evmeta", meta.join("  ·  ")));
+  if (x.desc) body.appendChild(elx("div", "evdesc", x.desc));
+  const btns = elx("div", "evbtns");
+  if (isReq) {
+    body.appendChild(elx("div", "hint2", "Sent in by " + (x.name || "someone") + (past ? " · ⚠ this date has passed" : "")));
+    const ok = elx("button", "xp small", "✓ Approve");
+    ok.type = "button";
+    ok.onclick = () => approveEvent(id, ok);
+    const no = elx("button", "xp small", "✕ Reject");
+    no.type = "button";
+    no.onclick = () => rejectEvent(id);
+    btns.appendChild(ok);
+    btns.appendChild(no);
+  } else {
+    const going = x.going || {}, names = Object.keys(going).map((u) => String(going[u])).filter(Boolean);
+    const mine = !!(me && going[me.uid]);
+    if (names.length) body.appendChild(elx("div", "evgoing", "👥 " + names.length + " going: " + names.slice(0, 12).join(", ") + (names.length > 12 ? " +" + (names.length - 12) : "")));
+    if (!past) {
+      const g = elx("button", "xp small" + (mine ? " going" : ""), mine ? "✓ You're going" : "✋ I'm going");
+      g.type = "button";
+      g.title = mine ? "Click if you can't make it after all" : "Let everyone know you're coming";
+      g.onclick = () => toggleGoing(id, g);
+      btns.appendChild(g);
+    } else body.appendChild(elx("div", "hint2", "This event is over."));
+    if (isMod) {
+      const del = elx("button", "xp small", "🗑 Delete");
+      del.type = "button";
+      del.onclick = () => deleteEvent(id);
+      btns.appendChild(del);
+    }
+  }
+  if (btns.children.length) body.appendChild(btns);
+  card.appendChild(body);
+  return card;
+}
+function toggleGoing(id, btn) {
+  return __async(this, null, function* () {
+    const x = ev.events[id];
+    if (!x || !me) return;
+    const mine = !!(x.going && x.going[me.uid]);
+    btn.disabled = true;
+    try {
+      yield backend.setGoing(id, me.uid, mine ? null : me.name);
+      x.going = x.going || {};
+      if (mine) delete x.going[me.uid];
+      else x.going[me.uid] = me.name;
+    } catch (err) {
+      alert("Couldn't save that: " + err.message);
+    }
+    drawEventList();
+    loadEvents();
+  });
+}
+function approveEvent(id, btn) {
+  return __async(this, null, function* () {
+    const x = ev.reqs[id];
+    if (!x) return;
+    btn.disabled = true;
+    const keep = {};
+    ["uid", "name", "title", "type", "custom", "desc", "price", "loc", "date", "time", "ts"].forEach((k) => {
+      if (x[k] !== void 0 && x[k] !== "") keep[k] = x[k];
+    });
+    try {
+      yield backend.approveEvent(id, keep);
+      delete ev.reqs[id];
+      announce("📅 New event in the calendar: ".concat(x.title, " · ").concat(longDay(x.date)).concat(x.loc ? " · " + x.loc : "", ". Open 📅 Events to see it!"));
+    } catch (err) {
+      alert("Couldn't approve it: " + (/permission/i.test(err.message) ? "the database rules need updating (publish the new database-rules.json)." : err.message));
+      btn.disabled = false;
+    }
+    drawRequests();
+    drawEvBadge();
+    loadEvents();
+  });
+}
+function rejectEvent(id) {
+  return __async(this, null, function* () {
+    const x = ev.reqs[id];
+    if (!x || !confirm("Reject “" + x.title + "”? It will be deleted.")) return;
+    try {
+      yield backend.rejectEvent(id);
+      delete ev.reqs[id];
+    } catch (err) {
+      alert(err.message);
+    }
+    drawRequests();
+    drawEvBadge();
+  });
+}
+function deleteEvent(id) {
+  return __async(this, null, function* () {
+    const x = ev.events[id];
+    if (!x || !confirm("Delete “" + x.title + "” from the calendar for everyone?")) return;
+    try {
+      yield backend.deleteEvent(id);
+      delete ev.events[id];
+    } catch (err) {
+      alert(err.message);
+    }
+    drawCalendar();
+    drawEventList();
+  });
+}
+function sendEventRequest() {
+  return __async(this, null, function* () {
+    const err = (t) => {
+      $("evErr").textContent = t;
+    };
+    const val = (id) => $(id).value.replace(/\s+/g, " ").trim();
+    const title = val("evTitle"), custom = val("evCustom"), loc = val("evLoc"), price = val("evPrice"), date = val("evDate"), time = val("evTime");
+    const desc = $("evDesc").value.trim();
+    $("evOk").hidden = true;
+    if (!title) return err("Give the event a title.");
+    if (ev.type === "custom" && !custom) return err("Type what kind of event it is.");
+    if (!desc) return err("Add a short description.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(dayDate(date).getTime())) return err("Pick a date (YYYY-MM-DD).");
+    if (date < todayKey()) return err("That date has already passed.");
+    if (time && !/^[0-2]\d:[0-5]\d$/.test(time)) return err("Write the time like 20:00, or leave it empty.");
+    if (!loc) return err("Where is it? Add a location.");
+    err("");
+    const x = { uid: me.uid, name: me.name, title: clip(title, 100), type: ev.type, desc: clip(desc, 1e3), loc: clip(loc, 150), date };
+    if (ev.type === "custom") x.custom = clip(custom, 40);
+    if (price) x.price = clip(price, 40);
+    if (time) x.time = time;
+    $("evSend").disabled = true;
+    try {
+      yield backend.requestEvent(x);
+      ["evTitle", "evCustom", "evLoc", "evPrice", "evDate", "evTime", "evDesc"].forEach((id) => {
+        $(id).value = "";
+      });
+      $("evOk").textContent = isMod ? "✓ Sent! You're a mod, so you can approve it yourself under Requests." : "✓ Sent! A mod will check it before it shows up in the calendar.";
+      $("evOk").hidden = false;
+      if (isMod) loadEventRequests();
+    } catch (e) {
+      err("Couldn't send it: " + (/permission/i.test(e.message) ? "the database rules need updating, or you're muted." : e.message));
+    }
+    $("evSend").disabled = false;
+  });
+}
+$("evTab_cal").onclick = () => evTab("cal");
+$("evTab_add").onclick = () => evTab("add");
+$("evTab_req").onclick = () => evTab("req");
+$("eventsBtn").onclick = () => openEvents();
+$("evPrev").onclick = () => {
+  ev.month = new Date(ev.month.getFullYear(), ev.month.getMonth() - 1, 1);
+  drawCalendar();
+};
+$("evNext").onclick = () => {
+  ev.month = new Date(ev.month.getFullYear(), ev.month.getMonth() + 1, 1);
+  drawCalendar();
+};
+$("evGrid").onclick = (e) => {
+  const td = e.target.closest && e.target.closest("td[data-day]");
+  if (!td) return;
+  ev.sel = ev.sel === td.dataset.day ? "" : td.dataset.day;
+  drawCalendar();
+  drawEventList();
+};
+$("evShowAll").onclick = (e) => {
+  e.preventDefault();
+  ev.sel = "";
+  drawCalendar();
+  drawEventList();
+};
+$("evTypes").onclick = (e) => {
+  const b = e.target.closest && e.target.closest("button[data-type]");
+  if (!b) return;
+  ev.type = b.dataset.type;
+  Array.prototype.forEach.call($("evTypes").children, (x) => x.classList.toggle("on", x === b));
+  $("evCustom").hidden = ev.type !== "custom";
+  if (ev.type === "custom") $("evCustom").focus();
+  keepOnScreen($("eventsWin"));
+};
+$("evSend").onclick = sendEventRequest;
+
 // ---------- radio: vote to skip ----------
 // Anyone listening can start a vote. Listeners have 30 seconds: Yes = skip, No = keep.
-// Whoever doesn't vote No in time counts as a Yes. More than 50% Yes skips the song for everyone,
+// Whoever doesn't vote No in time counts as a Yes. 60% or more Yes skips the song for everyone,
 // by moving the whole live station ahead to the start of the next song (radioSkips).
 var SKIP_VOTE_MS = 3e4, LISTEN_FRESH_MS = 6e4;
 var skipVotes = {}, skipEls = {}, skipMine = {};
@@ -3626,7 +4176,20 @@ function startSkipVote() {
     drawRadio();
   });
 }
-function skipCard(id) {
+var skipMsgKey = {};
+// the vote message disappears once the song was skipped or is over
+function skipIsDone(v) {
+  return !!(v && (v.gone || v.result === "skip" || v.result === "ended" || v.trackEnd && backend.now() > v.trackEnd || backend.now() - v.ts > 3 * 36e5));
+}
+function dropSkipMsg(id) {
+  const key = skipMsgKey[id];
+  if (!key || !msgEls[key]) return;
+  removeMsg(key);
+  if (backend.deleteMessage) backend.deleteMessage(key).catch(() => {
+  });
+}
+function skipCard(id, key) {
+  if (key) skipMsgKey[id] = key;
   const el = document.createElement("div");
   el.className = "poll skipcard";
   (skipEls[id] = skipEls[id] || []).push(el);
@@ -3642,6 +4205,7 @@ function fetchSkip(id) {
     else if (v === null) skipVotes[id] = skipVotes[id] || { gone: true };
     yield decideSkip(id);
     drawSkip(id);
+    if (skipIsDone(skipVotes[id])) setTimeout(() => dropSkipMsg(id), skipVotes[id].result === "skip" ? 2500 : 0);
   });
 }
 var listenCache = { at: 0, map: {} };
@@ -3678,9 +4242,9 @@ function decideSkip(id) {
     v.ls = ls;
     const t = skipTally(v, ls), now = backend.now(), over = now - v.ts >= SKIP_VOTE_MS;
     let result = "";
-    if (t.yes * 2 > t.total) result = "skip"; // a clear majority already said yes
-    else if (t.no * 2 >= t.total) result = "keep"; // yes can't get above 50% any more
-    else if (over) result = (t.total - t.no) * 2 > t.total ? "skip" : "keep"; // silence counts as yes
+    if (t.yes * 5 >= t.total * 3) result = "skip"; // 60% already said yes
+    else if (t.no * 5 > t.total * 2) result = "keep"; // yes can't reach 60% any more
+    else if (over) result = (t.total - t.no) * 5 >= t.total * 3 ? "skip" : "keep"; // silence counts as yes
     if (!result) return;
     if (now - v.ts > SKIP_VOTE_MS + 6e4) result = "ended"; // nobody was around to count it in time
     const secs = Math.round((v.trackEnd - now) / 1e3);
@@ -3707,10 +4271,9 @@ function skipLoop() {
     skipEls[id] = skipEls[id].filter((el) => document.body.contains(el));
     if (!skipEls[id].length) return;
     const v = skipVotes[id];
-    if (!v || !v.gone && !v.result && now - v.ts < SKIP_VOTE_MS + 6e4) {
-      busy = true;
-      fetchSkip(id);
-    }
+    busy = true;
+    if (skipIsDone(v)) dropSkipMsg(id);
+    else if (!v || !v.result) fetchSkip(id);
   });
   if (!busy) {
     clearInterval(skipTimer);
@@ -3771,7 +4334,7 @@ function fillSkip(el, id) {
   const left = Math.max(0, Math.ceil((v.ts + SKIP_VOTE_MS - backend.now()) / 1e3));
   const meter = document.createElement("div");
   meter.className = "sk-meter";
-  meter.title = "Green = yes (incl. people who haven't voted no), red = no. More than half green skips the song.";
+  meter.title = "Green = yes (incl. people who haven't voted no), red = no. 60% green skips the song.";
   const yesShare = (t.total - t.no) / t.total, noShare = t.no / t.total;
   meter.innerHTML = '<div class="sk-yes"></div><div class="sk-no"></div><div class="sk-half"></div>';
   meter.firstChild.style.width = Math.round(yesShare * 100) + "%";
@@ -3785,7 +4348,7 @@ function fillSkip(el, id) {
   } else {
     const rule = document.createElement("div");
     rule.className = "sk-rule";
-    rule.textContent = "More than half needs to say yes. Not voting No within 30 seconds counts as Yes.";
+    rule.textContent = "60% needs to say yes. Not voting No within 30 seconds counts as Yes.";
     el.appendChild(rule);
     const btns = document.createElement("div");
     btns.className = "sk-btns";
