@@ -890,7 +890,7 @@ function firebaseBackend() {
           { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
         );
       } catch (err) {
-        throw new Error("No connection.");
+        throw new Error("No connection to the sign-in server (".concat(err.message, "). Check your internet, or try another browser."));
       }
       const j = yield r.json();
       if (j.error) throw new Error(authErr(j.error.message));
@@ -946,7 +946,7 @@ function firebaseBackend() {
       try {
         r = yield fetchT(url, opt);
       } catch (err) {
-        throw new Error("No connection.");
+        throw new Error("No connection to the database while doing ".concat(method, " ").concat(path || "/", " (").concat(err.message, "). Address used: ").concat(base));
       }
       let j = null;
       try {
