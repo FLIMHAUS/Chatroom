@@ -184,7 +184,8 @@
   .fgold:hover { filter: none; opacity: 1; }
   .fgold.on { filter: none; opacity: 1; background: #fff4c7; border-color: #c99a00; cursor: default; }
   .fgoldmark { margin-left: 4px; font-size: 12px; flex-shrink: 0; }
-  .findsleft { padding: 4px 8px 0; font-size: 10px; font-weight: bold; color: #1f55c6; }
+  .findsleft { padding: 4px 8px 0; font-size: 10px; font-weight: bold; color: #1f55c6; white-space: pre-line; }
+  .flike.on:disabled { color: #c2185b; border-color: #c2185b; background: #ffe3ef; }
   .frm { border: 1px solid #c00; background: #fff; color: #c00; font: bold 9px Tahoma; padding: 0 3px; margin-left: 4px; cursor: pointer; border-radius: 2px; flex-shrink: 0; }
   #findsWin { width: 360px; }
   #findsWinList { max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -320,6 +321,38 @@
   .lnkbtn:hover { box-shadow: inset 0 0 0 1px #f8b636; }
   .evcal { color: #0000ee; font-size: 10px; margin-left: 2px; text-decoration: underline; }
   #eventsWin .winbody { max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  /* private messages */
+  #msgWin { width: 560px; }
+  .dmbody { display: flex; height: 380px; }
+  .dmside { width: 170px; flex-shrink: 0; margin-right: 8px; display: flex; flex-direction: column; }
+  .dmhead { font-weight: bold; margin: 0 0 2px; }
+  .dmhead + .dmlist + .dmhead { margin-top: 6px; }
+  .dmlist { background: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; min-height: 60px; }
+  .dmrow { display: flex; align-items: center; padding: 4px 6px; cursor: pointer; border-bottom: 1px solid #eef0f4; }
+  .dmrow:hover { background: #eef3fd; }
+  .dmrow.on { background: #316ac5; color: #fff; }
+  .dmrow.on small { color: #dfe8fb; }
+  .dmrow .dmn { flex: 1; min-width: 0; }
+  .dmrow b, .dmrow small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dmrow small { color: #777; font-size: 10px; }
+  .dmrow.unread b { color: #0b3a9e; }
+  .dmrow.on.unread b { color: #fff; }
+  .dmmain { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .dmto { font: bold 13px "Trebuchet MS", Tahoma, sans-serif; color: #1a2a55; margin-bottom: 4px; cursor: pointer; }
+  .dmmsgs { flex: 1; background: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px; }
+  .dmm { margin: 3px 0; max-width: 85%; clear: both; }
+  .dmm div { display: inline-block; padding: 4px 8px; border-radius: 10px; background: #eef1f6; white-space: pre-wrap; word-wrap: break-word; }
+  .dmm.mine { float: right; text-align: right; }
+  .dmm.mine div { background: #d5e3fb; }
+  .dmm small { display: block; color: #999; font-size: 9px; margin: 1px 4px 0; }
+  .dmday { clear: both; text-align: center; color: #888; font-size: 10px; margin: 6px 0; }
+  @media (max-width: 640px) { .dmbody { flex-direction: column; height: auto; } .dmside { width: auto; margin: 0 0 8px; } .dmlist { max-height: 110px; } .dmmsgs { height: 260px; flex: none; } }
+  .profsocial { margin: 6px 0 0; }
+  .profsocial button { margin-right: 5px; }
+  /* events: private + spots */
+  .evpriv { display: inline-block; margin: 2px 0 2px 4px; padding: 0 6px; font-size: 10px; border-radius: 8px; background: #f2e6ff; color: #6a2ca8; }
+  .evspots { font-size: 10px; font-weight: bold; color: #b35c00; margin: 2px 0; }
+  .evspots.full { color: #b3261e; }
   /* red count badges, inbox, invites */
   .rbadge { display: inline-block; min-width: 14px; height: 14px; line-height: 14px; margin-left: 4px; padding: 0 3px; border-radius: 7px; background: #e0201b; color: #fff; font: bold 9px Tahoma, sans-serif; text-align: center; vertical-align: 1px; box-shadow: 0 0 0 1px #fff; box-sizing: border-box; }
   .rbadge[hidden] { display: none; }
@@ -558,6 +591,7 @@
     <div class="mi" id="findsTab"><span tabindex="0">🎧 Finds</span></div>
     <div class="mi" id="radioTab" hidden><span tabindex="0">📻 Radio</span></div>
     <div class="mi" id="eventsTab"><span tabindex="0">📅 Events</span></div>
+    <div class="mi" id="dmTab"><span tabindex="0">💬 Messages<b class="rbadge" id="dmBadge" hidden></b></span></div>
     <div class="mi"><span tabindex="0">People</span><div class="menu" id="peopleMenu"></div></div>
     <div class="mi" id="modMenu" hidden><span tabindex="0">Mod<b class="rbadge" id="modBadge" hidden></b></span><div class="menu">
       <div data-act="inbox" tabindex="0">📬 Inbox<b class="rbadge" id="inboxBadge" hidden></b></div>
@@ -738,7 +772,9 @@
       </div>
     </div>
     <div id="evPane_add" hidden>
-      <div class="hint2" style="margin:0 0 8px">Know about something fun? Send it in. A mod checks every event before it shows up in the calendar.</div>
+      <div class="field"><label>Who can see it?</label>
+        <div class="evtypes" id="evVis"><button type="button" data-vis="public" class="on">🌍 Public</button><button type="button" data-vis="private">🔒 Private (my friends)</button></div>
+        <div class="hint2" id="evVisHint">Everyone can see it. A mod checks it first before it shows up in the calendar.</div></div>
       <div class="field"><label for="evTitle">Title</label><input class="xp" id="evTitle" maxlength="100" autocomplete="off"></div>
       <div class="field"><label>Type</label>
         <div class="evtypes" id="evTypes"><button type="button" data-type="club" class="on">🪩 Club evening</button><button type="button" data-type="concert">🎤 Concert</button><button type="button" data-type="theater">🎭 Theater</button><button type="button" data-type="custom">✨ Custom…</button></div>
@@ -751,6 +787,7 @@
       <div class="field"><label>Music <span class="opt">(optional)</span></label>
         <div id="evMusicRow"></div>
         <button class="xp small" id="evMusicBtn" type="button">🎵 Add a song or album…</button></div>
+      <div class="field" id="evSpotsRow" hidden><label for="evSpots">How many people can come? <span class="opt">(optional, shows tickets left)</span></label><input class="xp" id="evSpots" type="number" min="1" max="10000" inputmode="numeric" style="width:90px"></div>
       <div class="field"><label for="evPrice">Price <span class="opt">(optional)</span></label><input class="xp" id="evPrice" maxlength="40" autocomplete="off" placeholder="e.g. €15, free"></div>
       <div class="err" id="evErr"></div>
       <div class="evok" id="evOk" hidden></div>
@@ -759,6 +796,26 @@
     <div id="evPane_req" hidden>
       <div class="hint2" style="margin:0 0 6px">Events people sent in. Approve them to put them in the calendar for everyone.</div>
       <div class="sunken evlist" id="evReqList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PRIVATE MESSAGES ================= -->
+<div class="window float" id="msgWin" hidden>
+  <div class="titlebar"><span class="ico">💬</span><span class="ttl">Messages</span><button class="tbtn close" data-close="msgWin">✕</button></div>
+  <div class="winbody dmbody">
+    <div class="dmside">
+      <div class="dmhead">Chats</div>
+      <div class="dmlist sunken" id="dmList"></div>
+      <div class="dmhead">Friends</div>
+      <div class="dmlist sunken" id="dmFriends"></div>
+      <div class="hint2" style="margin-top:4px">Add friends on their profile. Start a chat with anyone: <b>/message name</b></div>
+    </div>
+    <div class="dmmain">
+      <div class="dmto" id="dmTo">Pick a chat</div>
+      <div class="dmmsgs sunken" id="dmMsgs"><div class="empty-note">Choose a friend on the left, or type /message name in the chat.</div></div>
+      <form class="sendrow" id="dmForm"><input class="xp" id="dmInput" maxlength="1000" autocomplete="off" placeholder="Write a private message…" disabled><button class="xp" id="dmSend" disabled>Send</button></form>
+      <div class="hint2" id="dmNote"></div>
     </div>
   </div>
 </div>
@@ -1322,8 +1379,15 @@ function firebaseBackend() {
   }
   function req(method, path, body, auth) {
     return __async(this, null, function* () {
+      let q = "";
+      const qi = path.indexOf("?");
+      if (qi >= 0) {
+        q = path.slice(qi + 1);
+        path = path.slice(0, qi);
+      }
       let url = "".concat(base, "/").concat(path, ".json");
-      if (auth !== false && s) url += "?auth=" + enc(yield token());
+      if (auth !== false && s) url += "?auth=" + enc(yield token()) + (q ? "&" + q : "");
+      else if (q) url += "?" + q;
       const opt = { method };
       if (body !== void 0) opt.body = JSON.stringify(body);
       let r;
@@ -1660,7 +1724,7 @@ function firebaseBackend() {
     },
     cleanupFinds(oldest) {
       return __async(this, null, function* () {
-        for (let node of ["finds", "radioTracks", "golds"]) {
+        for (let node of ["finds", "radioTracks", "golds", "heartsUsed"]) {
           let keys = {};
           try {
             keys = (yield (yield fetchT("".concat(base, "/").concat(node, ".json?shallow=true"))).json()) || {};
@@ -1695,6 +1759,55 @@ function firebaseBackend() {
       });
     },
     // ---- events calendar ----
+    // ---- friends ----
+    getFriends: (uid) => req("GET", "friends/" + uid),
+    getFriendOf: (uid) => req("GET", "friendOf/" + uid),
+    setFriend(meUid, meName, other, otherName) {
+      const up = {};
+      up["friends/".concat(meUid, "/").concat(other)] = otherName || null;
+      up["friendOf/".concat(other, "/").concat(meUid)] = otherName ? meName : null;
+      return req("PATCH", "", up);
+    },
+    // ---- private messages ----
+    getDmIndex: (uid) => req("GET", "dmIndex/" + uid),
+    getDmRead: (uid) => req("GET", "dmRead/" + uid),
+    setDmRead: (uid, other) => req("PUT", "dmRead/".concat(uid, "/").concat(other), TS),
+    getDms: (conv) => req("GET", "dms/" + conv + '?orderBy="$key"&limitToLast=150'),
+    sendDm(conv, from, fromName, to, toName, text) {
+      const up = {};
+      up["dms/".concat(conv, "/").concat(newKey())] = { from, text, ts: TS };
+      const last = text.length > 100 ? text.slice(0, 99) + "…" : text;
+      up["dmIndex/".concat(from, "/").concat(to)] = { name: toName, last, from, ts: TS };
+      up["dmIndex/".concat(to, "/").concat(from)] = { name: fromName, last, from, ts: TS };
+      return req("PATCH", "", up);
+    },
+    // ---- private events (only the owner's friends can see them) ----
+    getPrivateEvents: (owner) => req("GET", "privateEvents/" + owner),
+    addPrivateEvent: (owner, x) => req("PUT", "privateEvents/".concat(owner, "/").concat(newKey()), Object.assign({}, x, { ts: TS, at: TS })),
+    deletePrivateEvent: (owner, id) => req("DELETE", "privateEvents/".concat(owner, "/").concat(id)),
+    setPrivateGoing: (owner, id, uid, name) => name ? req("PUT", "privateEvents/".concat(owner, "/").concat(id, "/going/").concat(uid), name) : req("DELETE", "privateEvents/".concat(owner, "/").concat(id, "/going/").concat(uid)),
+    getSeen: (uid) => req("GET", "seen/" + uid),
+    setSeen: (uid, k) => req("PUT", "seen/".concat(uid, "/").concat(k), TS),
+    // ---- hearts budget ----
+    getHeartInfo(uid, week) {
+      return __async(this, null, function* () {
+        const r = yield Promise.all([req("GET", "settings", void 0, false).catch(() => null), req("GET", "heartLimits/" + uid, void 0, false).catch(() => null), req("GET", "heartsUsed/".concat(week, "/").concat(uid), void 0, false).catch(() => null)]);
+        return { global: { album: (r[0] || {}).heartsAlbum, song: (r[0] || {}).heartsSong }, own: r[1] || {}, used: r[2] || {} };
+      });
+    },
+    heartFind(week, owner, n, liker, kind, count) {
+      const up = {};
+      up["finds/".concat(week, "/").concat(owner, "/").concat(n, "/likes/").concat(liker)] = true;
+      up["heartsUsed/".concat(week, "/").concat(liker, "/").concat(kind)] = count;
+      return req("PATCH", "", up);
+    },
+    setGlobalHearts(album, song) {
+      const up = {};
+      up["settings/heartsAlbum"] = album;
+      up["settings/heartsSong"] = song;
+      return req("PATCH", "", up);
+    },
+    setPersonHearts: (uid, lim) => lim ? req("PUT", "heartLimits/" + uid, lim) : req("DELETE", "heartLimits/" + uid),
     getEvents: () => req("GET", "events", void 0, false),
     giveGold(week, owner, n, giver) {
       const up = {};
@@ -1731,7 +1844,7 @@ function firebaseBackend() {
     requestEvent: (ev) => req("PUT", "eventRequests/" + newKey(), Object.assign({}, ev, { ts: TS })),
     approveEvent(id, ev) {
       const up = {};
-      up["events/" + id] = ev;
+      up["events/" + id] = Object.assign({}, ev, { at: TS });
       up["eventRequests/" + id] = null;
       return req("PATCH", "", up);
     },
@@ -2116,6 +2229,135 @@ function demoBackend() {
         return id;
       });
     },
+    // ---- offline preview: one small tree in localStorage for the newer features ----
+    _t() {
+      return load("demo-tree", {});
+    },
+    _get(path) {
+      let n = this._t();
+      path.split("/").forEach((k) => {
+        n = n && typeof n === "object" ? n[k] : void 0;
+      });
+      return n === void 0 ? null : JSON.parse(JSON.stringify(n));
+    },
+    _set(path, val) {
+      const t = this._t(), ks = path.split("/");
+      let n = t;
+      ks.slice(0, -1).forEach((k) => {
+        if (!n[k] || typeof n[k] !== "object") n[k] = {};
+        n = n[k];
+      });
+      if (val === null) delete n[ks[ks.length - 1]];
+      else n[ks[ks.length - 1]] = val;
+      save("demo-tree", t);
+    },
+    getFriends(uid) {
+      return __async(this, null, function* () {
+        return this._get("friends/" + uid);
+      });
+    },
+    getFriendOf(uid) {
+      return __async(this, null, function* () {
+        return this._get("friendOf/" + uid);
+      });
+    },
+    setFriend(meUid, meName, other, otherName) {
+      return __async(this, null, function* () {
+        this._set("friends/".concat(meUid, "/").concat(other), otherName || null);
+        this._set("friendOf/".concat(other, "/").concat(meUid), otherName ? meName : null);
+      });
+    },
+    getDmIndex(uid) {
+      return __async(this, null, function* () {
+        return this._get("dmIndex/" + uid);
+      });
+    },
+    getDmRead(uid) {
+      return __async(this, null, function* () {
+        return this._get("dmRead/" + uid);
+      });
+    },
+    setDmRead(uid, other) {
+      return __async(this, null, function* () {
+        this._set("dmRead/".concat(uid, "/").concat(other), Date.now());
+      });
+    },
+    getDms(conv) {
+      return __async(this, null, function* () {
+        return this._get("dms/" + conv);
+      });
+    },
+    sendDm(conv, from, fromName, to, toName, text) {
+      return __async(this, null, function* () {
+        guard();
+        const ts = Date.now(), last = text.length > 100 ? text.slice(0, 99) + "…" : text;
+        this._set("dms/".concat(conv, "/").concat(newKey()), { from, text, ts });
+        this._set("dmIndex/".concat(from, "/").concat(to), { name: toName, last, from, ts });
+        this._set("dmIndex/".concat(to, "/").concat(from), { name: fromName, last, from, ts });
+      });
+    },
+    getPrivateEvents(owner) {
+      return __async(this, null, function* () {
+        return this._get("privateEvents/" + owner);
+      });
+    },
+    addPrivateEvent(owner, x) {
+      return __async(this, null, function* () {
+        guard();
+        this._set("privateEvents/".concat(owner, "/").concat(newKey()), Object.assign({}, x, { ts: Date.now(), at: Date.now() }));
+      });
+    },
+    deletePrivateEvent(owner, id) {
+      return __async(this, null, function* () {
+        this._set("privateEvents/".concat(owner, "/").concat(id), null);
+      });
+    },
+    setPrivateGoing(owner, id, uid, name) {
+      return __async(this, null, function* () {
+        this._set("privateEvents/".concat(owner, "/").concat(id, "/going/").concat(uid), name || null);
+      });
+    },
+    getSeen(uid) {
+      return __async(this, null, function* () {
+        return this._get("seen/" + uid);
+      });
+    },
+    setSeen(uid, k) {
+      return __async(this, null, function* () {
+        this._set("seen/".concat(uid, "/").concat(k), Date.now());
+      });
+    },
+    getHeartInfo(uid, week) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        return { global: { album: st.heartsAlbum, song: st.heartsSong }, own: this._get("heartLimits/" + uid) || {}, used: this._get("heartsUsed/".concat(week, "/").concat(uid)) || {} };
+      });
+    },
+    heartFind(week, owner, n, liker, kind, count) {
+      return __async(this, null, function* () {
+        const f = load("demo-finds", {});
+        const e = f[week] && f[week][owner] && f[week][owner][n];
+        if (!e || e.likes && e.likes[liker]) throw new Error("Permission denied (check the database rules).");
+        e.likes = e.likes || {};
+        e.likes[liker] = true;
+        save("demo-finds", f);
+        this._set("heartsUsed/".concat(week, "/").concat(liker, "/").concat(kind), count);
+        emit({ t: "finds" });
+      });
+    },
+    setGlobalHearts(album, song) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st.heartsAlbum = album;
+        st.heartsSong = song;
+        save("demo-settings", st);
+      });
+    },
+    setPersonHearts(uid, lim) {
+      return __async(this, null, function* () {
+        this._set("heartLimits/" + uid, lim || null);
+      });
+    },
     giveGold(week, owner, n, giver) {
       return __async(this, null, function* () {
         const golds = load("demo-golds", {});
@@ -2214,7 +2456,7 @@ function demoBackend() {
     },
     approveEvent(id, ev) {
       return __async(this, null, function* () {
-        map("demo-events", id, ev);
+        map("demo-events", id, Object.assign({}, ev, { at: Date.now() }));
         map("demo-evreq", id, null);
       });
     },
@@ -2434,6 +2676,11 @@ $$(".menubar .mi").forEach((mi) => {
       openFindsWin();
       return;
     }
+    if (mi.id === "dmTab") {
+      $$(".mi.open").forEach((x) => x.classList.remove("open"));
+      openMessages();
+      return;
+    }
     if (mi.id === "eventsTab") {
       $$(".mi.open").forEach((x) => x.classList.remove("open"));
       openEvents();
@@ -2629,6 +2876,8 @@ function enterChat(user) {
     $("modMenu").hidden = !isMod;
     watchEventRequests();
     loadChatClear();
+    watchDms();
+    watchEvents();
     $("manageModsItem").hidden = !isOwnerName(me.name);
     if (lastPresence) renderBuddies(lastPresence);
     checkStatus();
@@ -3078,6 +3327,8 @@ const COMMANDS = [
   { cmd: "/pollpass name", who: "mod", info: "let one person make one extra poll without waiting" },
   { cmd: "/radiolive on|off", who: "mod", info: "radio live-only mode: nobody can skip songs" },
   { cmd: "/radioshuffle on|off", who: "mod", info: "play the radio on shuffle or in order" },
+  { cmd: "/message name", who: "all", info: "start a private chat with someone" },
+  { cmd: "/hearts album N song N", who: "mod", info: "how many hearts everyone can give a week (/hearts name album N song N for one person)" },
   { cmd: "/invite", who: "mod", info: "make a one-time invite code for a new person" },
   { cmd: "/findreplace on|off", who: "mod", info: "let everyone replace their weekly finds (off = locked once added)" },
   { cmd: "/findpass name", who: "mod", info: "let one person replace one find, one time" },
@@ -3108,7 +3359,7 @@ function runCommand(raw) {
   return __async(this, null, function* () {
     const parts = raw.trim().split(/\s+/);
     const cmd = parts[0].toLowerCase(), arg = parts[1] || "", arg2 = parts[2] || "";
-    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle", "/findreplace", "/findpass", "/chatclear", "/invite"].indexOf(cmd) >= 0;
+    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle", "/findreplace", "/findpass", "/chatclear", "/invite", "/hearts"].indexOf(cmd) >= 0;
     const needOwner = ["/mod", "/unmod"].indexOf(cmd) >= 0;
     if (needMod && !isMod || needOwner && !isOwnerName(me.name)) {
       sysLine("You can't use ".concat(cmd, ". Type /help to see what you can do."));
@@ -3138,6 +3389,12 @@ function runCommand(raw) {
           return;
         }
         yield setRadioOption(key, a === "on");
+      } else if (cmd === "/message" || cmd === "/msg") {
+        const t = yield targetFor(arg, "/message");
+        if (t.uid === me.uid) throw new Error("That's you!");
+        openChat(t.uid, t.name);
+      } else if (cmd === "/hearts") {
+        yield heartsCommand(parts);
       } else if (cmd === "/invite") {
         const code = yield makeInvite();
         sysLine("🎟 New invite code: " + code + " (works once; only you see this). All codes: Mod → Invite codes.");
@@ -3583,6 +3840,7 @@ function startFinds() {
   if (isMod) backend.cleanupFinds(weekKey(backend.now() - 3 * WEEK_MS)).catch(() => {
   });
   loadFindRule();
+  loadHearts();
 }
 // everyone can add 1 album and 3 songs a week
 var SONG_SLOTS = ["song", "song2", "song3"];
@@ -3677,28 +3935,26 @@ function renderFinds() {
         };
         row.appendChild(gb);
       }
-      const like = document.createElement("button");
-      like.type = "button";
-      like.className = "flike" + (liked ? " on" : "");
-      like.textContent = liked ? "♥" : "♡";
-      if (goldHere) like.hidden = true;
-      if (me && f.uid === me.uid) {
-        like.disabled = true;
-        like.title = "Your own find";
-      } else like.title = liked ? "You enjoyed this (click to undo)" : "I enjoyed listening to this";
-      like.onclick = (ev) => {
-        ev.stopPropagation();
-        if (!me || f.uid === me.uid) return;
-        backend.likeFind(findsWeek, f.uid, f.n, me.uid, !liked).catch((err) => sysLine("Couldn't like: " + friendly(err)));
-        const e = findsTree[f.uid] && findsTree[f.uid][f.n];
-        if (e) {
-          e.likes = e.likes || {};
-          if (liked) delete e.likes[me.uid];
-          else e.likes[me.uid] = true;
-          renderFinds();
-        }
-      };
-      row.appendChild(like);
+      // hearts: none on your own finds; a heart you gave stays (no undo); a weekly budget per kind
+      if (me && f.uid !== me.uid && !goldHere) {
+        const like = document.createElement("button");
+        like.type = "button";
+        like.className = "flike" + (liked ? " on" : "");
+        like.textContent = liked ? "♥" : "♡";
+        const left = heartsLeft(heartKind(f.n));
+        if (liked) {
+          like.disabled = true;
+          like.title = "You gave this a heart";
+        } else if (left <= 0) {
+          like.disabled = true;
+          like.title = "No ".concat(heartKind(f.n), " hearts left this week");
+        } else like.title = "Give a heart (".concat(left, " ").concat(heartKind(f.n), " heart").concat(left === 1 ? "" : "s", " left · can't be undone)");
+        like.onclick = (ev) => {
+          ev.stopPropagation();
+          if (!liked) giveHeart(f);
+        };
+        row.appendChild(like);
+      }
       if (me && (f.uid === me.uid && findRule.open || isMod)) {
         const rm = document.createElement("button");
         rm.type = "button";
@@ -3716,7 +3972,7 @@ function renderFinds() {
     });
   });
   $("findsWhen").textContent = $("findsWinWhen").textContent = resetText();
-  $("findsLeft").textContent = $("findsWinLeft").textContent = findsLeftText();
+  $("findsLeft").textContent = $("findsWinLeft").textContent = findsLeftText() + (me ? "\n" + heartsLeftText() : "");
 }
 function giveGold(f) {
   if (!me || myGold()) return;
@@ -4320,6 +4576,7 @@ function validEvent(x) {
 }
 function openEvents(tab) {
   openWin("eventsWin");
+  markEventsSeen();
   evTab(tab || "cal");
   loadEvents();
   if (!ev.timer) ev.timer = setInterval(() => {
@@ -4343,9 +4600,23 @@ function evTab(t) {
 function loadEvents() {
   return __async(this, null, function* () {
     const v = yield backend.getEvents().catch(() => void 0);
-    if (v !== void 0) ev.events = v || {};
+    if (v === void 0) return;
+    const all = Object.assign({}, v || {});
+    // private events: my own + those of people who added me as a friend
+    if (me && backend.getPrivateEvents) {
+      yield loadFriends();
+      const owners = [me.uid].concat(Object.keys(social.friendOf));
+      const lists = yield Promise.all(owners.map((o) => backend.getPrivateEvents(o).catch(() => null)));
+      lists.forEach((list, i) => {
+        Object.keys(list || {}).forEach((id) => {
+          if (list[id] && typeof list[id] === "object") all["p_" + owners[i] + "_" + id] = Object.assign({}, list[id], { priv: owners[i], pid: id });
+        });
+      });
+    }
+    ev.events = all;
     drawCalendar();
     drawEventList();
+    drawEvBadge();
   });
 }
 function loadEventRequests() {
@@ -4546,7 +4817,9 @@ function badgeHtml(n) {
 function drawEvBadge() {
   const n = isMod ? Object.keys(ev.reqs).filter((k) => validEvent(ev.reqs[k])).length : 0;
   const m = isMod && inbox ? Object.keys(inbox.items).length : 0;
-  $("eventsTab").querySelector("span").innerHTML = "📅 Events" + badgeHtml(n);
+  const fresh = $("eventsWin").hidden ? newEventCount() : 0;
+  $("eventsTab").querySelector("span").innerHTML = "📅 Events" + badgeHtml(n + fresh);
+  $("eventsTab").querySelector("span").title = fresh ? fresh + " new event" + (fresh === 1 ? "" : "s") + " since you last looked" : "";
   $("evTab_req").innerHTML = "🛡 Requests" + badgeHtml(n);
   $("evReqItem").innerHTML = "📅 Event requests" + badgeHtml(n) + "…";
   $("eventsBtn").title = n ? "Events calendar (" + n + " waiting for approval)" : "Events calendar";
@@ -4617,6 +4890,7 @@ function eventCard(id, x, isReq) {
   const body = elx("div", "evbody");
   body.appendChild(elx("div", "evtitle", x.title));
   body.appendChild(elx("span", "evtype", x.type === "custom" && x.custom ? "✨ " + x.custom : EV_TYPES[x.type] || "✨ Event"));
+  if (x.priv) body.appendChild(elx("span", "evpriv", x.priv === (me && me.uid) ? "🔒 Private · your friends can see it" : "🔒 Private · from " + (x.name || "a friend")));
   const meta = [];
   if (x.time) meta.push("🕗 " + x.time);
   if (x.loc) meta.push("📍 " + x.loc);
@@ -4638,9 +4912,12 @@ function eventCard(id, x, isReq) {
   } else {
     const going = x.going || {}, names = Object.keys(going).map((u) => String(going[u])).filter(Boolean);
     const mine = !!(me && going[me.uid]);
+    const spots = typeof x.spots === "number" && x.spots > 0 ? x.spots : 0, full = spots && names.length >= spots;
+    if (spots) body.appendChild(elx("div", "evspots" + (full ? " full" : ""), full ? "🎟 Full: all " + spots + " spots are taken" : "🎟 " + (spots - names.length) + " of " + spots + " spots left"));
     if (names.length) body.appendChild(elx("div", "evgoing", "👥 " + names.length + " going: " + names.slice(0, 12).join(", ") + (names.length > 12 ? " +" + (names.length - 12) : "")));
     if (!past) {
-      const g = elx("button", "xp small" + (mine ? " going" : ""), mine ? "✓ You're going" : "✋ I'm going");
+      const g = elx("button", "xp small" + (mine ? " going" : ""), mine ? "✓ You're going" : full ? "Full" : "✋ I'm going");
+      if (full && !mine) g.disabled = true;
       g.type = "button";
       g.title = mine ? "Click if you can't make it after all" : "Let everyone know you're coming";
       g.onclick = () => toggleGoing(id, g);
@@ -4652,7 +4929,7 @@ function eventCard(id, x, isReq) {
       gc.title = "Add this event to your Google Calendar";
       btns.appendChild(gc);
     } else body.appendChild(elx("div", "hint2", "This event is over."));
-    if (isMod) {
+    if (x.priv ? me && x.priv === me.uid : isMod) {
       const del = elx("button", "xp small", "🗑 Delete");
       del.type = "button";
       del.onclick = () => deleteEvent(id);
@@ -4668,9 +4945,15 @@ function toggleGoing(id, btn) {
     const x = ev.events[id];
     if (!x || !me) return;
     const mine = !!(x.going && x.going[me.uid]);
+    const spots = typeof x.spots === "number" ? x.spots : 0;
+    if (!mine && spots && Object.keys(x.going || {}).length >= spots) {
+      alert("Sorry, this event is full.");
+      return;
+    }
     btn.disabled = true;
     try {
-      yield backend.setGoing(id, me.uid, mine ? null : me.name);
+      if (x.priv) yield backend.setPrivateGoing(x.priv, x.pid, me.uid, mine ? null : me.name);
+      else yield backend.setGoing(id, me.uid, mine ? null : me.name);
       x.going = x.going || {};
       if (mine) delete x.going[me.uid];
       else x.going[me.uid] = me.name;
@@ -4722,7 +5005,8 @@ function deleteEvent(id) {
     const x = ev.events[id];
     if (!x || !confirm("Delete “" + x.title + "” from the calendar for everyone?")) return;
     try {
-      yield backend.deleteEvent(id);
+      if (x.priv) yield backend.deletePrivateEvent(x.priv, x.pid);
+      else yield backend.deleteEvent(id);
       delete ev.events[id];
     } catch (err) {
       alert(err.message);
@@ -4753,7 +5037,28 @@ function sendEventRequest() {
     if (price) x.price = clip(price, 40);
     if (time) x.time = time;
     if (evMusic) x.music = evMusic;
+    const spots = parseInt($("evSpots").value, 10);
+    if (evVis === "private" && $("evSpots").value.trim() && !(spots >= 1 && spots <= 1e4)) return err("Number of people: 1 or more, or leave it empty.");
+    if (evVis === "private" && spots >= 1) x.spots = spots;
     $("evSend").disabled = true;
+    if (evVis === "private") {
+      try {
+        yield backend.addPrivateEvent(me.uid, x);
+        ["evTitle", "evCustom", "evLoc", "evPrice", "evDate", "evTime", "evDesc", "evSpots"].forEach((id) => {
+          $(id).value = "";
+        });
+        evMusic = null;
+        drawEvMusic();
+        closeWin("eventsWin");
+        const nf = Object.keys(social.friends).length;
+        sysLine("🔒 Your private event is in the calendar. " + (nf ? "Your " + nf + " friend" + (nf === 1 ? "" : "s") + " can see it." : "Add friends on their profile so they can see it."));
+        loadEvents();
+      } catch (e) {
+        err("Couldn't add it: " + (/permission/i.test(e.message) ? "the database rules need updating." : e.message));
+      }
+      $("evSend").disabled = false;
+      return;
+    }
     try {
       yield backend.requestEvent(x);
       ["evTitle", "evCustom", "evLoc", "evPrice", "evDate", "evTime", "evDesc"].forEach((id) => {
@@ -4805,6 +5110,17 @@ $("evTypes").onclick = (e) => {
   keepOnScreen($("eventsWin"));
 };
 $("evSend").onclick = sendEventRequest;
+var evVis = "public";
+$("evVis").onclick = (e) => {
+  const b = e.target.closest && e.target.closest("button[data-vis]");
+  if (!b) return;
+  evVis = b.dataset.vis;
+  Array.prototype.forEach.call($("evVis").children, (x) => x.classList.toggle("on", x === b));
+  $("evSpotsRow").hidden = evVis !== "private";
+  $("evVisHint").textContent = evVis === "private" ? "Only people you added as friends can see it. It goes in the calendar right away, no mod check." : "Everyone can see it. A mod checks it first before it shows up in the calendar.";
+  $("evSend").textContent = evVis === "private" ? "Add to calendar" : "Send request";
+  keepOnScreen($("eventsWin"));
+};
 var evMusic = null;
 function musicRow(mu, onRemove) {
   const row = elx("div", "evmusic");
@@ -4879,6 +5195,318 @@ function googleEventLink(x) {
   }
   const details = [x.desc, x.price ? "Price: " + x.price : "", x.music ? "Music: " + x.music.title + (x.music.artist ? " – " + x.music.artist : "") : ""].filter(Boolean).join("\n\n");
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + enc(x.title) + "&dates=" + dates + "&ctz=Europe/Amsterdam&details=" + enc(details) + "&location=" + enc(x.loc || "");
+}
+
+// ---------- friends ----------
+var social = { friends: {}, friendOf: {} };
+function loadFriends() {
+  return __async(this, null, function* () {
+    if (!me) return;
+    const r = yield Promise.all([backend.getFriends(me.uid).catch(() => void 0), backend.getFriendOf(me.uid).catch(() => void 0)]);
+    if (r[0] !== void 0) social.friends = r[0] || {};
+    if (r[1] !== void 0) social.friendOf = r[1] || {};
+  });
+}
+const isFriend = (uid) => !!social.friends[uid];
+function toggleFriend(uid, name) {
+  return __async(this, null, function* () {
+    const on = !isFriend(uid);
+    try {
+      yield backend.setFriend(me.uid, me.name, uid, on ? name : null);
+      if (on) social.friends[uid] = name;
+      else delete social.friends[uid];
+      sysLine(on ? "".concat(name, " is now your friend. They can see your private events.") : "".concat(name, " is no longer your friend."));
+    } catch (err) {
+      sysLine("Couldn't change that: " + (/permission/i.test(err.message) ? "the database rules need updating." : err.message));
+    }
+    if (viewing && viewing.uid === uid) drawProfile();
+    drawDmLists();
+  });
+}
+function profileSocial(p) {
+  // buttons on someone else's profile: add friend + message
+  if (!me || p.uid === me.uid) return null;
+  const box = elx("div", "profsocial");
+  const fb = elx("button", "xp small", isFriend(p.uid) ? "✓ Friends" : "➕ Add friend");
+  fb.type = "button";
+  fb.title = isFriend(p.uid) ? "Click to remove from your friends" : "Friends can see your private events";
+  fb.onclick = () => {
+    if (isFriend(p.uid) && !confirm("Remove ".concat(p.name, " from your friends?"))) return;
+    toggleFriend(p.uid, p.name);
+  };
+  const mb = elx("button", "xp small", "💬 Message");
+  mb.type = "button";
+  mb.onclick = () => {
+    closeWin("profileWin");
+    openChat(p.uid, p.name);
+  };
+  box.appendChild(fb);
+  box.appendChild(mb);
+  return box;
+}
+// ---------- private messages ----------
+var dm = { index: {}, read: {}, open: "", openName: "", msgs: {}, timer: 0, poll: 0, lastTs: 0 };
+const convId = (a, b) => [a, b].sort().join("_");
+function watchDms() {
+  loadFriends().then(() => loadDmIndex());
+  if (!dm.timer) dm.timer = setInterval(() => {
+    loadDmIndex();
+    if (Math.random() < 0.25) loadFriends();
+  }, 15e3);
+}
+function unreadDm(uid) {
+  const x = dm.index[uid];
+  return !!(x && x.from !== me.uid && (x.ts || 0) > (dm.read[uid] || 0));
+}
+function loadDmIndex() {
+  return __async(this, null, function* () {
+    if (!me) return;
+    const r = yield Promise.all([backend.getDmIndex(me.uid).catch(() => void 0), backend.getDmRead(me.uid).catch(() => void 0)]);
+    if (r[0] === void 0) return;
+    const before = dm.index;
+    dm.index = r[0] || {};
+    if (r[1] !== void 0) dm.read = r[1] || {};
+    // a new message from a friend: play the sound (once per message)
+    Object.keys(dm.index).forEach((u) => {
+      const x = dm.index[u], old = before[u];
+      if (x.from !== me.uid && isFriend(u) && (!old || old.ts !== x.ts) && Object.keys(before).length + (dm.lastTs ? 1 : 0) && u !== dm.open) playSound("msg");
+    });
+    dm.lastTs = 1;
+    if (dm.open && dm.index[dm.open] && (!before[dm.open] || before[dm.open].ts !== dm.index[dm.open].ts)) loadConv();
+    drawDmLists();
+  });
+}
+function drawDmBadge() {
+  const n = Object.keys(dm.index).filter((u) => isFriend(u) && unreadDm(u) && u !== (msgOpen() ? dm.open : "")).length;
+  setBadge($("dmBadge"), n);
+}
+const msgOpen = () => !$("msgWin").hidden;
+function dmRow(uid, name, sub, unread) {
+  const row = elx("div", "dmrow" + (uid === dm.open ? " on" : "") + (unread ? " unread" : ""));
+  const t = elx("div", "dmn");
+  t.appendChild(elx("b", "", name));
+  if (sub) t.appendChild(elx("small", "", sub));
+  row.appendChild(t);
+  if (unread) row.appendChild(elx("b", "rbadge", "●"));
+  row.onclick = () => openChat(uid, name);
+  return row;
+}
+function drawDmLists() {
+  drawDmBadge();
+  if (!msgOpen()) return;
+  const list = $("dmList"), fr = $("dmFriends");
+  list.innerHTML = fr.innerHTML = "";
+  // recent chats: only with people in your friend list
+  const chats = Object.keys(dm.index).filter(isFriend).sort((a, b) => (dm.index[b].ts || 0) - (dm.index[a].ts || 0));
+  if (!chats.length) list.appendChild(elx("div", "empty-note", "No chats yet."));
+  chats.forEach((u) => {
+    const x = dm.index[u];
+    list.appendChild(dmRow(u, social.friends[u] || x.name, (x.from === me.uid ? "You: " : "") + x.last, unreadDm(u) && u !== dm.open));
+  });
+  const fk = Object.keys(social.friends).filter((u) => !dm.index[u]).sort((a, b) => String(social.friends[a]).toLowerCase() < String(social.friends[b]).toLowerCase() ? -1 : 1);
+  if (!Object.keys(social.friends).length) fr.appendChild(elx("div", "empty-note", "No friends yet."));
+  fk.forEach((u) => fr.appendChild(dmRow(u, social.friends[u], "", false)));
+}
+function openMessages() {
+  openWin("msgWin");
+  drawDmLists();
+  loadFriends().then(loadDmIndex);
+  if (dm.open) loadConv();
+}
+function openChat(uid, name) {
+  if (!me || uid === me.uid) return;
+  dm.open = uid;
+  dm.openName = name;
+  dm.msgs = {};
+  $("dmTo").textContent = "💬 " + name;
+  $("dmTo").onclick = () => showProfile(uid);
+  $("dmInput").disabled = $("dmSend").disabled = false;
+  $("dmNote").textContent = isFriend(uid) ? "" : name + " isn't in your friends, so this chat won't show under Chats. Add them on their profile.";
+  $("dmMsgs").innerHTML = '<div class="empty-note">Loading…</div>';
+  openWin("msgWin");
+  drawDmLists();
+  loadConv();
+  clearInterval(dm.poll);
+  dm.poll = setInterval(() => {
+    if (msgOpen() && dm.open) loadConv();
+    else clearInterval(dm.poll);
+  }, 4e3);
+  $("dmInput").focus();
+}
+function loadConv() {
+  return __async(this, null, function* () {
+    const uid = dm.open;
+    if (!uid) return;
+    const v = yield backend.getDms(convId(me.uid, uid)).catch(() => void 0);
+    if (v === void 0 || uid !== dm.open) return;
+    const same = JSON.stringify(Object.keys(v || {})) === JSON.stringify(Object.keys(dm.msgs)) && $("dmMsgs").children.length;
+    dm.msgs = v || {};
+    if (!same) drawConv();
+    if (unreadDm(uid)) {
+      dm.read[uid] = backend.now();
+      backend.setDmRead(me.uid, uid).catch(() => {
+      });
+      drawDmLists();
+    }
+  });
+}
+function drawConv() {
+  const box = $("dmMsgs");
+  box.innerHTML = "";
+  const keys = Object.keys(dm.msgs).sort();
+  if (!keys.length) box.appendChild(elx("div", "empty-note", "No messages yet. Say hi!"));
+  let day = "";
+  keys.forEach((k) => {
+    const m = dm.msgs[k];
+    if (!m || typeof m.text !== "string") return;
+    const d = new Date(m.ts || 0), dk = ymd(d);
+    if (dk !== day) {
+      day = dk;
+      box.appendChild(elx("div", "dmday", dk === todayKey() ? "Today" : longDay(dk)));
+    }
+    const row = elx("div", "dmm" + (m.from === me.uid ? " mine" : ""));
+    const bubble = elx("div");
+    bubble.innerHTML = linkify(m.text);
+    row.appendChild(bubble);
+    row.appendChild(elx("small", "", pad2(d.getHours()) + ":" + pad2(d.getMinutes())));
+    box.appendChild(row);
+  });
+  box.appendChild(elx("div", "", ""));
+  box.lastChild.style.clear = "both";
+  box.scrollTop = box.scrollHeight;
+}
+$("dmForm").addEventListener("submit", (e) => __async(null, null, function* () {
+  e.preventDefault();
+  const text = $("dmInput").value.trim();
+  if (!text || !dm.open) return;
+  $("dmSend").disabled = true;
+  try {
+    yield backend.sendDm(convId(me.uid, dm.open), me.uid, me.name, dm.open, dm.openName, clip(text, 1e3));
+    $("dmInput").value = "";
+    yield loadConv();
+    loadDmIndex();
+  } catch (err) {
+    $("dmNote").textContent = "Couldn't send: " + (/permission/i.test(err.message) ? "you may be muted, or the database rules need updating." : err.message);
+  }
+  $("dmSend").disabled = false;
+  $("dmInput").focus();
+}));
+// ---------- hearts budget for this week's finds ----------
+var hearts = { limit: { album: 1, song: 5 }, used: { album: 0, song: 0 } };
+const heartKind = (n) => n === "album" ? "album" : "song";
+const heartsLeft = (k) => Math.max(0, hearts.limit[k] - (hearts.used[k] || 0));
+function loadHearts() {
+  return __async(this, null, function* () {
+    if (!me || !findsWeek) return;
+    const h = yield backend.getHeartInfo(me.uid, findsWeek).catch(() => null);
+    if (!h) return;
+    ["album", "song"].forEach((k) => {
+      const own = h.own[k], glob = h.global[k];
+      hearts.limit[k] = typeof own === "number" ? own : typeof glob === "number" ? glob : k === "album" ? 1 : 5;
+      hearts.used[k] = typeof h.used[k] === "number" ? h.used[k] : 0;
+    });
+    renderFinds();
+  });
+}
+function heartsLeftText() {
+  if (!me) return "";
+  const a = heartsLeft("album"), s2 = heartsLeft("song");
+  return "♥ Hearts left: ".concat(a, " for albums · ").concat(s2, " for songs");
+}
+function giveHeart(f) {
+  const k = heartKind(f.n);
+  if (heartsLeft(k) <= 0) {
+    sysLine("You've used all your ".concat(k, " hearts this week."));
+    return;
+  }
+  const count = (hearts.used[k] || 0) + 1;
+  hearts.used[k] = count;
+  const e = findsTree[f.uid] && findsTree[f.uid][f.n];
+  if (e) {
+    e.likes = e.likes || {};
+    e.likes[me.uid] = true;
+  }
+  renderFinds();
+  backend.heartFind(findsWeek, f.uid, f.n, me.uid, k, count).catch((err) => {
+    hearts.used[k] = count - 1;
+    if (e && e.likes) delete e.likes[me.uid];
+    renderFinds();
+    sysLine("Couldn't give the heart: " + (/permission/i.test(err.message) ? "no hearts left, or the database rules need updating." : friendly(err)));
+    loadHearts();
+  });
+}
+function heartsCommand(parts) {
+  return __async(this, null, function* () {
+    // /hearts                         -> show
+    // /hearts album 1 song 5          -> for everyone
+    // /hearts Bob99 album 2 song 8    -> for one person (/hearts Bob99 reset)
+    const args = parts.slice(1);
+    const nums = (a) => {
+      const o = {};
+      for (let i = 0; i + 1 < a.length; i += 2) {
+        const k = a[i].toLowerCase().replace(/s$/, ""), v = parseInt(a[i + 1], 10);
+        if ((k === "album" || k === "song") && v >= 0 && v <= 50) o[k] = v;
+      }
+      return o;
+    };
+    if (!args.length) {
+      const h = yield backend.getHeartInfo(me.uid, findsWeek);
+      sysLine("Hearts per week for everyone: ".concat(typeof h.global.album === "number" ? h.global.album : 1, " for albums, ").concat(typeof h.global.song === "number" ? h.global.song : 5, " for songs. Change: /hearts album 1 song 5 · one person: /hearts name album 2 song 8 · undo: /hearts name reset"));
+      return;
+    }
+    if (/^(album|song)s?$/i.test(args[0])) {
+      const o = nums(args);
+      if (o.album === void 0 && o.song === void 0) throw new Error("Use it like: /hearts album 1 song 5");
+      const cur = yield backend.getHeartInfo(me.uid, findsWeek);
+      const a = o.album !== void 0 ? o.album : typeof cur.global.album === "number" ? cur.global.album : 1;
+      const so = o.song !== void 0 ? o.song : typeof cur.global.song === "number" ? cur.global.song : 5;
+      yield backend.setGlobalHearts(a, so);
+      sysLine("Everyone can now give ".concat(a, " album hearts and ").concat(so, " song hearts a week (not announced)."));
+    } else {
+      const t = yield targetFor(args[0], "/hearts");
+      if ((args[1] || "").toLowerCase() === "reset") {
+        yield backend.setPersonHearts(t.uid, null);
+        sysLine("".concat(t.name, " has the normal number of hearts again (not announced)."));
+      } else {
+        const o = nums(args.slice(1));
+        if (o.album === void 0 && o.song === void 0) throw new Error("Use it like: /hearts " + t.name + " album 2 song 8");
+        const cur = yield backend.getHeartInfo(t.uid, findsWeek);
+        const lim = { album: o.album !== void 0 ? o.album : typeof cur.own.album === "number" ? cur.own.album : typeof cur.global.album === "number" ? cur.global.album : 1, song: o.song !== void 0 ? o.song : typeof cur.own.song === "number" ? cur.own.song : typeof cur.global.song === "number" ? cur.global.song : 5 };
+        yield backend.setPersonHearts(t.uid, lim);
+        sysLine("".concat(t.name, " can now give ").concat(lim.album, " album hearts and ").concat(lim.song, " song hearts a week (not announced)."));
+      }
+    }
+    loadHearts();
+  });
+}
+// ---------- new events since you last looked ----------
+var evSeen = { at: 0, loaded: false };
+function loadSeen() {
+  return __async(this, null, function* () {
+    const v = yield backend.getSeen(me.uid).catch(() => null);
+    evSeen.at = v && typeof v.events === "number" ? v.events : 0;
+    evSeen.loaded = true;
+  });
+}
+function newEventCount() {
+  if (!me || !evSeen.loaded) return 0;
+  return Object.keys(ev.events).filter((k) => {
+    const x = ev.events[k];
+    return validEvent(x) && x.uid !== me.uid && (x.at || x.ts || 0) > evSeen.at && x.date >= todayKey();
+  }).length;
+}
+function markEventsSeen() {
+  if (!me) return;
+  evSeen.at = backend.now();
+  backend.setSeen(me.uid, "events").catch(() => {
+  });
+  drawEvBadge();
+}
+function watchEvents() {
+  loadSeen().then(() => loadEvents());
+  setInterval(() => {
+    if ($("eventsWin").hidden) loadEvents();
+  }, 12e4);
 }
 
 // ---------- radio: vote to skip ----------
@@ -5666,6 +6294,8 @@ function drawProfile() {
     };
   } else {
     btns.innerHTML = '<button class="xp" type="button" data-close="profileWin">Close</button>';
+    const soc = profileSocial(p);
+    if (soc) body.querySelector(".prof-info").appendChild(soc);
   }
 }
 function keepStatus() {
