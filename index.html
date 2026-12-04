@@ -180,6 +180,11 @@
   .flike { border: 1px solid #c9c7ba; background: #fff; color: #c2185b; font: 11px Tahoma, sans-serif; padding: 1px 5px; margin-left: 4px; cursor: pointer; border-radius: 9px; flex-shrink: 0; white-space: nowrap; }
   .flike.on { background: #ffe3ef; border-color: #c2185b; font-weight: bold; }
   .flike:disabled { cursor: default; color: #999; border-color: #ddd; }
+  .fgold { border: 1px solid #d9b84a; background: #fff; font: 11px Tahoma, sans-serif; padding: 1px 4px; margin-left: 4px; cursor: pointer; border-radius: 9px; flex-shrink: 0; filter: grayscale(0.85); opacity: 0.75; }
+  .fgold:hover { filter: none; opacity: 1; }
+  .fgold.on { filter: none; opacity: 1; background: #fff4c7; border-color: #c99a00; cursor: default; }
+  .fgoldmark { margin-left: 4px; font-size: 12px; flex-shrink: 0; }
+  .findsleft { padding: 4px 8px 0; font-size: 10px; font-weight: bold; color: #1f55c6; }
   .frm { border: 1px solid #c00; background: #fff; color: #c00; font: bold 9px Tahoma; padding: 0 3px; margin-left: 4px; cursor: pointer; border-radius: 2px; flex-shrink: 0; }
   #findsWin { width: 360px; }
   #findsWinList { max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -315,6 +320,24 @@
   .lnkbtn:hover { box-shadow: inset 0 0 0 1px #f8b636; }
   .evcal { color: #0000ee; font-size: 10px; margin-left: 2px; text-decoration: underline; }
   #eventsWin .winbody { max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  /* red count badges, inbox, invites */
+  .rbadge { display: inline-block; min-width: 14px; height: 14px; line-height: 14px; margin-left: 4px; padding: 0 3px; border-radius: 7px; background: #e0201b; color: #fff; font: bold 9px Tahoma, sans-serif; text-align: center; vertical-align: 1px; box-shadow: 0 0 0 1px #fff; box-sizing: border-box; }
+  .rbadge[hidden] { display: none; }
+  #suggestWin { width: 380px; }
+  #inboxWin, #inviteWin { width: 400px; }
+  .ibx { padding: 6px 8px; border-bottom: 1px solid #e3e7ef; }
+  .ibx:last-child { border-bottom: 0; }
+  .ibx .ibhead { display: flex; justify-content: space-between; align-items: baseline; }
+  .ibx .ibkind { font-size: 10px; padding: 0 6px; border-radius: 8px; background: #e3ecfc; color: #1f55c6; margin-left: 4px; }
+  .ibx .ibkind.help { background: #fde4e1; color: #b3261e; }
+  .ibx .ibtext { margin: 4px 0; white-space: pre-wrap; word-wrap: break-word; }
+  .ibx small { color: #888; }
+  .invlist { max-height: 160px; }
+  .inv { display: flex; align-items: center; padding: 4px 8px; border-bottom: 1px solid #eef0f4; }
+  .inv code { font: bold 14px Consolas, "Courier New", monospace; letter-spacing: 2px; color: #1a2a55; margin-right: 8px; }
+  .inv small { flex: 1; color: #777; }
+  .inv button { margin-left: 4px; }
+  .inv.used code { color: #999; text-decoration: line-through; font-size: 12px; }
   /* vote-skip card */
   .skipcard .phead { background: #b5501c linear-gradient(180deg, #f29a5b, #d0601f 60%, #b5501c); text-shadow: 1px 1px #6a2a05; }
   .skipcard .sk-song { padding: 8px 10px 2px; font: bold 13px "Trebuchet MS", Tahoma, sans-serif; color: #1a2a55; word-wrap: break-word; }
@@ -491,6 +514,8 @@
         <div class="hint2">3–20 letters, numbers, _ or -</div></div>
       <div class="field"><label for="suPin">Make a 6-digit PIN</label><input class="xp pinbox" id="suPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" required></div>
       <div class="field"><label for="suPin2">Type the PIN again</label><input class="xp pinbox" id="suPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" required></div>
+      <div class="field"><label for="suCode">Invite code</label><input class="xp" id="suCode" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:2px;font-family:Consolas,monospace">
+        <div class="hint2">You need a code from a mod to join. Each code works once.</div></div>
       <div class="err" id="signupErr"></div>
       <div class="signon-actions"><span class="lnk" id="toLogin" tabindex="0">I already have one</span><button class="xp" id="signupBtn">Create</button></div>
     </form>
@@ -534,7 +559,9 @@
     <div class="mi" id="radioTab" hidden><span tabindex="0">📻 Radio</span></div>
     <div class="mi" id="eventsTab"><span tabindex="0">📅 Events</span></div>
     <div class="mi"><span tabindex="0">People</span><div class="menu" id="peopleMenu"></div></div>
-    <div class="mi" id="modMenu" hidden><span tabindex="0">Mod</span><div class="menu">
+    <div class="mi" id="modMenu" hidden><span tabindex="0">Mod<b class="rbadge" id="modBadge" hidden></b></span><div class="menu">
+      <div data-act="inbox" tabindex="0">📬 Inbox<b class="rbadge" id="inboxBadge" hidden></b></div>
+      <div data-act="invites" tabindex="0">🎟 Invite codes…</div>
       <div data-act="evreq" id="evReqItem" tabindex="0">📅 Event requests…</div>
       <div data-act="clearall" tabindex="0">Clear chat for everyone…</div>
       <div data-act="autoclear" tabindex="0">🧹 Auto-clear chat…</div>
@@ -542,7 +569,8 @@
     <div class="mi"><span tabindex="0">Help</span><div class="menu">
       <div data-act="cmds" tabindex="0">Chat commands (/help)</div>
       <div data-act="help" tabindex="0">How music links work</div>
-      <div data-act="ads" tabindex="0">Remove ads</div></div></div>
+      <div data-act="ads" tabindex="0">Remove ads</div>
+      <div data-act="suggest" tabindex="0">💬 Send a suggestion / ask for help…</div></div></div>
   </div>
 
   <div class="chatwrap">
@@ -598,6 +626,7 @@
       <div id="buddies"></div>
       <div class="buddyhead sub findshead"><span>🎧 This week's finds</span><button class="xp small" id="findsAdd" type="button">＋ Add</button></div>
       <div id="findsList"></div>
+      <div class="findsleft" id="findsLeft"></div>
       <div class="findswhen" id="findsWhen"></div>
     </div>
   </div>
@@ -658,6 +687,7 @@
   <div class="winbody">
     <div class="hint2" style="margin:0 0 6px">Everyone's album and song of the week. Tap one to open it, tap ♡ if you enjoyed it.</div>
     <div class="sunken" id="findsWinList"></div>
+    <div class="findsleft" id="findsWinLeft"></div>
     <div class="findswhen" id="findsWinWhen"></div>
     <div class="btnrow"><button class="xp" id="findsWinAdd" type="button">＋ Add my album / song</button><button class="xp" data-close="findsWin" type="button">Close</button></div>
   </div>
@@ -730,6 +760,43 @@
       <div class="hint2" style="margin:0 0 6px">Events people sent in. Approve them to put them in the calendar for everyone.</div>
       <div class="sunken evlist" id="evReqList"></div>
     </div>
+  </div>
+</div>
+
+<!-- ================= SUGGESTION / HELP (to the mods' inbox) ================= -->
+<div class="window float" id="suggestWin" hidden>
+  <div class="titlebar"><span class="ico">💬</span><span class="ttl">Send a suggestion / ask for help</span><button class="tbtn close" data-close="suggestWin">✕</button></div>
+  <div class="winbody">
+    <div class="ptype"><button type="button" id="sgSuggest" class="on">💡 Suggestion</button><button type="button" id="sgHelp">🙋 I need help</button></div>
+    <div class="hint2" id="sgHint" style="margin:0 0 6px">Got an idea for the chat? Tell the mods.</div>
+    <textarea class="xp" id="sgText" rows="5" maxlength="1000" style="width:100%;box-sizing:border-box;resize:vertical;font:12px Tahoma,sans-serif"></textarea>
+    <div class="hint2">Only the mods can read this.</div>
+    <div class="err" id="sgErr"></div>
+    <div class="btnrow"><button class="xp" data-close="suggestWin" type="button">Cancel</button><button class="xp" id="sgSend" type="button">Send</button></div>
+  </div>
+</div>
+
+<!-- ================= MOD INBOX ================= -->
+<div class="window float" id="inboxWin" hidden>
+  <div class="titlebar"><span class="ico">📬</span><span class="ttl">Mod inbox</span><button class="tbtn close" data-close="inboxWin">✕</button></div>
+  <div class="winbody">
+    <div class="hint2" style="margin:0 0 6px">Suggestions and help questions people sent. Mark them done when they're handled.</div>
+    <div class="sunken evlist" id="inboxList"></div>
+    <div class="btnrow"><button class="xp" id="inboxEvents" type="button">📅 Event requests<b class="rbadge" id="inboxEvBadge" hidden></b></button><button class="xp" data-close="inboxWin" type="button">Close</button></div>
+  </div>
+</div>
+
+<!-- ================= INVITE CODES (mods) ================= -->
+<div class="window float" id="inviteWin" hidden>
+  <div class="titlebar"><span class="ico">🎟</span><span class="ttl">Invite codes</span><button class="tbtn close" data-close="inviteWin">✕</button></div>
+  <div class="winbody">
+    <div class="hint2" style="margin:0 0 6px">New people need a code to make an account. Each code works once, then it's gone.</div>
+    <div class="btnrow" style="justify-content:flex-start;margin:0 0 6px"><button class="xp" id="invMake" type="button">＋ Make a new code</button></div>
+    <div class="err" id="invErr"></div>
+    <b>Unused codes</b>
+    <div class="sunken evlist invlist" id="invList"></div>
+    <b style="display:block;margin-top:8px">Used codes</b>
+    <div class="sunken evlist invlist" id="invUsed"></div>
   </div>
 </div>
 
@@ -1303,7 +1370,14 @@ function firebaseBackend() {
   function ensureProfile(name) {
     return __async(this, null, function* () {
       const p = yield req("GET", "profiles/" + s.uid, void 0, false);
-      if (!p) yield req("PUT", "profiles/" + s.uid, { name, created: TS, status: "" });
+      if (!p) {
+        try {
+          yield req("PUT", "profiles/" + s.uid, { name, created: TS, status: "" });
+        } catch (err) {
+          forget();
+          throw new Error("This account was never finished (it needs an invite code). Ask a mod for help.");
+        }
+      }
       const realName = p ? p.name : name;
       s.name = realName;
       save(SKEY, s);
@@ -1352,14 +1426,32 @@ function firebaseBackend() {
         }
       });
     },
-    signUp(name, pin) {
+    signUp(name, pin, code) {
       return __async(this, null, function* () {
+        const owner = name.toLowerCase() === OWNER.toLowerCase();
+        if (!owner) {
+          // check the invite code before making the account
+          const inv = yield req("GET", "invites/" + code, void 0, false).catch(() => null);
+          if (!inv) throw new Error("That invite code doesn't work. It may be wrong or already used. Ask a mod for a new one.");
+        }
         keep(yield idApi("signUp", { email: emailFor(name), password: pin, returnSecureToken: true }), name);
         try {
-          yield req("PUT", "profiles/" + s.uid, { name, created: TS, status: "" });
-          yield req("PUT", "names/" + name.toLowerCase(), s.uid);
+          const up = {};
+          up["profiles/" + s.uid] = owner ? { name, created: TS, status: "" } : { name, created: TS, status: "", invite: code };
+          up["names/" + name.toLowerCase()] = s.uid;
+          if (!owner) {
+            up["invites/" + code] = null;
+            up["usedInvites/" + code] = { uid: s.uid, name, ts: TS };
+          }
+          yield req("PATCH", "", up);
         } catch (err) {
-          throw new Error("Account made, but saving the profile failed: " + err.message);
+          // the code was taken in the meantime (or the rules are old): undo the account so the name stays free
+          try {
+            yield idApi("delete", { idToken: s.idToken });
+          } catch (e) {
+          }
+          forget();
+          throw new Error(/permission/i.test(err.message) ? "That invite code was just used, or the database rules need updating. Ask a mod for a new code." : "Couldn't make the account: " + err.message);
         }
         return { uid: s.uid, name };
       });
@@ -1568,7 +1660,7 @@ function firebaseBackend() {
     },
     cleanupFinds(oldest) {
       return __async(this, null, function* () {
-        for (let node of ["finds", "radioTracks"]) {
+        for (let node of ["finds", "radioTracks", "golds"]) {
           let keys = {};
           try {
             keys = (yield (yield fetchT("".concat(base, "/").concat(node, ".json?shallow=true"))).json()) || {};
@@ -1604,6 +1696,21 @@ function firebaseBackend() {
     },
     // ---- events calendar ----
     getEvents: () => req("GET", "events", void 0, false),
+    giveGold(week, owner, n, giver) {
+      const up = {};
+      up["finds/".concat(week, "/").concat(owner, "/").concat(n, "/likes/").concat(giver)] = "gold";
+      up["golds/".concat(week, "/").concat(giver)] = owner + "/" + n;
+      return req("PATCH", "", up);
+    },
+    // ---- mod inbox ----
+    sendInbox: (x) => req("POST", "inbox", Object.assign({}, x, { ts: TS })),
+    getInbox: () => req("GET", "inbox"),
+    removeInbox: (id) => req("DELETE", "inbox/" + id),
+    // ---- invite codes ----
+    makeInvite: (code, by) => req("PUT", "invites/" + code, { by, ts: TS }),
+    getInvites: () => req("GET", "invites"),
+    getUsedInvites: () => req("GET", "usedInvites"),
+    deleteInvite: (code) => req("DELETE", "invites/" + code),
     getFindRule(uid) {
       return __async(this, null, function* () {
         const st = (yield req("GET", "settings", void 0, false).catch(() => null)) || {};
@@ -1740,8 +1847,13 @@ function demoBackend() {
         return current();
       });
     },
-    signUp(name, pin) {
+    signUp(name, pin, code) {
       return __async(this, null, function* () {
+        if (name.toLowerCase() !== OWNER.toLowerCase()) {
+          if (!load("demo-invites", {})[code]) throw new Error("That invite code doesn't work. It may be wrong or already used. Ask a mod for a new one.");
+          map("demo-invites", code, null);
+          map("demo-usedinv", code, { uid: "pending", name, ts: Date.now() });
+        }
         const users = load(K.users, {});
         if (users[name.toLowerCase()]) throw new Error("That screen name is taken.");
         const uid = "u" + Date.now().toString(36);
@@ -2002,6 +2114,57 @@ function demoBackend() {
         map("demo-skipvotes", id, Object.assign({}, vote, { ts: Date.now() }));
         addMsg2("m" + newKey(), Object.assign({}, msg, { skip: id, ts: Date.now() }));
         return id;
+      });
+    },
+    giveGold(week, owner, n, giver) {
+      return __async(this, null, function* () {
+        const golds = load("demo-golds", {});
+        if (golds[week + "/" + giver]) throw new Error("Permission denied (check the database rules).");
+        golds[week + "/" + giver] = owner + "/" + n;
+        save("demo-golds", golds);
+        const f = load("demo-finds", {});
+        const e = f[week] && f[week][owner] && f[week][owner][n];
+        if (e) {
+          e.likes = e.likes || {};
+          e.likes[giver] = "gold";
+          save("demo-finds", f);
+        }
+      });
+    },
+    sendInbox(x) {
+      return __async(this, null, function* () {
+        guard();
+        map("demo-inbox", newKey(), Object.assign({}, x, { ts: Date.now() }));
+      });
+    },
+    getInbox() {
+      return __async(this, null, function* () {
+        return load("demo-inbox", {});
+      });
+    },
+    removeInbox(id) {
+      return __async(this, null, function* () {
+        map("demo-inbox", id, null);
+      });
+    },
+    makeInvite(code, by) {
+      return __async(this, null, function* () {
+        map("demo-invites", code, { by, ts: Date.now() });
+      });
+    },
+    getInvites() {
+      return __async(this, null, function* () {
+        return load("demo-invites", {});
+      });
+    },
+    getUsedInvites() {
+      return __async(this, null, function* () {
+        return load("demo-usedinv", {});
+      });
+    },
+    deleteInvite(code) {
+      return __async(this, null, function* () {
+        map("demo-invites", code, null);
       });
     },
     getFindRule(uid) {
@@ -2301,6 +2464,9 @@ $("menubar").addEventListener("click", (ev) => {
   if (act === "poll") openPollMaker();
   if (act === "evreq") openEvents("req");
   if (act === "autoclear") openClearWin();
+  if (act === "suggest") openSuggest();
+  if (act === "inbox") openInbox();
+  if (act === "invites") openInvites();
   if (act === "ads") openWin("adsWin");
   if (act === "help") sysLine("Paste a link from Spotify, Qobuz, Apple Music, Deezer, Tidal, YouTube Music, SoundCloud or Bandcamp and it shows the song, artist and cover. Choose which app opens them in File → Settings. Click a name to see their profile.");
   if (act.indexOf("u:") === 0) showProfile(act.slice(2));
@@ -2369,9 +2535,14 @@ $("signupForm").addEventListener("submit", (ev) => __async(null, null, function*
     err.textContent = "The two PINs don't match.";
     return;
   }
+  const code = $("suCode").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (name.toLowerCase() !== OWNER.toLowerCase() && code.length !== 10) {
+    err.textContent = "Type the 10-character invite code you got from a mod.";
+    return;
+  }
   $("signupBtn").disabled = true;
   try {
-    const user = yield backend.signUp(name, pin);
+    const user = yield backend.signUp(name, pin, code);
     localStorage.setItem(LAST_NAME, name);
     $("pinName").textContent = name;
     $("pinShow").textContent = pin;
@@ -2907,6 +3078,7 @@ const COMMANDS = [
   { cmd: "/pollpass name", who: "mod", info: "let one person make one extra poll without waiting" },
   { cmd: "/radiolive on|off", who: "mod", info: "radio live-only mode: nobody can skip songs" },
   { cmd: "/radioshuffle on|off", who: "mod", info: "play the radio on shuffle or in order" },
+  { cmd: "/invite", who: "mod", info: "make a one-time invite code for a new person" },
   { cmd: "/findreplace on|off", who: "mod", info: "let everyone replace their weekly finds (off = locked once added)" },
   { cmd: "/findpass name", who: "mod", info: "let one person replace one find, one time" },
   { cmd: "/chatclear off|day|3days|week|month", who: "mod", info: "how often the chat is cleared automatically" },
@@ -2936,7 +3108,7 @@ function runCommand(raw) {
   return __async(this, null, function* () {
     const parts = raw.trim().split(/\s+/);
     const cmd = parts[0].toLowerCase(), arg = parts[1] || "", arg2 = parts[2] || "";
-    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle", "/findreplace", "/findpass", "/chatclear"].indexOf(cmd) >= 0;
+    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle", "/findreplace", "/findpass", "/chatclear", "/invite"].indexOf(cmd) >= 0;
     const needOwner = ["/mod", "/unmod"].indexOf(cmd) >= 0;
     if (needMod && !isMod || needOwner && !isOwnerName(me.name)) {
       sysLine("You can't use ".concat(cmd, ". Type /help to see what you can do."));
@@ -2966,6 +3138,9 @@ function runCommand(raw) {
           return;
         }
         yield setRadioOption(key, a === "on");
+      } else if (cmd === "/invite") {
+        const code = yield makeInvite();
+        sysLine("🎟 New invite code: " + code + " (works once; only you see this). All codes: Mod → Invite codes.");
       } else if (cmd === "/findreplace") {
         // not announced in the chat: only the mod sees this
         const a = arg.toLowerCase();
@@ -3409,16 +3584,50 @@ function startFinds() {
   });
   loadFindRule();
 }
+// everyone can add 1 album and 3 songs a week
+var SONG_SLOTS = ["song", "song2", "song3"];
+// a gold heart counts as 2 likes; you get one a week, for an album, and can't take it back
 function findsList() {
   const out = [];
   Object.keys(findsTree).forEach((uid) => {
     const theirs = findsTree[uid] || {};
     Object.keys(theirs).forEach((n) => {
       const f = theirs[n];
-      if (f && f.title) out.push(Object.assign({ uid, n, likeCount: Object.keys(f.likes || {}).length }, f));
+      if (!f || !f.title) return;
+      let score = 0, gold = 0;
+      Object.keys(f.likes || {}).forEach((u) => {
+        if (f.likes[u] === "gold") {
+          score += 2;
+          gold++;
+        } else if (f.likes[u]) score++;
+      });
+      out.push(Object.assign({ uid, n, likeCount: score, goldCount: gold }, f));
     });
   });
   return out.sort((a, b) => b.likeCount - a.likeCount || (b.ts || 0) - (a.ts || 0));
+}
+// where I put my gold heart this week ("" if not yet)
+function myGold() {
+  if (!me) return "";
+  let at = "";
+  Object.keys(findsTree).forEach((uid) => {
+    const theirs = findsTree[uid] || {};
+    Object.keys(theirs).forEach((n) => {
+      if (theirs[n] && theirs[n].likes && theirs[n].likes[me.uid] === "gold") at = uid + "/" + n;
+    });
+  });
+  return at;
+}
+function findsLeftText() {
+  if (!me) return "";
+  const mine = findsTree[me.uid] || {};
+  const albums = mine.album && mine.album.title ? 0 : 1;
+  const songs = SONG_SLOTS.filter((k) => !(mine[k] && mine[k].title)).length;
+  if (!albums && !songs) return "✓ You've added all your finds this week";
+  const parts = [];
+  if (albums) parts.push("1 album");
+  if (songs) parts.push(songs + (songs === 1 ? " song" : " songs"));
+  return "You can still add " + parts.join(" and ");
 }
 function resetText() {
   const left = weekStart(backend.now()) + WEEK_MS - backend.now();
@@ -3438,7 +3647,7 @@ function renderFinds() {
       row.className = "find";
       row.tabIndex = 0;
       row.title = "Open";
-      const kind = f.n === "album" ? "Album" : f.n === "song" ? "Song" : "";
+      const kind = f.n === "album" ? "Album" : /^song/.test(f.n) ? "Song" : "";
       row.innerHTML = "".concat(safeUrl(f.cover) ? '<img src="'.concat(esc(f.cover), '" alt="">') : '<span class="noimg"></span>', '\n        <div class="info"><b>').concat(esc(f.title), "</b><span>").concat(esc([kind, f.artist, f.album].filter(Boolean).join(" · ")), "</span><small>added by ").concat(esc(f.name), "</small></div>");
       hideBrokenImgs(row);
       row.onclick = () => openMusic(f);
@@ -3446,13 +3655,36 @@ function renderFinds() {
         if (ev.key === "Enter") openMusic(f);
       };
       const liked = !!(me && f.likes && f.likes[me.uid]);
+      const goldHere = !!(me && f.likes && f.likes[me.uid] === "gold");
+      const goldAt = myGold();
+      if (f.goldCount && !goldHere) {
+        const gm = document.createElement("span");
+        gm.className = "fgoldmark";
+        gm.title = "Got a gold heart";
+        gm.textContent = "💛";
+        row.appendChild(gm);
+      }
+      if (me && f.uid !== me.uid && f.n === "album" && (!goldAt || goldHere)) {
+        const gb = document.createElement("button");
+        gb.type = "button";
+        gb.className = "fgold" + (goldHere ? " on" : "");
+        gb.textContent = "💛";
+        gb.disabled = goldHere;
+        gb.title = goldHere ? "You gave this your gold heart" : "Give your gold heart (counts as 2 likes, one a week, can't be undone)";
+        gb.onclick = (ev) => {
+          ev.stopPropagation();
+          giveGold(f);
+        };
+        row.appendChild(gb);
+      }
       const like = document.createElement("button");
       like.type = "button";
       like.className = "flike" + (liked ? " on" : "");
-      like.textContent = (liked ? "♥ " : "♡ ") + f.likeCount;
+      like.textContent = liked ? "♥" : "♡";
+      if (goldHere) like.hidden = true;
       if (me && f.uid === me.uid) {
         like.disabled = true;
-        like.title = "Likes on your find";
+        like.title = "Your own find";
       } else like.title = liked ? "You enjoyed this (click to undo)" : "I enjoyed listening to this";
       like.onclick = (ev) => {
         ev.stopPropagation();
@@ -3484,6 +3716,22 @@ function renderFinds() {
     });
   });
   $("findsWhen").textContent = $("findsWinWhen").textContent = resetText();
+  $("findsLeft").textContent = $("findsWinLeft").textContent = findsLeftText();
+}
+function giveGold(f) {
+  if (!me || myGold()) return;
+  if (!confirm("Give your gold heart to \u201C".concat(f.title, "\u201D by ").concat(f.name, "?\n\nIt counts as 2 likes. You get one gold heart a week and can't take it back."))) return;
+  const e = findsTree[f.uid] && findsTree[f.uid][f.n];
+  if (e) {
+    e.likes = e.likes || {};
+    e.likes[me.uid] = "gold";
+    renderFinds();
+  }
+  backend.giveGold(findsWeek, f.uid, f.n, me.uid).catch((err) => {
+    if (e && e.likes) delete e.likes[me.uid];
+    renderFinds();
+    sysLine("Couldn't give the gold heart: " + (/permission/i.test(err.message) ? "you already gave one this week, or the database rules need updating." : friendly(err)));
+  });
 }
 // once you've added a find it stays, unless a mod allows replacing (for everyone, or once for you)
 var findRule = { open: false, pass: false };
@@ -3498,15 +3746,25 @@ const canReplaceFinds = () => findRule.open || findRule.pass;
 function addFind() {
   if (!me) return;
   const mine = findsTree[me.uid] || {};
-  if (mine.album && mine.album.title && mine.song && mine.song.title && !canReplaceFinds()) {
-    sysLine("You've added your album and song for this week. Finds can't be replaced (a mod can allow it).");
+  const has = (k) => !!(mine[k] && mine[k].title);
+  if (has("album") && SONG_SLOTS.every(has) && !canReplaceFinds()) {
+    sysLine("You've added your album and 3 songs for this week. Finds can't be replaced (a mod can allow it).");
     return;
   }
-  pickAlbum("Add your album or song of the week", (item) => {
-    const n = item.kind === "album" ? "album" : "song";
-    const old = (findsTree[me.uid] || {})[n];
-    if (old && old.title && !canReplaceFinds()) throw new Error('You already added "'.concat(old.title, '" as your ').concat(n, " this week, and finds can't be replaced. Pick a").concat(n === "album" ? " song" : "n album", " instead, or ask a mod."));
-    if (old && old.title && !confirm('Replace "'.concat(old.title, '" as your ').concat(n, " this week? (Its likes will be lost.)"))) return;
+  pickAlbum("Add your finds of the week (1 album, 3 songs)", (item) => {
+    const now = findsTree[me.uid] || {};
+    const filled = (k) => !!(now[k] && now[k].title);
+    let n;
+    if (item.kind === "album") n = "album";
+    else {
+      n = SONG_SLOTS.filter((k) => !filled(k))[0];
+      // all 3 songs used: replacing means swapping out the oldest one
+      if (!n) n = SONG_SLOTS.slice().sort((a, b) => (now[a].ts || 0) - (now[b].ts || 0))[0];
+    }
+    const old = now[n];
+    const what = n === "album" ? "album" : "3 songs";
+    if (old && old.title && !canReplaceFinds()) throw new Error("You already added your ".concat(what, " this week, and finds can't be replaced.").concat(n === "album" ? has("album") && SONG_SLOTS.every(has) ? "" : " Add a song instead," : has("album") ? "" : " Add an album instead,", " or ask a mod."));
+    if (old && old.title && !confirm('Replace "'.concat(old.title, '" with this? (Its likes will be lost.)'))) return;
     const usePass = !!(old && old.title && !findRule.open && findRule.pass);
     const f = { name: me.name, title: clip(item.title, 120) };
     ["artist", "album"].forEach((k) => {
@@ -4103,14 +4361,198 @@ function watchEventRequests() {
   drawEvBadge();
   if (!isMod) return;
   loadEventRequests();
-  if (!ev.reqTimer) ev.reqTimer = setInterval(loadEventRequests, 6e4);
+  loadInbox();
+  if (!ev.reqTimer) ev.reqTimer = setInterval(() => {
+    loadEventRequests();
+    loadInbox();
+  }, 6e4);
+}
+// ---------- suggestions / help questions -> mod inbox ----------
+var inbox = { items: {}, kind: "suggestion" };
+function openSuggest() {
+  sgKind("suggestion");
+  $("sgErr").textContent = "";
+  openWin("suggestWin");
+  $("sgText").focus();
+}
+function sgKind(k) {
+  inbox.kind = k;
+  $("sgSuggest").classList.toggle("on", k === "suggestion");
+  $("sgHelp").classList.toggle("on", k === "help");
+  $("sgHint").textContent = k === "help" ? "Stuck or something not working? Tell the mods what's going on." : "Got an idea for the chat? Tell the mods.";
+}
+$("sgSuggest").onclick = () => sgKind("suggestion");
+$("sgHelp").onclick = () => sgKind("help");
+$("sgSend").onclick = () => __async(null, null, function* () {
+  const text = $("sgText").value.trim();
+  if (!text) {
+    $("sgErr").textContent = "Write something first.";
+    return;
+  }
+  $("sgSend").disabled = true;
+  try {
+    yield backend.sendInbox({ uid: me.uid, name: me.name, kind: inbox.kind, text: clip(text, 1e3) });
+    $("sgText").value = "";
+    closeWin("suggestWin");
+    sysLine(inbox.kind === "help" ? "🙋 Your question was sent to the mods." : "💡 Thanks! Your suggestion was sent to the mods.");
+    if (isMod) loadInbox();
+  } catch (err) {
+    $("sgErr").textContent = "Couldn't send it: " + (/permission/i.test(err.message) ? "the database rules need updating." : err.message);
+  }
+  $("sgSend").disabled = false;
+});
+function loadInbox() {
+  return __async(this, null, function* () {
+    if (!isMod) return;
+    const v = yield backend.getInbox().catch(() => void 0);
+    if (v !== void 0) inbox.items = v || {};
+    drawEvBadge();
+    if (!$("inboxWin").hidden) drawInbox();
+  });
+}
+function openInbox() {
+  drawInbox();
+  openWin("inboxWin");
+  loadInbox();
+}
+function drawInbox() {
+  const box = $("inboxList");
+  box.innerHTML = "";
+  const keys = Object.keys(inbox.items).filter((k) => inbox.items[k] && typeof inbox.items[k].text === "string").sort((a, b) => (inbox.items[b].ts || 0) - (inbox.items[a].ts || 0));
+  if (!keys.length) box.appendChild(elx("div", "empty-note", "The inbox is empty. 🎉"));
+  keys.forEach((k) => {
+    const x = inbox.items[k], row = elx("div", "ibx"), head = elx("div", "ibhead"), who = elx("span");
+    const nick = elx("b", "lnk", x.name || "someone");
+    nick.onclick = () => showProfile(x.uid);
+    who.appendChild(nick);
+    who.appendChild(elx("span", "ibkind" + (x.kind === "help" ? " help" : ""), x.kind === "help" ? "🙋 Help" : "💡 Suggestion"));
+    head.appendChild(who);
+    const d = new Date(x.ts || 0);
+    head.appendChild(elx("small", "", d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes())));
+    row.appendChild(head);
+    row.appendChild(elx("div", "ibtext", x.text));
+    const done = elx("button", "xp small", "✓ Done");
+    done.type = "button";
+    done.onclick = () => __async(null, null, function* () {
+      done.disabled = true;
+      try {
+        yield backend.removeInbox(k);
+        delete inbox.items[k];
+      } catch (err) {
+        alert(err.message);
+      }
+      drawInbox();
+      drawEvBadge();
+    });
+    row.appendChild(done);
+    box.appendChild(row);
+  });
+}
+$("inboxEvents").onclick = () => {
+  closeWin("inboxWin");
+  openEvents("req");
+};
+// ---------- invite codes (one-time, made by mods) ----------
+var INVITE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // letters and numbers, without look-alikes (0/O, 1/I/L)
+function newInviteCode() {
+  const out = [], buf = new Uint8Array(40);
+  (window.crypto || window.msCrypto).getRandomValues(buf);
+  for (let i = 0; i < buf.length && out.length < 10; i++) {
+    if (buf[i] < 248) out.push(INVITE_CHARS[buf[i] % 31]); // 248 = 8 x 31, so every character is equally likely
+  }
+  while (out.length < 10) out.push(INVITE_CHARS[Math.floor(Math.random() * 31)]);
+  return out.join("");
+}
+function makeInvite() {
+  return __async(this, null, function* () {
+    const code = newInviteCode();
+    yield backend.makeInvite(code, me.name);
+    return code;
+  });
+}
+function openInvites() {
+  $("invErr").textContent = "";
+  openWin("inviteWin");
+  drawInvites();
+}
+function drawInvites() {
+  return __async(this, null, function* () {
+    const [open, used] = [yield backend.getInvites().catch(() => null), yield backend.getUsedInvites().catch(() => null)];
+    const box = $("invList"), ubox = $("invUsed");
+    box.innerHTML = ubox.innerHTML = "";
+    const ok = Object.keys(open || {}).sort((a, b) => (open[b].ts || 0) - (open[a].ts || 0));
+    if (!ok.length) box.appendChild(elx("div", "empty-note", "No unused codes. Make one!"));
+    ok.forEach((code) => {
+      const row = elx("div", "inv");
+      row.appendChild(elx("code", "", code));
+      row.appendChild(elx("small", "", "made by " + (open[code].by || "a mod")));
+      const cp = elx("button", "xp small", "Copy");
+      cp.type = "button";
+      cp.onclick = () => copyText(code, cp);
+      const del = elx("button", "xp small", "🗑");
+      del.type = "button";
+      del.title = "Delete this code";
+      del.onclick = () => __async(null, null, function* () {
+        if (!confirm("Delete code " + code + "? It won't work any more.")) return;
+        yield backend.deleteInvite(code).catch((err) => alert(err.message));
+        drawInvites();
+      });
+      row.appendChild(cp);
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+    const uk = Object.keys(used || {}).sort((a, b) => (used[b].ts || 0) - (used[a].ts || 0)).slice(0, 30);
+    if (!uk.length) ubox.appendChild(elx("div", "empty-note", "None used yet."));
+    uk.forEach((code) => {
+      const row = elx("div", "inv used");
+      row.appendChild(elx("code", "", code));
+      const d = new Date(used[code].ts || 0);
+      row.appendChild(elx("small", "", "used by " + (used[code].name || "?") + " · " + d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3)));
+      ubox.appendChild(row);
+    });
+  });
+}
+function copyText(text, btn) {
+  const t = document.createElement("textarea");
+  t.value = text;
+  document.body.appendChild(t);
+  t.select();
+  try {
+    document.execCommand("copy");
+    if (btn) btn.textContent = "Copied ✓";
+  } catch (err) {
+  }
+  document.body.removeChild(t);
+}
+$("invMake").onclick = () => __async(null, null, function* () {
+  $("invMake").disabled = true;
+  try {
+    const code = yield makeInvite();
+    yield drawInvites();
+    $("invErr").textContent = "";
+    sysLine("🎟 New invite code: " + code + " (works once).");
+  } catch (err) {
+    $("invErr").textContent = /permission/i.test(err.message) ? "The database rules need updating (publish the new database-rules.json)." : err.message;
+  }
+  $("invMake").disabled = false;
+});
+function setBadge(el, n) {
+  el.textContent = n > 99 ? "99+" : String(n);
+  el.hidden = !n;
+}
+function badgeHtml(n) {
+  return n ? '<b class="rbadge">' + (n > 99 ? "99+" : n) + "</b>" : "";
 }
 function drawEvBadge() {
   const n = isMod ? Object.keys(ev.reqs).filter((k) => validEvent(ev.reqs[k])).length : 0;
-  $("eventsTab").querySelector("span").textContent = "📅 Events" + (n ? " (" + n + ")" : "");
-  $("evTab_req").textContent = "🛡 Requests" + (n ? " (" + n + ")" : "");
-  $("evReqItem").textContent = "📅 Event requests" + (n ? " (" + n + ")" : "") + "…";
+  const m = isMod && inbox ? Object.keys(inbox.items).length : 0;
+  $("eventsTab").querySelector("span").innerHTML = "📅 Events" + badgeHtml(n);
+  $("evTab_req").innerHTML = "🛡 Requests" + badgeHtml(n);
+  $("evReqItem").innerHTML = "📅 Event requests" + badgeHtml(n) + "…";
   $("eventsBtn").title = n ? "Events calendar (" + n + " waiting for approval)" : "Events calendar";
+  setBadge($("inboxBadge"), m);
+  setBadge($("inboxEvBadge"), n);
+  setBadge($("modBadge"), n + m);
 }
 function sortedEvents(filter) {
   return Object.keys(ev.events).filter((k) => validEvent(ev.events[k]) && filter(ev.events[k])).sort((a, b) => {
