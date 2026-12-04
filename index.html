@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
   <style>
-#radioPlayer {
-    position: fixed !important;
-    width: 200px !important;
-    height: 200px !important;
-    left: -10000px !important;
-    top: -10000px !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    z-index: -9999 !important;
-    overflow: hidden !important;
-}
-</style>
+    /* Keep the YouTube audio player available without showing its video. */
+    #radioPlayer {
+      position: fixed !important;
+      left: -10000px !important;
+      top: 0 !important;
+      width: 200px !important;
+      height: 200px !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      overflow: hidden !important;
+    }
+  </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -177,7 +177,6 @@
   .pickmode label { margin-right: 14px; }
   .popt.done { cursor: default; }
   #radioWin { width: 392px; }
-  .radio-video { background: #000; border: 1px solid #7f9db9; width: 242px; height: 202px; margin: 8px auto 0; }
   .radio-now { display: flex; align-items: center; }
   .radio-mode { color: #0046d5; font-size: 10px; margin-bottom: 2px; }
   #radioTitle { font-size: 15px; }
@@ -349,6 +348,7 @@
 </style>
 </head>
 <body>
+<div id="radioPlayer" aria-hidden="true"></div>
 
 <!-- ================= SIGN ON ================= -->
 <div class="window float" id="signonWin" hidden>
@@ -514,7 +514,6 @@
         <span class="vol">🔊 <input type="range" id="radioVol" min="0" max="100" value="70"></span>
       </div>
       <div class="radio-next" id="radioNext"></div>
-      <div class="radio-video"><div id="radioPlayer"></div></div>
     </div>
     <div class="hint2" id="radioInfo" style="margin-top:6px"></div>
     <fieldset id="radioModBox" hidden style="margin:8px 0 0"><legend>Mod settings (for everyone)</legend>
@@ -3089,24 +3088,6 @@ function tuneIn() {
       if (!radio.player) {
         yield new Promise((resolve) => {
           radio.player = new window.YT.Player("radioPlayer", {
-            width: 240,
-            height: 200,
-            // the smallest size YouTube allows (200x200 or bigger)
-            playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, origin: location.origin },
-            events: { onReady: resolve, onStateChange: radioStateChange, onError: radioError }
-          });
-        });
-function tuneIn() {
-  return __async(this, null, function* () {
-    $("radioTune").disabled = true;
-    $("radioMsg").textContent = "Tuning in…";
-
-    try {
-      yield loadYouTubeApi();
-
-      if (!radio.player) {
-        yield new Promise((resolve) => {
-          radio.player = new window.YT.Player("radioPlayer", {
             width: 200,
             height: 200,
             playerVars: {
@@ -3125,25 +3106,7 @@ function tuneIn() {
             }
           });
         });
-
         radio.player.setVolume(+$("radioVol").value);
-      }
-
-      $("radioStart").hidden = true;
-      $("radioMain").hidden = false;
-
-      keepOnScreen($("radioWin"));
-
-      radio.paused = false;
-      radioGoLive();
-
-    } catch (err) {
-      $("radioMsg").textContent = err.message;
-    }
-
-    $("radioTune").disabled = false;
-  });
-}        radio.player.setVolume(+$("radioVol").value);
       }
       $("radioStart").hidden = true;
       $("radioMain").hidden = false;
