@@ -186,6 +186,7 @@
   .fgold:hover { filter: none; opacity: 1; }
   .fgold.on { filter: none; opacity: 1; background: #fff4c7; border-color: #c99a00; cursor: default; }
   .fgoldmark { margin-left: 4px; font-size: 12px; flex-shrink: 0; }
+  #findsAdd { white-space: nowrap; flex-shrink: 0; }
   .findsleft { padding: 4px 8px 0; font-size: 10px; font-weight: bold; color: #1f55c6; white-space: pre-line; }
   .flike.on:disabled { color: #c2185b; border-color: #c2185b; background: #ffe3ef; }
   .frm { border: 1px solid #c00; background: #fff; color: #c00; font: bold 9px Tahoma; padding: 0 3px; margin-left: 4px; cursor: pointer; border-radius: 2px; flex-shrink: 0; }
@@ -324,6 +325,9 @@
   #evDesc { width: 100%; box-sizing: border-box; resize: vertical; font: 12px Tahoma, sans-serif; }
   .evhalf { display: inline-block; width: 48%; vertical-align: top; }
   .evhalf + .evhalf { margin-left: 3%; }
+  .evthird { display: inline-block; width: 38%; vertical-align: top; }
+  .evthird + .evthird { width: 28%; margin-left: 3%; }
+  .evthird input { width: 100%; box-sizing: border-box; }
   .evhalf input { width: 100%; box-sizing: border-box; }
   .opt { font-weight: normal; color: #888; }
   .evok { color: #2e7d1f; font-weight: bold; margin: 4px 0; }
@@ -373,11 +377,90 @@
   .profsocial button { margin-right: 5px; }
   /* events: private + spots */
   .evpriv { display: inline-block; margin: 2px 0 2px 4px; padding: 0 6px; font-size: 10px; border-radius: 8px; background: #f2e6ff; color: #6a2ca8; }
+  .minehead { font-weight: bold; padding: 5px 8px; background: #eef3fd; border-bottom: 1px solid #c5d3ea; color: #1a2a55; }
+  .minehead.split { margin-top: 8px; border-top: 3px double #7f9db9; }
   .evown { font-size: 10px; font-weight: bold; color: #8e44ad; margin-right: 6px; }
   .evcard.evnew { background: #faf3ff; }
   .evnewtag { float: right; margin-left: 6px; padding: 0 5px; border-radius: 7px; background: #e0201b; color: #fff; font: bold 9px Tahoma, sans-serif; line-height: 14px; }
   .evspots { font-size: 10px; font-weight: bold; color: #b35c00; margin: 2px 0; }
   .evspots.full { color: #b3261e; }
+
+  /* ---------- desktop backgrounds ---------- */
+  /* Bliss-style: soft clouds over a rolling green hill */
+  body, body.bg-bliss {
+    background-color: #4d8fe8;
+    background-image:
+      radial-gradient(ellipse 14% 5% at 18% 16%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 22% 6% at 30% 20%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 18% 5% at 72% 12%, rgba(255,255,255,.8), rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 26% 7% at 84% 26%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 120% 55% at 35% 108%, #8fd14f 0%, #5fae2e 35%, #3f8f1f 52%, rgba(63,143,31,0) 52.4%),
+      radial-gradient(ellipse 80% 40% at 95% 105%, #6cbf3a 0%, #3c8a1c 55%, rgba(60,138,28,0) 55.4%),
+      linear-gradient(180deg, #1b56c9 0%, #3c7fe3 30%, #7fb4f2 60%, #c4e0fb 78%, #e7f3ff 100%);
+    background-attachment: fixed;
+  }
+  body.bg-sunset { background: #e3874d linear-gradient(180deg, #3b2a6b 0%, #7b3f7f 28%, #d0607a 52%, #f29a5b 70%, #f7c77a 82%, #3a2a3f 82.3%, #241a2a 100%) fixed; }
+  body.bg-blue { background: #3a6ea5 fixed; }
+  body.bg-teal { background: #008080 fixed; }
+  body.bg-night {
+    background-color: #0b1530;
+    background-image: radial-gradient(1px 1px at 12% 18%, #fff, rgba(255,255,255,0)), radial-gradient(1px 1px at 33% 9%, #fff, rgba(255,255,255,0)), radial-gradient(1.5px 1.5px at 58% 22%, #fff, rgba(255,255,255,0)), radial-gradient(1px 1px at 77% 14%, #fff, rgba(255,255,255,0)), radial-gradient(1px 1px at 88% 31%, #fff, rgba(255,255,255,0)), radial-gradient(1px 1px at 22% 38%, #fff, rgba(255,255,255,0)), radial-gradient(ellipse 120% 45% at 40% 112%, #1d2f4f 0%, #12213d 50%, rgba(18,33,61,0) 50.5%), linear-gradient(180deg, #050a1c 0%, #0d1d45 60%, #23407a 100%);
+    background-attachment: fixed;
+  }
+
+  /* ---------- dark mode ---------- */
+  body.dark { color: #e4e4e4; }
+  body.dark .window, body.dark .menubar { background: #2b2b2e; }
+  body.dark .window.inactive { border-color: #3c4f7c; }
+  body.dark .menu, body.dark #emojiPop { background: #2f2f33; border-color: #555; color: #e4e4e4; }
+  body.dark .menu hr { border-top-color: #555; }
+  body.dark .menubar { border-bottom-color: #444; }
+  body.dark .sunken, body.dark .evlist, body.dark .dmlist, body.dark .dmmsgs, body.dark #evInvList, body.dark .evgrid, body.dark .poll { background: #1e1e21; border-color: #4a5a7a; color: #e4e4e4; }
+  body.dark input.xp, body.dark textarea.xp, body.dark select.xp, body.dark #evDesc { background: #1e1e21; color: #eee; border-color: #4a5a7a; }
+  body.dark button.xp, body.dark .lnkbtn { color: #eee; border-color: #6b7fa8; background: #3a3a3f linear-gradient(180deg, #4a4a50, #38383d 86%, #2e2e33); }
+  body.dark button.xp:disabled { color: #777; border-color: #4a4a4a; }
+  body.dark fieldset { border-color: #4a4a4a; }
+  body.dark legend { color: #8db4ff; }
+  body.dark .hint2, body.dark .statusbar, body.dark .find .info span, body.dark .evmeta, body.dark .evdesc, body.dark .radio-now span, body.dark #radioTime, body.dark .radio-next, body.dark .popt .pl small, body.dark .evlegend, body.dark .dmrow small, body.dark .find small { color: #a8a8a8; }
+  body.dark .statusbar > span { border-color: #555 #333 #333 #555; }
+  body.dark .lnk, body.dark .line .text a, body.dark .evcal, body.dark .popt .openalb { color: #8ab4ff; }
+  body.dark .toolbar { background: #2f2f33; border-color: #444; }
+  body.dark .buddyhead { background: #34405a linear-gradient(#3e4a66, #2e3850); border-color: #4a5a7a; color: #e8eefc; }
+  body.dark .find:hover, body.dark .find:focus, body.dark .dmrow:hover, body.dark .evgrid td:hover:not(.blank) { background: #2c3550; }
+  body.dark .evgrid td { border-color: #333; }
+  body.dark .evgrid td.blank { background: #252528; }
+  body.dark .evgrid td.has { background: #3a3220; }
+  body.dark .evgrid td.has.past { background: #2a2722; }
+  body.dark .evgrid td.past { color: #666; }
+  body.dark .evcard { border-bottom-color: #333; }
+  body.dark .evcard.evnew { background: #2d2338; }
+  body.dark #evNewBox { background: #3a2224; border-color: #7a3a3a; }
+  body.dark .evdate { background: #2b2b2e; border-color: #4a5a7a; }
+  body.dark .evtitle, body.dark .evdate b, body.dark .evnav b, body.dark .pq, body.dark .dmto, body.dark .sk-song, body.dark .minehead { color: #cfe0ff; }
+  body.dark .minehead { background: #262d3e; border-color: #3d4b6a; }
+  body.dark .evtype { background: #26324d; color: #9cc0ff; }
+  body.dark .evpub { background: #4a3218; color: #ffb36b; }
+  body.dark .evpriv { background: #3a2a4d; color: #d2a8ff; }
+  body.dark .evmusic, body.dark .music { background: #26262b; border-color: #444; }
+  body.dark .evtypes button { background: #3a3a3f; color: #eee; border-color: #6b7fa8; }
+  body.dark .evtypes button.on, body.dark .ptype button.on { background: #2e4a80; color: #fff; }
+  body.dark .ptype button { background: #3a3a3f; color: #ddd; border-color: #555; }
+  body.dark .popt { background: #26262b; border-color: #444; }
+  body.dark .popt.on, body.dark .popt:hover { background: #2c3550; }
+  body.dark .popt .pc { color: #ddd; }
+  body.dark .quote, body.dark #replyBar { background: #26304a; color: #bbb; border-color: #3d4b6a; }
+  body.dark .dmm div { background: #33363d; }
+  body.dark .dmm.mine div { background: #2c4372; }
+  body.dark .flike, body.dark .fgold, body.dark .rbtn, body.dark .del, body.dark .frm { background: #2b2b2e; }
+  body.dark .flike.on, body.dark .flike.on:disabled { background: #4a2234; }
+  body.dark .ibx, body.dark .inv, body.dark .frq, body.dark .dmrow { border-color: #333; }
+  body.dark .brand { background: #2b2b2e linear-gradient(180deg, #33363d, #232f4a); }
+  body.dark .pinshow { background: #3a3620; color: #ffe; }
+  body.dark .radio-track { background: #1e1e21; }
+  body.dark .msg.sys .line, body.dark .sys { color: #6fd36f; }
+  body.dark .radiobar, body.dark .rb-mod { background: #26262b; border-color: #444; }
+  body.dark .skipcard .sk-meter { background: #26262b; border-color: #444; }
+  body.dark .ibx .ibkind, body.dark .rbadge { box-shadow: 0 0 0 1px #2b2b2e; }
   /* red count badges, inbox, invites */
   .rbadge { display: inline-block; min-width: 14px; height: 14px; line-height: 14px; margin-left: 4px; padding: 0 3px; border-radius: 7px; background: #e0201b; color: #fff; font: bold 9px Tahoma, sans-serif; text-align: center; vertical-align: 1px; box-shadow: 0 0 0 1px #fff; box-sizing: border-box; }
   .rbadge[hidden] { display: none; }
@@ -556,7 +639,7 @@
 
 <!-- ================= SIGN ON ================= -->
 <div class="window float" id="signonWin" hidden>
-  <div class="titlebar"><span class="ico">💬</span><span class="ttl">Sign On</span></div>
+  <div class="titlebar"><span class="ico">💬</span><span class="ttl">Sign In</span></div>
   <div class="signon-body">
     <div class="brand"><div><b>chat</b><small>talk · share music</small></div></div>
 
@@ -564,7 +647,7 @@
       <div class="field"><label for="loginName">Screen Name</label><input class="xp" id="loginName" maxlength="20" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></div>
       <div class="field"><label for="loginPin">6-digit PIN</label><input class="xp pinbox" id="loginPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" required></div>
       <div class="err" id="loginErr"></div>
-      <div class="signon-actions"><span class="lnk" id="toSignup" tabindex="0">Get a Screen Name</span><button class="xp" id="loginBtn">Sign On</button></div>
+      <div class="signon-actions"><span class="lnk" id="toSignup" tabindex="0">Get a Screen Name</span><button class="xp" id="loginBtn">Sign In</button></div>
     </form>
 
     <form id="signupForm" hidden>
@@ -592,7 +675,7 @@
   <div class="winbody">
     <div class="warn"><span class="big">⚠️</span>
       <div>Your account <b id="pinName"></b> was created.<br><br>
-      <b>Write this PIN down somewhere safe.</b> You need it to sign on from another device or browser.
+      <b>Write this PIN down somewhere safe.</b> You need it to sign in from another device or browser.
       It <u>can't be recovered</u> if you lose it.</div></div>
     <div class="pinshow" id="pinShow"></div>
     <label class="row"><input type="checkbox" id="pinAck"> I wrote down my PIN</label>
@@ -605,14 +688,14 @@
   <div class="titlebar">
     <span class="ico">💬</span><span class="ttl" id="mainTitle">chat — Lobby</span>
     <button class="tbtn" title="People" id="tbPeople">☰</button>
-    <button class="tbtn close" title="Sign off" id="tbClose">✕</button>
+    <button class="tbtn close" title="Sign out" id="tbClose">✕</button>
   </div>
   <div class="menubar" id="menubar">
     <div class="mi"><span tabindex="0">File</span><div class="menu">
       <div data-act="profile" tabindex="0">My Profile…</div>
       <div data-act="settings" tabindex="0">Settings…</div>
       <div data-act="poll" tabindex="0">📊 Make a poll…</div><hr>
-      <div data-act="signout" tabindex="0">Sign Off</div></div></div>
+      <div data-act="signout" tabindex="0">Sign Out</div></div></div>
     <div class="mi" id="findsTab"><span tabindex="0">🎧 Finds</span></div>
     <div class="mi" id="radioTab" hidden><span tabindex="0">📻 Radio</span></div>
     <div class="mi" id="eventsTab"><span tabindex="0">📅 Events</span></div>
@@ -680,7 +763,7 @@
       </form>
     </div>
     <div class="buddycol sunken" id="buddycol">
-      <div class="buddyhead fold" id="buddyHead" tabindex="0" title="Show / hide">▼ Online (0)</div>
+      <div class="buddyhead fold" id="buddyHead" tabindex="0" title="Show / hide">▶ Online (0)</div>
       <div id="buddies"></div>
       <div class="buddyhead sub findshead"><span>🎧 This week's finds</span><button class="xp small" id="findsAdd" type="button">＋ Add</button></div>
       <div id="findsList"></div>
@@ -718,12 +801,18 @@
 <div class="window float" id="settingsWin" hidden>
   <div class="titlebar"><span class="ico">⚙️</span><span class="ttl">Settings</span><button class="tbtn close" data-close="settingsWin">✕</button></div>
   <div class="winbody">
+    <fieldset><legend>Appearance</legend>
+      <label class="row">Language&nbsp;<select class="xp" id="prefLang"><option value="en">English</option><option value="nl">Nederlands</option></select></label>
+      <label class="row"><input type="checkbox" id="prefDark"> Dark mode</label>
+      <label class="row">Background&nbsp;<select class="xp" id="prefBg"><option value="bliss">Bliss hills (default)</option><option value="sunset">Sunset</option><option value="blue">Windows blue</option><option value="teal">Classic teal</option><option value="night">Night sky</option></select></label>
+      <div class="hint2">Saved to your account, so it's the same on all your devices.</div>
+    </fieldset>
     <fieldset><legend>Open songs and albums with</legend><div id="appChoices"></div>
       <div class="hint2">Saved on this device. Links from other services open as a search in your app.</div></fieldset>
     <fieldset><legend>Sounds</legend>
       <label class="row"><input type="checkbox" id="sndMsg"> Play a sound for new messages</label>
-      <label class="row"><input type="checkbox" id="sndOn"> Play a sound when someone signs on</label>
-      <div class="btnrow" style="margin-top:4px"><button class="xp small" id="sndTestMsg" type="button">▶ Message sound</button><button class="xp small" id="sndTestOn" type="button">▶ Sign-on sound</button></div>
+      <label class="row"><input type="checkbox" id="sndOn"> Play a sound when someone signs in</label>
+      <div class="btnrow" style="margin-top:4px"><button class="xp small" id="sndTestMsg" type="button">▶ Message sound</button><button class="xp small" id="sndTestOn" type="button">▶ Sign-in sound</button></div>
       <div class="hint2">Saved on this device. The 🔔 button next to the message box mutes everything.</div>
     </fieldset>
     <fieldset><legend>Change PIN</legend>
@@ -804,8 +893,9 @@
         <input class="xp" id="evCustom" maxlength="40" autocomplete="off" placeholder="What kind of event?" hidden>
       </div>
       <div class="field"><label for="evDesc">Description</label><textarea class="xp" id="evDesc" maxlength="1000" rows="3"></textarea></div>
-      <div class="field evhalf"><label for="evDate">Date</label><input class="xp" id="evDate" type="date" placeholder="YYYY-MM-DD"></div>
-      <div class="field evhalf"><label for="evTime">Time <span class="opt">(optional)</span></label><input class="xp" id="evTime" maxlength="5" inputmode="numeric" placeholder="20:00" autocomplete="off"></div>
+      <div class="field evthird"><label for="evDate">Date</label><input class="xp" id="evDate" type="date" placeholder="YYYY-MM-DD"></div>
+      <div class="field evthird"><label for="evTime">Time <span class="opt">(optional)</span></label><input class="xp" id="evTime" maxlength="5" inputmode="numeric" placeholder="20:00" autocomplete="off"></div>
+      <div class="field evthird"><label for="evEnd">End time <span class="opt">(optional)</span></label><input class="xp" id="evEnd" maxlength="5" inputmode="numeric" placeholder="23:00" autocomplete="off"></div>
       <div class="field"><label for="evLoc">Location</label><input class="xp" id="evLoc" maxlength="150" autocomplete="off"></div>
       <div class="field"><label>Music <span class="opt">(optional)</span></label>
         <div id="evMusicRow"></div>
@@ -1350,8 +1440,8 @@ function firebaseBackend() {
     PASSWORD_LOGIN_DISABLED: "Turn on Email/Password sign-in in your Firebase project.",
     USER_DISABLED: "This account has been disabled.",
     WEAK_PASSWORD: "PIN must be 6 numbers.",
-    TOKEN_EXPIRED: "Please sign on again.",
-    CREDENTIAL_TOO_OLD_LOGIN_AGAIN: "Please sign on again."
+    TOKEN_EXPIRED: "Please sign in again.",
+    CREDENTIAL_TOO_OLD_LOGIN_AGAIN: "Please sign in again."
   };
   const authErr = (code) => {
     code = String(code || "");
@@ -1394,7 +1484,7 @@ function firebaseBackend() {
   }
   function token() {
     return __async(this, null, function* () {
-      if (!s) throw new Error("Please sign on again.");
+      if (!s) throw new Error("Please sign in again.");
       if (Date.now() < s.exp) return s.idToken;
       const r = yield fetchT("https://securetoken.googleapis.com/v1/token?key=".concat(enc(CFG.apiKey)), {
         method: "POST",
@@ -1404,7 +1494,7 @@ function firebaseBackend() {
       const j = yield r.json();
       if (j.error) {
         forget();
-        throw new Error("Please sign on again.");
+        throw new Error("Please sign in again.");
       }
       s.idToken = j.id_token;
       s.refreshToken = j.refresh_token;
@@ -1798,9 +1888,11 @@ function firebaseBackend() {
     // ---- friends ----
     getFriends: (uid) => req("GET", "friends/" + uid),
     getFriendOf: (uid) => req("GET", "friendOf/" + uid),
+    getPrefs: (uid) => req("GET", "prefs/" + uid),
+    savePrefs: (uid, p) => req("PUT", "prefs/" + uid, { lang: p.lang, dark: !!p.dark, bg: p.bg }),
     deleteAccount(uid, name, week, wasMod) {
       const up = {};
-      ["profiles", "online", "friends", "friendOf", "dmIndex", "dmRead", "seen", "privateEvents", "heartLimits", "findPass", "friendRequests"].forEach((n) => {
+      ["profiles", "online", "friends", "friendOf", "dmIndex", "dmRead", "seen", "privateEvents", "heartLimits", "findPass", "friendRequests", "prefs"].forEach((n) => {
         up[n + "/" + uid] = null;
       });
       up["names/" + name.toLowerCase()] = null;
@@ -2329,6 +2421,16 @@ function demoBackend() {
         return this._get("friendOf/" + uid);
       });
     },
+    getPrefs(uid) {
+      return __async(this, null, function* () {
+        return this._get("prefs/" + uid);
+      });
+    },
+    savePrefs(uid, p) {
+      return __async(this, null, function* () {
+        this._set("prefs/" + uid, { lang: p.lang, dark: !!p.dark, bg: p.bg });
+      });
+    },
     deleteAccount(uid, name) {
       return __async(this, null, function* () {
         ["friends", "friendOf", "dmIndex", "privateEvents", "friendRequests"].forEach((n) => this._set(n + "/" + uid, null));
@@ -2839,6 +2941,148 @@ $("tbClose").onclick = () => signOff();
 function hhmm(d) {
   return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
 }
+
+// ---------- appearance (language, dark mode, background), saved to the account ----------
+var prefs = (() => {
+  try {
+    return Object.assign({ lang: "en", dark: false, bg: "bliss" }, JSON.parse(localStorage.getItem("chat-prefs")) || {});
+  } catch (err) {
+    return { lang: "en", dark: false, bg: "bliss" };
+  }
+})();
+var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan kalender", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
+var NL_WORDS = {"Monday": "maandag", "Tuesday": "dinsdag", "Wednesday": "woensdag", "Thursday": "donderdag", "Friday": "vrijdag", "Saturday": "zaterdag", "Sunday": "zondag", "Mon": "ma", "Tue": "di", "Wed": "wo", "Thu": "do", "Fri": "vr", "Sat": "za", "Sun": "zo", "Mo": "Ma", "Tu": "Di", "We": "Wo", "Th": "Do", "Fr": "Vr", "Sa": "Za", "Su": "Zo", "January": "januari", "February": "februari", "March": "maart", "April": "april", "May": "mei", "June": "juni", "July": "juli", "August": "augustus", "September": "september", "October": "oktober", "November": "november", "December": "december", "Jan": "jan", "Feb": "feb", "Mar": "mrt", "Apr": "apr", "Jun": "jun", "Jul": "jul", "Aug": "aug", "Sep": "sep", "Oct": "okt", "Nov": "nov", "Dec": "dec"};
+var NL_PATTERNS = [
+  [/^Friends \((\d+)\)$/, "Vrienden ($1)"],
+  [/^You can still add (.+)$/, (m, a) => "Je kunt nog " + a.replace(/ and /, " en ").replace(/songs/, "nummers").replace(/song/, "nummer") + " toevoegen"],
+  [/^Hearts left: (\d+) for albums · (\d+) for songs$/, "Hartjes over: $1 voor albums · $2 voor nummers"],
+  [/^New list on Sunday \(in (\d+) days?\)$/, (m, n) => "Nieuwe lijst op zondag (over " + n + (n === "1" ? " dag)" : " dagen)")],
+  [/^New list in (\d+) hours?$/, "Nieuwe lijst over $1 uur"],
+  [/^(\d+) new events? \(click one to mark it seen\)$/, (m, n) => n + " nieuw" + (n === "1" ? " evenement" : "e evenementen") + " (klik erop om het als gezien te markeren)"],
+  [/^(\d+) of (\d+) spots left$/, "$1 van $2 plekken over"],
+  [/^Full: all (\d+) spots are taken$/, "Vol: alle $1 plekken zijn bezet"],
+  [/^(\d+) going: (.*)$/, "$1 gaan: $2"],
+  [/^Signed in as (.*)$/, "Ingelogd als $1"],
+  [/^Private · from (.*)$/, "Privé · van $1"],
+  [/^Sent in by (.*)$/, "Ingestuurd door $1"],
+  [/^made by (.*)$/, "gemaakt door $1"],
+  [/^Next clear: (.*) at 00:00\.$/, "Volgende keer wissen: $1 om 00:00."],
+  [/^(\d+)s left$/, "nog $1 s"]
+];
+// never translate what people typed (messages, titles, names...)
+var I18N_SKIP = "#messages .line .text, #messages .nick, .dmmsgs, .evtitle, .evdesc, .evmeta, .find .info, .ibtext, .pq, .popt .pl, .prof-name, .prof-status, .albums, .quote, #pickResults, .buddy, .dmrow, .frq b, .evmusic, #replyBar, .sk-song, textarea, script, style, .music, #radioTitle, #radioSub, #radioWho, .inv code, #dmTo, .ibhead .lnk, #evInvList label, #profName, #statusEdit";
+function L(t) {
+  return prefs.lang === "nl" && NL_DICT[t] ? NL_DICT[t] : t;
+}
+function trText(t) {
+  if (t.indexOf("\n") >= 0) return t.split("\n").map(trText).join("\n");
+  const m = /^(\s*[^A-Za-z0-9(]*?\s*)([A-Za-z0-9(][\s\S]*?)(\s*[…:]?\s*)$/.exec(t);
+  if (!m) return t;
+  const core = m[2];
+  if (NL_DICT[core]) return m[1] + NL_DICT[core] + m[3];
+  for (let i = 0; i < NL_PATTERNS.length; i++) {
+    if (NL_PATTERNS[i][0].test(core)) return m[1] + core.replace(NL_PATTERNS[i][0], NL_PATTERNS[i][1]) + m[3];
+  }
+  return t;
+}
+function trWords(t) {
+  return t.replace(/\b[A-Z][a-z]+\b/g, (w) => NL_WORDS[w] || w);
+}
+var WORD_ZONES = ".evdate, #evMonth, #evListTitle, .dmday, .evgrid th, #clearNext, .ibhead small, .inv small";
+function translateNode(root) {
+  if (prefs.lang !== "nl" || !root) return;
+  if (root.nodeType === 3) {
+    const el = root.parentNode;
+    if (!el || el.closest && el.closest(I18N_SKIP)) return;
+    let t = root.nodeValue;
+    if (!/[A-Za-z]/.test(t)) return;
+    let n = trText(t);
+    if (n === t && el.closest && el.closest(WORD_ZONES)) n = trWords(t);
+    if (n !== t) root.nodeValue = n;
+    return;
+  }
+  if (root.nodeType !== 1 || root.closest && root.closest(I18N_SKIP)) return;
+  ["placeholder", "title"].forEach((a) => {
+    const v = root.getAttribute && root.getAttribute(a);
+    if (v && /[A-Za-z]/.test(v)) {
+      const n = trText(v);
+      if (n !== v) root.setAttribute(a, n);
+    }
+  });
+  if (root.tagName === "OPTION" || root.tagName === "SELECT" && root.id === "prefLang") return;
+  for (let c = root.firstChild; c; c = c.nextSibling) translateNode(c);
+}
+var i18nObserver = null;
+function startI18n() {
+  if (prefs.lang !== "nl" || i18nObserver || typeof MutationObserver === "undefined") return;
+  document.documentElement.lang = "nl";
+  translateNode(document.body);
+  i18nObserver = new MutationObserver((list) => {
+    list.forEach((m) => {
+      if (m.type === "characterData") translateNode(m.target);
+      else Array.prototype.forEach.call(m.addedNodes, translateNode);
+      if (m.type === "attributes") translateNode(m.target);
+    });
+  });
+  i18nObserver.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title"] });
+}
+function applyPrefs() {
+  document.body.classList.toggle("dark", !!prefs.dark);
+  ["bliss", "sunset", "blue", "teal", "night"].forEach((b) => document.body.classList.toggle("bg-" + b, prefs.bg === b));
+  $("prefLang").value = prefs.lang;
+  $("prefDark").checked = !!prefs.dark;
+  $("prefBg").value = prefs.bg;
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute("content", prefs.dark ? "#1b2a4a" : "#0058ee");
+  startI18n();
+}
+function savePrefs(changedLang) {
+  try {
+    localStorage.setItem("chat-prefs", JSON.stringify(prefs));
+  } catch (err) {
+  }
+  const done = me && backend.savePrefs ? backend.savePrefs(me.uid, prefs).catch(() => {
+  }) : Promise.resolve();
+  // switching back to English needs a fresh page (the Dutch text is already on screen)
+  if (changedLang && prefs.lang === "en") done.then(() => location.reload());
+}
+function loadPrefs() {
+  return __async(this, null, function* () {
+    if (!me || !backend.getPrefs) return;
+    const v = yield backend.getPrefs(me.uid).catch(() => null);
+    if (!v) {
+      savePrefs(false);
+      return;
+    }
+    const langWas = prefs.lang;
+    prefs = Object.assign(prefs, v);
+    try {
+      localStorage.setItem("chat-prefs", JSON.stringify(prefs));
+    } catch (err) {
+    }
+    if (langWas === "nl" && prefs.lang === "en") {
+      location.reload();
+      return;
+    }
+    applyPrefs();
+  });
+}
+$("prefLang").onchange = () => {
+  prefs.lang = $("prefLang").value === "nl" ? "nl" : "en";
+  applyPrefs();
+  savePrefs(true);
+};
+$("prefDark").onchange = () => {
+  prefs.dark = $("prefDark").checked;
+  applyPrefs();
+  savePrefs(false);
+};
+$("prefBg").onchange = () => {
+  prefs.bg = $("prefBg").value;
+  applyPrefs();
+  savePrefs(false);
+};
+applyPrefs();
 const LAST_NAME = "chat-last-name";
 let me = null, started = false, isMod = false;
 $("toSignup").onclick = () => {
@@ -2966,7 +3210,7 @@ function enterChat(user) {
     front($("mainWin"));
     fitViewport();
     $("mainTitle").textContent = "".concat(me.name, " — chat Lobby");
-    $("statusText").textContent = "Signed on as ".concat(me.name);
+    $("statusText").textContent = "Signed in as ".concat(me.name);
     $("statusMode").textContent = backend.mode === "demo" ? "Demo mode (this browser only)" : "Online";
     if (!started) {
       started = true;
@@ -2993,6 +3237,7 @@ function enterChat(user) {
     loadChatClear();
     watchDms();
     watchEvents();
+    loadPrefs();
     $("manageModsItem").hidden = !isOwnerName(me.name);
     if (lastPresence) renderBuddies(lastPresence);
     checkStatus();
@@ -3271,19 +3516,10 @@ function presenceOf(uid) {
   return !p.off && age < ONLINE_MS ? "Online now" : "Last seen " + agoText(age);
 }
 // fold the Online / Offline lists (remembered on this device)
-var fold = (() => {
-  try {
-    return JSON.parse(localStorage.getItem("chat-fold")) || { on: false, off: false, fr: false };
-  } catch (err) {
-    return { on: false, off: false };
-  }
-})();
+// Online / Offline / Friends start folded every time the page opens
+var fold = { on: true, off: true, fr: true };
 function toggleFold(k) {
   fold[k] = !fold[k];
-  try {
-    localStorage.setItem("chat-fold", JSON.stringify(fold));
-  } catch (err) {
-  }
   if (lastPresence) renderBuddies(lastPresence);
 }
 $("buddyHead").onclick = () => toggleFold("on");
@@ -3397,12 +3633,12 @@ function renderBuddies(list) {
   if (lastOnline) {
     Object.keys(names).forEach((n) => {
       if (!lastOnline[n] && (!me || n !== me.name)) {
-        sysLine("".concat(n, " has signed on"));
+        sysLine("".concat(n, " has signed in"));
         playSound("on");
       }
     });
     Object.keys(lastOnline).forEach((n) => {
-      if (!names[n] && (!me || n !== me.name)) sysLine("".concat(n, " has signed off"));
+      if (!names[n] && (!me || n !== me.name)) sysLine("".concat(n, " has signed out"));
     });
   }
   lastOnline = names;
@@ -4676,7 +4912,7 @@ function closeRadio() {
   $("radioMain").hidden = true;
   radio.timers.forEach(clearInterval);
   radio.timers = [];
-  if (me) $("statusText").textContent = "Signed on as ".concat(me.name);
+  if (me) $("statusText").textContent = "Signed in as ".concat(me.name);
 }
 $("radioTune").onclick = tuneIn;
 $("radioSkipBtn").onclick = radioSkip;
@@ -5062,9 +5298,9 @@ function eventCard(id, x, isReq) {
   else if (!isReq && !x.pending) body.appendChild(elx("span", "evpub", "🌍 Public event"));
   if (x.pending) body.appendChild(elx("span", "evpub", "⏳ Waiting for a mod"));
   const meta = [];
-  if (x.time) meta.push("🕗 " + x.time);
+  if (x.time) meta.push("🕗 " + x.time + (x.end ? "–" + x.end : ""));
   if (x.loc) meta.push("📍 " + x.loc);
-  if (x.price) meta.push("Price: " + x.price);
+  if (x.price) meta.push(L("Price") + ": " + x.price);
   if (meta.length) body.appendChild(elx("div", "evmeta", meta.join("  ·  ")));
   if (x.desc) body.appendChild(elx("div", "evdesc", x.desc));
   if (x.music && x.music.title) body.appendChild(musicRow(x.music));
@@ -5159,7 +5395,7 @@ function approveEvent(id, btn) {
     if (!x) return;
     btn.disabled = true;
     const keep = {};
-    ["uid", "name", "title", "type", "custom", "desc", "price", "loc", "date", "time", "ts", "music"].forEach((k) => {
+    ["uid", "name", "title", "type", "custom", "desc", "price", "loc", "date", "time", "end", "ts", "music"].forEach((k) => {
       if (x[k] !== void 0 && x[k] !== "") keep[k] = x[k];
     });
     try {
@@ -5211,7 +5447,7 @@ function sendEventRequest() {
     };
     const val = (id) => $(id).value.replace(/\s+/g, " ").trim();
     const title = val("evTitle"), custom = val("evCustom"), loc = val("evLoc"), price = val("evPrice"), date = val("evDate"), time = val("evTime");
-    const desc = $("evDesc").value.trim();
+    const desc = $("evDesc").value.trim(), end = val("evEnd");
     $("evOk").hidden = true;
     if (!title) return err("Give the event a title.");
     if (ev.type === "custom" && !custom) return err("Type what kind of event it is.");
@@ -5219,12 +5455,15 @@ function sendEventRequest() {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(dayDate(date).getTime())) return err("Pick a date (YYYY-MM-DD).");
     if (date < todayKey()) return err("That date has already passed.");
     if (time && !/^[0-2]\d:[0-5]\d$/.test(time)) return err("Write the time like 20:00, or leave it empty.");
+    if (end && !/^[0-2]\d:[0-5]\d$/.test(end)) return err("Write the end time like 23:00, or leave it empty.");
+    if (end && !time) return err("Add a start time too, or leave the end time empty.");
     if (!loc) return err("Where is it? Add a location.");
     err("");
     const x = { uid: me.uid, name: me.name, title: clip(title, 100), type: ev.type, desc: clip(desc, 1e3), loc: clip(loc, 150), date };
     if (ev.type === "custom") x.custom = clip(custom, 40);
     if (price) x.price = clip(price, 40);
     if (time) x.time = time;
+    if (end) x.end = end;
     if (evMusic) x.music = evMusic;
     const spots = parseInt($("evSpots").value, 10);
     if (evVis === "private" && $("evSpots").value.trim() && !(spots >= 1 && spots <= 1e4)) return err("Number of people: 1 or more, or leave it empty.");
@@ -5233,7 +5472,7 @@ function sendEventRequest() {
     if (evVis === "private") {
       try {
         yield backend.addPrivateEvent(me.uid, x);
-        ["evTitle", "evCustom", "evLoc", "evPrice", "evDate", "evTime", "evDesc", "evSpots"].forEach((id) => {
+        ["evTitle", "evCustom", "evLoc", "evPrice", "evDate", "evTime", "evEnd", "evDesc", "evSpots"].forEach((id) => {
           $(id).value = "";
         });
         evMusic = null;
@@ -5258,7 +5497,7 @@ function sendEventRequest() {
         } catch (e2) {
         }
       }
-      ["evTitle", "evCustom", "evLoc", "evPrice", "evDate", "evTime", "evDesc"].forEach((id) => {
+      ["evTitle", "evCustom", "evLoc", "evPrice", "evDate", "evTime", "evEnd", "evDesc"].forEach((id) => {
         $(id).value = "";
       });
       evMusic = null;
@@ -5308,11 +5547,11 @@ $("evTypes").onclick = (e) => {
   keepOnScreen($("eventsWin"));
 };
 $("evSend").onclick = sendEventRequest;
-$("evTime").addEventListener("input", () => {
+["evTime", "evEnd"].forEach((id) => $(id).addEventListener("input", () => {
   // type 2030 -> 20:30
-  const t = $("evTime"), d = t.value.replace(/[^0-9]/g, "").slice(0, 4);
+  const t = $(id), d = t.value.replace(/[^0-9]/g, "").slice(0, 4);
   t.value = d.length > 2 ? d.slice(0, 2) + ":" + d.slice(2) : d;
-});
+}));
 var evVis = "public";
 $("evVis").onclick = (e) => {
   const b = e.target.closest && e.target.closest("button[data-vis]");
@@ -5372,7 +5611,11 @@ function googleEventLink(x) {
   if (x.time) {
     const st = x.time.replace(":", "") + "00";
     const end = dayDate(x.date);
-    end.setHours(+x.time.slice(0, 2) + 3, +x.time.slice(3));
+    if (x.end) {
+      // the end time; if it's earlier than the start, it ends the next day (e.g. 22:00-04:00)
+      end.setHours(+x.end.slice(0, 2), +x.end.slice(3));
+      if (x.end <= x.time) end.setDate(end.getDate() + 1);
+    } else end.setHours(+x.time.slice(0, 2) + 3, +x.time.slice(3));
     dates = d + "T" + st + "/" + ymd(end).replace(/-/g, "") + "T" + pad2(end.getHours()) + pad2(end.getMinutes()) + "00";
   } else {
     const n = dayDate(x.date);
@@ -5834,6 +6077,13 @@ function drawMine() {
   const box = $("evMineList");
   box.innerHTML = "";
   if (!me) return;
+  // 1) events I'm going to
+  const goingTo = sortedEvents((x) => x.uid !== me.uid && x.going && x.going[me.uid] && x.date >= todayKey());
+  box.appendChild(elx("div", "minehead", "✋ Going to"));
+  if (!goingTo.length) box.appendChild(elx("div", "empty-note", "Nothing yet. Click I'm going on an event to see it here."));
+  goingTo.forEach((k) => box.appendChild(eventCard(k, ev.events[k], false)));
+  // 2) events I made
+  box.appendChild(elx("div", "minehead split", "⭐ Created by me"));
   const keys = sortedEvents((x) => x.uid === me.uid);
   const pend = Object.keys(myPending);
   if (!keys.length && !pend.length) box.appendChild(elx("div", "empty-note", "You haven't added any events yet. Use ＋ Add event!"));
@@ -5896,6 +6146,8 @@ function openEventById(id) {
 // ---------- invite friends to an event (sent as a private message) ----------
 var evInv = { id: "", x: null };
 function inviteBtn(id, x) {
+  // private events: only the person who made it can invite
+  if (x.priv && (!me || x.priv !== me.uid)) return document.createTextNode("");
   const b = elx("button", "xp small", "✉ Invite");
   b.type = "button";
   b.title = "Invite friends with a private message";
