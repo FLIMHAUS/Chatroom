@@ -176,7 +176,6 @@
   .pickmode { display: flex; margin-bottom: 6px; }
   .pickmode label { margin-right: 14px; }
   .popt.done { cursor: default; }
-  #radioWin { width: 392px; }
   .radio-now { display: flex; align-items: center; }
   .radio-mode { color: #0046d5; font-size: 10px; margin-bottom: 2px; }
   #radioTitle { font-size: 15px; }
@@ -221,21 +220,61 @@
   .buddyhead.sub { margin-top: 6px; border-top: 1px solid #7f9db9; }
 
   /* ---------- polls ---------- */
-  .poll { margin: 3px 0 6px 14px; padding: 6px; max-width: 400px; font: 11px Tahoma, sans-serif; }
-  .pq { font-weight: bold; font-size: 12px; margin-bottom: 2px; word-wrap: break-word; }
-  .pmeta { color: #666; margin-bottom: 3px; }
-  .popt { position: relative; display: flex; align-items: center; border: 1px solid #7f9db9; margin-top: 3px; padding: 3px 6px; cursor: pointer; background: #fff; overflow: hidden; min-height: 26px; }
-  .popt:hover, .popt:focus { border-color: #316ac5; outline: none; }
-  .popt.on { border-color: #1f22c9; box-shadow: inset 0 0 0 1px #1f22c9; }
-  .popt .bar { position: absolute; left: 0; top: 0; bottom: 0; background: #c9daf5; }
-  .popt.on .bar { background: #a9c3f0; }
-  .popt img, .popt .pl, .popt .pc, .popt .openalb { position: relative; }
-  .popt img { width: 30px; height: 30px; object-fit: cover; margin-right: 6px; border: 1px solid #aca899; flex-shrink: 0; }
+  .poll { margin: 4px 0 8px 14px; max-width: 420px; background: #fff; border: 1px solid #7f9db9; border-radius: 6px; overflow: hidden; font: 11px Tahoma, sans-serif; box-shadow: 1px 2px 5px rgba(0,0,0,.12); }
+  .phead { display: flex; justify-content: space-between; align-items: center; padding: 4px 9px; color: #fff; font-weight: bold;
+           background: #2a62d1 linear-gradient(180deg, #5b97f2, #2357c9 60%, #1d4fbf); text-shadow: 1px 1px #0f1089; }
+  .phead .pby { font-weight: normal; font-size: 10px; opacity: .9; }
+  .pq { font: bold 13px "Trebuchet MS", Tahoma, sans-serif; padding: 8px 10px 4px; word-wrap: break-word; color: #1a2a55; }
+  .popt { position: relative; display: flex; align-items: center; margin: 5px 9px; padding: 6px 8px; border: 1px solid #c5d3ea; border-radius: 4px;
+          background: #f7f9fe; cursor: pointer; overflow: hidden; min-height: 30px; }
+  .popt:hover, .popt:focus { border-color: #316ac5; background: #eef3fd; outline: none; }
+  .popt.on { border-color: #1f55c6; background: #e3ecfc; box-shadow: inset 0 0 0 1px #1f55c6; }
+  .popt.done { cursor: default; }
+  .popt.done:hover { border-color: #c5d3ea; background: #f7f9fe; }
+  .popt.done.on:hover { border-color: #1f55c6; background: #e3ecfc; }
+  .popt .bar { position: absolute; left: 0; top: 0; bottom: 0; background: #cfe0fb linear-gradient(90deg, #dbe8fd, #b9d0f6); }
+  .popt.lead .bar { background: #ffe08a linear-gradient(90deg, #fff1c2, #ffd66b); }
+  .popt .pmark, .popt img, .popt .pl, .popt .pc, .popt .openalb { position: relative; }
+  .popt .pmark { width: 18px; color: #1f55c6; font-size: 13px; flex-shrink: 0; }
+  .popt img { width: 34px; height: 34px; object-fit: cover; margin-right: 8px; border: 1px solid #aca899; border-radius: 2px; flex-shrink: 0; }
   .popt .pl { flex: 1; min-width: 0; }
   .popt .pl b, .popt .pl small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .popt .pl b { font-size: 12px; }
   .popt .pl small { color: #555; font-size: 10px; }
-  .popt .pc { margin-left: 6px; white-space: nowrap; color: #333; }
-  .popt .openalb { margin-left: 6px; color: #0000ee; font-size: 13px; padding: 0 3px; }
+  .popt .pc { margin-left: 8px; white-space: nowrap; color: #333; font-weight: bold; }
+  .popt .openalb { margin-left: 6px; color: #0000ee; font-size: 13px; padding: 0 3px; cursor: pointer; }
+  .pfoot { display: flex; align-items: center; justify-content: space-between; padding: 3px 9px 8px; color: #666; }
+  .pfoot button { margin-left: 8px; font-weight: bold; }
+  .ptype { display: flex; margin-bottom: 10px; }
+  .ptype button { flex: 1; font: 11px Tahoma, sans-serif; padding: 5px; border: 1px solid #7f9db9; background: #fff linear-gradient(#fff, #e9e9e2); cursor: pointer; }
+  .ptype button:first-child { border-radius: 4px 0 0 4px; }
+  .ptype button:last-child { border-radius: 0 4px 4px 0; border-left: 0; }
+  .ptype button.on { background: #c1d2ee linear-gradient(#d5e3fb, #b5cbf0); font-weight: bold; color: #0b3a9e; }
+  .pollrow .pickbtn { flex: 1; text-align: left; }
+
+  /* ---------- radio strip ---------- */
+  .radiobar { position: relative; flex-shrink: 0; border: 1px solid #7f9db9; border-radius: 3px; padding: 6px 8px; background: #eef3fd linear-gradient(180deg, #fbfcff, #dfe8f8); }
+  .rb-row { display: flex; align-items: center; }
+  .rb-logo { font-size: 22px; margin-right: 8px; }
+  .radiobar .info { flex: 1; min-width: 0; }
+  .radiobar .info b, .radiobar .info span, .radiobar .info small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .radiobar .info b { font-size: 13px; }
+  .radiobar .info span { color: #444; }
+  .radiobar .info small { color: #888; font-size: 10px; }
+  .radiobar #radioCover { width: 46px; height: 46px; object-fit: cover; border: 1px solid #aca899; border-radius: 2px; margin-right: 8px; flex-shrink: 0; background: #ddd; }
+  .rb-ctl { display: flex; align-items: center; flex-shrink: 0; margin-left: 8px; }
+  .rb-ctl button { margin-right: 4px; }
+  .rb-ctl .islive { color: #c00; font-weight: bold; }
+  .rb-ctl .vol { white-space: nowrap; margin-left: 4px; }
+  .rb-ctl .vol input { width: 70px; vertical-align: middle; }
+  .rb-x { border: 0; background: none; color: #777; font-size: 12px; cursor: pointer; padding: 2px 4px; margin-left: 6px; align-self: flex-start; }
+  .rb-x:hover { color: #c00; }
+  .rb-foot { display: flex; align-items: center; margin-top: 3px; min-height: 14px; }
+  .rb-foot .radio-next { flex: 1; min-width: 0; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+  .rb-foot .rb-info { color: #777; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; margin-left: 8px; }
+  .rb-foot button { margin-left: 6px; flex-shrink: 0; }
+  .rb-mod { position: absolute; right: 6px; top: 100%; z-index: 20; width: 310px; margin-top: 2px; background: #ece9d8; box-shadow: 2px 2px 6px rgba(0,0,0,.3); }
+  .radiobar .radio-prog { margin-top: 5px; }
   #pollWin { width: 400px; }
   .pollrow { display: flex; align-items: center; margin-bottom: 4px; }
   .pollrow > * { margin-right: 4px; }
@@ -371,6 +410,12 @@
       <div class="err" id="signupErr"></div>
       <div class="signon-actions"><span class="lnk" id="toLogin" tabindex="0">I already have one</span><button class="xp" id="signupBtn">Create</button></div>
     </form>
+
+    <!-- only shown when the page is NOT on the real github.io site (e.g. a preview in Claude) -->
+    <div id="previewBox" hidden style="margin-top:12px;padding-top:10px;border-top:1px dotted #aca899">
+      <button class="xp" id="previewBtn" type="button">🧪 Preview without signing in</button>
+      <div class="hint2">Opens the chat offline as the head mod. Nothing is sent online; it all stays in this browser.</div>
+    </div>
   </div>
 </div>
 
@@ -398,7 +443,8 @@
   <div class="menubar" id="menubar">
     <div class="mi"><span tabindex="0">File</span><div class="menu">
       <div data-act="profile" tabindex="0">My Profile…</div>
-      <div data-act="settings" tabindex="0">Settings…</div><hr>
+      <div data-act="settings" tabindex="0">Settings…</div>
+      <div data-act="poll" tabindex="0">📊 Make a poll…</div><hr>
       <div data-act="signout" tabindex="0">Sign Off</div></div></div>
     <div class="mi" id="findsTab"><span tabindex="0">🎧 Finds</span></div>
     <div class="mi" id="radioTab" hidden><span tabindex="0">📻 Radio</span></div>
@@ -414,12 +460,41 @@
 
   <div class="chatwrap">
     <div class="chatcol">
+      <!-- ===== RADIO strip (laptops only), built into the chat window ===== -->
+      <div id="radioWin" class="radiobar" hidden>
+        <div id="radioStart" class="rb-row">
+          <span class="rb-logo">📻</span>
+          <div class="info"><b>chat Radio</b><span>Everyone's finds from the last 4 weeks, live for everyone.</span><small class="err" id="radioMsg"></small></div>
+          <button class="xp small" id="radioTune" type="button">▶ Tune in</button>
+          <button class="rb-x" type="button" data-close="radioWin" title="Close the radio">✕</button>
+        </div>
+        <div id="radioMain" hidden>
+          <div class="rb-row">
+            <img id="radioCover" alt="">
+            <div class="info"><div class="radio-mode" id="radioMode"></div><b id="radioTitle"></b><span id="radioSub"></span><small id="radioWho"></small></div>
+            <div class="rb-ctl">
+              <button class="xp small" id="radioPauseBtn" type="button">⏸ Pause</button>
+              <button class="xp small" id="radioSkipBtn" type="button" title="Skip just for you; the next song rejoins the live station">⏭ Skip</button>
+              <button class="xp small" id="radioLive" type="button">● LIVE</button>
+              <span class="vol" title="Volume">🔊 <input type="range" id="radioVol" min="0" max="100" value="70"></span>
+            </div>
+            <button class="rb-x" type="button" data-close="radioWin" title="Close the radio">✕</button>
+          </div>
+          <div class="radio-prog"><div class="radio-track"><div id="radioBar"></div></div><span id="radioTime"></span></div>
+        </div>
+        <div class="rb-foot"><span class="radio-next" id="radioNext"></span><span class="rb-info" id="radioInfo"></span><button class="xp small" id="radioModBtn" type="button" hidden>⚙ Radio settings</button></div>
+        <fieldset id="radioModBox" class="rb-mod" hidden><legend>Radio settings (for everyone)</legend>
+          <label class="row"><input type="checkbox" id="radioStrictChk"> Live only: no Skip or Go live buttons</label>
+          <label class="row"><input type="checkbox" id="radioShuffleChk"> Shuffle all songs (album tracks too)</label>
+          <div class="btnrow" style="margin-top:4px"><button class="xp small" id="radioFixBtn" type="button" hidden>🔧 Fix matches…</button></div>
+        </fieldset>
+      </div>
       <div class="sunken" id="messages"></div>
       <div class="toolbar">
         <button id="emojiBtn" title="Emoticons" type="button">🙂</button>
         <button id="musicBtn" title="Share an album" type="button">🎵</button>
-        <button id="pollBtn" title="Make a poll" type="button">📊</button>
         <button id="radioBtn" title="Radio" type="button" hidden>📻</button>
+        <button id="sndBtn" title="Sounds on/off" type="button">🔔</button>
         <span class="hint">type /help for commands · paste a Spotify / Qobuz / Apple Music link</span>
         <div id="emojiPop" hidden></div>
       </div>
@@ -468,6 +543,12 @@
   <div class="winbody">
     <fieldset><legend>Open songs and albums with</legend><div id="appChoices"></div>
       <div class="hint2">Saved on this device. Links from other services open as a search in your app.</div></fieldset>
+    <fieldset><legend>Sounds</legend>
+      <label class="row"><input type="checkbox" id="sndMsg"> Play a sound for new messages</label>
+      <label class="row"><input type="checkbox" id="sndOn"> Play a sound when someone signs on</label>
+      <div class="btnrow" style="margin-top:4px"><button class="xp small" id="sndTestMsg" type="button">▶ Message sound</button><button class="xp small" id="sndTestOn" type="button">▶ Sign-on sound</button></div>
+      <div class="hint2">Saved on this device. The 🔔 button next to the message box mutes everything.</div>
+    </fieldset>
     <fieldset><legend>Change PIN</legend>
       <form id="pinForm">
         <div class="field"><label>Current PIN</label><input class="xp pinbox" id="pinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" required></div>
@@ -489,38 +570,6 @@
     <div class="sunken" id="findsWinList"></div>
     <div class="findswhen" id="findsWinWhen"></div>
     <div class="btnrow"><button class="xp" id="findsWinAdd" type="button">＋ Add my album / song</button><button class="xp" data-close="findsWin" type="button">Close</button></div>
-  </div>
-</div>
-
-<!-- ================= RADIO (laptops only) ================= -->
-<div class="window float" id="radioWin" hidden>
-  <div class="titlebar"><span class="ico">📻</span><span class="ttl">chat Radio — the last 4 weeks of finds</span><button class="tbtn close" data-close="radioWin">✕</button></div>
-  <div class="winbody">
-    <div id="radioStart">
-      <div class="hint2" style="margin:0 0 8px">A live radio station playing everyone's album and song finds from the last 4 weeks. Everyone hears the same song at the same moment.</div>
-      <button class="xp" id="radioTune" type="button">▶ Tune in</button>
-      <div class="err" id="radioMsg"></div>
-    </div>
-    <div id="radioMain" hidden>
-      <div class="radio-now">
-        <img id="radioCover" alt="">
-        <div class="info"><div class="radio-mode" id="radioMode"></div><b id="radioTitle"></b><span id="radioSub"></span><small id="radioWho"></small></div>
-      </div>
-      <div class="radio-prog"><div class="radio-track"><div id="radioBar"></div></div><span id="radioTime"></span></div>
-      <div class="radio-ctl">
-        <button class="xp small" id="radioPauseBtn" type="button">⏸ Pause</button>
-        <button class="xp small" id="radioSkipBtn" type="button" title="Skip just for you; the next song rejoins the live station">⏭ Skip</button>
-        <button class="xp small" id="radioLive" type="button">● LIVE</button>
-        <span class="vol">🔊 <input type="range" id="radioVol" min="0" max="100" value="70"></span>
-      </div>
-      <div class="radio-next" id="radioNext"></div>
-    </div>
-    <div class="hint2" id="radioInfo" style="margin-top:6px"></div>
-    <fieldset id="radioModBox" hidden style="margin:8px 0 0"><legend>Mod settings (for everyone)</legend>
-      <label class="row"><input type="checkbox" id="radioStrictChk"> Live only: no Skip or Go live buttons</label>
-      <label class="row"><input type="checkbox" id="radioShuffleChk"> Shuffle all songs (album tracks too)</label>
-      <div class="btnrow" style="margin-top:4px"><button class="xp small" id="radioFixBtn" type="button" hidden>🔧 Fix matches…</button></div>
-    </fieldset>
   </div>
 </div>
 
@@ -556,14 +605,15 @@
   <div class="titlebar"><span class="ico">📊</span><span class="ttl">Make a poll</span><button class="tbtn close" data-close="pollWin">✕</button></div>
   <div class="winbody">
     <div class="err" id="pollCool" style="margin:0 0 6px;min-height:0"></div>
-    <div class="field"><label for="pollQ">Question</label><input class="xp" id="pollQ" maxlength="200" placeholder="What should we listen to tonight?" autocomplete="off"></div>
+    <div class="ptype"><button type="button" id="pollTypeText" class="on">📝 Text poll</button><button type="button" id="pollTypeMusic">🎵 Music poll</button></div>
+    <div class="field"><label for="pollQ">Question</label><input class="xp" id="pollQ" maxlength="200" autocomplete="off"></div>
     <fieldset><legend>Choices (up to 10)</legend>
       <div id="pollOpts"></div>
       <button class="xp small" id="pollAdd" type="button">＋ Add choice</button>
-      <div class="hint2">Press 🎵 to make a choice a song or album.</div>
     </fieldset>
-    <div class="field"><label for="pollMax">Each person can vote for</label><select class="xp" id="pollMax"></select>
-      <div class="hint2" id="pollMusicNote" hidden>🔒 Polls with music: everyone gets one vote, it can't be changed, and results only show after voting.</div></div>
+    <div class="field" id="pollMaxRow"><label for="pollMax">Each person can vote for</label><select class="xp" id="pollMax"></select></div>
+    <div class="hint2" id="pollMusicNote" hidden>🎵 Every choice is a song or album. Everyone picks one.</div>
+    <div class="hint2">🔒 Votes are final, and results only show after you've voted.</div>
     <div class="err" id="pollErr"></div>
     <div class="btnrow"><button class="xp" data-close="pollWin" type="button">Cancel</button><button class="xp" id="pollPost" type="button">Post poll</button></div>
   </div>
@@ -1776,7 +1826,7 @@ function demoBackend() {
     }
   };
 }
-const backend = CFG.databaseURL && CFG.apiKey && window.EventSource ? firebaseBackend() : demoBackend();
+let backend = CFG.databaseURL && CFG.apiKey && window.EventSource ? firebaseBackend() : demoBackend();
 let zTop = 10;
 const phone = () => window.innerWidth <= 700;
 function front(win) {
@@ -1795,7 +1845,7 @@ function openWin(id) {
   front(w);
 }
 function keepOnScreen(w) {
-  if (w.hidden) return;
+  if (w.hidden || !w.classList.contains("float")) return; // only for floating windows
   const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
   const top = Math.max(0, Math.min(w.offsetTop, vh - w.offsetHeight - 4));
   if (top !== w.offsetTop) w.style.top = top + "px";
@@ -1823,7 +1873,7 @@ $$(".window").forEach((w) => {
   w.addEventListener("touchstart", toFront);
   const bar = w.querySelector(".titlebar");
   bar.addEventListener("mousedown", (ev) => {
-    if (ev.target.closest("button") || phone()) return;
+    if (ev.target.closest("button") || phone() || w.id === "mainWin") return; // the main chat window stays put
     const sx = ev.clientX - w.offsetLeft, sy = ev.clientY - w.offsetTop;
     if (w.id === "mainWin") mainMoved = true;
     const move = (m) => {
@@ -1916,6 +1966,7 @@ $("menubar").addEventListener("click", (ev) => {
   if (act === "clearall") clearAll();
   if (act === "mods") openMods();
   if (act === "cmds") showHelp();
+  if (act === "poll") openPollMaker();
   if (act === "ads") openWin("adsWin");
   if (act === "help") sysLine("Paste a link from Spotify, Qobuz, Apple Music, Deezer, Tidal, YouTube Music, SoundCloud or Bandcamp and it shows the song, artist and cover. Choose which app opens them in File → Settings. Click a name to see their profile.");
   if (act.indexOf("u:") === 0) showProfile(act.slice(2));
@@ -2042,6 +2093,7 @@ function getProfile(uid, fresh) {
 function enterChat(user) {
   return __async(this, null, function* () {
     me = { uid: user.uid, name: user.name, color: "" };
+    joinedAt = backend.now();
     $("signonWin").hidden = true;
     $("mainWin").hidden = false;
     front($("mainWin"));
@@ -2165,6 +2217,7 @@ function addMsg(key, m) {
     box.insertBefore(wrap, after);
   }
   msgEls[key] = wrap;
+  if (me && m.uid !== me.uid && (m.ts || 0) > joinedAt) playSound("msg");
   if (nearBottom || me && m.uid === me.uid) box.scrollTop = box.scrollHeight;
 }
 function removeMsg(key) {
@@ -2260,7 +2313,10 @@ function renderBuddies(list) {
   });
   if (lastOnline) {
     Object.keys(names).forEach((n) => {
-      if (!lastOnline[n] && (!me || n !== me.name)) sysLine("".concat(n, " has signed on"));
+      if (!lastOnline[n] && (!me || n !== me.name)) {
+        sysLine("".concat(n, " has signed on"));
+        playSound("on");
+      }
     });
     Object.keys(lastOnline).forEach((n) => {
       if (!names[n] && (!me || n !== me.name)) sysLine("".concat(n, " has signed off"));
@@ -2320,7 +2376,6 @@ $("emojiPop").onclick = (ev) => {
 document.addEventListener("click", (ev) => {
   if (!(ev.target.closest && ev.target.closest("#emojiPop"))) $("emojiPop").hidden = true;
 });
-$("pollBtn").onclick = () => openPollMaker();
 $("musicBtn").onclick = () => pickAlbum("Share music in chat", (item) => {
   const msg = { uid: me.uid, name: me.name, text: "🎵 ".concat(item.title).concat(item.artist ? " – " + item.artist : ""), music: item };
   if (goodColor(me.color)) msg.color = me.color;
@@ -2454,15 +2509,15 @@ function explainRefusal(what) {
 let pollDraft = null;
 function openPollMaker() {
   return __async(this, null, function* () {
-    pollDraft = { opts: [{ t: "" }, { t: "" }], max: 1 };
+    pollDraft = { type: "text", opts: [{ t: "" }, { t: "" }], max: 1, usePass: false };
     $("pollQ").value = "";
     $("pollErr").textContent = "";
     $("pollCool").textContent = "";
+    $("pollCool").className = "err";
     $("pollPost").disabled = false;
     drawPollOpts();
     openWin("pollWin");
     if (!KAIOS) $("pollQ").focus();
-    pollDraft.usePass = false;
     const wait2 = yield pollWait();
     if (wait2 > 0) {
       if (yield backend.hasPollPass(me.uid)) {
@@ -2471,7 +2526,6 @@ function openPollMaker() {
         $("pollCool").textContent = "🎟️ A mod gave you a free poll: this one doesn't have to wait.";
       } else {
         const m = Math.ceil(wait2 / 6e4);
-        $("pollCool").className = "err";
         $("pollCool").textContent = "You can make your next poll in ".concat(m, " minute").concat(m === 1 ? "" : "s", ".");
         $("pollPost").disabled = true;
       }
@@ -2487,31 +2541,71 @@ function pollWait() {
 }
 function keepPollText() {
   if (!pollDraft) return;
-  $$("#pollOpts input[data-i]").forEach((i) => {
-    const o = pollDraft.opts[+i.dataset.i];
-    if (o && !o.album) o.t = i.value;
-  });
+  if (pollDraft.type === "text") {
+    $$("#pollOpts input[data-i]").forEach((i) => {
+      const o = pollDraft.opts[+i.dataset.i];
+      if (o) o.t = i.value;
+    });
+  }
   const sel = $("pollMax");
   if (sel.value) pollDraft.max = +sel.value;
 }
+// switch between a text poll and a music poll (all choices are one kind)
+function setPollType(type) {
+  if (!pollDraft || pollDraft.type === type) return;
+  keepPollText();
+  if (pollDraft.opts.some((o) => o.t) && !confirm("Switching the poll type clears the choices you made. Continue?")) return;
+  pollDraft.type = type;
+  pollDraft.opts = [{ t: "" }, { t: "" }];
+  pollDraft.max = 1;
+  drawPollOpts();
+}
+$("pollTypeText").onclick = () => setPollType("text");
+$("pollTypeMusic").onclick = () => setPollType("music");
+function pickPollMusic(i) {
+  keepPollText();
+  pickAlbum("Music for choice ".concat(i + 1), (item) => {
+    if (!pollDraft) return;
+    pollDraft.opts[i] = { t: item.title, a: item.artist || "", c: item.cover || "", u: item.url || "", s: item.service || "" };
+    drawPollOpts();
+  }, { songs: true });
+}
 function drawPollOpts() {
+  const music = pollDraft.type === "music";
+  $("pollTypeText").classList.toggle("on", !music);
+  $("pollTypeMusic").classList.toggle("on", music);
   const box = $("pollOpts");
   box.innerHTML = "";
   pollDraft.opts.forEach((o, i) => {
     const row = document.createElement("div");
     row.className = "pollrow";
     row.innerHTML = '<span class="n">'.concat(i + 1, ".</span>");
-    if (o.album) {
-      if (o.c) {
-        const img = document.createElement("img");
-        img.src = safeUrl(o.c);
-        img.alt = "";
-        row.appendChild(img);
+    if (music) {
+      if (o.t) {
+        if (safeUrl(o.c)) {
+          const img = document.createElement("img");
+          img.src = o.c;
+          img.alt = "";
+          row.appendChild(img);
+        }
+        const info = document.createElement("div");
+        info.className = "info";
+        info.innerHTML = "<b>".concat(esc(o.t), "</b><span>").concat(esc(o.a || ""), "</span>");
+        row.appendChild(info);
+        const ch = document.createElement("button");
+        ch.type = "button";
+        ch.className = "xp small";
+        ch.textContent = "Change…";
+        ch.onclick = () => pickPollMusic(i);
+        row.appendChild(ch);
+      } else {
+        const pick = document.createElement("button");
+        pick.type = "button";
+        pick.className = "xp pickbtn";
+        pick.textContent = "🎵 Choose a song or album…";
+        pick.onclick = () => pickPollMusic(i);
+        row.appendChild(pick);
       }
-      const info = document.createElement("div");
-      info.className = "info";
-      info.innerHTML = "<b>".concat(esc(o.t), "</b><span>").concat(esc(o.a || ""), "</span>");
-      row.appendChild(info);
     } else {
       const inp = document.createElement("input");
       inp.className = "xp";
@@ -2521,19 +2615,6 @@ function drawPollOpts() {
       inp.dataset.i = i;
       row.appendChild(inp);
     }
-    const alb = document.createElement("button");
-    alb.type = "button";
-    alb.className = "xp small";
-    alb.title = "Use an album";
-    alb.textContent = "🎵";
-    alb.onclick = () => {
-      keepPollText();
-      pickAlbum("Music for choice ".concat(i + 1), (item) => {
-        if (!pollDraft) return;
-        pollDraft.opts[i] = { album: true, t: item.title, a: item.artist || "", c: item.cover || "", u: item.url || "", s: item.service || "" };
-        drawPollOpts();
-      }, { songs: true });
-    };
     const rm = document.createElement("button");
     rm.type = "button";
     rm.className = "xp small";
@@ -2545,18 +2626,15 @@ function drawPollOpts() {
       pollDraft.opts.splice(i, 1);
       drawPollOpts();
     };
-    row.appendChild(alb);
     row.appendChild(rm);
     box.appendChild(row);
   });
   $("pollAdd").disabled = pollDraft.opts.length >= 10;
-  const sel = $("pollMax");
-  const music = pollDraft.opts.some((o) => o.album);
-  if (music) pollDraft.max = 1;
-  sel.disabled = music;
+  $("pollMaxRow").hidden = music;
   $("pollMusicNote").hidden = !music;
+  if (music) pollDraft.max = 1;
   pollDraft.max = Math.min(pollDraft.max || 1, pollDraft.opts.length);
-  sel.innerHTML = pollDraft.opts.map((_, i) => '<option value="'.concat(i + 1, '"').concat(i + 1 === pollDraft.max ? " selected" : "", ">").concat(i + 1, " choice").concat(i ? "s" : "", "</option>")).join("");
+  $("pollMax").innerHTML = pollDraft.opts.map((_, i) => '<option value="'.concat(i + 1, '"').concat(i + 1 === pollDraft.max ? " selected" : "", ">").concat(i + 1, " choice").concat(i ? "s" : "", "</option>")).join("");
 }
 $("pollAdd").onclick = () => {
   keepPollText();
@@ -2568,20 +2646,21 @@ $("pollPost").onclick = () => __async(null, null, function* () {
   keepPollText();
   const err = $("pollErr");
   err.textContent = "";
+  const music = pollDraft.type === "music";
   const q = clip($("pollQ").value, 200);
-  const opts = pollDraft.opts.map((o) => o.album ? o : { t: clip(o.t, 120) }).filter((o) => o.t);
+  const opts = pollDraft.opts.map((o) => Object.assign({}, o, { t: clip(o.t, 120) })).filter((o) => o.t);
   if (!q) {
     err.textContent = "Type a question first.";
     return;
   }
   if (opts.length < 2) {
-    err.textContent = "Add at least 2 choices.";
+    err.textContent = music ? "Choose at least 2 songs or albums." : "Add at least 2 choices.";
     return;
   }
   const optsObj = {};
   opts.forEach((o, i) => {
-    const x = { t: clip(o.t, 120) };
-    if (o.album) {
+    const x = { t: o.t };
+    if (music) {
       if (o.a) x.a = clip(o.a, 120);
       if (safeUrl(o.c)) x.c = o.c;
       if (safeUrl(o.u)) x.u = o.u;
@@ -2589,9 +2668,8 @@ $("pollPost").onclick = () => __async(null, null, function* () {
     }
     optsObj[i] = x;
   });
-  const music = opts.some((o) => o.album);
-  const poll = { uid: me.uid, name: me.name, q, opts: optsObj, max: music ? 1 : Math.min(pollDraft.max || 1, opts.length) };
-  if (music) poll.locked = true;
+  // every poll: votes are final and results show after voting
+  const poll = { uid: me.uid, name: me.name, q, opts: optsObj, max: music ? 1 : Math.min(pollDraft.max || 1, opts.length), locked: true };
   const msg = { uid: me.uid, name: me.name, text: "📊 " + q };
   if (goodColor(me.color)) msg.color = me.color;
   $("pollPost").disabled = true;
@@ -2650,6 +2728,8 @@ function parsePicks(str, p) {
   if (typeof str !== "string" || !/^[0-9](,[0-9])*$/.test(str)) return [];
   return str.split(",").map(Number).filter((i) => valid.indexOf(i) >= 0 && !seen[i] && (seen[i] = 1)).slice(0, p.max || 1);
 }
+// what you've ticked in a poll before pressing Vote (not saved anywhere)
+const pollSel = {};
 function fillPoll(el, id) {
   const p = polls[id];
   if (!p) {
@@ -2679,21 +2759,28 @@ function fillPoll(el, id) {
     });
   });
   const mine = me ? parsePicks(votes[me.uid], p) : [];
-  const locked = p.locked === true, showResults = !locked || mine.length > 0;
-  const meta = locked ? mine.length ? "🔒 Your vote is in · ".concat(voters, " vote").concat(voters === 1 ? "" : "s") : "🔒 One vote, can't be changed · vote to see the results" : "".concat(p.max > 1 ? "Pick up to ".concat(p.max) : "Pick one", " · ").concat(voters, " vote").concat(voters === 1 ? "" : "s").concat(mine.length ? " · click your pick again to undo" : "");
-  el.innerHTML = '<div class="pq">📊 '.concat(esc(p.q), '</div><div class="pmeta">').concat(meta, "</div>");
+  const voted = mine.length > 0, max = p.max || 1, sel = pollSel[id] || [];
+  const music = choices.some((i) => p.opts[i].c || p.opts[i].a);
+  let top = 0;
   choices.forEach((i) => {
-    const o = p.opts[i], pct = voters ? Math.round(counts[i] * 100 / voters) : 0, on = mine.indexOf(i) >= 0;
+    top = Math.max(top, counts[i]);
+  });
+  el.className = "poll" + (voted ? " voted" : "");
+  el.innerHTML = '<div class="phead"><span>📊 '.concat(music ? "Music poll" : "Poll", '</span><span class="pby">by ').concat(esc(p.name || ""), '</span></div><div class="pq">').concat(esc(p.q), "</div>");
+  choices.forEach((i) => {
+    const o = p.opts[i], pct = voters ? Math.round(counts[i] * 100 / voters) : 0;
+    const on = voted ? mine.indexOf(i) >= 0 : sel.indexOf(i) >= 0;
+    const mark = voted ? on ? "✓" : "" : max > 1 ? on ? "☑" : "☐" : on ? "◉" : "○";
     const row = document.createElement("div");
-    row.className = "popt" + (on ? " on" : "") + (locked && mine.length ? " done" : "");
-    row.tabIndex = 0;
+    row.className = "popt" + (on ? " on" : "") + (voted ? " done" : "") + (voted && top > 0 && counts[i] === top ? " lead" : "");
+    row.tabIndex = voted ? -1 : 0;
     row.setAttribute("role", "button");
-    row.innerHTML = "".concat(showResults ? '<span class="bar" style="width:'.concat(pct, '%"></span>') : "", "\n      ").concat(safeUrl(o.c) ? '<img src="'.concat(esc(o.c), '" alt="">') : "", '\n      <span class="pl"><b>').concat(on ? "✓ " : "").concat(esc(o.t), "</b>").concat(o.a ? "<small>".concat(esc(o.a), "</small>") : "", "</span>\n      ").concat(showResults ? '<span class="pc">'.concat(counts[i], " · ").concat(pct, "%</span>") : "");
+    row.innerHTML = "".concat(voted ? '<span class="bar" style="width:'.concat(pct, '%"></span>') : "", '<span class="pmark">').concat(mark, "</span>").concat(safeUrl(o.c) ? '<img src="'.concat(esc(o.c), '" alt="">') : "", '<span class="pl"><b>').concat(esc(o.t), "</b>").concat(o.a ? "<small>".concat(esc(o.a), "</small>") : "", "</span>").concat(voted ? '<span class="pc">'.concat(pct, "%</span>") : "");
     hideBrokenImgs(row);
     if (o.u || o.a) {
       const open = document.createElement("span");
       open.className = "openalb";
-      open.title = "Open album";
+      open.title = "Open";
       open.textContent = "▸";
       open.onclick = (ev) => {
         ev.stopPropagation();
@@ -2701,39 +2788,63 @@ function fillPoll(el, id) {
       };
       row.appendChild(open);
     }
-    row.onclick = () => castVote(id, i);
-    row.onkeydown = (ev) => {
-      if (ev.key === "Enter") castVote(id, i);
-    };
+    if (!voted) {
+      row.onclick = () => pickPollOpt(id, i);
+      row.onkeydown = (ev) => {
+        if (ev.key === "Enter") pickPollOpt(id, i);
+      };
+    }
     el.appendChild(row);
   });
+  const foot = document.createElement("div");
+  foot.className = "pfoot";
+  if (voted) {
+    foot.innerHTML = "<span>✓ You voted · ".concat(voters, " vote").concat(voters === 1 ? "" : "s", "</span><span>🔒 final</span>");
+  } else {
+    foot.innerHTML = "<span>".concat(max > 1 ? "Pick up to ".concat(max) : "Pick one", " · results show after you vote</span>");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "xp small";
+    btn.textContent = "Vote";
+    btn.disabled = !sel.length;
+    btn.onclick = () => castVote(id);
+    foot.appendChild(btn);
+  }
+  el.appendChild(foot);
 }
-function castVote(id, i) {
+function pickPollOpt(id, i) {
+  const p = polls[id];
+  if (!p) return;
+  const max = p.max || 1;
+  let sel = pollSel[id] || [];
+  if (max === 1) sel = sel[0] === i ? [] : [i];
+  else if (sel.indexOf(i) >= 0) sel = sel.filter((x) => x !== i);
+  else if (sel.length >= max) return;
+  else sel = sel.concat(i);
+  pollSel[id] = sel;
+  drawPollCards(id);
+}
+// sends your vote; after this it can't be changed
+function castVote(id) {
   const p = polls[id];
   if (!p || !me) return;
-  const mine = parsePicks((p.votes || {})[me.uid], p);
-  if (p.locked === true) {
-    if (mine.length) return;
-    if (!confirm('Vote for "'.concat(p.opts[i].t, "\"? You can't change it afterwards."))) return;
-  }
-  let next;
-  if ((p.max || 1) === 1) next = mine[0] === i ? [] : [i];
-  else if (mine.indexOf(i) >= 0) next = mine.filter((x) => x !== i);
-  else {
-    if (mine.length >= p.max) {
-      sysLine("You can pick up to ".concat(p.max, " in this poll. Click one of your picks to undo it first."));
-      return;
-    }
-    next = mine.concat(i).sort((a, b) => a - b);
-  }
-  const val = next.length ? next.join(",") : null;
+  if (parsePicks((p.votes || {})[me.uid], p).length) return;
+  const sel = (pollSel[id] || []).slice().sort((a, b) => a - b);
+  if (!sel.length) return;
+  const val = sel.join(",");
   p.votes = p.votes || {};
-  if (val) p.votes[me.uid] = val;
-  else delete p.votes[me.uid];
+  p.votes[me.uid] = val;
+  delete pollSel[id];
   drawPollCards(id);
   backend.vote(id, me.uid, val).then(() => backend.pollsAreLive ? null : backend.getPoll(id).then((v) => {
     if (v) setPoll(id, v);
-  })).catch((err) => sysLine("Couldn't vote: " + friendly(err)));
+  })).catch((err) => {
+    backend.getPoll(id).then((v) => {
+      if (v) setPoll(id, v);
+    }).catch(() => {
+    });
+    sysLine(/permission/i.test(err.message) ? "Your vote couldn't be saved (you may have voted already)." : "Couldn't vote: " + err.message);
+  });
 }
 const WEEK_MS = 7 * 864e5;
 function weekStart(t) {
@@ -3255,7 +3366,8 @@ function drawRadio() {
   $("radioLive").textContent = radio.live && !radio.paused ? "● LIVE" : "↻ Go live";
   $("radioLive").className = "xp small" + (radio.live && !radio.paused ? " islive" : "");
   $("radioLive").disabled = radio.live && !radio.paused;
-  $("radioModBox").hidden = !isMod;
+  $("radioModBtn").hidden = !isMod;
+  if (!isMod) $("radioModBox").hidden = true;
   drawRadioProgress();
   keepOnScreen($("radioWin"));
 }
@@ -3264,8 +3376,13 @@ function openRadio() {
     sysLine("The radio is only available on laptops and computers.");
     return;
   }
+  if (radio.open) { // pressing 📻 again closes the radio
+    $("radioWin").hidden = true;
+    closeRadio();
+    return;
+  }
   radio.open = true;
-  openWin("radioWin");
+  $("radioWin").hidden = false;
   $("radioMsg").textContent = YT_KEY ? "" : "The radio needs a YouTube key first (see the setup notes in index.html).";
   $("radioTune").disabled = !YT_KEY;
   $("radioFixBtn").hidden = !isMod;
@@ -3438,7 +3555,8 @@ function putBack(it) {
     yield saveMatch(it, Object.assign({}, yield ytResolve(it), { fixed: true }));
   });
 }
-$("radioFixBtn").onclick = openFixWin;
+$("radioFixBtn").onclick = () => { $("radioModBox").hidden = true; openFixWin(); };
+$("radioModBtn").onclick = (ev) => { ev.stopPropagation(); $("radioModBox").hidden = !$("radioModBox").hidden; };
 function clearAll() {
   return __async(this, null, function* () {
     if (!isMod) return;
@@ -3869,6 +3987,8 @@ function openSettings() {
   const cur = myApp();
   $("appChoices").innerHTML = Object.keys(MUSIC_APPS).map((k) => '<label class="row"><input type="radio" name="app" value="'.concat(k, '" ').concat(k === cur ? "checked" : "", "> ").concat(esc(MUSIC_APPS[k].label), "</label>")).join("");
   $("pinErr").textContent = "";
+  $("sndMsg").checked = !!sndPrefs.msg;
+  $("sndOn").checked = !!sndPrefs.on;
   openWin("settingsWin");
 }
 $("appChoices").addEventListener("change", (ev) => {
@@ -3896,6 +4016,88 @@ $("pinForm").addEventListener("submit", (ev) => __async(null, null, function* ()
     err.textContent = e2.message;
   }
 }));
+
+/* ---------- sounds: original chimes made by the page itself (no sound files) ---------- */
+const SND_KEY = "chat-sounds";
+let sndPrefs = Object.assign({ msg: true, on: true, muted: false }, load(SND_KEY, {}));
+let actx = null, joinedAt = Infinity, lastDing = 0;
+function audioCtx() {
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { actx = new AC(); } catch (err) { return null; }
+  }
+  if (actx.state === "suspended" && actx.resume) actx.resume();
+  return actx;
+}
+// browsers only allow sound after the first click or key press, so get ready on the first one
+["click", "keydown", "touchstart"].forEach((evName) => document.addEventListener(evName, () => audioCtx(), true));
+function tone(c, freq, start, dur, vol, type) {
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(freq, start);
+  g.gain.setValueAtTime(1e-4, start);
+  g.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+  g.gain.exponentialRampToValueAtTime(1e-4, start + dur);
+  o.connect(g);
+  g.connect(c.destination);
+  o.start(start);
+  o.stop(start + dur + 0.05);
+}
+const SOUNDS = {
+  // new message: a quick, bright two-note "bling"
+  msg: (c, t) => {
+    tone(c, 987.77, t, 0.16, 0.16, "triangle");
+    tone(c, 1479.98, t + 0.08, 0.32, 0.14, "triangle");
+    tone(c, 2959.96, t + 0.08, 0.22, 0.03, "sine");
+  },
+  // someone signs on: a soft rising chime
+  on: (c, t) => {
+    [587.33, 739.99, 880, 1174.66].forEach((f, i) => tone(c, f, t + i * 0.075, 0.4, 0.1, "sine"));
+  }
+};
+function playSound(kind, force) {
+  if (!force && (sndPrefs.muted || !sndPrefs[kind])) return;
+  if (!force && kind === "msg") {
+    if (Date.now() - lastDing < 1200) return; // don't ding ten times when a lot arrives at once
+    lastDing = Date.now();
+  }
+  const c = audioCtx();
+  if (!c) return;
+  try { SOUNDS[kind](c, c.currentTime + 0.02); } catch (err) {}
+}
+function saveSnd() { save(SND_KEY, sndPrefs); drawSndBtn(); }
+function drawSndBtn() {
+  $("sndBtn").textContent = sndPrefs.muted ? "🔕" : "🔔";
+  $("sndBtn").title = sndPrefs.muted ? "Sounds are off (click to turn on)" : "Sounds are on (click to mute)";
+}
+$("sndBtn").onclick = () => { sndPrefs.muted = !sndPrefs.muted; saveSnd(); if (!sndPrefs.muted) playSound("msg", true); };
+$("sndMsg").onchange = () => { sndPrefs.msg = $("sndMsg").checked; saveSnd(); };
+$("sndOn").onchange = () => { sndPrefs.on = $("sndOn").checked; saveSnd(); };
+$("sndTestMsg").onclick = () => playSound("msg", true);
+$("sndTestOn").onclick = () => playSound("on", true);
+drawSndBtn();
+/* ---------- preview button (not shown on the real github.io website) ---------- */
+const PREVIEW_OK = !/(^|\.)github\.io$/i.test(location.hostname);
+if (PREVIEW_OK) $("previewBox").hidden = false;
+$("previewBtn").onclick = () => __async(null, null, function* () {
+  $("previewBtn").disabled = true;
+  $("loginErr").textContent = "";
+  try {
+    backend = demoBackend(); // offline: everything stays in this browser
+    let user;
+    try {
+      user = yield backend.signIn(OWNER, "246810");
+    } catch (err) {
+      user = yield backend.signUp(OWNER, "246810");
+    }
+    enterChat(user);
+    $("statusMode").textContent = "🧪 Preview: offline, nothing is saved online";
+  } catch (err) {
+    $("loginErr").textContent = "Preview didn't start: " + err.message;
+  }
+  $("previewBtn").disabled = false;
+});
 backend.restore().then((user) => {
   if (user) enterChat(user);
   else showSignOn();
