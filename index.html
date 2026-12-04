@@ -229,6 +229,8 @@
   .buddy.off .dot { background: #ccc; border-color: #999; }
   .buddy.off img { opacity: .55; }
   .buddyhead.sub { margin-top: 6px; border-top: 1px solid #7f9db9; }
+  .buddyhead.fold { cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .buddyhead.fold:hover { text-decoration: underline; }
 
   /* ---------- polls ---------- */
   .poll { margin: 4px 0 8px 14px; max-width: 420px; background: #fff; border: 1px solid #7f9db9; border-radius: 6px; overflow: hidden; font: 11px Tahoma, sans-serif; box-shadow: 1px 2px 5px rgba(0,0,0,.12); }
@@ -301,6 +303,17 @@
   .evhalf input { width: 100%; box-sizing: border-box; }
   .opt { font-weight: normal; color: #888; }
   .evok { color: #2e7d1f; font-weight: bold; margin: 4px 0; }
+  .evmusic { display: flex; align-items: center; margin: 4px 0; padding: 3px; border: 1px solid #d7deea; border-radius: 4px; background: #f7f9fe; cursor: pointer; max-width: 330px; }
+  .evmusic img, .evmusic .noimg { width: 30px; height: 30px; object-fit: cover; margin-right: 6px; flex-shrink: 0; background: #ddd; }
+  .evmusic .info { flex: 1; min-width: 0; }
+  .evmusic b, .evmusic span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .evmusic span { color: #666; font-size: 10px; }
+  .evmusic button { margin-left: 4px; }
+  .evsub { margin-top: 6px; text-align: right; }
+  #evSubBox { margin-top: 4px; padding: 6px; border: 1px solid #c5d3ea; border-radius: 4px; background: #f7f9fe; }
+  .lnkbtn { display: inline-block; padding: 3px 9px; margin-right: 6px; text-decoration: none; color: #000; font-size: 11px; border: 1px solid #003c74; border-radius: 3px; background: #fff linear-gradient(#fff, #ecebe6 85%, #d6d0c5); }
+  .lnkbtn:hover { box-shadow: inset 0 0 0 1px #f8b636; }
+  .evcal { color: #0000ee; font-size: 10px; margin-left: 2px; text-decoration: underline; }
   #eventsWin .winbody { max-height: 86vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   /* vote-skip card */
   .skipcard .phead { background: #b5501c linear-gradient(180deg, #f29a5b, #d0601f 60%, #b5501c); text-shadow: 1px 1px #6a2a05; }
@@ -524,6 +537,7 @@
     <div class="mi" id="modMenu" hidden><span tabindex="0">Mod</span><div class="menu">
       <div data-act="evreq" id="evReqItem" tabindex="0">📅 Event requests…</div>
       <div data-act="clearall" tabindex="0">Clear chat for everyone…</div>
+      <div data-act="autoclear" tabindex="0">🧹 Auto-clear chat…</div>
       <div data-act="mods" id="manageModsItem" tabindex="0">Manage mods…</div></div></div>
     <div class="mi"><span tabindex="0">Help</span><div class="menu">
       <div data-act="cmds" tabindex="0">Chat commands (/help)</div>
@@ -580,7 +594,7 @@
       </form>
     </div>
     <div class="buddycol sunken" id="buddycol">
-      <div class="buddyhead" id="buddyHead">▼ Online (0)</div>
+      <div class="buddyhead fold" id="buddyHead" tabindex="0" title="Show / hide">▼ Online (0)</div>
       <div id="buddies"></div>
       <div class="buddyhead sub findshead"><span>🎧 This week's finds</span><button class="xp small" id="findsAdd" type="button">＋ Add</button></div>
       <div id="findsList"></div>
@@ -686,6 +700,12 @@
       <table class="evgrid" id="evGrid"></table>
       <div class="evlisthead"><b id="evListTitle">Upcoming events</b><a href="#" class="lnk" id="evShowAll" hidden>show all upcoming</a></div>
       <div class="sunken evlist" id="evList"></div>
+      <div class="evsub"><button class="xp small" id="evSubBtn" type="button">📆 Subscribe to this calendar…</button></div>
+      <div id="evSubBox" hidden>
+        <div class="hint2">Get every approved event (with who's going) in your own calendar app. It updates by itself; Google Calendar checks for changes a few times a day.</div>
+        <div class="btnrow" style="justify-content:flex-start;margin:5px 0"><a class="xp lnkbtn" id="evGoogle" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a><a class="xp lnkbtn" id="evWebcal">Apple / Outlook</a></div>
+        <div class="searchrow"><input class="xp" id="evFeedUrl" readonly><button class="xp small" id="evCopy" type="button">Copy</button></div>
+      </div>
     </div>
     <div id="evPane_add" hidden>
       <div class="hint2" style="margin:0 0 8px">Know about something fun? Send it in. A mod checks every event before it shows up in the calendar.</div>
@@ -698,6 +718,9 @@
       <div class="field evhalf"><label for="evDate">Date</label><input class="xp" id="evDate" type="date" placeholder="YYYY-MM-DD"></div>
       <div class="field evhalf"><label for="evTime">Time <span class="opt">(optional)</span></label><input class="xp" id="evTime" type="time" placeholder="20:00"></div>
       <div class="field"><label for="evLoc">Location</label><input class="xp" id="evLoc" maxlength="150" autocomplete="off"></div>
+      <div class="field"><label>Music <span class="opt">(optional)</span></label>
+        <div id="evMusicRow"></div>
+        <button class="xp small" id="evMusicBtn" type="button">🎵 Add a song or album…</button></div>
       <div class="field"><label for="evPrice">Price <span class="opt">(optional)</span></label><input class="xp" id="evPrice" maxlength="40" autocomplete="off" placeholder="e.g. €15, free"></div>
       <div class="err" id="evErr"></div>
       <div class="evok" id="evOk" hidden></div>
@@ -707,6 +730,23 @@
       <div class="hint2" style="margin:0 0 6px">Events people sent in. Approve them to put them in the calendar for everyone.</div>
       <div class="sunken evlist" id="evReqList"></div>
     </div>
+  </div>
+</div>
+
+<!-- ================= AUTO-CLEAR CHAT (mods) ================= -->
+<div class="window float" id="clearWin" hidden>
+  <div class="titlebar"><span class="ico">🧹</span><span class="ttl">Auto-clear chat</span><button class="tbtn close" data-close="clearWin">✕</button></div>
+  <div class="winbody">
+    <fieldset><legend>Clear the chat for everyone…</legend>
+      <label class="row"><input type="radio" name="clearOpt" value="off"> Never (only when a mod clears it)</label>
+      <label class="row"><input type="radio" name="clearOpt" value="1d"> Every day (at midnight)</label>
+      <label class="row"><input type="radio" name="clearOpt" value="3d"> Every 3 days</label>
+      <label class="row"><input type="radio" name="clearOpt" value="7d"> Every week (Monday night)</label>
+      <label class="row"><input type="radio" name="clearOpt" value="30d"> Every month (on the 1st)</label>
+    </fieldset>
+    <div class="hint2" id="clearNext"></div>
+    <div class="err" id="clearErr"></div>
+    <div class="btnrow"><button class="xp" data-close="clearWin" type="button">Cancel</button><button class="xp" id="clearSave" type="button">Save</button></div>
   </div>
 </div>
 
@@ -1503,9 +1543,14 @@ function firebaseBackend() {
         clearInterval(t);
       };
     },
-    addFind(week, uid, n, item) {
+    addFind(week, uid, n, item, usePass) {
       return __async(this, null, function* () {
-        yield req("PUT", "finds/".concat(week, "/").concat(uid, "/").concat(n), Object.assign({}, item, { ts: TS }));
+        if (usePass) {
+          const up = {};
+          up["finds/".concat(week, "/").concat(uid, "/").concat(n)] = Object.assign({}, item, { ts: TS });
+          up["findPass/" + uid] = null;
+          yield req("PATCH", "", up);
+        } else yield req("PUT", "finds/".concat(week, "/").concat(uid, "/").concat(n), Object.assign({}, item, { ts: TS }));
         if (this.refreshFinds) this.refreshFinds();
       });
     },
@@ -1559,6 +1604,22 @@ function firebaseBackend() {
     },
     // ---- events calendar ----
     getEvents: () => req("GET", "events", void 0, false),
+    getFindRule(uid) {
+      return __async(this, null, function* () {
+        const st = (yield req("GET", "settings", void 0, false).catch(() => null)) || {};
+        const pass = (yield req("GET", "findPass/" + uid).catch(() => null)) === true;
+        return { open: st.findsReplace === true, pass };
+      });
+    },
+    setFindsReplace: (on) => req("PUT", "settings/findsReplace", !!on),
+    giveFindPass: (uid) => req("PUT", "findPass/" + uid, true),
+    getChatClear() {
+      return __async(this, null, function* () {
+        const v = yield req("GET", "settings/chatClear", void 0, false);
+        return typeof v === "string" ? v : "off";
+      });
+    },
+    setChatClear: (v) => req("PUT", "settings/chatClear", v),
     getEventRequests: () => req("GET", "eventRequests"),
     requestEvent: (ev) => req("PUT", "eventRequests/" + newKey(), Object.assign({}, ev, { ts: TS })),
     approveEvent(id, ev) {
@@ -1943,6 +2004,35 @@ function demoBackend() {
         return id;
       });
     },
+    getFindRule(uid) {
+      return __async(this, null, function* () {
+        return { open: load("demo-settings", {}).findsReplace === true, pass: !!load("demo-findpass", {})[uid] };
+      });
+    },
+    setFindsReplace(on) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st.findsReplace = !!on;
+        save("demo-settings", st);
+      });
+    },
+    giveFindPass(uid) {
+      return __async(this, null, function* () {
+        map("demo-findpass", uid, true);
+      });
+    },
+    getChatClear() {
+      return __async(this, null, function* () {
+        return load("demo-settings", {}).chatClear || "off";
+      });
+    },
+    setChatClear(v) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st.chatClear = v;
+        save("demo-settings", st);
+      });
+    },
     getEvents() {
       return __async(this, null, function* () {
         return load("demo-events", {});
@@ -2002,8 +2092,9 @@ function demoBackend() {
         fc = null;
       };
     },
-    addFind(week, uid, n, item) {
+    addFind(week, uid, n, item, usePass) {
       return __async(this, null, function* () {
+        if (usePass) map("demo-findpass", uid, null);
         const f = load("demo-finds", {});
         f[week] = f[week] || {};
         f[week][uid] = f[week][uid] || {};
@@ -2209,6 +2300,7 @@ $("menubar").addEventListener("click", (ev) => {
   if (act === "cmds") showHelp();
   if (act === "poll") openPollMaker();
   if (act === "evreq") openEvents("req");
+  if (act === "autoclear") openClearWin();
   if (act === "ads") openWin("adsWin");
   if (act === "help") sysLine("Paste a link from Spotify, Qobuz, Apple Music, Deezer, Tidal, YouTube Music, SoundCloud or Bandcamp and it shows the song, artist and cover. Choose which app opens them in File → Settings. Click a name to see their profile.");
   if (act.indexOf("u:") === 0) showProfile(act.slice(2));
@@ -2349,6 +2441,7 @@ function enterChat(user) {
       backend.listen({ add: addMsg, remove: removeMsg, reset: resetMsgs });
       backend.listenOnline(renderBuddies);
       setInterval(checkStatus, 6e4);
+      setInterval(loadChatClear, 12e4);
       setInterval(startFinds, 6e4);
       if (!backend.pollsAreLive) setInterval(refreshPolls, 15e3);
     }
@@ -2364,6 +2457,7 @@ function enterChat(user) {
     document.body.classList.toggle("is-mod", isMod);
     $("modMenu").hidden = !isMod;
     watchEventRequests();
+    loadChatClear();
     $("manageModsItem").hidden = !isOwnerName(me.name);
     if (lastPresence) renderBuddies(lastPresence);
     checkStatus();
@@ -2414,8 +2508,106 @@ function nickEl(name, uid, color) {
   return n;
 }
 const msgEls = {};
+// ---------- automatic chat clearing (a mod picks: off / every day / 3 days / week / month) ----------
+var chatClear = "off";
+var CLEAR_ALIASES = { off: "off", never: "off", day: "1d", daily: "1d", "1d": "1d", "3days": "3d", "3d": "3d", week: "7d", weekly: "7d", "7d": "7d", month: "30d", monthly: "30d", "30d": "30d" };
+var CLEAR_LABEL = { off: "never automatically", "1d": "every day at midnight", "3d": "every 3 days at midnight", "7d": "every week (Monday 00:00)", "30d": "every month (on the 1st)" };
+var CLEAR_MS = { "1d": 864e5, "3d": 2592e5, "7d": 6048e5, "30d": 26784e5 };
+// the moment the chat was last cleared (local time); messages from before it disappear
+function chatCutoff(mode, now) {
+  mode = mode || chatClear;
+  const d = new Date(now || Date.now());
+  const midnight = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  if (mode === "1d") return midnight.getTime();
+  if (mode === "3d") {
+    const days = Math.round((midnight - new Date(2026, 0, 5)) / 864e5);
+    return new Date(2026, 0, 5 + Math.floor(days / 3) * 3).getTime();
+  }
+  if (mode === "7d") return new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7).getTime();
+  if (mode === "30d") return new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+  return 0;
+}
+var clearDeleting = {};
+function dropOldMsg(key, ts) {
+  removeMsg(key);
+  // mods delete them for real; others only when they're older than the whole period (the rules check that)
+  if (clearDeleting[key] || !(isMod || ts < backend.now() - (CLEAR_MS[chatClear] || 0))) return;
+  clearDeleting[key] = 1;
+  backend.deleteMessage(key).catch(() => {
+  });
+}
+function applyChatClear() {
+  const cut = chatCutoff();
+  if (!cut) return;
+  Object.keys(msgEls).forEach((k) => {
+    const ts = +msgEls[k].dataset.ts || 0;
+    if (ts && ts < cut) dropOldMsg(k, ts);
+  });
+}
+function loadChatClear() {
+  return __async(this, null, function* () {
+    if (!backend.getChatClear) return;
+    const v = yield backend.getChatClear().catch(() => null);
+    if (v && CLEAR_LABEL[v]) chatClear = v;
+    applyChatClear();
+  });
+}
+function setChatClear(v) {
+  return __async(this, null, function* () {
+    yield backend.setChatClear(v);
+    chatClear = v;
+    applyChatClear();
+    sysLine("Auto-clear is set to: ".concat(CLEAR_LABEL[v], " (not announced)."));
+  });
+}
+function openClearWin() {
+  $$("input[name=clearOpt]").forEach((r) => {
+    r.checked = r.value === chatClear;
+  });
+  $("clearErr").textContent = "";
+  drawClearNext();
+  openWin("clearWin");
+  loadChatClear().then(() => {
+    $$("input[name=clearOpt]").forEach((r) => {
+      r.checked = r.value === chatClear;
+    });
+    drawClearNext();
+  });
+}
+function drawClearNext() {
+  const sel = $$("input[name=clearOpt]").filter((r) => r.checked)[0];
+  const v = sel ? sel.value : chatClear;
+  if (v === "off") {
+    $("clearNext").textContent = "The chat stays until a mod clears it.";
+    return;
+  }
+  let t = Date.now(), cut = chatCutoff(v, t);
+  while (chatCutoff(v, t) === cut) t += 36e5;
+  const n = new Date(chatCutoff(v, t));
+  $("clearNext").textContent = "Next clear: " + WEEKDAYS[n.getDay()] + " " + n.getDate() + " " + MONTHS[n.getMonth()] + " at 00:00.";
+}
+$$("input[name=clearOpt]").forEach((r) => {
+  r.onchange = drawClearNext;
+});
+$("clearSave").onclick = () => {
+  const sel = $$("input[name=clearOpt]").filter((r) => r.checked)[0];
+  if (!sel) return;
+  setChatClear(sel.value).then(() => closeWin("clearWin")).catch((err) => {
+    $("clearErr").textContent = /permission/i.test(err.message) ? RULES_HELP : err.message;
+  });
+};
+setInterval(applyChatClear, 3e4);
 function addMsg(key, m) {
   if (!m || typeof m.text !== "string" || msgEls[key]) return;
+  if (chatClear !== "off" && (m.ts || 0) && m.ts < chatCutoff()) {
+    // from before the last automatic clear
+    if (!clearDeleting[key] && (isMod || m.ts < backend.now() - (CLEAR_MS[chatClear] || 0))) {
+      clearDeleting[key] = 1;
+      backend.deleteMessage(key).catch(() => {
+      });
+    }
+    return;
+  }
   const box = $("messages");
   const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
   const time = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
@@ -2543,6 +2735,26 @@ function presenceOf(uid) {
   const age = backend.now() - p.ts;
   return !p.off && age < ONLINE_MS ? "Online now" : "Last seen " + agoText(age);
 }
+// fold the Online / Offline lists (remembered on this device)
+var fold = (() => {
+  try {
+    return JSON.parse(localStorage.getItem("chat-fold")) || { on: false, off: false };
+  } catch (err) {
+    return { on: false, off: false };
+  }
+})();
+function toggleFold(k) {
+  fold[k] = !fold[k];
+  try {
+    localStorage.setItem("chat-fold", JSON.stringify(fold));
+  } catch (err) {
+  }
+  if (lastPresence) renderBuddies(lastPresence);
+}
+$("buddyHead").onclick = () => toggleFold("on");
+$("buddyHead").onkeydown = (e) => {
+  if (e.key === "Enter") toggleFold("on");
+};
 function renderBuddies(list) {
   lastPresence = list;
   const now = backend.now();
@@ -2558,7 +2770,7 @@ function renderBuddies(list) {
   const byName = (a, b) => a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
   online.sort(byName);
   offline.sort((a, b) => b.ts - a.ts);
-  $("buddyHead").textContent = "▼ Online (".concat(online.length, ")");
+  $("buddyHead").textContent = (fold.on ? "▶" : "▼") + " Online (".concat(online.length, ")");
   const box = $("buddies");
   box.innerHTML = "";
   const menu = $("peopleMenu");
@@ -2573,7 +2785,7 @@ function renderBuddies(list) {
     d.appendChild(document.createTextNode(b.name));
     if (isOn && goodColor(b.color)) d.style.color = b.color;
     d.onclick = () => showProfile(b.uid);
-    box.appendChild(d);
+    if (!(isOn ? fold.on : fold.off)) box.appendChild(d);
     getProfile(b.uid).then((p) => {
       if (p && PHOTO_RE.test(p.photo || "") && dot.parentNode) {
         const img = document.createElement("img");
@@ -2592,8 +2804,14 @@ function renderBuddies(list) {
   online.forEach((b) => addBuddy(b, true));
   if (offline.length) {
     const hd = document.createElement("div");
-    hd.className = "buddyhead sub";
-    hd.textContent = "▼ Offline (".concat(offline.length, ")");
+    hd.className = "buddyhead sub fold";
+    hd.tabIndex = 0;
+    hd.title = "Show / hide";
+    hd.textContent = (fold.off ? "▶" : "▼") + " Offline (".concat(offline.length, ")");
+    hd.onclick = () => toggleFold("off");
+    hd.onkeydown = (e) => {
+      if (e.key === "Enter") toggleFold("off");
+    };
     box.appendChild(hd);
     if (online.length) menu.appendChild(document.createElement("hr"));
     offline.forEach((b) => addBuddy(b, false));
@@ -2689,6 +2907,9 @@ const COMMANDS = [
   { cmd: "/pollpass name", who: "mod", info: "let one person make one extra poll without waiting" },
   { cmd: "/radiolive on|off", who: "mod", info: "radio live-only mode: nobody can skip songs" },
   { cmd: "/radioshuffle on|off", who: "mod", info: "play the radio on shuffle or in order" },
+  { cmd: "/findreplace on|off", who: "mod", info: "let everyone replace their weekly finds (off = locked once added)" },
+  { cmd: "/findpass name", who: "mod", info: "let one person replace one find, one time" },
+  { cmd: "/chatclear off|day|3days|week|month", who: "mod", info: "how often the chat is cleared automatically" },
   { cmd: "/mod name", who: "owner", info: "make someone a mod" },
   { cmd: "/unmod name", who: "owner", info: "take mod away from someone" }
 ];
@@ -2715,7 +2936,7 @@ function runCommand(raw) {
   return __async(this, null, function* () {
     const parts = raw.trim().split(/\s+/);
     const cmd = parts[0].toLowerCase(), arg = parts[1] || "", arg2 = parts[2] || "";
-    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle"].indexOf(cmd) >= 0;
+    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle", "/findreplace", "/findpass", "/chatclear"].indexOf(cmd) >= 0;
     const needOwner = ["/mod", "/unmod"].indexOf(cmd) >= 0;
     if (needMod && !isMod || needOwner && !isOwnerName(me.name)) {
       sysLine("You can't use ".concat(cmd, ". Type /help to see what you can do."));
@@ -2745,6 +2966,29 @@ function runCommand(raw) {
           return;
         }
         yield setRadioOption(key, a === "on");
+      } else if (cmd === "/findreplace") {
+        // not announced in the chat: only the mod sees this
+        const a = arg.toLowerCase();
+        if (a !== "on" && a !== "off") {
+          const r = yield backend.getFindRule(me.uid);
+          sysLine("Replacing finds is ".concat(r.open ? "ALLOWED for everyone" : "OFF (finds are locked once added)", ". Use /findreplace on or /findreplace off."));
+          return;
+        }
+        yield backend.setFindsReplace(a === "on");
+        sysLine(a === "on" ? "Everyone can replace their finds now (not announced)." : "Finds are locked again once added (not announced).");
+        loadFindRule();
+      } else if (cmd === "/findpass") {
+        const t = yield targetFor(arg, cmd);
+        yield backend.giveFindPass(t.uid);
+        sysLine("".concat(t.name, " can replace one find, one time (not announced)."));
+        if (t.uid === me.uid) loadFindRule();
+      } else if (cmd === "/chatclear") {
+        const a = CLEAR_ALIASES[arg.toLowerCase()];
+        if (!a) {
+          sysLine("The chat is cleared: ".concat(CLEAR_LABEL[chatClear], ". Use /chatclear off, day, 3days, week or month (or Mod → Auto-clear chat)."));
+          return;
+        }
+        yield setChatClear(a);
       } else if (cmd === "/pollpass") {
         const t = yield targetFor(arg, cmd);
         yield backend.givePollPass(t.uid);
@@ -3163,6 +3407,7 @@ function startFinds() {
   });
   if (isMod) backend.cleanupFinds(weekKey(backend.now() - 3 * WEEK_MS)).catch(() => {
   });
+  loadFindRule();
 }
 function findsList() {
   const out = [];
@@ -3222,7 +3467,7 @@ function renderFinds() {
         }
       };
       row.appendChild(like);
-      if (me && (f.uid === me.uid || isMod)) {
+      if (me && (f.uid === me.uid && findRule.open || isMod)) {
         const rm = document.createElement("button");
         rm.type = "button";
         rm.className = "frm";
@@ -3240,12 +3485,29 @@ function renderFinds() {
   });
   $("findsWhen").textContent = $("findsWinWhen").textContent = resetText();
 }
+// once you've added a find it stays, unless a mod allows replacing (for everyone, or once for you)
+var findRule = { open: false, pass: false };
+function loadFindRule() {
+  return __async(this, null, function* () {
+    if (!me || !backend.getFindRule) return;
+    findRule = yield backend.getFindRule(me.uid).catch(() => findRule);
+    renderFinds();
+  });
+}
+const canReplaceFinds = () => findRule.open || findRule.pass;
 function addFind() {
   if (!me) return;
+  const mine = findsTree[me.uid] || {};
+  if (mine.album && mine.album.title && mine.song && mine.song.title && !canReplaceFinds()) {
+    sysLine("You've added your album and song for this week. Finds can't be replaced (a mod can allow it).");
+    return;
+  }
   pickAlbum("Add your album or song of the week", (item) => {
     const n = item.kind === "album" ? "album" : "song";
     const old = (findsTree[me.uid] || {})[n];
-    if (old && old.title && !confirm('You already added "'.concat(old.title, '" as your ').concat(n, " this week. Replace it? (Its likes will be lost.)"))) return;
+    if (old && old.title && !canReplaceFinds()) throw new Error('You already added "'.concat(old.title, '" as your ').concat(n, " this week, and finds can't be replaced. Pick a").concat(n === "album" ? " song" : "n album", " instead, or ask a mod."));
+    if (old && old.title && !confirm('Replace "'.concat(old.title, '" as your ').concat(n, " this week? (Its likes will be lost.)"))) return;
+    const usePass = !!(old && old.title && !findRule.open && findRule.pass);
     const f = { name: me.name, title: clip(item.title, 120) };
     ["artist", "album"].forEach((k) => {
       if (item[k]) f[k] = clip(item[k], 120);
@@ -3253,8 +3515,10 @@ function addFind() {
     if (safeUrl(item.cover)) f.cover = item.cover;
     if (safeUrl(item.url)) f.url = item.url;
     if (item.service) f.service = clip(item.service, 30);
-    return backend.addFind(findsWeek, me.uid, n, f).catch((err) => __async(null, null, function* () {
-      throw new Error(/permission/i.test(err.message) ? yield explainRefusal("add finds") : "Couldn't add it: " + err.message);
+    return backend.addFind(findsWeek, me.uid, n, f, usePass).then(() => {
+      if (usePass) findRule.pass = false;
+    }).catch((err) => __async(null, null, function* () {
+      throw new Error(/permission/i.test(err.message) ? old && old.title ? "Finds can't be replaced right now (ask a mod)." : yield explainRefusal("add finds") : "Couldn't add it: " + err.message);
     }));
   }, { songs: true, defaultSongs: true });
 }
@@ -3917,6 +4181,7 @@ function eventCard(id, x, isReq) {
   if (x.price) meta.push("💶 " + x.price);
   if (meta.length) body.appendChild(elx("div", "evmeta", meta.join("  ·  ")));
   if (x.desc) body.appendChild(elx("div", "evdesc", x.desc));
+  if (x.music && x.music.title) body.appendChild(musicRow(x.music));
   const btns = elx("div", "evbtns");
   if (isReq) {
     body.appendChild(elx("div", "hint2", "Sent in by " + (x.name || "someone") + (past ? " · ⚠ this date has passed" : "")));
@@ -3938,6 +4203,12 @@ function eventCard(id, x, isReq) {
       g.title = mine ? "Click if you can't make it after all" : "Let everyone know you're coming";
       g.onclick = () => toggleGoing(id, g);
       btns.appendChild(g);
+      const gc = elx("a", "evcal", "＋ my calendar");
+      gc.href = googleEventLink(x);
+      gc.target = "_blank";
+      gc.rel = "noopener noreferrer";
+      gc.title = "Add this event to your Google Calendar";
+      btns.appendChild(gc);
     } else body.appendChild(elx("div", "hint2", "This event is over."));
     if (isMod) {
       const del = elx("button", "xp small", "🗑 Delete");
@@ -3974,7 +4245,7 @@ function approveEvent(id, btn) {
     if (!x) return;
     btn.disabled = true;
     const keep = {};
-    ["uid", "name", "title", "type", "custom", "desc", "price", "loc", "date", "time", "ts"].forEach((k) => {
+    ["uid", "name", "title", "type", "custom", "desc", "price", "loc", "date", "time", "ts", "music"].forEach((k) => {
       if (x[k] !== void 0 && x[k] !== "") keep[k] = x[k];
     });
     try {
@@ -4039,14 +4310,17 @@ function sendEventRequest() {
     if (ev.type === "custom") x.custom = clip(custom, 40);
     if (price) x.price = clip(price, 40);
     if (time) x.time = time;
+    if (evMusic) x.music = evMusic;
     $("evSend").disabled = true;
     try {
       yield backend.requestEvent(x);
       ["evTitle", "evCustom", "evLoc", "evPrice", "evDate", "evTime", "evDesc"].forEach((id) => {
         $(id).value = "";
       });
-      $("evOk").textContent = isMod ? "✓ Sent! You're a mod, so you can approve it yourself under Requests." : "✓ Sent! A mod will check it before it shows up in the calendar.";
-      $("evOk").hidden = false;
+      evMusic = null;
+      drawEvMusic();
+      closeWin("eventsWin");
+      sysLine(isMod ? "📅 Event request sent. You're a mod, so you can approve it yourself under 📅 Events → Requests." : "📅 Event request sent! A mod will check it before it shows up in the calendar.");
       if (isMod) loadEventRequests();
     } catch (e) {
       err("Couldn't send it: " + (/permission/i.test(e.message) ? "the database rules need updating, or you're muted." : e.message));
@@ -4089,6 +4363,81 @@ $("evTypes").onclick = (e) => {
   keepOnScreen($("eventsWin"));
 };
 $("evSend").onclick = sendEventRequest;
+var evMusic = null;
+function musicRow(mu, onRemove) {
+  const row = elx("div", "evmusic");
+  row.title = "Open";
+  row.innerHTML = (safeUrl(mu.cover) ? '<img src="' + esc(mu.cover) + '" alt="">' : '<span class="noimg"></span>') + '<div class="info"><b></b><span></span></div>';
+  row.querySelector(".info b").textContent = "🎵 " + mu.title;
+  row.querySelector(".info span").textContent = [mu.kind === "album" ? "Album" : "Song", mu.artist].filter(Boolean).join(" · ");
+  hideBrokenImgs(row);
+  row.onclick = () => openMusic(mu);
+  if (onRemove) {
+    const x = elx("button", "xp small", "✕");
+    x.type = "button";
+    x.title = "Remove";
+    x.onclick = (e) => {
+      e.stopPropagation();
+      onRemove();
+    };
+    row.appendChild(x);
+  }
+  return row;
+}
+function drawEvMusic() {
+  const box = $("evMusicRow");
+  box.innerHTML = "";
+  if (evMusic) box.appendChild(musicRow(evMusic, () => {
+    evMusic = null;
+    drawEvMusic();
+  }));
+  $("evMusicBtn").textContent = evMusic ? "🎵 Change…" : "🎵 Add a song or album…";
+}
+$("evMusicBtn").onclick = () => pickAlbum("Add music to your event", (item) => {
+  const mu = { title: clip(item.title, 120), kind: item.kind === "album" ? "album" : "song" };
+  ["artist", "album"].forEach((k) => {
+    if (item[k]) mu[k] = clip(item[k], 120);
+  });
+  if (safeUrl(item.cover)) mu.cover = item.cover;
+  if (safeUrl(item.url)) mu.url = item.url;
+  if (item.service) mu.service = clip(item.service, 30);
+  evMusic = mu;
+  drawEvMusic();
+  setTimeout(() => front($("eventsWin")), 0);
+}, { songs: true });
+// ---- subscribe (calendar feed made by the GitHub Action, see events.ics) ----
+const FEED_URL = location.protocol === "https:" ? location.origin + location.pathname.replace(/[^/]*$/, "") + "events.ics" : "https://flimhaus.github.io/Chatroom/events.ics";
+$("evFeedUrl").value = FEED_URL;
+$("evGoogle").href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(FEED_URL.replace(/^https:/, "webcal:"));
+$("evWebcal").href = FEED_URL.replace(/^https:/, "webcal:");
+$("evSubBtn").onclick = () => {
+  $("evSubBox").hidden = !$("evSubBox").hidden;
+  keepOnScreen($("eventsWin"));
+};
+$("evCopy").onclick = () => {
+  $("evFeedUrl").select();
+  try {
+    document.execCommand("copy");
+    $("evCopy").textContent = "Copied ✓";
+  } catch (err) {
+  }
+};
+function googleEventLink(x) {
+  const d = x.date.replace(/-/g, "");
+  let dates;
+  if (x.time) {
+    const st = x.time.replace(":", "") + "00";
+    const end = dayDate(x.date);
+    end.setHours(+x.time.slice(0, 2) + 3, +x.time.slice(3));
+    dates = d + "T" + st + "/" + ymd(end).replace(/-/g, "") + "T" + pad2(end.getHours()) + pad2(end.getMinutes()) + "00";
+  } else {
+    const n = dayDate(x.date);
+    n.setDate(n.getDate() + 1);
+    dates = d + "/" + ymd(n).replace(/-/g, "");
+  }
+  const details = [x.desc, x.price ? "Price: " + x.price : "", x.music ? "Music: " + x.music.title + (x.music.artist ? " – " + x.music.artist : "") : ""].filter(Boolean).join("\n\n");
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + enc(x.title) + "&dates=" + dates + "&ctz=Europe/Amsterdam&details=" + enc(details) + "&location=" + enc(x.loc || "");
+}
 
 // ---------- radio: vote to skip ----------
 // Anyone listening can start a vote. Listeners have 30 seconds: Yes = skip, No = keep.
@@ -4176,7 +4525,22 @@ function startSkipVote() {
     drawRadio();
   });
 }
-var skipMsgKey = {};
+var skipMsgKey = {}, skipSecTimer = 0;
+// the "…s left" counter ticks every second (the vote itself is checked every 2 seconds)
+function tickSkipSeconds() {
+  const now = backend.now();
+  let any = false;
+  $$(".skipcard .sk-left").forEach((sl) => {
+    any = true;
+    const left = Math.max(0, Math.ceil((+sl.dataset.end - now) / 1e3));
+    const t = " · " + left + "s left";
+    if (sl.textContent !== t) sl.textContent = t;
+  });
+  if (!any && !skipTimer) {
+    clearInterval(skipSecTimer);
+    skipSecTimer = 0;
+  }
+}
 // the vote message disappears once the song was skipped or is over
 function skipIsDone(v) {
   return !!(v && (v.gone || v.result === "skip" || v.result === "ended" || v.trackEnd && backend.now() > v.trackEnd || backend.now() - v.ts > 3 * 36e5));
@@ -4196,6 +4560,7 @@ function skipCard(id, key) {
   fillSkip(el, id);
   fetchSkip(id);
   if (!skipTimer) skipTimer = setInterval(skipLoop, 2e3);
+  if (!skipSecTimer) skipSecTimer = setInterval(tickSkipSeconds, 250);
   return el;
 }
 function fetchSkip(id) {
@@ -4378,7 +4743,12 @@ function fillSkip(el, id) {
   const foot = document.createElement("div");
   foot.className = "pfoot";
   const tl = t;
-  foot.textContent = "👍 ".concat(tl.yes + (v.result || tl.silent <= 0 ? "" : " (+" + tl.silent + " not voted)"), " · 👎 ").concat(tl.no, " · 🎧 ").concat(tl.total, " listening") + (v.result ? "" : " · ".concat(left, "s left"));
+  foot.textContent = "👍 ".concat(tl.yes + (v.result || tl.silent <= 0 ? "" : " (+" + tl.silent + " not voted)"), " · 👎 ").concat(tl.no, " · 🎧 ").concat(tl.total, " listening");
+  if (!v.result) {
+    const sl = elx("span", "sk-left", " · " + left + "s left");
+    sl.dataset.end = v.ts + SKIP_VOTE_MS;
+    foot.appendChild(sl);
+  }
   el.appendChild(foot);
 }
 function showRadioEntry() {
@@ -5010,7 +5380,25 @@ function playSound(kind, force) {
   }
   const c = audioCtx();
   if (!c) return;
+  duckRadio(kind === "on" ? 1500 : 1100);
   try { SOUNDS[kind](c, c.currentTime + 0.02); } catch (err) {}
+}
+// turn the radio down for a moment so the notification can be heard
+var duckTimer = 0;
+function duckRadio(ms) {
+  if (typeof radio === "undefined" || !radio.player || radio.paused || radio.cur < 0) return;
+  const full = +$("radioVol").value;
+  try { radio.player.setVolume(Math.round(full * 0.25)); } catch (err) { return; }
+  clearTimeout(duckTimer);
+  duckTimer = setTimeout(() => {
+    const back = +$("radioVol").value;
+    let step = 0;
+    const up = setInterval(() => {
+      step++;
+      try { radio.player.setVolume(Math.round(back * (0.25 + 0.75 * step / 5))); } catch (err) {}
+      if (step >= 5) clearInterval(up);
+    }, 80);
+  }, ms);
 }
 function saveSnd() { save(SND_KEY, sndPrefs); drawSndBtn(); }
 function drawSndBtn() {
