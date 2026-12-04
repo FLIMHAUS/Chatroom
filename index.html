@@ -115,7 +115,8 @@
   .nick { font-weight: bold; color: #d4001b; cursor: pointer; }
   .nick.me { color: #1f22c9; }
   .line .text a { color: #0000ee; word-break: break-all; }
-  .sys { color: #009300; margin: 2px 0; }
+  .sys { color: #009300; margin: 2px 0; white-space: pre-wrap; }
+  .line .sys { margin: 0; }
   .del { display: none; border: 1px solid #c00; background: #fff; color: #c00; font: bold 9px Tahoma; padding: 0 3px; margin-right: 4px; cursor: pointer; border-radius: 2px; vertical-align: 1px; }
   .is-mod .del { display: inline-block; }
   .music {
@@ -146,6 +147,39 @@
   .buddy:hover { background: #316ac5; color: #fff !important; }
   .buddy .dot { width: 9px; height: 9px; border-radius: 50%; background: #1fa30b radial-gradient(circle at 30% 30%, #b6f5a0, #1fa30b); border: 1px solid #0d6b05; flex-shrink: 0; margin: 0 7px 0 4px; }
   .buddy img { width: 18px; height: 18px; object-fit: cover; border: 1px solid #aca899; flex-shrink: 0; margin-right: 5px; }
+
+  .buddy.off { color: #888; }
+  .buddy.off .dot { background: #ccc; border-color: #999; }
+  .buddy.off img { opacity: .55; }
+  .buddyhead.sub { margin-top: 6px; border-top: 1px solid #7f9db9; }
+
+  /* ---------- polls ---------- */
+  .poll { margin: 3px 0 6px 14px; padding: 6px; max-width: 400px; font: 11px Tahoma, sans-serif; }
+  .pq { font-weight: bold; font-size: 12px; margin-bottom: 2px; word-wrap: break-word; }
+  .pmeta { color: #666; margin-bottom: 3px; }
+  .popt { position: relative; display: flex; align-items: center; border: 1px solid #7f9db9; margin-top: 3px; padding: 3px 6px; cursor: pointer; background: #fff; overflow: hidden; min-height: 26px; }
+  .popt:hover, .popt:focus { border-color: #316ac5; outline: none; }
+  .popt.on { border-color: #1f22c9; box-shadow: inset 0 0 0 1px #1f22c9; }
+  .popt .bar { position: absolute; left: 0; top: 0; bottom: 0; background: #c9daf5; }
+  .popt.on .bar { background: #a9c3f0; }
+  .popt img, .popt .pl, .popt .pc, .popt .openalb { position: relative; }
+  .popt img { width: 30px; height: 30px; object-fit: cover; margin-right: 6px; border: 1px solid #aca899; flex-shrink: 0; }
+  .popt .pl { flex: 1; min-width: 0; }
+  .popt .pl b, .popt .pl small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .popt .pl small { color: #555; font-size: 10px; }
+  .popt .pc { margin-left: 6px; white-space: nowrap; color: #333; }
+  .popt .openalb { margin-left: 6px; color: #0000ee; font-size: 13px; padding: 0 3px; }
+  #pollWin { width: 400px; }
+  .pollrow { display: flex; align-items: center; margin-bottom: 4px; }
+  .pollrow > * { margin-right: 4px; }
+  .pollrow > *:last-child { margin-right: 0; }
+  .pollrow .n { width: 16px; text-align: right; font-weight: bold; color: #0046d5; flex-shrink: 0; }
+  .pollrow input { flex: 1; min-width: 0; }
+  .pollrow img { width: 28px; height: 28px; object-fit: cover; border: 1px solid #aca899; flex-shrink: 0; }
+  .pollrow .info { flex: 1; min-width: 0; }
+  .pollrow .info b, .pollrow .info span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pollrow .info span { color: #555; }
+  select.xp { font: 11px Tahoma, sans-serif; border: 1px solid #7f9db9; padding: 2px; background: #fff; }
 
   /* ---------- profile ---------- */
   .float { max-height: 94%; }
@@ -230,6 +264,8 @@
     .music { margin-left: 0; max-width: 100%; }
     .music img { width: 36px; height: 36px; }
     .music .t, .music .a, .music .al { max-width: 170px; }
+    .poll { margin-left: 0; }
+    .popt img { width: 24px; height: 24px; }
     .statusbar { display: none; }
     #sendBtn { min-width: 46px; padding: 3px 4px; }
     .float { top: 0 !important; max-height: 100%; }
@@ -303,6 +339,7 @@
       <div data-act="clearall" tabindex="0">Clear chat for everyone…</div>
       <div data-act="mods" id="manageModsItem" tabindex="0">Manage mods…</div></div></div>
     <div class="mi"><span tabindex="0">Help</span><div class="menu">
+      <div data-act="cmds" tabindex="0">Chat commands (/help)</div>
       <div data-act="help" tabindex="0">How music links work</div></div></div>
   </div>
 
@@ -312,7 +349,8 @@
       <div class="toolbar">
         <button id="emojiBtn" title="Emoticons" type="button">🙂</button>
         <button id="musicBtn" title="Share an album" type="button">🎵</button>
-        <span class="hint">paste a Spotify / Qobuz / Apple Music… link</span>
+        <button id="pollBtn" title="Make a poll" type="button">📊</button>
+        <span class="hint">type /help for commands · paste a Spotify / Qobuz / Apple Music link</span>
         <div id="emojiPop" hidden></div>
       </div>
       <form class="sendrow" id="sendForm">
@@ -363,6 +401,23 @@
       </form>
     </fieldset>
     <div class="btnrow"><button class="xp" data-close="settingsWin" type="button">Close</button></div>
+  </div>
+</div>
+
+<!-- ================= POLL MAKER ================= -->
+<div class="window float" id="pollWin" hidden>
+  <div class="titlebar"><span class="ico">📊</span><span class="ttl">Make a poll</span><button class="tbtn close" data-close="pollWin">✕</button></div>
+  <div class="winbody">
+    <div class="err" id="pollCool" style="margin:0 0 6px;min-height:0"></div>
+    <div class="field"><label for="pollQ">Question</label><input class="xp" id="pollQ" maxlength="200" placeholder="What should we listen to tonight?" autocomplete="off"></div>
+    <fieldset><legend>Choices (up to 10)</legend>
+      <div id="pollOpts"></div>
+      <button class="xp small" id="pollAdd" type="button">＋ Add choice</button>
+      <div class="hint2">Press 🎵 to make a choice an album.</div>
+    </fieldset>
+    <div class="field"><label for="pollMax">Each person can vote for</label><select class="xp" id="pollMax"></select></div>
+    <div class="err" id="pollErr"></div>
+    <div class="btnrow"><button class="xp" data-close="pollWin" type="button">Cancel</button><button class="xp" id="pollPost" type="button">Post poll</button></div>
   </div>
 </div>
 
@@ -935,7 +990,7 @@ function firebaseBackend() {
         }
         if (s) {
           try {
-            yield req("DELETE", "online/" + s.uid);
+            yield req("PATCH", "online/" + s.uid, { off: true });
           } catch (err) {
           }
         }
@@ -948,11 +1003,18 @@ function firebaseBackend() {
         keep(yield idApi("update", { idToken: s.idToken, password: newPin, returnSecureToken: true }));
       });
     },
+    now: () => Date.now() + serverOffset,
     getProfile: (uid) => req("GET", "profiles/" + uid, void 0, false),
     saveProfile: (uid, data) => req("PATCH", "profiles/" + uid, data),
     send: (msg) => req("POST", "messages", Object.assign({}, msg, { ts: TS })),
     deleteMessage: (key) => req("DELETE", "messages/" + key),
-    clearChat: () => req("DELETE", "messages"),
+    clearChat() {
+      return __async(this, null, function* () {
+        yield req("DELETE", "messages");
+        yield req("DELETE", "polls").catch(() => {
+        });
+      });
+    },
     listen(h) {
       const onSet = (k, v) => {
         if (v === void 0) req("GET", "messages/" + k, void 0, false).then((m) => m ? h.add(k, m) : h.remove(k)).catch(() => {
@@ -973,28 +1035,25 @@ function firebaseBackend() {
       if (beat) clearInterval(beat);
       ping();
       beat = setInterval(ping, 6e4);
-      window.addEventListener("pagehide", () => {
-        if (s) fetch("".concat(base, "/online/").concat(s.uid, ".json?auth=").concat(enc(s.idToken)), { method: "DELETE" }).catch(() => {
+      if (!this.hooked) {
+        this.hooked = true;
+        window.addEventListener("pagehide", () => {
+          if (s) fetch("".concat(base, "/online/").concat(s.uid, ".json?auth=").concat(enc(s.idToken)), { method: "PATCH", body: JSON.stringify({ off: true }), keepalive: true }).catch(() => {
+          });
         });
-      });
+      }
     },
+    // presence of everyone seen recently: [{uid, name, color, ts, off}]
     listenOnline(cb) {
       let map = {};
-      const emit = () => {
-        const now = Date.now() + serverOffset;
-        cb(Object.keys(map).filter((k) => map[k] && map[k].name && now - (map[k].ts || 0) < 15e4).map((k) => ({ uid: k, name: map[k].name, color: map[k].color })));
-      };
-      stream("online", "", treeEvents((all) => {
+      const emit = () => cb(Object.keys(map).filter((k) => map[k] && map[k].name).map((k) => ({ uid: k, name: map[k].name, color: map[k].color, ts: map[k].ts || 0, off: !!map[k].off })));
+      stream("online", "", mirror((all) => {
         map = all;
         emit();
-      }, (k, v) => {
-        if (v === void 0) return;
-        if (v === null) delete map[k];
-        else map[k] = v;
-        emit();
-      }));
+      }, () => emit(), () => map));
       setInterval(emit, 3e4);
     },
+    removePresence: (uid) => req("DELETE", "online/" + uid),
     isMod(me2) {
       return __async(this, null, function* () {
         if (isOwnerName(me2.name)) return true;
@@ -1003,6 +1062,12 @@ function firebaseBackend() {
         } catch (err) {
           return false;
         }
+      });
+    },
+    myStatus(uid) {
+      return __async(this, null, function* () {
+        const r = yield Promise.all([req("GET", "bans/" + uid).catch(() => null), req("GET", "mutes/" + uid).catch(() => null)]);
+        return { banned: r[0] === true, muteUntil: typeof r[1] === "number" ? r[1] : 0 };
       });
     },
     findUid(name) {
@@ -1015,13 +1080,98 @@ function firebaseBackend() {
         return Object.keys((yield req("GET", "mods")) || {});
       });
     },
-    setMod: (uid, on) => on ? req("PUT", "mods/" + uid, true) : req("DELETE", "mods/" + uid)
+    setMod: (uid, on) => on ? req("PUT", "mods/" + uid, true) : req("DELETE", "mods/" + uid),
+    setBan(uid, on) {
+      return __async(this, null, function* () {
+        if (on) {
+          yield req("PUT", "bans/" + uid, true);
+          yield req("DELETE", "online/" + uid).catch(() => {
+          });
+        } else yield req("DELETE", "bans/" + uid);
+      });
+    },
+    listBans() {
+      return __async(this, null, function* () {
+        return Object.keys((yield req("GET", "bans")) || {});
+      });
+    },
+    setMute: (uid, until) => until ? req("PUT", "mutes/" + uid, until) : req("DELETE", "mutes/" + uid),
+    lastPoll(uid) {
+      return __async(this, null, function* () {
+        const v = yield req("GET", "lastPoll/" + uid).catch(() => null);
+        return typeof v === "number" ? v : 0;
+      });
+    },
+    createPoll(poll, msg) {
+      return __async(this, null, function* () {
+        const id = newKey(), mid = newKey(), up = {};
+        up["polls/" + id] = Object.assign({}, poll, { ts: TS });
+        up["lastPoll/" + s.uid] = TS;
+        up["messages/" + mid] = Object.assign({}, msg, { poll: id, ts: TS });
+        yield req("PATCH", "", up);
+      });
+    },
+    vote: (id, uid, choice) => choice ? req("PUT", "polls/".concat(id, "/votes/").concat(uid), choice) : req("DELETE", "polls/".concat(id, "/votes/").concat(uid)),
+    getPoll: (id) => req("GET", "polls/" + id, void 0, false),
+    listenPolls(h) {
+      let tree = {};
+      stream("polls", "orderBy=%22ts%22&limitToLast=40", mirror((all) => {
+        tree = all;
+        h.reset(all);
+      }, (k) => h.set(k, tree[k] || null), () => tree));
+    }
   };
 }
+function mirror(onReset, onChange, getTree) {
+  return (type, ev) => {
+    const parts = String(ev.path).split("/").filter(Boolean);
+    if (!parts.length) {
+      if (type === "put") return onReset(ev.data || {});
+      const t = getTree();
+      Object.keys(ev.data || {}).forEach((k) => {
+        if (ev.data[k] === null) delete t[k];
+        else t[k] = ev.data[k];
+        onChange(k);
+      });
+      return;
+    }
+    let node = getTree();
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (!node[parts[i]] || typeof node[parts[i]] !== "object") node[parts[i]] = {};
+      node = node[parts[i]];
+    }
+    const last = parts[parts.length - 1];
+    if (type === "put") {
+      if (ev.data === null) delete node[last];
+      else node[last] = ev.data;
+    } else {
+      if (!node[last] || typeof node[last] !== "object") node[last] = {};
+      Object.keys(ev.data || {}).forEach((k) => {
+        if (ev.data[k] === null) delete node[last][k];
+        else node[last][k] = ev.data[k];
+      });
+    }
+    onChange(parts[0]);
+  };
+}
+function newKey() {
+  return "-" + ("00000000" + Date.now().toString(36)).slice(-9) + Math.random().toString(36).slice(2, 10);
+}
 function demoBackend() {
-  const K = { users: "demo-users", profiles: "demo-profiles", session: "demo-session", msgs: "demo-messages2", mods: "demo-mods" };
-  const ch = "BroadcastChannel" in window ? new BroadcastChannel("demo-chat2") : null;
-  let h = null;
+  const K = {
+    users: "demo-users",
+    profiles: "demo-profiles",
+    session: "demo-session",
+    msgs: "demo-messages2",
+    mods: "demo-mods",
+    bans: "demo-bans",
+    mutes: "demo-mutes",
+    polls: "demo-polls",
+    lastPoll: "demo-lastpoll",
+    online: "demo-online"
+  };
+  const ch = "BroadcastChannel" in window ? new BroadcastChannel("demo-chat3") : null;
+  let h = null, ph = null, oc = null;
   const current = () => {
     const uid = load(K.session, null);
     const p = uid && load(K.profiles, {})[uid];
@@ -1029,16 +1179,43 @@ function demoBackend() {
   };
   const msgs = () => load(K.msgs, {});
   const emit = (ev) => {
-    if (h) apply(ev);
+    apply(ev);
     if (ch) ch.postMessage(ev);
   };
   const apply = (ev) => {
-    if (ev.t === "add") h.add(ev.k, ev.m);
-    if (ev.t === "rm") h.remove(ev.k);
-    if (ev.t === "reset") h.reset(msgs());
+    if (h && ev.t === "add") h.add(ev.k, ev.m);
+    if (h && ev.t === "rm") h.remove(ev.k);
+    if (h && ev.t === "reset") h.reset(msgs());
+    if (ph && ev.t === "poll") ph.set(ev.k, load(K.polls, {})[ev.k] || null);
+    if (ph && ev.t === "reset") ph.reset(load(K.polls, {}));
+    if (oc && ev.t === "online") oc(onlineList());
+  };
+  const onlineList = () => {
+    const o = load(K.online, {});
+    return Object.keys(o).map((k) => Object.assign({ uid: k }, o[k]));
+  };
+  const addMsg2 = (k, m) => {
+    const all = msgs();
+    all[k] = m;
+    const keys = Object.keys(all);
+    if (keys.length > HISTORY) delete all[keys[0]];
+    save(K.msgs, all);
+    emit({ t: "add", k, m });
+  };
+  const guard = () => {
+    const me2 = current();
+    if (me2 && load(K.bans, {})[me2.uid]) throw new Error("Permission denied (check the database rules).");
+    if (me2 && (load(K.mutes, {})[me2.uid] || 0) > Date.now()) throw new Error("Permission denied (check the database rules).");
+  };
+  const map = (k, uid, v) => {
+    const m = load(k, {});
+    if (v === null || v === void 0 || v === false) delete m[uid];
+    else m[uid] = v;
+    save(k, m);
   };
   return {
     mode: "demo",
+    now: () => Date.now(),
     restore() {
       return __async(this, null, function* () {
         return current();
@@ -1068,6 +1245,15 @@ function demoBackend() {
     },
     signOut() {
       return __async(this, null, function* () {
+        const me2 = current();
+        if (me2) {
+          const o = load(K.online, {});
+          if (o[me2.uid]) {
+            o[me2.uid].off = true;
+            save(K.online, o);
+            emit({ t: "online" });
+          }
+        }
         localStorage.removeItem(K.session);
       });
     },
@@ -1098,14 +1284,8 @@ function demoBackend() {
     },
     send(msg) {
       return __async(this, null, function* () {
-        const k = "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-        const m = Object.assign({}, msg, { ts: Date.now() });
-        const all = msgs();
-        all[k] = m;
-        const keys = Object.keys(all);
-        if (keys.length > HISTORY) delete all[keys[0]];
-        save(K.msgs, all);
-        emit({ t: "add", k, m });
+        guard();
+        addMsg2("m" + newKey(), Object.assign({}, msg, { ts: Date.now() }));
       });
     },
     deleteMessage(k) {
@@ -1119,6 +1299,7 @@ function demoBackend() {
     clearChat() {
       return __async(this, null, function* () {
         save(K.msgs, {});
+        save(K.polls, {});
         emit({ t: "reset" });
       });
     },
@@ -1127,15 +1308,28 @@ function demoBackend() {
       h.reset(msgs());
       if (ch) ch.onmessage = (ev) => apply(ev.data);
     },
-    goOnline() {
+    goOnline(me2) {
+      map(K.online, me2.uid, { name: me2.name, color: me2.color || "", ts: Date.now() });
+      emit({ t: "online" });
     },
     listenOnline(cb) {
-      const me2 = current();
-      cb(me2 ? [Object.assign({ color: (load(K.profiles, {})[me2.uid] || {}).color }, me2)] : []);
+      oc = cb;
+      cb(onlineList());
+    },
+    removePresence(uid) {
+      return __async(this, null, function* () {
+        map(K.online, uid, null);
+        emit({ t: "online" });
+      });
     },
     isMod(me2) {
       return __async(this, null, function* () {
         return isOwnerName(me2.name) || load(K.mods, {})[me2.uid] === true;
+      });
+    },
+    myStatus(uid) {
+      return __async(this, null, function* () {
+        return { banned: !!load(K.bans, {})[uid], muteUntil: load(K.mutes, {})[uid] || 0 };
       });
     },
     findUid(name) {
@@ -1151,11 +1345,67 @@ function demoBackend() {
     },
     setMod(uid, on) {
       return __async(this, null, function* () {
-        const m = load(K.mods, {});
-        if (on) m[uid] = true;
-        else delete m[uid];
-        save(K.mods, m);
+        map(K.mods, uid, on || null);
       });
+    },
+    setBan(uid, on) {
+      return __async(this, null, function* () {
+        map(K.bans, uid, on || null);
+        if (on) {
+          map(K.online, uid, null);
+          emit({ t: "online" });
+        }
+      });
+    },
+    listBans() {
+      return __async(this, null, function* () {
+        return Object.keys(load(K.bans, {}));
+      });
+    },
+    setMute(uid, until) {
+      return __async(this, null, function* () {
+        map(K.mutes, uid, until || null);
+      });
+    },
+    lastPoll(uid) {
+      return __async(this, null, function* () {
+        return load(K.lastPoll, {})[uid] || 0;
+      });
+    },
+    createPoll(poll, msg) {
+      return __async(this, null, function* () {
+        guard();
+        const me2 = current();
+        if (Date.now() - (load(K.lastPoll, {})[me2.uid] || 0) < 36e5) throw new Error("Permission denied (check the database rules).");
+        const id = newKey();
+        const polls2 = load(K.polls, {});
+        polls2[id] = Object.assign({}, poll, { ts: Date.now() });
+        save(K.polls, polls2);
+        map(K.lastPoll, me2.uid, Date.now());
+        emit({ t: "poll", k: id });
+        addMsg2("m" + newKey(), Object.assign({}, msg, { poll: id, ts: Date.now() }));
+      });
+    },
+    vote(id, uid, choice) {
+      return __async(this, null, function* () {
+        guard();
+        const polls2 = load(K.polls, {});
+        if (!polls2[id]) return;
+        polls2[id].votes = polls2[id].votes || {};
+        if (choice) polls2[id].votes[uid] = choice;
+        else delete polls2[id].votes[uid];
+        save(K.polls, polls2);
+        emit({ t: "poll", k: id });
+      });
+    },
+    getPoll(id) {
+      return __async(this, null, function* () {
+        return load(K.polls, {})[id] || null;
+      });
+    },
+    listenPolls(handlers) {
+      ph = handlers;
+      ph.reset(load(K.polls, {}));
     }
   };
 }
@@ -1271,6 +1521,7 @@ $("menubar").addEventListener("click", (ev) => {
   if (act === "signout") signOff();
   if (act === "clearall") clearAll();
   if (act === "mods") openMods();
+  if (act === "cmds") showHelp();
   if (act === "help") sysLine("Paste a link from Spotify, Qobuz, Apple Music, Deezer, Tidal, YouTube Music, SoundCloud or Bandcamp and it shows the song, artist and cover. Choose which app opens them in File → Settings. Click a name to see their profile.");
   if (act.indexOf("u:") === 0) showProfile(act.slice(2));
   ev.stopPropagation();
@@ -1404,8 +1655,10 @@ function enterChat(user) {
     $("statusMode").textContent = backend.mode === "demo" ? "Demo mode (this browser only)" : "Online";
     if (!started) {
       started = true;
+      backend.listenPolls({ reset: resetPolls, set: setPoll });
       backend.listen({ add: addMsg, remove: removeMsg, reset: resetMsgs });
       backend.listenOnline(renderBuddies);
+      setInterval(checkStatus, 6e4);
     }
     $$(".nick").forEach((n) => n.classList.toggle("me", n.dataset.uid === me.uid));
     if (!KAIOS && !phone()) $("msgInput").focus();
@@ -1419,6 +1672,32 @@ function enterChat(user) {
     document.body.classList.toggle("is-mod", isMod);
     $("modMenu").hidden = !isMod;
     $("manageModsItem").hidden = !isOwnerName(me.name);
+    if (lastPresence) renderBuddies(lastPresence);
+    checkStatus();
+  });
+}
+let mutedUntil = 0;
+function checkStatus() {
+  return __async(this, null, function* () {
+    if (!me || !backend.myStatus) return;
+    let st;
+    try {
+      st = yield backend.myStatus(me.uid);
+    } catch (err) {
+      return;
+    }
+    if (!me) return;
+    if (st.banned) {
+      yield backend.signOut();
+      showSignOn();
+      $("loginErr").textContent = "This account has been banned from the chat.";
+      return;
+    }
+    mutedUntil = st.muteUntil > backend.now() ? st.muteUntil : 0;
+    const i = $("msgInput");
+    if (mutedUntil) {
+      i.placeholder = mutedUntil > backend.now() + 365 * 864e5 ? "You are muted" : "You are muted until " + new Date(mutedUntil - backend.now() + Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    } else i.placeholder = "Type a message…";
   });
 }
 function sysLine(text) {
@@ -1462,13 +1741,21 @@ function addMsg(key, m) {
   ts.className = "ts";
   ts.textContent = "[".concat(time, "] ");
   line.appendChild(ts);
-  line.appendChild(nickEl(m.name, m.uid, m.color));
-  const t = document.createElement("span");
-  t.className = "text";
-  t.innerHTML = ": " + linkify(m.text);
-  line.appendChild(t);
+  if (m.sys) {
+    const t = document.createElement("span");
+    t.className = "sys";
+    t.textContent = "*** " + m.text;
+    line.appendChild(t);
+  } else {
+    line.appendChild(nickEl(m.name, m.uid, m.color));
+    const t = document.createElement("span");
+    t.className = "text";
+    t.innerHTML = ": " + linkify(m.text);
+    line.appendChild(t);
+  }
   wrap.appendChild(line);
   if (m.music && m.music.title) wrap.appendChild(musicCard(m.music));
+  if (typeof m.poll === "string") wrap.appendChild(pollCard(m.poll));
   const msgsInBox = Array.prototype.filter.call(box.children, (c) => c.className === "msg");
   const last = msgsInBox[msgsInBox.length - 1];
   if (!last || +last.dataset.ts <= (m.ts || 0)) box.appendChild(wrap);
@@ -1485,28 +1772,60 @@ function removeMsg(key) {
   delete msgEls[key];
 }
 function resetMsgs(all) {
+  all = all || {};
   const box = $("messages");
-  box.innerHTML = "";
-  Object.keys(msgEls).forEach((k) => delete msgEls[k]);
-  Object.keys(all || {}).map((k) => [k, all[k]]).filter((x) => x[1]).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0)).forEach((x) => addMsg(x[0], x[1]));
-  box.scrollTop = box.scrollHeight;
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  Object.keys(msgEls).forEach((k) => {
+    if (!all[k]) removeMsg(k);
+  });
+  Object.keys(all).map((k) => [k, all[k]]).filter((x) => x[1]).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0)).forEach((x) => addMsg(x[0], x[1]));
+  if (nearBottom) box.scrollTop = box.scrollHeight;
 }
-let lastOnline = null;
+let lastOnline = null, lastPresence = null, cleaned = false;
+const ONLINE_MS = 15e4, KEEP_MS = 14 * 864e5;
+function agoText(ms) {
+  const m = Math.round(ms / 6e4);
+  if (m < 60) return m <= 1 ? "a minute ago" : m + " minutes ago";
+  const h = Math.round(m / 60);
+  if (h < 24) return h === 1 ? "an hour ago" : h + " hours ago";
+  const d = Math.round(h / 24);
+  return d === 1 ? "yesterday" : d + " days ago";
+}
+function presenceOf(uid) {
+  const p = (lastPresence || []).find((x) => x.uid === uid);
+  if (!p) return "";
+  const age = backend.now() - p.ts;
+  return !p.off && age < ONLINE_MS ? "Online now" : "Last seen " + agoText(age);
+}
 function renderBuddies(list) {
-  list.sort((a, b) => a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1);
-  $("buddyHead").textContent = "▼ Online (".concat(list.length, ")");
+  lastPresence = list;
+  const now = backend.now();
+  const online = [], offline = [];
+  list.forEach((b) => {
+    const age = now - (b.ts || 0);
+    if (!b.off && age < ONLINE_MS) online.push(b);
+    else if (age < KEEP_MS) offline.push(b);
+    else if (isMod && !cleaned) backend.removePresence(b.uid).catch(() => {
+    });
+  });
+  if (isMod) cleaned = true;
+  const byName = (a, b) => a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+  online.sort(byName);
+  offline.sort((a, b) => b.ts - a.ts);
+  $("buddyHead").textContent = "▼ Online (".concat(online.length, ")");
   const box = $("buddies");
   box.innerHTML = "";
   const menu = $("peopleMenu");
   menu.innerHTML = "";
-  list.forEach((b) => {
+  const addBuddy = (b, isOn) => {
     const d = document.createElement("div");
-    d.className = "buddy";
+    d.className = "buddy" + (isOn ? "" : " off");
+    if (!isOn) d.title = "Last seen " + agoText(now - b.ts);
     const dot = document.createElement("span");
     dot.className = "dot";
     d.appendChild(dot);
     d.appendChild(document.createTextNode(b.name));
-    if (goodColor(b.color)) d.style.color = b.color;
+    if (isOn && goodColor(b.color)) d.style.color = b.color;
     d.onclick = () => showProfile(b.uid);
     box.appendChild(d);
     getProfile(b.uid).then((p) => {
@@ -1521,12 +1840,21 @@ function renderBuddies(list) {
     const mi = document.createElement("div");
     mi.dataset.act = "u:" + b.uid;
     mi.tabIndex = 0;
-    mi.textContent = b.name + "'s profile";
+    mi.textContent = (isOn ? "● " : "○ ") + b.name;
     menu.appendChild(mi);
-  });
-  if (!list.length) menu.innerHTML = "<div>Nobody online</div>";
+  };
+  online.forEach((b) => addBuddy(b, true));
+  if (offline.length) {
+    const hd = document.createElement("div");
+    hd.className = "buddyhead sub";
+    hd.textContent = "▼ Offline (".concat(offline.length, ")");
+    box.appendChild(hd);
+    if (online.length) menu.appendChild(document.createElement("hr"));
+    offline.forEach((b) => addBuddy(b, false));
+  }
+  if (!online.length && !offline.length) menu.innerHTML = "<div>Nobody here yet</div>";
   const names = {};
-  list.forEach((x) => {
+  online.forEach((x) => {
     names[x.name] = 1;
   });
   if (lastOnline) {
@@ -1544,6 +1872,15 @@ $("sendForm").addEventListener("submit", (ev) => __async(null, null, function* (
   const input = $("msgInput"), btn = $("sendBtn");
   const text = clip(input.value, 500);
   if (!text || !me) return;
+  if (text.charAt(0) === "/") {
+    input.value = "";
+    runCommand(text);
+    return;
+  }
+  if (mutedUntil > backend.now()) {
+    sysLine("You are muted and can't send messages right now.");
+    return;
+  }
   btn.disabled = true;
   if (MUSIC_RE.test(text)) btn.textContent = "…";
   try {
@@ -1554,7 +1891,10 @@ $("sendForm").addEventListener("submit", (ev) => __async(null, null, function* (
     yield backend.send(msg);
     input.value = "";
   } catch (err) {
-    sysLine("Couldn't send: " + err.message);
+    if (/permission/i.test(err.message)) {
+      yield checkStatus();
+      sysLine(mutedUntil ? "You are muted and can't send messages right now." : "Couldn't send: " + err.message);
+    } else sysLine("Couldn't send: " + err.message);
   }
   btn.disabled = false;
   btn.textContent = "Send";
@@ -1579,11 +1919,352 @@ $("emojiPop").onclick = (ev) => {
 document.addEventListener("click", (ev) => {
   if (!(ev.target.closest && ev.target.closest("#emojiPop"))) $("emojiPop").hidden = true;
 });
+$("pollBtn").onclick = () => openPollMaker();
 $("musicBtn").onclick = () => pickAlbum("Share an album in chat", (item) => {
   const msg = { uid: me.uid, name: me.name, text: "🎵 ".concat(item.title).concat(item.artist ? " – " + item.artist : ""), music: item };
   if (goodColor(me.color)) msg.color = me.color;
   return backend.send(msg);
 });
+const COMMANDS = [
+  { cmd: "/help", who: "all", info: "show the commands you can use" },
+  { cmd: "/poll", who: "all", info: "make a poll (one every hour)" },
+  { cmd: "/profile name", who: "all", info: "open someone's profile" },
+  { cmd: "/mute name [minutes]", who: "mod", info: "stop someone sending messages (no minutes = until /unmute)" },
+  { cmd: "/unmute name", who: "mod", info: "let someone talk again" },
+  { cmd: "/ban name", who: "mod", info: "ban someone from the chat" },
+  { cmd: "/unban name", who: "mod", info: "remove a ban" },
+  { cmd: "/banlist", who: "mod", info: "see who is banned" },
+  { cmd: "/clear", who: "mod", info: "delete all messages for everyone" },
+  { cmd: "/mod name", who: "owner", info: "make someone a mod" },
+  { cmd: "/unmod name", who: "owner", info: "take mod away from someone" }
+];
+function showHelp() {
+  const owner = isOwnerName(me.name);
+  const lines = COMMANDS.filter((c) => c.who === "all" || c.who === "mod" && isMod || c.who === "owner" && owner).map((c) => "".concat(c.cmd, " — ").concat(c.info));
+  sysLine("Commands you can use:\n" + lines.join("\n"));
+}
+function targetFor(name, example) {
+  return __async(this, null, function* () {
+    if (!name) throw new Error("Add a screen name, like ".concat(example, " Bob99"));
+    if (!NAME_RE.test(name)) throw new Error("That's not a valid screen name.");
+    const uid = yield backend.findUid(name);
+    if (!uid) throw new Error("No one has the screen name ".concat(name, "."));
+    const p = yield getProfile(uid).catch(() => null);
+    return { uid, name: p && p.name ? p.name : name };
+  });
+}
+function announce(text) {
+  return backend.send({ uid: me.uid, name: me.name, text, sys: true }).catch(() => sysLine(text));
+}
+const friendly = (err) => /permission/i.test(err.message) ? "You can't do that to this person. Only the head mod can ban or mute other mods." : err.message;
+function runCommand(raw) {
+  return __async(this, null, function* () {
+    const parts = raw.trim().split(/\s+/);
+    const cmd = parts[0].toLowerCase(), arg = parts[1] || "", arg2 = parts[2] || "";
+    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist"].indexOf(cmd) >= 0;
+    const needOwner = ["/mod", "/unmod"].indexOf(cmd) >= 0;
+    if (needMod && !isMod || needOwner && !isOwnerName(me.name)) {
+      sysLine("You can't use ".concat(cmd, ". Type /help to see what you can do."));
+      return;
+    }
+    try {
+      if (cmd === "/help") showHelp();
+      else if (cmd === "/poll") openPollMaker();
+      else if (cmd === "/profile") {
+        const t = yield targetFor(arg, cmd);
+        showProfile(t.uid);
+      } else if (cmd === "/clear") clearAll();
+      else if (cmd === "/ban" || cmd === "/mute") {
+        const t = yield targetFor(arg, cmd);
+        if (t.uid === me.uid) throw new Error("You can't do that to yourself.");
+        if (isOwnerName(t.name)) throw new Error("You can't do that to the head mod.");
+        if (cmd === "/ban") {
+          yield backend.setBan(t.uid, true);
+          announce("".concat(t.name, " has been banned."));
+        } else {
+          let mins = 0;
+          if (arg2) {
+            mins = parseInt(arg2, 10);
+            if (!(mins > 0 && mins <= 525600)) throw new Error("Minutes must be a number, like /mute ".concat(t.name, " 10"));
+          }
+          yield backend.setMute(t.uid, mins ? backend.now() + mins * 6e4 : 9999999999999);
+          announce(mins ? "".concat(t.name, " has been muted for ").concat(mins, " minute").concat(mins === 1 ? "" : "s", ".") : "".concat(t.name, " has been muted."));
+        }
+      } else if (cmd === "/unban") {
+        const t = yield targetFor(arg, cmd);
+        yield backend.setBan(t.uid, false);
+        announce("".concat(t.name, " has been unbanned."));
+      } else if (cmd === "/unmute") {
+        const t = yield targetFor(arg, cmd);
+        yield backend.setMute(t.uid, null);
+        announce("".concat(t.name, " can talk again."));
+      } else if (cmd === "/banlist") {
+        const uids = yield backend.listBans();
+        if (!uids.length) {
+          sysLine("Nobody is banned.");
+          return;
+        }
+        const names = yield Promise.all(uids.map((u) => getProfile(u).then((p) => p ? p.name : u).catch(() => u)));
+        sysLine("Banned: " + names.join(", "));
+      } else if (cmd === "/mod" || cmd === "/unmod") {
+        const t = yield targetFor(arg, cmd);
+        if (isOwnerName(t.name)) throw new Error("You're already the head mod.");
+        yield backend.setMod(t.uid, cmd === "/mod");
+        sysLine(cmd === "/mod" ? "".concat(t.name, " is now a mod (only you can see this).") : "".concat(t.name, " is no longer a mod."));
+      } else sysLine("Unknown command ".concat(cmd, ". Type /help to see what you can do."));
+    } catch (err) {
+      sysLine(friendly(err));
+    }
+  });
+}
+let pollDraft = null;
+function openPollMaker() {
+  return __async(this, null, function* () {
+    pollDraft = { opts: [{ t: "" }, { t: "" }], max: 1 };
+    $("pollQ").value = "";
+    $("pollErr").textContent = "";
+    $("pollCool").textContent = "";
+    $("pollPost").disabled = false;
+    drawPollOpts();
+    openWin("pollWin");
+    if (!KAIOS) $("pollQ").focus();
+    const last = yield backend.lastPoll(me.uid);
+    const wait2 = last + 36e5 - backend.now();
+    if (wait2 > 0) {
+      const m = Math.ceil(wait2 / 6e4);
+      $("pollCool").textContent = "You can make your next poll in ".concat(m, " minute").concat(m === 1 ? "" : "s", ".");
+      $("pollPost").disabled = true;
+    }
+  });
+}
+function keepPollText() {
+  if (!pollDraft) return;
+  $$("#pollOpts input[data-i]").forEach((i) => {
+    const o = pollDraft.opts[+i.dataset.i];
+    if (o && !o.album) o.t = i.value;
+  });
+  const sel = $("pollMax");
+  if (sel.value) pollDraft.max = +sel.value;
+}
+function drawPollOpts() {
+  const box = $("pollOpts");
+  box.innerHTML = "";
+  pollDraft.opts.forEach((o, i) => {
+    const row = document.createElement("div");
+    row.className = "pollrow";
+    row.innerHTML = '<span class="n">'.concat(i + 1, ".</span>");
+    if (o.album) {
+      if (o.c) {
+        const img = document.createElement("img");
+        img.src = safeUrl(o.c);
+        img.alt = "";
+        row.appendChild(img);
+      }
+      const info = document.createElement("div");
+      info.className = "info";
+      info.innerHTML = "<b>".concat(esc(o.t), "</b><span>").concat(esc(o.a || ""), "</span>");
+      row.appendChild(info);
+    } else {
+      const inp = document.createElement("input");
+      inp.className = "xp";
+      inp.maxLength = 120;
+      inp.placeholder = "Choice ".concat(i + 1);
+      inp.value = o.t;
+      inp.dataset.i = i;
+      row.appendChild(inp);
+    }
+    const alb = document.createElement("button");
+    alb.type = "button";
+    alb.className = "xp small";
+    alb.title = "Use an album";
+    alb.textContent = "🎵";
+    alb.onclick = () => {
+      keepPollText();
+      pickAlbum("Album for choice ".concat(i + 1), (item) => {
+        if (!pollDraft) return;
+        pollDraft.opts[i] = { album: true, t: item.title, a: item.artist || "", c: item.cover || "", u: item.url || "", s: item.service || "" };
+        drawPollOpts();
+      });
+    };
+    const rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "xp small";
+    rm.title = "Remove";
+    rm.textContent = "✕";
+    rm.disabled = pollDraft.opts.length <= 2;
+    rm.onclick = () => {
+      keepPollText();
+      pollDraft.opts.splice(i, 1);
+      drawPollOpts();
+    };
+    row.appendChild(alb);
+    row.appendChild(rm);
+    box.appendChild(row);
+  });
+  $("pollAdd").disabled = pollDraft.opts.length >= 10;
+  const sel = $("pollMax");
+  pollDraft.max = Math.min(pollDraft.max || 1, pollDraft.opts.length);
+  sel.innerHTML = pollDraft.opts.map((_, i) => '<option value="'.concat(i + 1, '"').concat(i + 1 === pollDraft.max ? " selected" : "", ">").concat(i + 1, " choice").concat(i ? "s" : "", "</option>")).join("");
+}
+$("pollAdd").onclick = () => {
+  keepPollText();
+  if (pollDraft.opts.length < 10) pollDraft.opts.push({ t: "" });
+  drawPollOpts();
+};
+$("pollMax").onchange = () => keepPollText();
+$("pollPost").onclick = () => __async(null, null, function* () {
+  keepPollText();
+  const err = $("pollErr");
+  err.textContent = "";
+  const q = clip($("pollQ").value, 200);
+  const opts = pollDraft.opts.map((o) => o.album ? o : { t: clip(o.t, 120) }).filter((o) => o.t);
+  if (!q) {
+    err.textContent = "Type a question first.";
+    return;
+  }
+  if (opts.length < 2) {
+    err.textContent = "Add at least 2 choices.";
+    return;
+  }
+  const optsObj = {};
+  opts.forEach((o, i) => {
+    const x = { t: clip(o.t, 120) };
+    if (o.album) {
+      if (o.a) x.a = clip(o.a, 120);
+      if (safeUrl(o.c)) x.c = o.c;
+      if (safeUrl(o.u)) x.u = o.u;
+      if (o.s) x.s = clip(o.s, 30);
+    }
+    optsObj[i] = x;
+  });
+  const poll = { uid: me.uid, name: me.name, q, opts: optsObj, max: Math.min(pollDraft.max || 1, opts.length) };
+  const msg = { uid: me.uid, name: me.name, text: "📊 " + q };
+  if (goodColor(me.color)) msg.color = me.color;
+  $("pollPost").disabled = true;
+  try {
+    yield backend.createPoll(poll, msg);
+    pollDraft = null;
+    closeWin("pollWin");
+  } catch (e2) {
+    if (/permission/i.test(e2.message)) {
+      yield checkStatus();
+      err.textContent = mutedUntil ? "You are muted and can't make polls right now." : "You can only make one poll per hour.";
+    } else {
+      err.textContent = e2.message;
+      $("pollPost").disabled = false;
+    }
+  }
+});
+const polls = {}, pollEls = {}, pollFetching = {};
+function resetPolls(all) {
+  Object.keys(all || {}).forEach((k) => {
+    polls[k] = all[k];
+  });
+  Object.keys(pollEls).forEach(drawPollCards);
+}
+function setPoll(k, v) {
+  if (v) polls[k] = v;
+  else delete polls[k];
+  drawPollCards(k);
+}
+function pollCard(id) {
+  const el = document.createElement("div");
+  el.className = "poll sunken";
+  (pollEls[id] = pollEls[id] || []).push(el);
+  fillPoll(el, id);
+  return el;
+}
+function drawPollCards(id) {
+  pollEls[id] = (pollEls[id] || []).filter((el) => document.body.contains(el));
+  pollEls[id].forEach((el) => fillPoll(el, id));
+}
+function pollChoices(p) {
+  const out = [];
+  for (let i = 0; i < 10; i++) if (p.opts && p.opts[i] && p.opts[i].t) out.push(i);
+  return out;
+}
+function parsePicks(str, p) {
+  const valid = pollChoices(p), seen = {};
+  if (typeof str !== "string" || !/^[0-9](,[0-9])*$/.test(str)) return [];
+  return str.split(",").map(Number).filter((i) => valid.indexOf(i) >= 0 && !seen[i] && (seen[i] = 1)).slice(0, p.max || 1);
+}
+function fillPoll(el, id) {
+  const p = polls[id];
+  if (!p) {
+    el.innerHTML = '<div class="empty-note">Loading poll…</div>';
+    if (!pollFetching[id]) {
+      pollFetching[id] = 1;
+      backend.getPoll(id).then((v) => {
+        if (v) {
+          polls[id] = v;
+          drawPollCards(id);
+        } else el.innerHTML = '<div class="empty-note">This poll was removed.</div>';
+      }).catch(() => {
+      });
+    }
+    return;
+  }
+  const choices = pollChoices(p), votes = p.votes || {}, counts = {};
+  choices.forEach((i) => {
+    counts[i] = 0;
+  });
+  let voters = 0;
+  Object.keys(votes).forEach((u) => {
+    const picks = parsePicks(votes[u], p);
+    if (picks.length) voters++;
+    picks.forEach((i) => {
+      counts[i]++;
+    });
+  });
+  const mine = me ? parsePicks(votes[me.uid], p) : [];
+  el.innerHTML = '<div class="pq">📊 '.concat(esc(p.q), '</div>\n    <div class="pmeta">').concat(p.max > 1 ? "Pick up to ".concat(p.max) : "Pick one", " · ").concat(voters, " vote").concat(voters === 1 ? "" : "s").concat(mine.length ? " · click your pick again to undo" : "", "</div>");
+  choices.forEach((i) => {
+    const o = p.opts[i], pct = voters ? Math.round(counts[i] * 100 / voters) : 0, on = mine.indexOf(i) >= 0;
+    const row = document.createElement("div");
+    row.className = "popt" + (on ? " on" : "");
+    row.tabIndex = 0;
+    row.setAttribute("role", "button");
+    row.innerHTML = '<span class="bar" style="width:'.concat(pct, '%"></span>\n      ').concat(safeUrl(o.c) ? '<img src="'.concat(esc(o.c), '" alt="">') : "", '\n      <span class="pl"><b>').concat(on ? "✓ " : "").concat(esc(o.t), "</b>").concat(o.a ? "<small>".concat(esc(o.a), "</small>") : "", '</span>\n      <span class="pc">').concat(counts[i], " · ").concat(pct, "%</span>");
+    hideBrokenImgs(row);
+    if (o.u || o.a) {
+      const open = document.createElement("span");
+      open.className = "openalb";
+      open.title = "Open album";
+      open.textContent = "▸";
+      open.onclick = (ev) => {
+        ev.stopPropagation();
+        openMusic({ title: o.t, artist: o.a, url: o.u, service: o.s });
+      };
+      row.appendChild(open);
+    }
+    row.onclick = () => castVote(id, i);
+    row.onkeydown = (ev) => {
+      if (ev.key === "Enter") castVote(id, i);
+    };
+    el.appendChild(row);
+  });
+}
+function castVote(id, i) {
+  const p = polls[id];
+  if (!p || !me) return;
+  const mine = parsePicks((p.votes || {})[me.uid], p);
+  let next;
+  if ((p.max || 1) === 1) next = mine[0] === i ? [] : [i];
+  else if (mine.indexOf(i) >= 0) next = mine.filter((x) => x !== i);
+  else {
+    if (mine.length >= p.max) {
+      sysLine("You can pick up to ".concat(p.max, " in this poll. Click one of your picks to undo it first."));
+      return;
+    }
+    next = mine.concat(i).sort((a, b) => a - b);
+  }
+  const val = next.length ? next.join(",") : null;
+  p.votes = p.votes || {};
+  if (val) p.votes[me.uid] = val;
+  else delete p.votes[me.uid];
+  drawPollCards(id);
+  backend.vote(id, me.uid, val).catch((err) => sysLine("Couldn't vote: " + friendly(err)));
+}
 function clearAll() {
   return __async(this, null, function* () {
     if (!isMod) return;
@@ -1797,7 +2478,7 @@ function drawProfile() {
   $("profTitle").textContent = "".concat(p.name, " — Profile");
   const body = $("profBody");
   const since = p.created ? new Date(p.created).toLocaleDateString([], { year: "numeric", month: "long", day: "numeric" }) : "";
-  body.innerHTML = '\n    <div class="prof-top"><div class="prof-info">\n      <div class="prof-name" id="profName"></div>\n      <div class="prof-status"><span>💬</span>'.concat(editing ? '<input class="xp" id="statusEdit" maxlength="80" placeholder="Status message">' : "<span>".concat(esc(p.status || "No status"), "</span>"), "</div>\n      ").concat(since ? '<div class="prof-meta">Member since '.concat(esc(since), "</div>") : "", "\n      ").concat(editing ? '<div class="picbtns"><button class="xp small" type="button" id="picBtn">📷 Change picture…</button>'.concat(PHOTO_RE.test(photo || "") ? '<button class="xp small" type="button" id="picRm">Remove picture</button>' : "", "</div>") : "", "\n    </div></div>\n    ").concat(editing ? '<fieldset><legend>Name color</legend><div class="swatches" id="swatches"></div><div class="colorpreview" id="colorPreview"></div><div class="err" id="colorErr"></div></fieldset>' : "", '\n    <fieldset><legend>Top 10 Albums</legend><ul class="albums sunken" id="albList"></ul></fieldset>\n    <div class="btnrow" id="profBtns"></div>');
+  body.innerHTML = '\n    <div class="prof-top"><div class="prof-info">\n      <div class="prof-name" id="profName"></div>\n      <div class="prof-status"><span>💬</span>'.concat(editing ? '<input class="xp" id="statusEdit" maxlength="80" placeholder="Status message">' : "<span>".concat(esc(p.status || "No status"), "</span>"), "</div>\n      ").concat(since ? '<div class="prof-meta">Member since '.concat(esc(since), "</div>") : "", "\n      ").concat(presenceOf(p.uid) ? '<div class="prof-meta">'.concat(esc(presenceOf(p.uid)), "</div>") : "", "\n      ").concat(editing ? '<div class="picbtns"><button class="xp small" type="button" id="picBtn">📷 Change picture…</button>'.concat(PHOTO_RE.test(photo || "") ? '<button class="xp small" type="button" id="picRm">Remove picture</button>' : "", "</div>") : "", "\n    </div></div>\n    ").concat(editing ? '<fieldset><legend>Name color</legend><div class="swatches" id="swatches"></div><div class="colorpreview" id="colorPreview"></div><div class="err" id="colorErr"></div></fieldset>' : "", '\n    <fieldset><legend>Top 10 Albums</legend><ul class="albums sunken" id="albList"></ul></fieldset>\n    <div class="btnrow" id="profBtns"></div>');
   body.querySelector(".prof-top").insertBefore(avatarEl(p.name, photo), body.querySelector(".prof-info"));
   $("profName").textContent = p.name;
   if (goodColor(color)) $("profName").style.color = color;
