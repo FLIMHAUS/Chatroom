@@ -164,7 +164,7 @@
   .pickmode label { margin-right: 14px; }
   .popt.done { cursor: default; }
   #radioWin { width: 392px; }
-  .radio-video { background: #000; border: 1px solid #7f9db9; width: 202px; height: 202px; margin: 8px auto 0; }
+  .radio-video { background: #000; border: 1px solid #7f9db9; width: 242px; height: 202px; margin: 8px auto 0; }
   .radio-now { display: flex; align-items: center; }
   .radio-mode { color: #0046d5; font-size: 10px; margin-bottom: 2px; }
   #radioTitle { font-size: 15px; }
@@ -3076,8 +3076,9 @@ function tuneIn() {
       if (!radio.player) {
         yield new Promise((resolve) => {
           radio.player = new window.YT.Player("radioPlayer", {
-            width: 1,
-            height: 1,
+            width: 240,
+            height: 200,
+            // the smallest size YouTube allows (200x200 or bigger)
             playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, origin: location.origin },
             events: { onReady: resolve, onStateChange: radioStateChange, onError: radioError }
           });
@@ -3110,17 +3111,6 @@ function radioGoLive() {
   else drawRadio();
 }
 function radioStateChange(ev) {
-  if (ev.data === 2 && !radio.paused && radio.open) {
-    if (radio.settings.strict) {
-      setTimeout(() => {
-        if (!radio.paused) radioGoLive();
-      }, 300);
-      return;
-    }
-    radio.paused = true;
-    drawRadio();
-    return;
-  }
   if (ev.data === 0) {
     if (radio.live) {
       const pos = radioPosition();
