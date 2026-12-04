@@ -1,0 +1,44 @@
+{
+  "rules": {
+    "names": {
+      ".read": true,
+      "$n": {
+        ".write": "auth != null && !data.exists() && newData.val() == auth.uid && $n + '@users.example.com' == auth.token.email"
+      }
+    },
+    "profiles": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid",
+        "name": { ".validate": "newData.isString() && newData.val().toLowerCase() + '@users.example.com' == auth.token.email && (!data.exists() || data.val() == newData.val())" },
+        "created": { ".validate": "newData.isNumber()" },
+        "status": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "color": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)" },
+        "photo": { ".validate": "newData.isString() && newData.val().length < 60000 && newData.val().beginsWith('data:image/jpeg;base64,')" },
+        "albums": { "$i": { ".validate": "$i.matches(/^[0-9]$/) && newData.child('title').isString()" } },
+        "$other": { ".validate": false }
+      }
+    },
+    "messages": {
+      ".read": true,
+      ".indexOn": ["ts"],
+      ".write": "auth != null && !newData.exists() && (root.child('mods/' + auth.uid).val() == true || auth.token.email == 'flimhunter66@users.example.com')",
+      "$id": {
+        ".write": "auth != null && ((!data.exists() && newData.exists()) || (!newData.exists() && (root.child('mods/' + auth.uid).val() == true || auth.token.email == 'flimhunter66@users.example.com')))",
+        ".validate": "newData.child('uid').val() == auth.uid && newData.child('name').val() == root.child('profiles/' + auth.uid + '/name').val() && newData.child('text').isString() && newData.child('text').val().length <= 500 && newData.child('ts').val() == now && (!newData.child('color').exists() || newData.child('color').val().matches(/^#[0-9a-fA-F]{6}$/))"
+      }
+    },
+    "online": {
+      ".read": true,
+      "$uid": { ".write": "auth != null && auth.uid == $uid" }
+    },
+    "mods": {
+      ".read": "auth != null && auth.token.email == 'flimhunter66@users.example.com'",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.token.email == 'flimhunter66@users.example.com'",
+        ".validate": "newData.val() == true"
+      }
+    }
+  }
+}
