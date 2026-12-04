@@ -169,6 +169,8 @@
   #buddies { flex: 1 1 40%; overflow-y: auto; padding: 3px 0; min-height: 60px; }
   .findshead { display: flex; align-items: center; justify-content: space-between; padding: 3px 4px 3px 6px; }
   #findsList { flex: 1 1 60%; overflow-y: auto; min-height: 80px; }
+  #findsList, #findsWinList { scrollbar-width: none; -ms-overflow-style: none; }
+  #findsList::-webkit-scrollbar, #findsWinList::-webkit-scrollbar { display: none; width: 0; height: 0; }
   .findswhen { color: #777; font-size: 10px; padding: 3px 6px; border-top: 1px dotted #ccc; }
   .find { display: flex; align-items: center; padding: 3px 6px; cursor: pointer; border-bottom: 1px dotted #ddd; position: relative; }
   .find:hover, .find:focus { background: #e8f0ff; outline: none; }
@@ -279,9 +281,10 @@
   .evgrid td.today span { background: #316ac5; color: #fff; font-weight: bold; }
   .evgrid td.has { background: #fff6d6; }
   .evgrid td.has.past { background: #f7f5ee; }
-  .evgrid td.sel { box-shadow: inset 0 0 0 2px #e07b00; }
-  .evgrid td i { display: block; margin: 1px auto 0; width: 6px; height: 6px; border-radius: 3px; background: #e07b00; font-style: normal; font-size: 0; }
-  .evgrid td i.many { width: auto; height: auto; background: none; color: #e07b00; font-size: 9px; font-weight: bold; line-height: 9px; }
+  .evgrid td.sel { box-shadow: inset 0 0 0 2px #8e44ad; }
+  .evgrid td.unseen span { font-weight: bold; }
+  .evgrid td i { display: block; margin: 1px auto 0; width: 6px; height: 6px; border-radius: 3px; background: #8e44ad; font-style: normal; font-size: 0; }
+  .evgrid td i.many { width: auto; height: auto; background: none; color: #8e44ad; font-size: 9px; font-weight: bold; line-height: 9px; }
   .evlisthead { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 3px; }
   .evlist { max-height: 250px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff; }
   .evcard { display: flex; padding: 7px 8px; border-bottom: 1px solid #e3e7ef; }
@@ -326,7 +329,11 @@
   .dmbody { display: flex; height: 380px; }
   .dmside { width: 170px; flex-shrink: 0; margin-right: 8px; display: flex; flex-direction: column; }
   .dmhead { font-weight: bold; margin: 0 0 2px; }
-  .dmhead + .dmlist + .dmhead { margin-top: 6px; }
+  .dmhead + .dmlist + .dmhead, #frqBox + .dmhead { margin-top: 6px; }
+  .frqlist { flex: none; max-height: 120px; }
+  .frq { padding: 4px 6px; border-bottom: 1px solid #eef0f4; }
+  .frq b { display: block; cursor: pointer; }
+  .frq button { margin: 2px 4px 0 0; }
   .dmlist { background: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; min-height: 60px; }
   .dmrow { display: flex; align-items: center; padding: 4px 6px; cursor: pointer; border-bottom: 1px solid #eef0f4; }
   .dmrow:hover { background: #eef3fd; }
@@ -351,6 +358,9 @@
   .profsocial button { margin-right: 5px; }
   /* events: private + spots */
   .evpriv { display: inline-block; margin: 2px 0 2px 4px; padding: 0 6px; font-size: 10px; border-radius: 8px; background: #f2e6ff; color: #6a2ca8; }
+  .evown { font-size: 10px; font-weight: bold; color: #8e44ad; margin-right: 6px; }
+  .evcard.evnew { background: #faf3ff; }
+  .evnewtag { float: right; margin-left: 6px; padding: 0 5px; border-radius: 7px; background: #e0201b; color: #fff; font: bold 9px Tahoma, sans-serif; line-height: 14px; }
   .evspots { font-size: 10px; font-weight: bold; color: #b35c00; margin: 2px 0; }
   .evspots.full { color: #b3261e; }
   /* red count badges, inbox, invites */
@@ -805,6 +815,7 @@
   <div class="titlebar"><span class="ico">💬</span><span class="ttl">Messages</span><button class="tbtn close" data-close="msgWin">✕</button></div>
   <div class="winbody dmbody">
     <div class="dmside">
+      <div id="frqBox" hidden><div class="dmhead">Friend requests</div><div class="dmlist sunken frqlist" id="frqList"></div></div>
       <div class="dmhead">Chats</div>
       <div class="dmlist sunken" id="dmList"></div>
       <div class="dmhead">Friends</div>
@@ -1762,10 +1773,25 @@ function firebaseBackend() {
     // ---- friends ----
     getFriends: (uid) => req("GET", "friends/" + uid),
     getFriendOf: (uid) => req("GET", "friendOf/" + uid),
-    setFriend(meUid, meName, other, otherName) {
+    getFriendRequests: (uid) => req("GET", "friendRequests/" + uid),
+    getSentRequest: (to, from) => req("GET", "friendRequests/".concat(to, "/").concat(from)),
+    sendFriendRequest: (from, fromName, to) => req("PUT", "friendRequests/".concat(to, "/").concat(from), { name: fromName, ts: TS }),
+    dropFriendRequest: (to, from) => req("DELETE", "friendRequests/".concat(to, "/").concat(from)),
+    acceptFriend(meUid, meName, from, fromName) {
       const up = {};
-      up["friends/".concat(meUid, "/").concat(other)] = otherName || null;
-      up["friendOf/".concat(other, "/").concat(meUid)] = otherName ? meName : null;
+      up["friends/".concat(meUid, "/").concat(from)] = fromName;
+      up["friends/".concat(from, "/").concat(meUid)] = meName;
+      up["friendOf/".concat(from, "/").concat(meUid)] = meName;
+      up["friendOf/".concat(meUid, "/").concat(from)] = fromName;
+      up["friendRequests/".concat(meUid, "/").concat(from)] = null;
+      return req("PATCH", "", up);
+    },
+    unfriend(meUid, other) {
+      const up = {};
+      up["friends/".concat(meUid, "/").concat(other)] = null;
+      up["friends/".concat(other, "/").concat(meUid)] = null;
+      up["friendOf/".concat(other, "/").concat(meUid)] = null;
+      up["friendOf/".concat(meUid, "/").concat(other)] = null;
       return req("PATCH", "", up);
     },
     // ---- private messages ----
@@ -2261,10 +2287,38 @@ function demoBackend() {
         return this._get("friendOf/" + uid);
       });
     },
-    setFriend(meUid, meName, other, otherName) {
+    getFriendRequests(uid) {
       return __async(this, null, function* () {
-        this._set("friends/".concat(meUid, "/").concat(other), otherName || null);
-        this._set("friendOf/".concat(other, "/").concat(meUid), otherName ? meName : null);
+        return this._get("friendRequests/" + uid);
+      });
+    },
+    getSentRequest(to, from) {
+      return __async(this, null, function* () {
+        return this._get("friendRequests/".concat(to, "/").concat(from));
+      });
+    },
+    sendFriendRequest(from, fromName, to) {
+      return __async(this, null, function* () {
+        this._set("friendRequests/".concat(to, "/").concat(from), { name: fromName, ts: Date.now() });
+      });
+    },
+    dropFriendRequest(to, from) {
+      return __async(this, null, function* () {
+        this._set("friendRequests/".concat(to, "/").concat(from), null);
+      });
+    },
+    acceptFriend(meUid, meName, from, fromName) {
+      return __async(this, null, function* () {
+        this._set("friends/".concat(meUid, "/").concat(from), fromName);
+        this._set("friends/".concat(from, "/").concat(meUid), meName);
+        this._set("friendOf/".concat(from, "/").concat(meUid), meName);
+        this._set("friendOf/".concat(meUid, "/").concat(from), fromName);
+        this._set("friendRequests/".concat(meUid, "/").concat(from), null);
+      });
+    },
+    unfriend(meUid, other) {
+      return __async(this, null, function* () {
+        ["friends/".concat(meUid, "/").concat(other), "friends/".concat(other, "/").concat(meUid), "friendOf/".concat(other, "/").concat(meUid), "friendOf/".concat(meUid, "/").concat(other)].forEach((pth) => this._set(pth, null));
       });
     },
     getDmIndex(uid) {
@@ -4576,7 +4630,6 @@ function validEvent(x) {
 }
 function openEvents(tab) {
   openWin("eventsWin");
-  markEventsSeen();
   evTab(tab || "cal");
   loadEvents();
   if (!ev.timer) ev.timer = setInterval(() => {
@@ -4817,7 +4870,7 @@ function badgeHtml(n) {
 function drawEvBadge() {
   const n = isMod ? Object.keys(ev.reqs).filter((k) => validEvent(ev.reqs[k])).length : 0;
   const m = isMod && inbox ? Object.keys(inbox.items).length : 0;
-  const fresh = $("eventsWin").hidden ? newEventCount() : 0;
+  const fresh = newEventCount();
   $("eventsTab").querySelector("span").innerHTML = "📅 Events" + badgeHtml(n + fresh);
   $("eventsTab").querySelector("span").title = fresh ? fresh + " new event" + (fresh === 1 ? "" : "s") + " since you last looked" : "";
   $("evTab_req").innerHTML = "🛡 Requests" + badgeHtml(n);
@@ -4848,7 +4901,8 @@ function drawCalendar() {
   for (let i = 0; i < first; i++) html += '<td class="blank"></td>';
   for (let d = 1; d <= days; d++) {
     const key = ymd(new Date(m.getFullYear(), m.getMonth(), d)), n = count[key] || 0;
-    const cls = [key === today ? "today" : "", key < today ? "past" : "", n ? "has" : "", key === ev.sel ? "sel" : ""].join(" ");
+    const unseen = Object.keys(ev.events).some((k) => ev.events[k] && ev.events[k].date === key && isNewEvent(k, ev.events[k]));
+    const cls = [key === today ? "today" : "", key < today ? "past" : "", n ? "has" : "", key === ev.sel ? "sel" : "", unseen ? "unseen" : ""].join(" ");
     html += '<td class="' + cls + '" data-day="' + key + '" title="' + (n ? n + (n === 1 ? " event" : " events") : "") + '"><span>' + d + "</span>" + (n ? n > 1 ? '<i class="many">' + n + "</i>" : "<i></i>" : "") + "</td>";
     if ((first + d) % 7 === 0 && d < days) html += "</tr><tr>";
   }
@@ -4894,7 +4948,7 @@ function eventCard(id, x, isReq) {
   const meta = [];
   if (x.time) meta.push("🕗 " + x.time);
   if (x.loc) meta.push("📍 " + x.loc);
-  if (x.price) meta.push("💶 " + x.price);
+  if (x.price) meta.push("Price: " + x.price);
   if (meta.length) body.appendChild(elx("div", "evmeta", meta.join("  ·  ")));
   if (x.desc) body.appendChild(elx("div", "evdesc", x.desc));
   if (x.music && x.music.title) body.appendChild(musicRow(x.music));
@@ -4915,7 +4969,15 @@ function eventCard(id, x, isReq) {
     const spots = typeof x.spots === "number" && x.spots > 0 ? x.spots : 0, full = spots && names.length >= spots;
     if (spots) body.appendChild(elx("div", "evspots" + (full ? " full" : ""), full ? "🎟 Full: all " + spots + " spots are taken" : "🎟 " + (spots - names.length) + " of " + spots + " spots left"));
     if (names.length) body.appendChild(elx("div", "evgoing", "👥 " + names.length + " going: " + names.slice(0, 12).join(", ") + (names.length > 12 ? " +" + (names.length - 12) : "")));
-    if (!past) {
+    const own = !!(me && x.uid === me.uid);
+    if (!past && own) {
+      btns.appendChild(elx("span", "evown", "⭐ Your event"));
+      const gc = elx("a", "evcal", "＋ my calendar");
+      gc.href = googleEventLink(x);
+      gc.target = "_blank";
+      gc.rel = "noopener noreferrer";
+      btns.appendChild(gc);
+    } else if (!past) {
       const g = elx("button", "xp small" + (mine ? " going" : ""), mine ? "✓ You're going" : full ? "Full" : "✋ I'm going");
       if (full && !mine) g.disabled = true;
       g.type = "button";
@@ -4938,12 +5000,19 @@ function eventCard(id, x, isReq) {
   }
   if (btns.children.length) body.appendChild(btns);
   card.appendChild(body);
+  if (!isReq && isNewEvent(id, x)) {
+    card.classList.add("evnew");
+    body.insertBefore(elx("span", "evnewtag", "NEW"), body.firstChild);
+    // seen as soon as you click on it
+    card.addEventListener("click", () => markEventSeen(id), true);
+  }
   return card;
 }
 function toggleGoing(id, btn) {
   return __async(this, null, function* () {
     const x = ev.events[id];
     if (!x || !me) return;
+    if (x.uid === me.uid) return;
     const mine = !!(x.going && x.going[me.uid]);
     const spots = typeof x.spots === "number" ? x.spots : 0;
     if (!mine && spots && Object.keys(x.going || {}).length >= spots) {
@@ -5198,24 +5267,64 @@ function googleEventLink(x) {
 }
 
 // ---------- friends ----------
-var social = { friends: {}, friendOf: {} };
+var social = { friends: {}, friendOf: {}, requests: {}, sent: {} };
 function loadFriends() {
   return __async(this, null, function* () {
     if (!me) return;
-    const r = yield Promise.all([backend.getFriends(me.uid).catch(() => void 0), backend.getFriendOf(me.uid).catch(() => void 0)]);
+    const r = yield Promise.all([backend.getFriends(me.uid).catch(() => void 0), backend.getFriendOf(me.uid).catch(() => void 0), backend.getFriendRequests(me.uid).catch(() => void 0)]);
     if (r[0] !== void 0) social.friends = r[0] || {};
     if (r[1] !== void 0) social.friendOf = r[1] || {};
+    if (r[2] !== void 0) {
+      const before = Object.keys(social.requests).length;
+      social.requests = r[2] || {};
+      const n = Object.keys(social.requests).length;
+      if (n > before && social.loadedOnce) playSound("on");
+    }
+    social.loadedOnce = true;
+    drawDmBadge();
+  });
+}
+function sendRequest(uid, name) {
+  return __async(this, null, function* () {
+    try {
+      yield backend.sendFriendRequest(me.uid, me.name, uid);
+      social.sent[uid] = true;
+      sysLine("Friend request sent to ".concat(name, "."));
+    } catch (err) {
+      sysLine("Couldn't send the request: " + (/permission/i.test(err.message) ? "the database rules need updating." : err.message));
+    }
+    if (viewing && viewing.uid === uid) drawProfile();
+  });
+}
+function answerRequest(uid, accept) {
+  return __async(this, null, function* () {
+    const x = social.requests[uid];
+    if (!x) return;
+    try {
+      if (accept) {
+        yield backend.acceptFriend(me.uid, me.name, uid, x.name);
+        social.friends[uid] = x.name;
+        social.friendOf[uid] = x.name;
+        sysLine("You and ".concat(x.name, " are now friends. You can see each other's private events."));
+      } else yield backend.dropFriendRequest(me.uid, uid);
+      delete social.requests[uid];
+    } catch (err) {
+      sysLine("Couldn't do that: " + (/permission/i.test(err.message) ? "the database rules need updating." : err.message));
+    }
+    drawDmLists();
+    if (viewing && viewing.uid === uid) drawProfile();
+    if (accept) loadEvents();
   });
 }
 const isFriend = (uid) => !!social.friends[uid];
 function toggleFriend(uid, name) {
   return __async(this, null, function* () {
-    const on = !isFriend(uid);
+    if (!isFriend(uid)) return sendRequest(uid, name);
     try {
-      yield backend.setFriend(me.uid, me.name, uid, on ? name : null);
-      if (on) social.friends[uid] = name;
-      else delete social.friends[uid];
-      sysLine(on ? "".concat(name, " is now your friend. They can see your private events.") : "".concat(name, " is no longer your friend."));
+      yield backend.unfriend(me.uid, uid);
+      delete social.friends[uid];
+      delete social.friendOf[uid];
+      sysLine("".concat(name, " is no longer your friend."));
     } catch (err) {
       sysLine("Couldn't change that: " + (/permission/i.test(err.message) ? "the database rules need updating." : err.message));
     }
@@ -5227,20 +5336,59 @@ function profileSocial(p) {
   // buttons on someone else's profile: add friend + message
   if (!me || p.uid === me.uid) return null;
   const box = elx("div", "profsocial");
-  const fb = elx("button", "xp small", isFriend(p.uid) ? "✓ Friends" : "➕ Add friend");
-  fb.type = "button";
-  fb.title = isFriend(p.uid) ? "Click to remove from your friends" : "Friends can see your private events";
-  fb.onclick = () => {
-    if (isFriend(p.uid) && !confirm("Remove ".concat(p.name, " from your friends?"))) return;
-    toggleFriend(p.uid, p.name);
-  };
+  let fb;
+  if (isFriend(p.uid)) {
+    fb = elx("button", "xp small", "✓ Friends");
+    fb.title = "Click to remove from your friends";
+    fb.onclick = () => {
+      if (confirm("Remove ".concat(p.name, " from your friends?"))) toggleFriend(p.uid, p.name);
+    };
+  } else if (social.requests[p.uid]) {
+    fb = elx("button", "xp small", "✓ Accept friend request");
+    fb.onclick = () => answerRequest(p.uid, true);
+    const ig = elx("button", "xp small", "Ignore");
+    ig.type = "button";
+    ig.onclick = () => answerRequest(p.uid, false);
+    box.appendChild(fb);
+    fb.type = "button";
+    box.appendChild(ig);
+    fb = null;
+  } else if (social.sent[p.uid]) {
+    fb = elx("button", "xp small", "⏳ Request sent");
+    fb.title = "Click to take the request back";
+    fb.onclick = () => __async(null, null, function* () {
+      if (!confirm("Take back your friend request to " + p.name + "?")) return;
+      yield backend.dropFriendRequest(p.uid, me.uid).catch(() => {
+      });
+      social.sent[p.uid] = false;
+      drawProfile();
+    });
+  } else {
+    fb = elx("button", "xp small", "➕ Add friend");
+    fb.title = "Sends a friend request. Friends can see each other's private events.";
+    fb.onclick = () => sendRequest(p.uid, p.name);
+    if (social.sent[p.uid] === void 0) {
+      // did I already ask? (check once, then redraw)
+      social.sent[p.uid] = false;
+      backend.getSentRequest(p.uid, me.uid).then((v) => {
+        if (v) {
+          social.sent[p.uid] = true;
+          if (viewing && viewing.uid === p.uid) drawProfile();
+        }
+      }).catch(() => {
+      });
+    }
+  }
+  if (fb) {
+    fb.type = "button";
+    box.appendChild(fb);
+  }
   const mb = elx("button", "xp small", "💬 Message");
   mb.type = "button";
   mb.onclick = () => {
     closeWin("profileWin");
     openChat(p.uid, p.name);
   };
-  box.appendChild(fb);
   box.appendChild(mb);
   return box;
 }
@@ -5251,7 +5399,7 @@ function watchDms() {
   loadFriends().then(() => loadDmIndex());
   if (!dm.timer) dm.timer = setInterval(() => {
     loadDmIndex();
-    if (Math.random() < 0.25) loadFriends();
+    loadFriends();
   }, 15e3);
 }
 function unreadDm(uid) {
@@ -5277,8 +5425,29 @@ function loadDmIndex() {
   });
 }
 function drawDmBadge() {
+  if (!me || typeof dm === "undefined") return;
   const n = Object.keys(dm.index).filter((u) => isFriend(u) && unreadDm(u) && u !== (msgOpen() ? dm.open : "")).length;
-  setBadge($("dmBadge"), n);
+  setBadge($("dmBadge"), n + Object.keys(social.requests).length);
+}
+function drawRequestsBox() {
+  const keys = Object.keys(social.requests).filter((u) => social.requests[u] && social.requests[u].name);
+  $("frqBox").hidden = !keys.length;
+  const box = $("frqList");
+  box.innerHTML = "";
+  keys.forEach((u) => {
+    const row = elx("div", "frq"), nm = elx("b", "", "👋 " + social.requests[u].name);
+    nm.onclick = () => showProfile(u);
+    row.appendChild(nm);
+    const ok = elx("button", "xp small", "✓ Accept");
+    ok.type = "button";
+    ok.onclick = () => answerRequest(u, true);
+    const no = elx("button", "xp small", "Ignore");
+    no.type = "button";
+    no.onclick = () => answerRequest(u, false);
+    row.appendChild(ok);
+    row.appendChild(no);
+    box.appendChild(row);
+  });
 }
 const msgOpen = () => !$("msgWin").hidden;
 function dmRow(uid, name, sub, unread) {
@@ -5294,6 +5463,7 @@ function dmRow(uid, name, sub, unread) {
 function drawDmLists() {
   drawDmBadge();
   if (!msgOpen()) return;
+  drawRequestsBox();
   const list = $("dmList"), fr = $("dmFriends");
   list.innerHTML = fr.innerHTML = "";
   // recent chats: only with people in your friend list
@@ -5312,6 +5482,7 @@ function openMessages() {
   drawDmLists();
   loadFriends().then(loadDmIndex);
   if (dm.open) loadConv();
+  loadFriends().then(drawDmLists);
 }
 function openChat(uid, name) {
   if (!me || uid === me.uid) return;
@@ -5479,28 +5650,40 @@ function heartsCommand(parts) {
     loadHearts();
   });
 }
-// ---------- new events since you last looked ----------
-var evSeen = { at: 0, loaded: false };
+// ---------- new events: a red number until you've clicked on each one ----------
+// (public events, and private events of your friends; seen/<you>/events is when you started counting)
+var evSeen = { at: 0, items: {}, loaded: false };
+const seenKey = (id) => "e_" + id.replace(/[.#$\[\]\/]/g, "_");
 function loadSeen() {
   return __async(this, null, function* () {
-    const v = yield backend.getSeen(me.uid).catch(() => null);
-    evSeen.at = v && typeof v.events === "number" ? v.events : 0;
+    const v = yield backend.getSeen(me.uid).catch(() => void 0);
+    if (v === void 0) return;
+    evSeen.items = v || {};
+    if (v && typeof v.events === "number") evSeen.at = v.events;
+    else {
+      evSeen.at = backend.now();
+      backend.setSeen(me.uid, "events").catch(() => {
+      });
+    }
     evSeen.loaded = true;
   });
 }
-function newEventCount() {
-  if (!me || !evSeen.loaded) return 0;
-  return Object.keys(ev.events).filter((k) => {
-    const x = ev.events[k];
-    return validEvent(x) && x.uid !== me.uid && (x.at || x.ts || 0) > evSeen.at && x.date >= todayKey();
-  }).length;
+function isNewEvent(id, x) {
+  return !!(me && evSeen.loaded && validEvent(x) && x.uid !== me.uid && (x.at || x.ts || 0) > evSeen.at && x.date >= todayKey() && !evSeen.items[seenKey(id)]);
 }
-function markEventsSeen() {
-  if (!me) return;
-  evSeen.at = backend.now();
-  backend.setSeen(me.uid, "events").catch(() => {
+function newEventCount() {
+  return Object.keys(ev.events).filter((k) => isNewEvent(k, ev.events[k])).length;
+}
+function markEventSeen(id) {
+  if (!me || evSeen.items[seenKey(id)]) return;
+  evSeen.items[seenKey(id)] = backend.now();
+  backend.setSeen(me.uid, seenKey(id)).catch(() => {
   });
   drawEvBadge();
+  setTimeout(() => {
+    drawCalendar();
+    drawEventList();
+  }, 0);
 }
 function watchEvents() {
   loadSeen().then(() => loadEvents());
