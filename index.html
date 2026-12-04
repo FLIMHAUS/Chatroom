@@ -237,6 +237,8 @@
   .buddy.off .dot { background: #ccc; border-color: #999; }
   .buddy.off img { opacity: .55; }
   .buddyhead.sub { margin-top: 6px; border-top: 1px solid #7f9db9; }
+  .frmsg { float: right; border: 0; background: none; cursor: pointer; font-size: 11px; padding: 0 2px; opacity: 0.6; }
+  .frmsg:hover { opacity: 1; }
   .buddyhead.fold { cursor: pointer; user-select: none; -webkit-user-select: none; }
   .buddyhead.fold:hover { text-decoration: underline; }
 
@@ -283,8 +285,21 @@
   .evgrid td.has.past { background: #f7f5ee; }
   .evgrid td.sel { box-shadow: inset 0 0 0 2px #8e44ad; }
   .evgrid td.unseen span { font-weight: bold; }
-  .evgrid td i { display: block; margin: 1px auto 0; width: 6px; height: 6px; border-radius: 3px; background: #8e44ad; font-style: normal; font-size: 0; }
-  .evgrid td i.many { width: auto; height: auto; background: none; color: #8e44ad; font-size: 9px; font-weight: bold; line-height: 9px; }
+  .evgrid td .dots { display: block; font-style: normal; line-height: 6px; height: 7px; }
+  .evgrid td i { display: inline-block; margin: 1px 1px 0; width: 6px; height: 6px; border-radius: 3px; font-size: 0; }
+  .evgrid td i.pub { background: #e07b00; }
+  .evgrid td i.prv { background: #8e44ad; }
+  .evlegend { font-size: 10px; color: #555; margin: 3px 0 0; }
+  .evlegend i { display: inline-block; width: 7px; height: 7px; border-radius: 4px; margin: 0 3px 0 8px; }
+  .evpub { display: inline-block; margin: 2px 0 2px 4px; padding: 0 6px; font-size: 10px; border-radius: 8px; background: #ffedd9; color: #b35c00; }
+  #evNewBox { margin-bottom: 8px; padding: 5px; border: 1px solid #e3a0a0; border-radius: 4px; background: #fff4f4; }
+  #evNewBox .evnewhead { font-weight: bold; color: #b3261e; margin-bottom: 3px; }
+  #evNewList { max-height: 170px; }
+  .evcard.flashev { animation: msgflash 2s; }
+  #evInviteWin { width: 320px; }
+  #evInvList { max-height: 220px; overflow-y: auto; background: #fff; }
+  #evInvList label { display: block; padding: 4px 8px; border-bottom: 1px solid #eef0f4; cursor: pointer; }
+  .dminv { margin-top: 4px; }
   .evlisthead { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 3px; }
   .evlist { max-height: 250px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff; }
   .evcard { display: flex; padding: 7px 8px; border-bottom: 1px solid #e3e7ef; }
@@ -602,7 +617,6 @@
     <div class="mi" id="radioTab" hidden><span tabindex="0">📻 Radio</span></div>
     <div class="mi" id="eventsTab"><span tabindex="0">📅 Events</span></div>
     <div class="mi" id="dmTab"><span tabindex="0">💬 Messages<b class="rbadge" id="dmBadge" hidden></b></span></div>
-    <div class="mi"><span tabindex="0">People</span><div class="menu" id="peopleMenu"></div></div>
     <div class="mi" id="modMenu" hidden><span tabindex="0">Mod<b class="rbadge" id="modBadge" hidden></b></span><div class="menu">
       <div data-act="inbox" tabindex="0">📬 Inbox<b class="rbadge" id="inboxBadge" hidden></b></div>
       <div data-act="invites" tabindex="0">🎟 Invite codes…</div>
@@ -768,18 +782,17 @@
 <div class="window float" id="eventsWin" hidden>
   <div class="titlebar"><span class="ico">📅</span><span class="ttl">Events</span><button class="tbtn close" data-close="eventsWin">✕</button></div>
   <div class="winbody">
-    <div class="ptype evtabs"><button type="button" id="evTab_cal" class="on">📅 Calendar</button><button type="button" id="evTab_add">＋ Add event</button><button type="button" id="evTab_req" hidden>🛡 Requests</button></div>
+    <div class="ptype evtabs"><button type="button" id="evTab_cal" class="on">📅 Calendar</button><button type="button" id="evTab_mine">⭐ My events</button><button type="button" id="evTab_add">＋ Add event</button><button type="button" id="evTab_req" hidden>🛡 Requests</button></div>
     <div id="evPane_cal">
+      <div id="evNewBox" hidden><div class="evnewhead" id="evNewHead">🔔 New events</div><div class="sunken evlist" id="evNewList"></div></div>
       <div class="evnav"><button class="xp small" type="button" id="evPrev" title="Previous month">◀</button><b id="evMonth"></b><button class="xp small" type="button" id="evNext" title="Next month">▶</button></div>
       <table class="evgrid" id="evGrid"></table>
+      <div class="evlegend"><i style="background:#e07b00"></i>public event<i style="background:#8e44ad"></i>private event (friends)</div>
       <div class="evlisthead"><b id="evListTitle">Upcoming events</b><a href="#" class="lnk" id="evShowAll" hidden>show all upcoming</a></div>
       <div class="sunken evlist" id="evList"></div>
-      <div class="evsub"><button class="xp small" id="evSubBtn" type="button">📆 Subscribe to this calendar…</button></div>
-      <div id="evSubBox" hidden>
-        <div class="hint2">Get every approved event (with who's going) in your own calendar app. It updates by itself; Google Calendar checks for changes a few times a day.</div>
-        <div class="btnrow" style="justify-content:flex-start;margin:5px 0"><a class="xp lnkbtn" id="evGoogle" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a><a class="xp lnkbtn" id="evWebcal">Apple / Outlook</a></div>
-        <div class="searchrow"><input class="xp" id="evFeedUrl" readonly><button class="xp small" id="evCopy" type="button">Copy</button></div>
-      </div>
+    </div>
+    <div id="evPane_mine" hidden>
+      <div class="sunken evlist" id="evMineList" style="max-height:420px"></div>
     </div>
     <div id="evPane_add" hidden>
       <div class="field"><label>Who can see it?</label>
@@ -792,7 +805,7 @@
       </div>
       <div class="field"><label for="evDesc">Description</label><textarea class="xp" id="evDesc" maxlength="1000" rows="3"></textarea></div>
       <div class="field evhalf"><label for="evDate">Date</label><input class="xp" id="evDate" type="date" placeholder="YYYY-MM-DD"></div>
-      <div class="field evhalf"><label for="evTime">Time <span class="opt">(optional)</span></label><input class="xp" id="evTime" type="time" placeholder="20:00"></div>
+      <div class="field evhalf"><label for="evTime">Time <span class="opt">(optional)</span></label><input class="xp" id="evTime" maxlength="5" inputmode="numeric" placeholder="20:00" autocomplete="off"></div>
       <div class="field"><label for="evLoc">Location</label><input class="xp" id="evLoc" maxlength="150" autocomplete="off"></div>
       <div class="field"><label>Music <span class="opt">(optional)</span></label>
         <div id="evMusicRow"></div>
@@ -828,6 +841,18 @@
       <form class="sendrow" id="dmForm"><input class="xp" id="dmInput" maxlength="1000" autocomplete="off" placeholder="Write a private message…" disabled><button class="xp" id="dmSend" disabled>Send</button></form>
       <div class="hint2" id="dmNote"></div>
     </div>
+  </div>
+</div>
+
+<!-- ================= INVITE FRIENDS TO AN EVENT ================= -->
+<div class="window float" id="evInviteWin" hidden>
+  <div class="titlebar"><span class="ico">✉</span><span class="ttl">Invite friends</span><button class="tbtn close" data-close="evInviteWin">✕</button></div>
+  <div class="winbody">
+    <div class="hint2" id="evInvTitle" style="margin:0 0 6px"></div>
+    <div class="sunken" id="evInvList"></div>
+    <div class="hint2" id="evInvNote"></div>
+    <div class="err" id="evInvErr"></div>
+    <div class="btnrow"><button class="xp" data-close="evInviteWin" type="button">Cancel</button><button class="xp" id="evInvSend" type="button">Send invites</button></div>
   </div>
 </div>
 
@@ -1773,6 +1798,16 @@ function firebaseBackend() {
     // ---- friends ----
     getFriends: (uid) => req("GET", "friends/" + uid),
     getFriendOf: (uid) => req("GET", "friendOf/" + uid),
+    deleteAccount(uid, name, week, wasMod) {
+      const up = {};
+      ["profiles", "online", "friends", "friendOf", "dmIndex", "dmRead", "seen", "privateEvents", "heartLimits", "findPass", "friendRequests"].forEach((n) => {
+        up[n + "/" + uid] = null;
+      });
+      up["names/" + name.toLowerCase()] = null;
+      if (week) up["finds/".concat(week, "/").concat(uid)] = null;
+      if (wasMod) up["mods/" + uid] = null;
+      return req("PATCH", "", up);
+    },
     getFriendRequests: (uid) => req("GET", "friendRequests/" + uid),
     getSentRequest: (to, from) => req("GET", "friendRequests/".concat(to, "/").concat(from)),
     sendFriendRequest: (from, fromName, to) => req("PUT", "friendRequests/".concat(to, "/").concat(from), { name: fromName, ts: TS }),
@@ -1799,9 +1834,9 @@ function firebaseBackend() {
     getDmRead: (uid) => req("GET", "dmRead/" + uid),
     setDmRead: (uid, other) => req("PUT", "dmRead/".concat(uid, "/").concat(other), TS),
     getDms: (conv) => req("GET", "dms/" + conv + '?orderBy="$key"&limitToLast=150'),
-    sendDm(conv, from, fromName, to, toName, text) {
+    sendDm(conv, from, fromName, to, toName, text, eventId) {
       const up = {};
-      up["dms/".concat(conv, "/").concat(newKey())] = { from, text, ts: TS };
+      up["dms/".concat(conv, "/").concat(newKey())] = eventId ? { from, text, event: eventId, ts: TS } : { from, text, ts: TS };
       const last = text.length > 100 ? text.slice(0, 99) + "…" : text;
       up["dmIndex/".concat(from, "/").concat(to)] = { name: toName, last, from, ts: TS };
       up["dmIndex/".concat(to, "/").concat(from)] = { name: fromName, last, from, ts: TS };
@@ -1867,7 +1902,14 @@ function firebaseBackend() {
     },
     setChatClear: (v) => req("PUT", "settings/chatClear", v),
     getEventRequests: () => req("GET", "eventRequests"),
-    requestEvent: (ev) => req("PUT", "eventRequests/" + newKey(), Object.assign({}, ev, { ts: TS })),
+    requestEvent(ev) {
+      return __async(this, null, function* () {
+        const k = newKey();
+        yield req("PUT", "eventRequests/" + k, Object.assign({}, ev, { ts: TS }));
+        return k;
+      });
+    },
+    getMyRequest: (id) => req("GET", "eventRequests/" + id),
     approveEvent(id, ev) {
       const up = {};
       up["events/" + id] = Object.assign({}, ev, { at: TS });
@@ -2287,6 +2329,14 @@ function demoBackend() {
         return this._get("friendOf/" + uid);
       });
     },
+    deleteAccount(uid, name) {
+      return __async(this, null, function* () {
+        ["friends", "friendOf", "dmIndex", "privateEvents", "friendRequests"].forEach((n) => this._set(n + "/" + uid, null));
+        const pr = load(K.profiles, {});
+        delete pr[uid];
+        save(K.profiles, pr);
+      });
+    },
     getFriendRequests(uid) {
       return __async(this, null, function* () {
         return this._get("friendRequests/" + uid);
@@ -2341,11 +2391,11 @@ function demoBackend() {
         return this._get("dms/" + conv);
       });
     },
-    sendDm(conv, from, fromName, to, toName, text) {
+    sendDm(conv, from, fromName, to, toName, text, eventId) {
       return __async(this, null, function* () {
         guard();
         const ts = Date.now(), last = text.length > 100 ? text.slice(0, 99) + "…" : text;
-        this._set("dms/".concat(conv, "/").concat(newKey()), { from, text, ts });
+        this._set("dms/".concat(conv, "/").concat(newKey()), eventId ? { from, text, event: eventId, ts } : { from, text, ts });
         this._set("dmIndex/".concat(from, "/").concat(to), { name: toName, last, from, ts });
         this._set("dmIndex/".concat(to, "/").concat(from), { name: fromName, last, from, ts });
       });
@@ -2505,7 +2555,14 @@ function demoBackend() {
     requestEvent(ev) {
       return __async(this, null, function* () {
         guard();
-        map("demo-evreq", newKey(), Object.assign({}, ev, { ts: Date.now() }));
+        const k = newKey();
+        map("demo-evreq", k, Object.assign({}, ev, { ts: Date.now() }));
+        return k;
+      });
+    },
+    getMyRequest(id) {
+      return __async(this, null, function* () {
+        return load("demo-evreq", {})[id] || null;
       });
     },
     approveEvent(id, ev) {
@@ -2778,6 +2835,10 @@ $("tbPeople").onclick = (ev) => {
   $("buddycol").classList.toggle("show");
 };
 $("tbClose").onclick = () => signOff();
+// European 24-hour clock (21:39, never 9:39 PM)
+function hhmm(d) {
+  return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+}
 const LAST_NAME = "chat-last-name";
 let me = null, started = false, isMod = false;
 $("toSignup").onclick = () => {
@@ -2960,7 +3021,7 @@ function checkStatus() {
     mutedUntil = st.muteUntil > backend.now() ? st.muteUntil : 0;
     const i = $("msgInput");
     if (mutedUntil) {
-      i.placeholder = mutedUntil > backend.now() + 365 * 864e5 ? "You are muted" : "You are muted until " + new Date(mutedUntil - backend.now() + Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      i.placeholder = mutedUntil > backend.now() + 365 * 864e5 ? "You are muted" : "You are muted until " + hhmm(new Date(mutedUntil - backend.now() + Date.now()));
     } else i.placeholder = "Type a message…";
   });
 }
@@ -3084,7 +3145,7 @@ function addMsg(key, m) {
   }
   const box = $("messages");
   const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
-  const time = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+  const time = m.ts ? hhmm(new Date(m.ts)) : "";
   const wrap = document.createElement("div");
   wrap.className = "msg";
   wrap.dataset.ts = m.ts || 0;
@@ -3212,7 +3273,7 @@ function presenceOf(uid) {
 // fold the Online / Offline lists (remembered on this device)
 var fold = (() => {
   try {
-    return JSON.parse(localStorage.getItem("chat-fold")) || { on: false, off: false };
+    return JSON.parse(localStorage.getItem("chat-fold")) || { on: false, off: false, fr: false };
   } catch (err) {
     return { on: false, off: false };
   }
@@ -3247,8 +3308,7 @@ function renderBuddies(list) {
   $("buddyHead").textContent = (fold.on ? "▶" : "▼") + " Online (".concat(online.length, ")");
   const box = $("buddies");
   box.innerHTML = "";
-  const menu = $("peopleMenu");
-  menu.innerHTML = "";
+  const menu = document.createElement("div"); // (the old People menu; kept off-screen)
   const addBuddy = (b, isOn) => {
     const d = document.createElement("div");
     d.className = "buddy" + (isOn ? "" : " off");
@@ -3291,6 +3351,45 @@ function renderBuddies(list) {
     offline.forEach((b) => addBuddy(b, false));
   }
   if (!online.length && !offline.length) menu.innerHTML = "<div>Nobody here yet</div>";
+  // close friends, under Online and Offline
+  const fr = typeof social !== "undefined" && me ? Object.keys(social.friends) : [];
+  if (fr.length) {
+    const onSet = {};
+    online.forEach((b) => {
+      onSet[b.uid] = 1;
+    });
+    const fh = document.createElement("div");
+    fh.className = "buddyhead sub fold";
+    fh.tabIndex = 0;
+    fh.title = "Show / hide";
+    fh.textContent = (fold.fr ? "▶" : "▼") + " Friends (".concat(fr.length, ")");
+    fh.onclick = () => toggleFold("fr");
+    fh.onkeydown = (e) => {
+      if (e.key === "Enter") toggleFold("fr");
+    };
+    box.appendChild(fh);
+    if (!fold.fr) fr.sort((a, b) => (onSet[b] || 0) - (onSet[a] || 0) || (String(social.friends[a]).toLowerCase() < String(social.friends[b]).toLowerCase() ? -1 : 1)).forEach((uid) => {
+      const d = document.createElement("div");
+      d.className = "buddy" + (onSet[uid] ? "" : " off");
+      d.title = onSet[uid] ? "Online" : "Offline";
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      d.appendChild(dot);
+      d.appendChild(document.createTextNode(social.friends[uid]));
+      const m = document.createElement("button");
+      m.type = "button";
+      m.className = "frmsg";
+      m.title = "Send a private message";
+      m.textContent = "💬";
+      m.onclick = (e) => {
+        e.stopPropagation();
+        openChat(uid, social.friends[uid]);
+      };
+      d.appendChild(m);
+      d.onclick = () => showProfile(uid);
+      box.appendChild(d);
+    });
+  }
   const names = {};
   online.forEach((x) => {
     names[x.name] = 1;
@@ -3383,6 +3482,7 @@ const COMMANDS = [
   { cmd: "/radioshuffle on|off", who: "mod", info: "play the radio on shuffle or in order" },
   { cmd: "/message name", who: "all", info: "start a private chat with someone" },
   { cmd: "/hearts album N song N", who: "mod", info: "how many hearts everyone can give a week (/hearts name album N song N for one person)" },
+  { cmd: "/deleteaccount name", who: "mod", info: "delete someone's account completely" },
   { cmd: "/invite", who: "mod", info: "make a one-time invite code for a new person" },
   { cmd: "/findreplace on|off", who: "mod", info: "let everyone replace their weekly finds (off = locked once added)" },
   { cmd: "/findpass name", who: "mod", info: "let one person replace one find, one time" },
@@ -3413,7 +3513,7 @@ function runCommand(raw) {
   return __async(this, null, function* () {
     const parts = raw.trim().split(/\s+/);
     const cmd = parts[0].toLowerCase(), arg = parts[1] || "", arg2 = parts[2] || "";
-    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle", "/findreplace", "/findpass", "/chatclear", "/invite", "/hearts"].indexOf(cmd) >= 0;
+    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle", "/findreplace", "/findpass", "/chatclear", "/invite", "/hearts", "/deleteaccount"].indexOf(cmd) >= 0;
     const needOwner = ["/mod", "/unmod"].indexOf(cmd) >= 0;
     if (needMod && !isMod || needOwner && !isOwnerName(me.name)) {
       sysLine("You can't use ".concat(cmd, ". Type /help to see what you can do."));
@@ -3447,6 +3547,9 @@ function runCommand(raw) {
         const t = yield targetFor(arg, "/message");
         if (t.uid === me.uid) throw new Error("That's you!");
         openChat(t.uid, t.name);
+      } else if (cmd === "/deleteaccount") {
+        const t = yield targetFor(arg, "/deleteaccount");
+        yield deleteAccount(t.uid, t.name);
       } else if (cmd === "/hearts") {
         yield heartsCommand(parts);
       } else if (cmd === "/invite") {
@@ -4638,12 +4741,13 @@ function openEvents(tab) {
 }
 function evTab(t) {
   if (t === "req" && !isMod) t = "cal";
-  ["cal", "add", "req"].forEach((x) => {
+  ["cal", "mine", "add", "req"].forEach((x) => {
     $("evPane_" + x).hidden = x !== t;
     $("evTab_" + x).classList.toggle("on", x === t);
   });
   $("evTab_req").hidden = !isMod;
   if (t === "req") loadEventRequests();
+  if (t === "mine") drawMine();
   if (t === "add") {
     $("evOk").hidden = true;
     $("evErr").textContent = "";
@@ -4891,9 +4995,12 @@ function drawCalendar() {
     const n = new Date();
     ev.month = new Date(n.getFullYear(), n.getMonth(), 1);
   }
-  const m = ev.month, today = todayKey(), count = {};
+  const m = ev.month, today = todayKey(), count = {}, kinds = {};
   sortedEvents(() => true).forEach((k) => {
-    count[ev.events[k].date] = (count[ev.events[k].date] || 0) + 1;
+    const x = ev.events[k];
+    count[x.date] = (count[x.date] || 0) + 1;
+    kinds[x.date] = kinds[x.date] || {};
+    kinds[x.date][x.priv ? "prv" : "pub"] = (kinds[x.date][x.priv ? "prv" : "pub"] || 0) + 1;
   });
   $("evMonth").textContent = MONTHS[m.getMonth()] + " " + m.getFullYear();
   const first = (m.getDay() + 6) % 7, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
@@ -4903,7 +5010,7 @@ function drawCalendar() {
     const key = ymd(new Date(m.getFullYear(), m.getMonth(), d)), n = count[key] || 0;
     const unseen = Object.keys(ev.events).some((k) => ev.events[k] && ev.events[k].date === key && isNewEvent(k, ev.events[k]));
     const cls = [key === today ? "today" : "", key < today ? "past" : "", n ? "has" : "", key === ev.sel ? "sel" : "", unseen ? "unseen" : ""].join(" ");
-    html += '<td class="' + cls + '" data-day="' + key + '" title="' + (n ? n + (n === 1 ? " event" : " events") : "") + '"><span>' + d + "</span>" + (n ? n > 1 ? '<i class="many">' + n + "</i>" : "<i></i>" : "") + "</td>";
+    html += '<td class="' + cls + '" data-day="' + key + '" title="' + (n ? [kinds[key].pub ? kinds[key].pub + " public" : "", kinds[key].prv ? kinds[key].prv + " private" : ""].filter(Boolean).join(", ") + (n === 1 ? " event" : " events") : "") + '"><span>' + d + "</span>" + (n ? '<em class="dots">' + (kinds[key].pub ? '<i class="pub"></i>' : "") + (kinds[key].prv ? '<i class="prv"></i>' : "") + "</em>" : "") + "</td>";
     if ((first + d) % 7 === 0 && d < days) html += "</tr><tr>";
   }
   const rest = (7 - (first + days) % 7) % 7;
@@ -4913,6 +5020,13 @@ function drawCalendar() {
 function drawEventList() {
   const box = $("evList"), today = todayKey();
   box.innerHTML = "";
+  // new events first, before the upcoming list
+  const fresh = sortedEvents(() => true).filter((k) => isNewEvent(k, ev.events[k]));
+  $("evNewBox").hidden = !fresh.length;
+  $("evNewHead").textContent = "🔔 " + fresh.length + " new event" + (fresh.length === 1 ? "" : "s") + " (click one to mark it seen)";
+  $("evNewList").innerHTML = "";
+  fresh.forEach((k) => $("evNewList").appendChild(eventCard(k, ev.events[k], false)));
+  if (!$("evPane_mine").hidden) drawMine();
   let keys;
   if (ev.sel) {
     $("evListTitle").textContent = longDay(ev.sel);
@@ -4945,6 +5059,8 @@ function eventCard(id, x, isReq) {
   body.appendChild(elx("div", "evtitle", x.title));
   body.appendChild(elx("span", "evtype", x.type === "custom" && x.custom ? "✨ " + x.custom : EV_TYPES[x.type] || "✨ Event"));
   if (x.priv) body.appendChild(elx("span", "evpriv", x.priv === (me && me.uid) ? "🔒 Private · your friends can see it" : "🔒 Private · from " + (x.name || "a friend")));
+  else if (!isReq && !x.pending) body.appendChild(elx("span", "evpub", "🌍 Public event"));
+  if (x.pending) body.appendChild(elx("span", "evpub", "⏳ Waiting for a mod"));
   const meta = [];
   if (x.time) meta.push("🕗 " + x.time);
   if (x.loc) meta.push("📍 " + x.loc);
@@ -4970,8 +5086,11 @@ function eventCard(id, x, isReq) {
     if (spots) body.appendChild(elx("div", "evspots" + (full ? " full" : ""), full ? "🎟 Full: all " + spots + " spots are taken" : "🎟 " + (spots - names.length) + " of " + spots + " spots left"));
     if (names.length) body.appendChild(elx("div", "evgoing", "👥 " + names.length + " going: " + names.slice(0, 12).join(", ") + (names.length > 12 ? " +" + (names.length - 12) : "")));
     const own = !!(me && x.uid === me.uid);
-    if (!past && own) {
+    if (!past && own && x.pending) {
       btns.appendChild(elx("span", "evown", "⭐ Your event"));
+    } else if (!past && own) {
+      btns.appendChild(elx("span", "evown", "⭐ Your event"));
+      btns.appendChild(inviteBtn(id, x));
       const gc = elx("a", "evcal", "＋ my calendar");
       gc.href = googleEventLink(x);
       gc.target = "_blank";
@@ -4990,6 +5109,7 @@ function eventCard(id, x, isReq) {
       gc.rel = "noopener noreferrer";
       gc.title = "Add this event to your Google Calendar";
       btns.appendChild(gc);
+      btns.appendChild(inviteBtn(id, x));
     } else body.appendChild(elx("div", "hint2", "This event is over."));
     if (x.priv ? me && x.priv === me.uid : isMod) {
       const del = elx("button", "xp small", "🗑 Delete");
@@ -5129,7 +5249,15 @@ function sendEventRequest() {
       return;
     }
     try {
-      yield backend.requestEvent(x);
+      const rk = yield backend.requestEvent(x);
+      if (rk) {
+        const mine = myReqIds();
+        mine.push(rk);
+        try {
+          localStorage.setItem("chat-my-evreq-" + me.uid, JSON.stringify(mine.slice(-30)));
+        } catch (e2) {
+        }
+      }
       ["evTitle", "evCustom", "evLoc", "evPrice", "evDate", "evTime", "evDesc"].forEach((id) => {
         $(id).value = "";
       });
@@ -5146,6 +5274,7 @@ function sendEventRequest() {
 }
 $("evTab_cal").onclick = () => evTab("cal");
 $("evTab_add").onclick = () => evTab("add");
+$("evTab_mine").onclick = () => evTab("mine");
 $("evTab_req").onclick = () => evTab("req");
 $("eventsBtn").onclick = () => openEvents();
 $("evPrev").onclick = () => {
@@ -5179,6 +5308,11 @@ $("evTypes").onclick = (e) => {
   keepOnScreen($("eventsWin"));
 };
 $("evSend").onclick = sendEventRequest;
+$("evTime").addEventListener("input", () => {
+  // type 2030 -> 20:30
+  const t = $("evTime"), d = t.value.replace(/[^0-9]/g, "").slice(0, 4);
+  t.value = d.length > 2 ? d.slice(0, 2) + ":" + d.slice(2) : d;
+});
 var evVis = "public";
 $("evVis").onclick = (e) => {
   const b = e.target.closest && e.target.closest("button[data-vis]");
@@ -5232,23 +5366,6 @@ $("evMusicBtn").onclick = () => pickAlbum("Add music to your event", (item) => {
   drawEvMusic();
   setTimeout(() => front($("eventsWin")), 0);
 }, { songs: true });
-// ---- subscribe (calendar feed made by the GitHub Action, see events.ics) ----
-const FEED_URL = location.protocol === "https:" ? location.origin + location.pathname.replace(/[^/]*$/, "") + "events.ics" : "https://flimhaus.github.io/Chatroom/events.ics";
-$("evFeedUrl").value = FEED_URL;
-$("evGoogle").href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(FEED_URL.replace(/^https:/, "webcal:"));
-$("evWebcal").href = FEED_URL.replace(/^https:/, "webcal:");
-$("evSubBtn").onclick = () => {
-  $("evSubBox").hidden = !$("evSubBox").hidden;
-  keepOnScreen($("eventsWin"));
-};
-$("evCopy").onclick = () => {
-  $("evFeedUrl").select();
-  try {
-    document.execCommand("copy");
-    $("evCopy").textContent = "Copied ✓";
-  } catch (err) {
-  }
-};
 function googleEventLink(x) {
   const d = x.date.replace(/-/g, "");
   let dates;
@@ -5279,6 +5396,11 @@ function loadFriends() {
       social.requests = r[2] || {};
       const n = Object.keys(social.requests).length;
       if (n > before && social.loadedOnce) playSound("on");
+    }
+    const fkey = Object.keys(social.friends).sort().join(",");
+    if (fkey !== social.fkey) {
+      social.fkey = fkey;
+      if (lastPresence) renderBuddies(lastPresence);
     }
     social.loadedOnce = true;
     drawDmBadge();
@@ -5538,6 +5660,13 @@ function drawConv() {
     const row = elx("div", "dmm" + (m.from === me.uid ? " mine" : ""));
     const bubble = elx("div");
     bubble.innerHTML = linkify(m.text);
+    if (typeof m.event === "string") {
+      const ob = elx("button", "xp small dminv", "📅 Open event");
+      ob.type = "button";
+      ob.onclick = () => openEventById(m.event);
+      bubble.appendChild(document.createElement("br"));
+      bubble.appendChild(ob);
+    }
     row.appendChild(bubble);
     row.appendChild(elx("small", "", pad2(d.getHours()) + ":" + pad2(d.getMinutes())));
     box.appendChild(row);
@@ -5690,6 +5819,153 @@ function watchEvents() {
   setInterval(() => {
     if ($("eventsWin").hidden) loadEvents();
   }, 12e4);
+}
+
+// ---------- my events ----------
+function myReqIds() {
+  try {
+    return JSON.parse(localStorage.getItem("chat-my-evreq-" + (me && me.uid))) || [];
+  } catch (err) {
+    return [];
+  }
+}
+var myPending = {};
+function drawMine() {
+  const box = $("evMineList");
+  box.innerHTML = "";
+  if (!me) return;
+  const keys = sortedEvents((x) => x.uid === me.uid);
+  const pend = Object.keys(myPending);
+  if (!keys.length && !pend.length) box.appendChild(elx("div", "empty-note", "You haven't added any events yet. Use ＋ Add event!"));
+  pend.forEach((k) => box.appendChild(eventCard(k, myPending[k], false)));
+  const today = todayKey();
+  keys.filter((k) => ev.events[k].date >= today).forEach((k) => box.appendChild(eventCard(k, ev.events[k], false)));
+  const past = keys.filter((k) => ev.events[k].date < today);
+  if (past.length) {
+    box.appendChild(elx("div", "dmday", "Past"));
+    past.reverse().forEach((k) => box.appendChild(eventCard(k, ev.events[k], false)));
+  }
+  // public requests still waiting for a mod (remembered on this device)
+  if (!drawMine.busy) {
+    drawMine.busy = true;
+    Promise.all(myReqIds().filter((id) => !ev.events[id]).map((id) => backend.getMyRequest(id).then((v) => [id, v]).catch(() => [id, void 0]))).then((list) => {
+      drawMine.busy = false;
+      const next = {};
+      list.forEach((r) => {
+        if (r[1] && validEvent(r[1])) next[r[0]] = Object.assign({}, r[1], { pending: true });
+      });
+      const keep = myReqIds().filter((id) => next[id] || ev.events[id]);
+      try {
+        localStorage.setItem("chat-my-evreq-" + me.uid, JSON.stringify(keep));
+      } catch (err) {
+      }
+      if (JSON.stringify(Object.keys(next)) !== JSON.stringify(Object.keys(myPending))) {
+        myPending = next;
+        drawMine();
+      }
+    });
+  }
+}
+// ---------- open one event (from an invitation) ----------
+function openEventById(id) {
+  return __async(this, null, function* () {
+    openEvents("cal");
+    yield loadEvents();
+    const x = ev.events[id];
+    if (!x) {
+      alert("You can't see this event. It may have been removed, or it's private and you're not friends with the organiser.");
+      return;
+    }
+    const d = dayDate(x.date);
+    ev.month = new Date(d.getFullYear(), d.getMonth(), 1);
+    ev.sel = x.date;
+    markEventSeen(id);
+    drawCalendar();
+    drawEventList();
+    setTimeout(() => {
+      const cards = $("evList").querySelectorAll(".evcard");
+      const keys = sortedEvents((y) => y.date === x.date);
+      const card = cards[keys.indexOf(id)];
+      if (card) {
+        card.scrollIntoView({ block: "nearest" });
+        card.classList.add("flashev");
+      }
+    }, 80);
+  });
+}
+// ---------- invite friends to an event (sent as a private message) ----------
+var evInv = { id: "", x: null };
+function inviteBtn(id, x) {
+  const b = elx("button", "xp small", "✉ Invite");
+  b.type = "button";
+  b.title = "Invite friends with a private message";
+  b.onclick = (e) => {
+    e.stopPropagation();
+    openInvite(id, x);
+  };
+  return b;
+}
+function openInvite(id, x) {
+  evInv = { id, x };
+  $("evInvTitle").textContent = "Invite friends to “" + x.title + "” (" + longDay(x.date) + "). They get a private message with a link to the event.";
+  $("evInvErr").textContent = "";
+  $("evInvNote").textContent = x.priv && x.priv !== me.uid ? "This is " + (x.name || "someone") + "'s private event: only their friends can open it." : "";
+  const box = $("evInvList");
+  box.innerHTML = "";
+  const going = x.going || {};
+  const fr = Object.keys(social.friends).filter((u) => u !== x.uid);
+  if (!fr.length) box.appendChild(elx("div", "empty-note", "You have no friends to invite yet. Add friends on their profile."));
+  fr.sort((a, b) => String(social.friends[a]).toLowerCase() < String(social.friends[b]).toLowerCase() ? -1 : 1).forEach((u) => {
+    const l = document.createElement("label");
+    const c = document.createElement("input");
+    c.type = "checkbox";
+    c.value = u;
+    if (going[u]) c.disabled = true;
+    l.appendChild(c);
+    l.appendChild(document.createTextNode(" " + social.friends[u] + (going[u] ? " (already going)" : "")));
+    box.appendChild(l);
+  });
+  openWin("evInviteWin");
+}
+$("evInvSend").onclick = () => __async(null, null, function* () {
+  const picked = Array.prototype.filter.call($("evInvList").querySelectorAll("input:checked"), (c) => !c.disabled).map((c) => c.value);
+  if (!picked.length) {
+    $("evInvErr").textContent = "Tick at least one friend.";
+    return;
+  }
+  const x = evInv.x;
+  const text = clip("📅 You're invited: ".concat(x.title, " · ").concat(longDay(x.date)).concat(x.time ? " " + x.time : "").concat(x.loc ? " · " + x.loc : ""), 300);
+  $("evInvSend").disabled = true;
+  let ok = 0;
+  for (let u of picked) {
+    try {
+      yield backend.sendDm(convId(me.uid, u), me.uid, me.name, u, social.friends[u], text, evInv.id);
+      ok++;
+    } catch (err) {
+      $("evInvErr").textContent = "Couldn't invite everyone: " + (/permission/i.test(err.message) ? "the database rules need updating, or you're muted." : err.message);
+    }
+  }
+  $("evInvSend").disabled = false;
+  if (ok) {
+    closeWin("evInviteWin");
+    sysLine("✉ Invitation sent to ".concat(ok, " friend").concat(ok === 1 ? "" : "s", " as a private message."));
+    loadDmIndex();
+  }
+});
+// ---------- mods: delete an account completely ----------
+function deleteAccount(uid, name) {
+  return __async(this, null, function* () {
+    if (uid === me.uid) throw new Error("You can't delete your own account here.");
+    if (name.toLowerCase() === OWNER.toLowerCase()) throw new Error("The head mod's account can't be deleted.");
+    const typed = prompt("This deletes ".concat(name, "'s account for good: profile, name, friends, private messages list, private events and this week's finds.\n\nType their name to confirm:"));
+    if (typed === null) return false;
+    if (typed.trim().toLowerCase() !== name.toLowerCase()) throw new Error("The name didn't match, nothing was deleted.");
+    const wasMod = (yield backend.listMods().catch(() => [])).some((m) => m.uid === uid || m === uid);
+    yield backend.deleteAccount(uid, name, findsWeek, wasMod);
+    sysLine("🗑 ".concat(name, "'s account was deleted (not announced)."));
+    if (lastPresence) renderBuddies(lastPresence.filter((b) => b.uid !== uid));
+    return true;
+  });
 }
 
 // ---------- radio: vote to skip ----------
@@ -6354,7 +6630,7 @@ function drawProfile() {
   const photo = editing ? draft.photo : p.photo;
   $("profTitle").textContent = "".concat(p.name, " — Profile");
   const body = $("profBody");
-  const since = p.created ? new Date(p.created).toLocaleDateString([], { year: "numeric", month: "long", day: "numeric" }) : "";
+  const since = p.created ? new Date(p.created).toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" }) : "";
   body.innerHTML = '\n    <div class="prof-top"><div class="prof-info">\n      <div class="prof-name" id="profName"></div>\n      <div class="prof-status"><span>💬</span>'.concat(editing ? '<input class="xp" id="statusEdit" maxlength="80" placeholder="Status message">' : "<span>".concat(esc(p.status || "No status"), "</span>"), "</div>\n      ").concat(since ? '<div class="prof-meta">Member since '.concat(esc(since), "</div>") : "", "\n      ").concat(presenceOf(p.uid) ? '<div class="prof-meta">'.concat(esc(presenceOf(p.uid)), "</div>") : "", "\n      ").concat(editing ? '<div class="picbtns"><button class="xp small" type="button" id="picBtn">📷 Change picture…</button>'.concat(PHOTO_RE.test(photo || "") ? '<button class="xp small" type="button" id="picRm">Remove picture</button>' : "", "</div>") : "", "\n    </div></div>\n    ").concat(editing ? '<fieldset><legend>Name color</legend><div class="swatches" id="swatches"></div><div class="colorpreview" id="colorPreview"></div><div class="err" id="colorErr"></div></fieldset>' : "", '\n    <fieldset><legend>Top 10 Albums</legend><ul class="albums sunken" id="albList"></ul></fieldset>\n    <div class="btnrow" id="profBtns"></div>');
   body.querySelector(".prof-top").insertBefore(avatarEl(p.name, photo), body.querySelector(".prof-info"));
   $("profName").textContent = p.name;
@@ -6479,6 +6755,15 @@ function drawProfile() {
     btns.innerHTML = '<button class="xp" type="button" data-close="profileWin">Close</button>';
     const soc = profileSocial(p);
     if (soc) body.querySelector(".prof-info").appendChild(soc);
+    if (isMod && me && p.uid !== me.uid && p.name.toLowerCase() !== OWNER.toLowerCase()) {
+      const del = elx("button", "xp", "🗑 Delete account");
+      del.type = "button";
+      del.style.marginRight = "auto";
+      del.onclick = () => deleteAccount(p.uid, p.name).then((done) => {
+        if (done) closeWin("profileWin");
+      }).catch((err) => alert(/permission/i.test(err.message) ? "Couldn't delete it: only the head mod can delete other mods, or the database rules need updating." : err.message));
+      btns.insertBefore(del, btns.firstChild);
+    }
   }
 }
 function keepStatus() {
