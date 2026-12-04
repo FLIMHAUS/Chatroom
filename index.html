@@ -163,6 +163,25 @@
   .pickmode { display: flex; margin-bottom: 6px; }
   .pickmode label { margin-right: 14px; }
   .popt.done { cursor: default; }
+  #radioWin { width: 392px; }
+  .radio-video { background: #000; border: 1px solid #7f9db9; width: 358px; height: 202px; }
+  .radio-now { display: flex; align-items: center; margin-top: 8px; }
+  .radio-now img { width: 48px; height: 48px; object-fit: cover; border: 1px solid #aca899; margin-right: 8px; flex-shrink: 0; background: #ddd; }
+  .radio-now .info { min-width: 0; flex: 1; }
+  .radio-now b, .radio-now span, .radio-now small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .radio-now b { font-size: 12px; }
+  .radio-now span { color: #444; }
+  .radio-now small { color: #888; font-size: 10px; }
+  .radio-prog { display: flex; align-items: center; margin-top: 6px; }
+  .radio-track { flex: 1; height: 8px; border: 1px solid #7f9db9; background: #fff; margin-right: 8px; }
+  #radioBar { height: 100%; width: 0; background: #316ac5 linear-gradient(#6b9ae8, #2a5bc0); }
+  #radioTime { color: #444; white-space: nowrap; font-size: 10px; }
+  .radio-ctl { display: flex; align-items: center; margin-top: 8px; }
+  .radio-ctl button { margin-right: 4px; }
+  .radio-ctl .islive { color: #c00; font-weight: bold; }
+  .radio-ctl .vol { margin-left: auto; white-space: nowrap; }
+  .radio-ctl .vol input { width: 80px; vertical-align: middle; }
+  .radio-next { color: #555; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .buddy { display: flex; align-items: center; padding: 2px 8px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .buddy:hover { background: #316ac5; color: #fff !important; }
   .buddy .dot { width: 9px; height: 9px; border-radius: 50%; background: #1fa30b radial-gradient(circle at 30% 30%, #b6f5a0, #1fa30b); border: 1px solid #0d6b05; flex-shrink: 0; margin: 0 7px 0 4px; }
@@ -353,6 +372,7 @@
       <div data-act="settings" tabindex="0">Settings…</div><hr>
       <div data-act="signout" tabindex="0">Sign Off</div></div></div>
     <div class="mi" id="findsTab"><span tabindex="0">🎧 Finds</span></div>
+    <div class="mi" id="radioTab" hidden><span tabindex="0">📻 Radio</span></div>
     <div class="mi"><span tabindex="0">People</span><div class="menu" id="peopleMenu"></div></div>
     <div class="mi" id="modMenu" hidden><span tabindex="0">Mod</span><div class="menu">
       <div data-act="clearall" tabindex="0">Clear chat for everyone…</div>
@@ -369,6 +389,7 @@
         <button id="emojiBtn" title="Emoticons" type="button">🙂</button>
         <button id="musicBtn" title="Share an album" type="button">🎵</button>
         <button id="pollBtn" title="Make a poll" type="button">📊</button>
+        <button id="radioBtn" title="Radio" type="button" hidden>📻</button>
         <span class="hint">type /help for commands · paste a Spotify / Qobuz / Apple Music link</span>
         <div id="emojiPop" hidden></div>
       </div>
@@ -441,6 +462,34 @@
   </div>
 </div>
 
+<!-- ================= RADIO (laptops only) ================= -->
+<div class="window float" id="radioWin" hidden>
+  <div class="titlebar"><span class="ico">📻</span><span class="ttl">chat Radio — the last 4 weeks of finds</span><button class="tbtn close" data-close="radioWin">✕</button></div>
+  <div class="winbody">
+    <div id="radioStart">
+      <div class="hint2" style="margin:0 0 8px">A live radio station playing everyone's album and song finds from the last 4 weeks. Everyone hears the same song at the same moment.</div>
+      <button class="xp" id="radioTune" type="button">▶ Tune in</button>
+      <div class="err" id="radioMsg"></div>
+    </div>
+    <div id="radioMain" hidden>
+      <div class="radio-video"><div id="radioPlayer"></div></div>
+      <div class="radio-now">
+        <img id="radioCover" alt="">
+        <div class="info"><b id="radioTitle"></b><span id="radioSub"></span><small id="radioWho"></small></div>
+      </div>
+      <div class="radio-prog"><div class="radio-track"><div id="radioBar"></div></div><span id="radioTime"></span></div>
+      <div class="radio-ctl">
+        <button class="xp small" id="radioPauseBtn" type="button">⏸ Pause</button>
+        <button class="xp small" id="radioSkipBtn" type="button" title="Skip just for you; the next song rejoins the live station">⏭ Skip</button>
+        <button class="xp small" id="radioLive" type="button">● LIVE</button>
+        <span class="vol">🔊 <input type="range" id="radioVol" min="0" max="100" value="70"></span>
+      </div>
+      <div class="radio-next" id="radioNext"></div>
+    </div>
+    <div class="hint2" id="radioInfo" style="margin-top:6px"></div>
+  </div>
+</div>
+
 <!-- ================= POLL MAKER ================= -->
 <div class="window float" id="pollWin" hidden>
   <div class="titlebar"><span class="ico">📊</span><span class="ttl">Make a poll</span><button class="tbtn close" data-close="pollWin">✕</button></div>
@@ -485,6 +534,10 @@ var FIREBASE_CONFIG = {
   projectId: "",
   appId: ""
 };
+
+/* YouTube key for the radio (laptops only). See the setup steps from Claude.
+   Restrict it to your website and to "YouTube Data API v3". */
+var YOUTUBE_API_KEY = "";
 
 /* The head mod. Only this screen name can make other people mods.
    If you change it, change it in the database rules too. */
@@ -1240,15 +1293,24 @@ function firebaseBackend() {
         if (this.refreshFinds) this.refreshFinds();
       });
     },
-    cleanupFinds(week) {
+    cleanupFinds(oldest) {
       return __async(this, null, function* () {
-        const all = yield req("GET", "finds", void 0, false).catch(() => null);
-        Object.keys(all || {}).forEach((k) => {
-          if (k < week) req("DELETE", "finds/" + k).catch(() => {
+        for (let node of ["finds", "radioTracks"]) {
+          let keys = {};
+          try {
+            keys = (yield (yield fetchT("".concat(base, "/").concat(node, ".json?shallow=true"))).json()) || {};
+          } catch (err) {
+          }
+          Object.keys(keys).forEach((k) => {
+            if (k < oldest) req("DELETE", node + "/" + k).catch(() => {
+            });
           });
-        });
+        }
       });
     },
+    getFinds: (week) => req("GET", "finds/" + week, void 0, false),
+    getRadioTracks: (week) => req("GET", "radioTracks/" + week, void 0, false),
+    setRadioTracks: (week, uid, n, data) => req("PUT", "radioTracks/".concat(week, "/").concat(uid, "/").concat(n), data),
     listenPolls() {
     },
     pollsAreLive: false
@@ -1591,13 +1653,32 @@ function demoBackend() {
         emit({ t: "finds" });
       });
     },
-    cleanupFinds(week) {
+    cleanupFinds(oldest) {
       return __async(this, null, function* () {
         const f = load("demo-finds", {});
         Object.keys(f).forEach((k) => {
-          if (k < week) delete f[k];
+          if (k < oldest) delete f[k];
         });
         save("demo-finds", f);
+      });
+    },
+    getFinds(week) {
+      return __async(this, null, function* () {
+        return load("demo-finds", {})[week] || null;
+      });
+    },
+    getRadioTracks(week) {
+      return __async(this, null, function* () {
+        return load("demo-radio", {})[week] || null;
+      });
+    },
+    setRadioTracks(week, uid, n, data) {
+      return __async(this, null, function* () {
+        const r = load("demo-radio", {});
+        r[week] = r[week] || {};
+        r[week][uid] = r[week][uid] || {};
+        r[week][uid][n] = data;
+        save("demo-radio", r);
       });
     },
     likeFind(week, owner, n, liker, on) {
@@ -1726,6 +1807,11 @@ $$(".menubar .mi").forEach((mi) => {
       openFindsWin();
       return;
     }
+    if (mi.id === "radioTab") {
+      $$(".mi.open").forEach((x) => x.classList.remove("open"));
+      openRadio();
+      return;
+    }
     const open = mi.classList.contains("open");
     $$(".mi.open").forEach((x) => x.classList.remove("open"));
     if (!open) mi.classList.add("open");
@@ -1850,6 +1936,7 @@ function showSignOn() {
 }
 function signOff() {
   return __async(this, null, function* () {
+    if (radio.open) closeRadio();
     yield backend.signOut();
     showSignOn();
   });
@@ -2571,7 +2658,7 @@ function startFinds() {
     findsTree = tree || {};
     renderFinds();
   });
-  if (isMod) backend.cleanupFinds(wk).catch(() => {
+  if (isMod) backend.cleanupFinds(weekKey(backend.now() - 3 * WEEK_MS)).catch(() => {
   });
 }
 function findsList() {
@@ -2674,6 +2761,384 @@ function openFindsWin() {
   renderFinds();
   openWin("findsWin");
 }
+const YT_KEY = String(window.YOUTUBE_API_KEY || "");
+const RADIO_WEEKS = 4;
+const RADIO_ANCHOR = Date.UTC(2026, 0, 4);
+const laptop = () => !phone() && !KAIOS && !!(window.matchMedia && window.matchMedia("(pointer: fine)").matches);
+const radio = {
+  open: false,
+  player: null,
+  items: [],
+  tracks: [],
+  total: 0,
+  cur: -1,
+  live: true,
+  paused: false,
+  resolving: false,
+  quota: false,
+  timers: [],
+  startedAt: 0
+};
+function radioWeeks() {
+  const out = [];
+  for (let i = 0; i < RADIO_WEEKS; i++) out.push(weekKey(backend.now() - i * WEEK_MS));
+  return out;
+}
+function radioLoad() {
+  return __async(this, null, function* () {
+    const weeks = radioWeeks();
+    const data = yield Promise.all(weeks.map((w) => Promise.all([
+      backend.getFinds(w).catch(() => null),
+      backend.getRadioTracks(w).catch(() => null)
+    ])));
+    const items = [];
+    weeks.forEach((w, wi) => {
+      const finds = data[wi][0] || {}, tracks = data[wi][1] || {};
+      Object.keys(finds).forEach((uid) => Object.keys(finds[uid] || {}).forEach((n) => {
+        const f = finds[uid][n];
+        if (!f || !f.title || !f.ts) return;
+        const tr = tracks[uid] && tracks[uid][n];
+        const old = radio.items.find((x) => x.week === w && x.uid === uid && x.n === n && x.f.ts === f.ts);
+        items.push({ week: w, wi, uid, n, f, tr: tr && tr.for === f.ts ? tr : null, failed: old ? old.failed : false });
+      }));
+    });
+    radio.items = items;
+    buildRadioSchedule();
+    resolveRadio();
+  });
+}
+function buildRadioSchedule() {
+  const list = [];
+  radio.items.slice().sort((a, b) => a.f.ts - b.f.ts || (a.uid < b.uid ? -1 : 1) || (a.n < b.n ? -1 : 1)).forEach((it) => {
+    if (!it.tr || !it.tr.tracks) return;
+    for (let i = 0; i < 40; i++) {
+      const t = it.tr.tracks[i];
+      if (t && t.v && t.d > 0) list.push({ it, i, v: t.v, d: t.d, t: t.t || "" });
+    }
+  });
+  radio.tracks = list;
+  radio.total = list.reduce((s, x) => s + x.d, 0);
+  drawRadio();
+}
+function radioPosition() {
+  if (!radio.total) return null;
+  let t = (backend.now() - RADIO_ANCHOR) / 1e3 % radio.total;
+  for (let i = 0; i < radio.tracks.length; i++) {
+    if (t < radio.tracks[i].d) return { idx: i, offset: t };
+    t -= radio.tracks[i].d;
+  }
+  return { idx: 0, offset: 0 };
+}
+function ytGet(path, params) {
+  return __async(this, null, function* () {
+    const qs = Object.keys(params).map((k) => k + "=" + enc(params[k])).join("&");
+    let r;
+    try {
+      r = yield fetchT("https://www.googleapis.com/youtube/v3/".concat(path, "?").concat(qs, "&key=").concat(enc(YT_KEY)));
+    } catch (err) {
+      throw new Error("YouTube unreachable");
+    }
+    const j = yield r.json();
+    if (j.error) {
+      const e = new Error(j.error.message || "YouTube error");
+      e.quota = /quota/i.test(JSON.stringify(j.error));
+      throw e;
+    }
+    return j;
+  });
+}
+function isoSecs(s) {
+  const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(s || "");
+  return m ? +(m[1] || 0) * 3600 + +(m[2] || 0) * 60 + +(m[3] || 0) : 0;
+}
+function ytVideos(ids) {
+  return __async(this, null, function* () {
+    if (!ids.length) return [];
+    const j = yield ytGet("videos", { part: "contentDetails,status,snippet", id: ids.slice(0, 50).join(",") });
+    const byId = {};
+    (j.items || []).forEach((v) => {
+      if (v.status && v.status.embeddable === false) return;
+      byId[v.id] = { v: v.id, d: isoSecs(v.contentDetails && v.contentDetails.duration), t: clip(v.snippet && v.snippet.title, 150) };
+    });
+    return ids.map((id) => byId[id]).filter((x) => x && x.d > 0);
+  });
+}
+const ytIdFrom = (url) => {
+  const m = /(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|music\.youtube\.com\/watch\?(?:.*&)?v=)([A-Za-z0-9_-]{11})/.exec(url || "");
+  return m ? m[1] : "";
+};
+function ytResolve(it) {
+  return __async(this, null, function* () {
+    const f = it.f, isAlbum = it.n === "album";
+    const q = [f.artist, f.title].filter(Boolean).join(" ");
+    const pack = (list) => {
+      const tracks = {};
+      list.forEach((x, i) => {
+        tracks[i] = x;
+      });
+      return { for: f.ts, tracks };
+    };
+    const direct = ytIdFrom(f.url);
+    if (direct) {
+      const v = yield ytVideos([direct]);
+      if (v.length) return pack(v);
+    }
+    if (isAlbum) {
+      const pl = yield ytGet("search", { part: "snippet", type: "playlist", maxResults: 3, q: q + " album" });
+      for (let p of pl.items || []) {
+        const items = yield ytGet("playlistItems", { part: "contentDetails", playlistId: p.id.playlistId, maxResults: 30 });
+        const vids = (yield ytVideos((items.items || []).map((x) => x.contentDetails.videoId))).filter((x) => x.d <= 1500).slice(0, 25);
+        if (vids.length >= 2) return pack(vids);
+      }
+      const s = yield ytGet("search", { part: "snippet", type: "video", maxResults: 5, q: q + " full album" });
+      const full = (yield ytVideos((s.items || []).map((x) => x.id.videoId))).filter((x) => x.d >= 600 && x.d <= 1e4);
+      if (full.length) return pack([full[0]]);
+    } else {
+      const s = yield ytGet("search", { part: "snippet", type: "video", videoCategoryId: "10", maxResults: 5, q });
+      const vids = (yield ytVideos((s.items || []).map((x) => x.id.videoId))).filter((x) => x.d >= 45 && x.d <= 1200);
+      if (vids.length) return pack([vids[0]]);
+    }
+    return { for: f.ts, none: true };
+  });
+}
+function resolveRadio() {
+  return __async(this, null, function* () {
+    if (radio.resolving || !YT_KEY || radio.quota || !radio.open) return;
+    radio.resolving = true;
+    for (let it of radio.items) {
+      if (!radio.open) break;
+      if (it.tr || it.failed) continue;
+      try {
+        const data = yield ytResolve(it);
+        it.tr = data;
+        backend.setRadioTracks(it.week, it.uid, it.n, data).catch(() => {
+        });
+        buildRadioSchedule();
+        if (radio.cur < 0 && radio.tracks.length && !radio.paused && radio.player) radioGoLive();
+      } catch (err) {
+        it.failed = true;
+        if (err.quota) {
+          radio.quota = true;
+          break;
+        }
+      }
+    }
+    radio.resolving = false;
+    drawRadio();
+  });
+}
+function loadYouTubeApi() {
+  return new Promise((resolve, reject) => {
+    if (window.YT && window.YT.Player) {
+      resolve();
+      return;
+    }
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (prev) prev();
+      resolve();
+    };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = () => reject(new Error("Couldn't load the YouTube player."));
+    document.head.appendChild(s);
+  });
+}
+function tuneIn() {
+  return __async(this, null, function* () {
+    $("radioTune").disabled = true;
+    $("radioMsg").textContent = "Tuning in…";
+    try {
+      yield loadYouTubeApi();
+      if (!radio.player) {
+        yield new Promise((resolve) => {
+          radio.player = new window.YT.Player("radioPlayer", {
+            width: 356,
+            height: 200,
+            playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, origin: location.origin },
+            events: { onReady: resolve, onStateChange: radioStateChange, onError: radioError }
+          });
+        });
+        radio.player.setVolume(+$("radioVol").value);
+      }
+      $("radioStart").hidden = true;
+      $("radioMain").hidden = false;
+      radio.paused = false;
+      radioGoLive();
+    } catch (err) {
+      $("radioMsg").textContent = err.message;
+    }
+    $("radioTune").disabled = false;
+  });
+}
+function radioPlay(idx, offset) {
+  const t = radio.tracks[idx];
+  if (!t || !radio.player) return;
+  radio.cur = idx;
+  radio.startedAt = Date.now() - offset * 1e3;
+  radio.player.loadVideoById({ videoId: t.v, startSeconds: Math.floor(offset) });
+  drawRadio();
+}
+function radioGoLive() {
+  radio.live = true;
+  const pos = radioPosition();
+  if (pos) radioPlay(pos.idx, pos.offset);
+  else drawRadio();
+}
+function radioStateChange(ev) {
+  if (ev.data === 0) {
+    if (radio.live) {
+      const pos = radioPosition();
+      if (pos && pos.idx === radio.cur) radioPlay((radio.cur + 1) % radio.tracks.length, 0);
+      else radioGoLive();
+    } else radioGoLive();
+  }
+  drawRadio();
+}
+function radioError() {
+  if (!radio.tracks.length) return;
+  radio.live = false;
+  radioPlay((radio.cur + 1) % radio.tracks.length, 0);
+}
+function radioSkip() {
+  if (!radio.tracks.length) return;
+  radio.live = false;
+  radioPlay((radio.cur + 1) % radio.tracks.length, 0);
+}
+function radioPause() {
+  if (!radio.player) return;
+  if (radio.paused) {
+    radio.paused = false;
+    radioGoLive();
+  } else {
+    radio.paused = true;
+    radio.player.pauseVideo();
+  }
+  drawRadio();
+}
+function radioTick() {
+  if (!radio.open || !radio.player || radio.paused || radio.cur < 0) return;
+  if (radio.live) {
+    const pos = radioPosition();
+    let now = 0;
+    try {
+      now = radio.player.getCurrentTime() || 0;
+    } catch (err) {
+    }
+    if (pos && pos.idx === radio.cur && Math.abs(now - pos.offset) > 6) radio.player.seekTo(pos.offset, true);
+  }
+  drawRadioProgress();
+}
+const mmss = (s) => {
+  s = Math.max(0, Math.floor(s));
+  return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2);
+};
+const weeksAgo = (wi) => wi === 0 ? "this week" : wi === 1 ? "last week" : "".concat(wi, " weeks ago");
+function drawRadioProgress() {
+  const t = radio.tracks[radio.cur];
+  if (!t || !radio.player) return;
+  let now = 0;
+  try {
+    now = radio.player.getCurrentTime() || 0;
+  } catch (err) {
+  }
+  $("radioTime").textContent = "".concat(mmss(now), " / ").concat(mmss(t.d));
+  $("radioBar").style.width = Math.min(100, now / t.d * 100) + "%";
+}
+function drawRadio() {
+  if (!$("radioWin")) return;
+  const waiting = radio.items.filter((x) => !x.tr && !x.failed).length;
+  const playable = radio.tracks.length;
+  let info = radio.items.length ? "".concat(radio.items.length, " finds from the last 4 weeks · ").concat(playable, " track").concat(playable === 1 ? "" : "s", " on air") : "No finds in the last 4 weeks yet. Add some in This week's finds!";
+  if (!YT_KEY) info = "The radio needs a YouTube key. Ask the site owner to add one.";
+  else if (radio.quota) info += " · YouTube's daily search limit is reached, more songs will be added tomorrow";
+  else if (waiting) info += " · looking up ".concat(waiting, " more on YouTube…");
+  $("radioInfo").textContent = info;
+  const t = radio.tracks[radio.cur];
+  if (t) {
+    const f = t.it.f;
+    $("radioCover").src = safeUrl(f.cover) || "";
+    $("radioCover").style.visibility = safeUrl(f.cover) ? "visible" : "hidden";
+    $("radioTitle").textContent = t.it.n === "album" && t.t ? t.t : f.title;
+    $("radioSub").textContent = [f.artist, t.it.n === "album" ? "from the album ".concat(f.title) : f.album].filter(Boolean).join(" · ");
+    $("radioWho").textContent = "added by ".concat(f.name, " · ").concat(weeksAgo(t.it.wi));
+    $("statusText").textContent = "📻 ".concat(f.artist ? f.artist + " – " : "").concat(t.it.n === "album" && t.t ? t.t : f.title);
+    const next = [];
+    for (let i = 1; i <= 3 && i < radio.tracks.length; i++) {
+      const x = radio.tracks[(radio.cur + i) % radio.tracks.length];
+      next.push("".concat(x.it.f.title).concat(x.it.f.artist ? " – " + x.it.f.artist : ""));
+    }
+    $("radioNext").textContent = next.length ? "Up next: " + next.filter((x, i, a) => a.indexOf(x) === i).join(" · ") : "";
+  } else {
+    $("radioTitle").textContent = playable ? "…" : "Nothing on air yet";
+    $("radioSub").textContent = "";
+    $("radioWho").textContent = "";
+    $("radioNext").textContent = "";
+    $("radioCover").style.visibility = "hidden";
+  }
+  $("radioPauseBtn").textContent = radio.paused ? "▶ Play" : "⏸ Pause";
+  $("radioLive").textContent = radio.live && !radio.paused ? "● LIVE" : "↻ Go live";
+  $("radioLive").className = "xp small" + (radio.live && !radio.paused ? " islive" : "");
+  $("radioLive").disabled = radio.live && !radio.paused;
+  drawRadioProgress();
+}
+function openRadio() {
+  if (!laptop()) {
+    sysLine("The radio is only available on laptops and computers.");
+    return;
+  }
+  radio.open = true;
+  openWin("radioWin");
+  $("radioMsg").textContent = YT_KEY ? "" : "The radio needs a YouTube key first (see the setup notes in index.html).";
+  $("radioTune").disabled = !YT_KEY;
+  if (!radio.timers.length) {
+    radio.timers.push(setInterval(radioTick, 1e3));
+    radio.timers.push(setInterval(() => {
+      if (radio.open) radioLoad().catch(() => {
+      });
+    }, 12e4));
+  }
+  radioLoad().catch(() => {
+  });
+}
+function closeRadio() {
+  radio.open = false;
+  if (radio.player) {
+    try {
+      radio.player.stopVideo();
+    } catch (err) {
+    }
+  }
+  radio.paused = true;
+  radio.cur = -1;
+  $("radioStart").hidden = false;
+  $("radioMain").hidden = true;
+  radio.timers.forEach(clearInterval);
+  radio.timers = [];
+  if (me) $("statusText").textContent = "Signed on as ".concat(me.name);
+}
+$("radioTune").onclick = tuneIn;
+$("radioSkipBtn").onclick = radioSkip;
+$("radioPauseBtn").onclick = radioPause;
+$("radioLive").onclick = () => {
+  radio.paused = false;
+  radioGoLive();
+};
+$("radioVol").oninput = () => {
+  if (radio.player) radio.player.setVolume(+$("radioVol").value);
+};
+$("radioBtn").onclick = openRadio;
+document.addEventListener("click", (ev) => {
+  const c = ev.target.closest && ev.target.closest("[data-close='radioWin']");
+  if (c) closeRadio();
+});
+function showRadioEntry() {
+  const on = laptop();
+  $("radioBtn").hidden = !on;
+  $("radioTab").hidden = !on;
+}
+window.addEventListener("resize", showRadioEntry);
+showRadioEntry();
 function clearAll() {
   return __async(this, null, function* () {
     if (!isMod) return;
