@@ -164,9 +164,12 @@
   .pickmode label { margin-right: 14px; }
   .popt.done { cursor: default; }
   #radioWin { width: 392px; }
-  .radio-video { background: #000; border: 1px solid #7f9db9; width: 358px; height: 202px; }
-  .radio-now { display: flex; align-items: center; margin-top: 8px; }
-  .radio-now img { width: 48px; height: 48px; object-fit: cover; border: 1px solid #aca899; margin-right: 8px; flex-shrink: 0; background: #ddd; }
+  .radio-video { background: #000; border: 1px solid #7f9db9; width: 242px; height: 202px; margin: 8px auto 0; }
+  .radio-now { display: flex; align-items: center; }
+  .radio-mode { color: #0046d5; font-size: 10px; margin-bottom: 2px; }
+  #radioTitle { font-size: 15px; }
+  #adsWin { width: 380px; }
+  .radio-now img { width: 96px; height: 96px; object-fit: cover; border: 1px solid #aca899; margin-right: 10px; flex-shrink: 0; background: #ddd; }
   .radio-now .info { min-width: 0; flex: 1; }
   .radio-now b, .radio-now span, .radio-now small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .radio-now b { font-size: 12px; }
@@ -392,7 +395,8 @@
       <div data-act="mods" id="manageModsItem" tabindex="0">Manage mods…</div></div></div>
     <div class="mi"><span tabindex="0">Help</span><div class="menu">
       <div data-act="cmds" tabindex="0">Chat commands (/help)</div>
-      <div data-act="help" tabindex="0">How music links work</div></div></div>
+      <div data-act="help" tabindex="0">How music links work</div>
+      <div data-act="ads" tabindex="0">Remove ads</div></div></div>
   </div>
 
   <div class="chatwrap">
@@ -485,10 +489,9 @@
       <div class="err" id="radioMsg"></div>
     </div>
     <div id="radioMain" hidden>
-      <div class="radio-video"><div id="radioPlayer"></div></div>
       <div class="radio-now">
         <img id="radioCover" alt="">
-        <div class="info"><b id="radioTitle"></b><span id="radioSub"></span><small id="radioWho"></small></div>
+        <div class="info"><div class="radio-mode" id="radioMode"></div><b id="radioTitle"></b><span id="radioSub"></span><small id="radioWho"></small></div>
       </div>
       <div class="radio-prog"><div class="radio-track"><div id="radioBar"></div></div><span id="radioTime"></span></div>
       <div class="radio-ctl">
@@ -498,9 +501,31 @@
         <span class="vol">🔊 <input type="range" id="radioVol" min="0" max="100" value="70"></span>
       </div>
       <div class="radio-next" id="radioNext"></div>
+      <div class="radio-video"><div id="radioPlayer"></div></div>
     </div>
     <div class="hint2" id="radioInfo" style="margin-top:6px"></div>
-    <div class="btnrow" style="margin-top:6px"><button class="xp small" id="radioFixBtn" type="button" hidden>🔧 Fix matches…</button></div>
+    <fieldset id="radioModBox" hidden style="margin:8px 0 0"><legend>Mod settings (for everyone)</legend>
+      <label class="row"><input type="checkbox" id="radioStrictChk"> Live only: no Skip or Go live buttons</label>
+      <label class="row"><input type="checkbox" id="radioShuffleChk"> Shuffle all songs (album tracks too)</label>
+      <div class="btnrow" style="margin-top:4px"><button class="xp small" id="radioFixBtn" type="button" hidden>🔧 Fix matches…</button></div>
+    </fieldset>
+  </div>
+</div>
+
+<!-- ================= REMOVE ADS (help) ================= -->
+<div class="window float" id="adsWin" hidden>
+  <div class="titlebar"><span class="ico">🚫</span><span class="ttl">Remove ads</span><button class="tbtn close" data-close="adsWin">✕</button></div>
+  <div class="winbody">
+    <p style="margin-top:0">The ads on the radio come from YouTube, not from this chat, so the chat itself can't remove them. You can get rid of them on your own computer:</p>
+    <fieldset><legend>Option 1: a free ad blocker</legend>
+      Install <b>AdGuard</b>, a free ad-blocking extension for Chrome, Firefox, Edge and Opera. It works in your own browser only.<br><br>
+      <a class="lnk" href="https://adguard.com/en/adguard-browser-extension/overview.html" target="_blank" rel="noopener noreferrer">⬇ Get the AdGuard browser extension</a>
+      <div class="hint2" style="margin-top:6px">YouTube sometimes changes things so ad blockers stop working for a while. Updating the extension usually fixes it.</div>
+    </fieldset>
+    <fieldset><legend>Option 2: YouTube Premium</legend>
+      If you have YouTube Premium, sign in at youtube.com in this browser and the radio plays without ads.
+    </fieldset>
+    <div class="btnrow"><button class="xp" data-close="adsWin" type="button">Close</button></div>
   </div>
 </div>
 
@@ -1265,6 +1290,13 @@ function firebaseBackend() {
       });
     },
     setPollCooldown: (on) => req("PUT", "settings/pollCooldown", !!on),
+    getRadioSettings() {
+      return __async(this, null, function* () {
+        const v = (yield req("GET", "settings", void 0, false).catch(() => null)) || {};
+        return { strict: v.radioStrict === true, shuffle: v.radioShuffle === true };
+      });
+    },
+    setRadioSetting: (key, on) => req("PUT", "settings/" + key, !!on),
     hasPollPass(uid) {
       return __async(this, null, function* () {
         return (yield req("GET", "pollPass/" + uid).catch(() => null)) === true;
@@ -1603,6 +1635,19 @@ function demoBackend() {
         save("demo-settings", st);
       });
     },
+    getRadioSettings() {
+      return __async(this, null, function* () {
+        const v = load("demo-settings", {});
+        return { strict: v.radioStrict === true, shuffle: v.radioShuffle === true };
+      });
+    },
+    setRadioSetting(key, on) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st[key] = !!on;
+        save("demo-settings", st);
+      });
+    },
     hasPollPass(uid) {
       return __async(this, null, function* () {
         return !!load("demo-pollpass", {})[uid];
@@ -1737,6 +1782,12 @@ function openWin(id) {
   }
   front(w);
 }
+function keepOnScreen(w) {
+  if (w.hidden) return;
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const top = Math.max(0, Math.min(w.offsetTop, vh - w.offsetHeight - 4));
+  if (top !== w.offsetTop) w.style.top = top + "px";
+}
 function closeWin(id) {
   $(id).hidden = true;
   const next = topFloat();
@@ -1853,6 +1904,7 @@ $("menubar").addEventListener("click", (ev) => {
   if (act === "clearall") clearAll();
   if (act === "mods") openMods();
   if (act === "cmds") showHelp();
+  if (act === "ads") openWin("adsWin");
   if (act === "help") sysLine("Paste a link from Spotify, Qobuz, Apple Music, Deezer, Tidal, YouTube Music, SoundCloud or Bandcamp and it shows the song, artist and cover. Choose which app opens them in File → Settings. Click a name to see their profile.");
   if (act.indexOf("u:") === 0) showProfile(act.slice(2));
   ev.stopPropagation();
@@ -2274,6 +2326,8 @@ const COMMANDS = [
   { cmd: "/clear", who: "mod", info: "delete all messages for everyone" },
   { cmd: "/pollcooldown on|off", who: "mod", info: "turn the 1-hour wait between polls on or off for everyone" },
   { cmd: "/pollpass name", who: "mod", info: "let one person make one extra poll without waiting" },
+  { cmd: "/radiolive on|off", who: "mod", info: "radio live-only mode: nobody can skip songs" },
+  { cmd: "/radioshuffle on|off", who: "mod", info: "play the radio on shuffle or in order" },
   { cmd: "/mod name", who: "owner", info: "make someone a mod" },
   { cmd: "/unmod name", who: "owner", info: "take mod away from someone" }
 ];
@@ -2300,7 +2354,7 @@ function runCommand(raw) {
   return __async(this, null, function* () {
     const parts = raw.trim().split(/\s+/);
     const cmd = parts[0].toLowerCase(), arg = parts[1] || "", arg2 = parts[2] || "";
-    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass"].indexOf(cmd) >= 0;
+    const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle"].indexOf(cmd) >= 0;
     const needOwner = ["/mod", "/unmod"].indexOf(cmd) >= 0;
     if (needMod && !isMod || needOwner && !isOwnerName(me.name)) {
       sysLine("You can't use ".concat(cmd, ". Type /help to see what you can do."));
@@ -2322,6 +2376,14 @@ function runCommand(raw) {
         }
         yield backend.setPollCooldown(a === "on");
         announce(a === "on" ? "Polls are limited to one per hour again." : "The poll cooldown is off: everyone can make polls any time.");
+      } else if (cmd === "/radiolive" || cmd === "/radioshuffle") {
+        const a = arg.toLowerCase(), key = cmd === "/radiolive" ? "radioStrict" : "radioShuffle";
+        if (a !== "on" && a !== "off") {
+          const st = yield backend.getRadioSettings();
+          sysLine(cmd === "/radiolive" ? "Radio live-only mode is ".concat(st.strict ? "ON" : "OFF", ". Use /radiolive on or off.") : "Radio shuffle is ".concat(st.shuffle ? "ON" : "OFF", ". Use /radioshuffle on or off."));
+          return;
+        }
+        yield setRadioOption(key, a === "on");
       } else if (cmd === "/pollpass") {
         const t = yield targetFor(arg, cmd);
         yield backend.givePollPass(t.uid);
@@ -2796,12 +2858,13 @@ const radio = {
   tracks: [],
   total: 0,
   cur: -1,
+  pos: null,
   live: true,
   paused: false,
   resolving: false,
   quota: false,
   timers: [],
-  startedAt: 0
+  settings: { strict: false, shuffle: false }
 };
 function radioWeeks() {
   const out = [];
@@ -2810,6 +2873,8 @@ function radioWeeks() {
 }
 function radioLoad() {
   return __async(this, null, function* () {
+    const st = yield backend.getRadioSettings().catch(() => null);
+    if (st) applyRadioSettings(st);
     const weeks = radioWeeks();
     const data = yield Promise.all(weeks.map((w) => Promise.all([
       backend.getFinds(w).catch(() => null),
@@ -2844,14 +2909,48 @@ function buildRadioSchedule() {
   radio.total = list.reduce((s, x) => s + x.d, 0);
   drawRadio();
 }
+function seeded(seed) {
+  return () => {
+    seed |= 0;
+    seed = seed + 1831565813 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function loopOrder(loop) {
+  const ord = radio.tracks.map((_, i) => i);
+  if (!radio.settings.shuffle) return ord;
+  const rnd = seeded(loop * 7919 + radio.tracks.length);
+  for (let i = ord.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    const t = ord[i];
+    ord[i] = ord[j];
+    ord[j] = t;
+  }
+  return ord;
+}
 function radioPosition() {
   if (!radio.total) return null;
-  let t = (backend.now() - RADIO_ANCHOR) / 1e3 % radio.total;
-  for (let i = 0; i < radio.tracks.length; i++) {
-    if (t < radio.tracks[i].d) return { idx: i, offset: t };
-    t -= radio.tracks[i].d;
+  const el = (backend.now() - RADIO_ANCHOR) / 1e3;
+  const loop = Math.floor(el / radio.total);
+  let t = el - loop * radio.total;
+  const ord = loopOrder(loop);
+  for (let k = 0; k < ord.length; k++) {
+    const d = radio.tracks[ord[k]].d;
+    if (t < d) return { idx: ord[k], offset: t, loop, k };
+    t -= d;
   }
-  return { idx: 0, offset: 0 };
+  return { idx: ord[0], offset: 0, loop, k: 0 };
+}
+function nextPos(pos) {
+  if (!radio.tracks.length) return null;
+  let loop = pos ? pos.loop : 0, k = pos ? pos.k + 1 : 0;
+  if (k >= radio.tracks.length) {
+    loop++;
+    k = 0;
+  }
+  return { idx: loopOrder(loop)[k], offset: 0, loop, k };
 }
 function ytGet(path, params) {
   return __async(this, null, function* () {
@@ -2977,8 +3076,9 @@ function tuneIn() {
       if (!radio.player) {
         yield new Promise((resolve) => {
           radio.player = new window.YT.Player("radioPlayer", {
-            width: 356,
+            width: 240,
             height: 200,
+            // the smallest size YouTube allows (200x200 or bigger)
             playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, origin: location.origin },
             events: { onReady: resolve, onStateChange: radioStateChange, onError: radioError }
           });
@@ -2987,6 +3087,7 @@ function tuneIn() {
       }
       $("radioStart").hidden = true;
       $("radioMain").hidden = false;
+      keepOnScreen($("radioWin"));
       radio.paused = false;
       radioGoLive();
     } catch (err) {
@@ -2995,25 +3096,25 @@ function tuneIn() {
     $("radioTune").disabled = false;
   });
 }
-function radioPlay(idx, offset) {
-  const t = radio.tracks[idx];
+function radioPlay(pos) {
+  const t = pos && radio.tracks[pos.idx];
   if (!t || !radio.player) return;
-  radio.cur = idx;
-  radio.startedAt = Date.now() - offset * 1e3;
-  radio.player.loadVideoById({ videoId: t.v, startSeconds: Math.floor(offset) });
+  radio.cur = pos.idx;
+  radio.pos = pos;
+  radio.player.loadVideoById({ videoId: t.v, startSeconds: Math.floor(pos.offset) });
   drawRadio();
 }
 function radioGoLive() {
   radio.live = true;
   const pos = radioPosition();
-  if (pos) radioPlay(pos.idx, pos.offset);
+  if (pos) radioPlay(pos);
   else drawRadio();
 }
 function radioStateChange(ev) {
   if (ev.data === 0) {
     if (radio.live) {
       const pos = radioPosition();
-      if (pos && pos.idx === radio.cur) radioPlay((radio.cur + 1) % radio.tracks.length, 0);
+      if (pos && radio.pos && pos.loop === radio.pos.loop && pos.k === radio.pos.k) radioPlay(nextPos(radio.pos));
       else radioGoLive();
     } else radioGoLive();
   }
@@ -3022,12 +3123,36 @@ function radioStateChange(ev) {
 function radioError() {
   if (!radio.tracks.length) return;
   radio.live = false;
-  radioPlay((radio.cur + 1) % radio.tracks.length, 0);
+  radioPlay(nextPos(radio.pos));
 }
 function radioSkip() {
-  if (!radio.tracks.length) return;
+  if (!radio.tracks.length || radio.settings.strict) return;
   radio.live = false;
-  radioPlay((radio.cur + 1) % radio.tracks.length, 0);
+  radioPlay(nextPos(radio.pos));
+}
+function applyRadioSettings(st) {
+  const changedShuffle = st.shuffle !== radio.settings.shuffle;
+  radio.settings = st;
+  $("radioStrictChk").checked = st.strict;
+  $("radioShuffleChk").checked = st.shuffle;
+  $("radioSkipBtn").hidden = st.strict;
+  $("radioLive").hidden = st.strict;
+  $("radioMode").textContent = (st.shuffle ? "🔀 Shuffle" : "▶ In order") + (st.strict ? " · live only" : "");
+  if (radio.player && !radio.paused && radio.cur >= 0 && (changedShuffle || st.strict && !radio.live)) radioGoLive();
+  drawRadio();
+}
+function setRadioOption(key, on, quiet) {
+  return __async(this, null, function* () {
+    yield backend.setRadioSetting(key, on);
+    const st = Object.assign({}, radio.settings);
+    if (key === "radioStrict") st.strict = on;
+    else st.shuffle = on;
+    applyRadioSettings(st);
+    if (!quiet) {
+      if (key === "radioStrict") announce(on ? "📻 The radio is now live-only: no skipping." : "📻 Skipping songs on the radio is allowed again.");
+      else announce(on ? "📻 The radio is now on shuffle." : "📻 The radio plays in order again.");
+    }
+  });
 }
 function radioPause() {
   if (!radio.player) return;
@@ -3049,7 +3174,7 @@ function radioTick() {
       now = radio.player.getCurrentTime() || 0;
     } catch (err) {
     }
-    if (pos && pos.idx === radio.cur && Math.abs(now - pos.offset) > 6) radio.player.seekTo(pos.offset, true);
+    if (pos && radio.pos && pos.loop === radio.pos.loop && pos.k === radio.pos.k && Math.abs(now - pos.offset) > 6) radio.player.seekTo(pos.offset, true);
   }
   drawRadioProgress();
 }
@@ -3088,9 +3213,12 @@ function drawRadio() {
     $("radioWho").textContent = "added by ".concat(f.name, " · ").concat(weeksAgo(t.it.wi));
     $("statusText").textContent = "📻 ".concat(f.artist ? f.artist + " – " : "").concat(t.it.n === "album" && t.t ? t.t : f.title);
     const next = [];
+    let p = radio.pos;
     for (let i = 1; i <= 3 && i < radio.tracks.length; i++) {
-      const x = radio.tracks[(radio.cur + i) % radio.tracks.length];
-      next.push("".concat(x.it.f.title).concat(x.it.f.artist ? " – " + x.it.f.artist : ""));
+      p = nextPos(p);
+      const x = radio.tracks[p.idx];
+      const name = x.it.n === "album" && x.t ? x.t : x.it.f.title;
+      next.push("".concat(name).concat(x.it.f.artist ? " – " + x.it.f.artist : ""));
     }
     $("radioNext").textContent = next.length ? "Up next: " + next.filter((x, i, a) => a.indexOf(x) === i).join(" · ") : "";
   } else {
@@ -3104,7 +3232,9 @@ function drawRadio() {
   $("radioLive").textContent = radio.live && !radio.paused ? "● LIVE" : "↻ Go live";
   $("radioLive").className = "xp small" + (radio.live && !radio.paused ? " islive" : "");
   $("radioLive").disabled = radio.live && !radio.paused;
+  $("radioModBox").hidden = !isMod;
   drawRadioProgress();
+  keepOnScreen($("radioWin"));
 }
 function openRadio() {
   if (!laptop()) {
@@ -3124,7 +3254,7 @@ function openRadio() {
     }, 12e4));
   }
   radioLoad().catch(() => {
-  });
+  }).then(() => keepOnScreen($("radioWin")));
 }
 function closeRadio() {
   radio.open = false;
@@ -3152,6 +3282,14 @@ $("radioLive").onclick = () => {
 $("radioVol").oninput = () => {
   if (radio.player) radio.player.setVolume(+$("radioVol").value);
 };
+$("radioStrictChk").onchange = () => setRadioOption("radioStrict", $("radioStrictChk").checked).catch((err) => {
+  alert(friendly(err));
+  $("radioStrictChk").checked = radio.settings.strict;
+});
+$("radioShuffleChk").onchange = () => setRadioOption("radioShuffle", $("radioShuffleChk").checked).catch((err) => {
+  alert(friendly(err));
+  $("radioShuffleChk").checked = radio.settings.shuffle;
+});
 $("radioBtn").onclick = openRadio;
 document.addEventListener("click", (ev) => {
   const c = ev.target.closest && ev.target.closest("[data-close='radioWin']");
