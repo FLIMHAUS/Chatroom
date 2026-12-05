@@ -619,6 +619,16 @@
   .mtcode { font: bold 18px Consolas, monospace; letter-spacing: 3px; color: #1a2a55; margin-top: 6px; }
   .mtstatus { min-height: 16px; margin-top: 6px; color: #2e7d1f; font-weight: bold; }
   .mtstatus.bad { color: #c00; }
+  /* new events: stacked, no scroll box */
+  #eventsWin #evNewList { max-height: none !important; overflow: visible; }
+  .mtgrid { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; margin-bottom: 8px; }
+  .mtgrid label { font-weight: normal; }
+  .prof-points { font-weight: bold; color: #b8860b; margin: 2px 0; }
+  .dmav { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-weight: bold; font-size: 13px; flex-shrink: 0; overflow: hidden; margin-right: 8px; vertical-align: middle; }
+  .dmav img { width: 100%; height: 100%; object-fit: cover; }
+  .dmav.big { width: 30px; height: 30px; margin-right: 4px; }
+  .dmav.inmsg { width: 24px; height: 24px; font-size: 11px; margin: 0 6px 0 0; float: left; }
+  .dmto { display: flex; align-items: center; }
   /* red count badges, inbox, invites */
   .rbadge { display: inline-block; min-width: 14px; height: 14px; line-height: 14px; margin-left: 4px; padding: 0 3px; border-radius: 7px; background: #e0201b; color: #fff; font: bold 9px Tahoma, sans-serif; text-align: center; vertical-align: 1px; box-shadow: 0 0 0 1px #fff; box-sizing: border-box; }
   .rbadge[hidden] { display: none; }
@@ -644,7 +654,7 @@
   .skipcard .sk-meter { position: relative; height: 14px; margin: 2px 10px 6px; background: #eef1f6; border: 1px solid #c5d3ea; border-radius: 7px; overflow: hidden; }
   .skipcard .sk-yes { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #bfe6a8, #79c35a); }
   .skipcard .sk-no { position: absolute; right: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #f6a6a0, #e0675e); }
-  .skipcard .sk-half { position: absolute; left: 60%; top: -1px; bottom: -1px; border-left: 2px dashed #555; }
+  .skipcard .sk-half { position: absolute; left: var(--sk-pct, 60%); top: -1px; bottom: -1px; border-left: 2px dashed #555; }
   .skipcard .sk-btns { padding: 0 9px 4px; }
   .skipcard .sk-btns button { font-weight: bold; margin-right: 6px; }
   .skipcard .sk-res { padding: 2px 10px 4px; font-weight: bold; }
@@ -974,6 +984,14 @@
       <div class="btnrow" style="margin-top:4px"><button class="xp small" id="sndTestMsg" type="button">▶️ Message sound</button><button class="xp small" id="sndTestOn" type="button">▶️ Sign-in sound</button></div>
       <div class="hint2">Saved on this device. The 🔔 button next to the message box mutes everything.</div>
     </fieldset>
+    <fieldset><legend>Chat notices</legend>
+      <label class="row">"… has signed in"&nbsp;<select class="xp" id="prefJoins"><option value="auto">Like the mods set it</option><option value="on">Show</option><option value="off">Hide</option></select></label>
+      <label class="row">"… has signed out"&nbsp;<select class="xp" id="prefLeaves"><option value="auto">Like the mods set it</option><option value="on">Show</option><option value="off">Hide</option></select></label>
+    </fieldset>
+    <fieldset><legend>Private messages</legend>
+      <label class="row">Delete my private messages after&nbsp;<select class="xp" id="prefDmKeep"><option value="off">Never</option><option value="1d">1 day</option><option value="3d">3 days</option><option value="7d">1 week</option><option value="30d">1 month</option></select></label>
+      <div class="hint2">Older messages are deleted for both people in the chat when you open it.</div>
+    </fieldset>
     <fieldset><legend>Change PIN</legend>
       <form id="pinForm">
         <div class="field"><label>Current PIN</label><input class="xp pinbox" id="pinOld" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" required></div>
@@ -1149,7 +1167,7 @@
 <div class="window float" id="modToolsWin" hidden>
   <div class="titlebar"><span class="ico">🛠️</span><span class="ttl">Mod tools</span><button class="tbtn close" data-close="modToolsWin">✕</button></div>
   <div class="winbody">
-    <div class="ptype mttabs" id="mtTabs"><button type="button" data-t="people" class="on">👥 People</button><button type="button" data-t="chat">💬 Chat</button><button type="button" data-t="finds">🎧 Finds &amp; hearts</button><button type="button" data-t="invites">🎟️ Invites</button><button type="button" data-t="radio">📻 Radio</button><button type="button" data-t="layout">📐 Layout</button></div>
+    <div class="ptype mttabs" id="mtTabs"><button type="button" data-t="people" class="on">👥 People</button><button type="button" data-t="chat">💬 Chat</button><button type="button" data-t="finds">🎧 Finds &amp; hearts</button><button type="button" data-t="invites">🎟️ Invites</button><button type="button" data-t="radio">📻 Radio</button><button type="button" data-t="points">⭐ Points</button><button type="button" data-t="layout">📐 Layout</button></div>
 
     <div class="mtpane" id="mt_people">
       <div class="mtrow"><label for="mtName">Screen name</label><input class="xp" id="mtName" maxlength="20" autocomplete="off" placeholder="e.g. Bob99"></div>
@@ -1165,7 +1183,7 @@
         <button class="xp small" type="button" data-mt="/findpass">🎧 Replace one find</button>
       </fieldset>
       <fieldset><legend>Hearts for this person (per week)</legend>
-        Albums <input class="xp mtnum" id="mtHa" type="number" min="0" max="50"> Songs <input class="xp mtnum" id="mtHs" type="number" min="0" max="50">
+        Hearts <input class="xp mtnum" id="mtHa" type="number" min="0" max="50">
         <button class="xp small" type="button" id="mtHeartsSet">❤️ Set</button>
         <button class="xp small" type="button" id="mtHeartsReset">↩️ Back to normal</button>
       </fieldset>
@@ -1184,6 +1202,11 @@
         <button class="xp small" type="button" id="mtClearNow">🧹 Clear the chat now (for everyone)</button>
         <button class="xp small" type="button" id="mtAutoClear">⏰ Automatic clearing…</button>
       </fieldset>
+      <fieldset><legend>Notices in the chat (default for everyone)</legend>
+        <label class="row"><input type="checkbox" id="mtJoins"> Show "… has signed in"</label>
+        <label class="row"><input type="checkbox" id="mtLeaves"> Show "… has signed out"</label>
+        <div class="hint2">People can still choose differently for themselves in ⚙️ Settings.</div>
+      </fieldset>
       <fieldset><legend>Polls</legend>
         <label class="row"><input type="checkbox" id="mtPollOn"> Wait between polls</label>
         <div class="mtrow">Everyone can make a poll every <input class="xp mtnum" id="mtPollMins" type="number" min="1" max="10080"> minutes</div>
@@ -1195,10 +1218,15 @@
       <fieldset><legend>Weekly finds</legend>
         <label class="row"><input type="checkbox" id="mtFindsReplace"> Everyone may replace their finds (off = a find is locked once added)</label>
       </fieldset>
-      <fieldset><legend>Hearts per week for everyone</legend>
-        Albums <input class="xp mtnum" id="mtGa" type="number" min="0" max="50"> Songs <input class="xp mtnum" id="mtGs" type="number" min="0" max="50">
-        <button class="xp small" type="button" id="mtGlobalHearts">💾 Save</button>
-        <div class="hint2">For one person: use the 👥 People tab.</div>
+      <fieldset><legend>Each person, per week</legend>
+        <div class="mtgrid">
+          <label>🎵 Songs they can add</label><input class="xp mtnum" id="mtLimSongs" type="number" min="1" max="10">
+          <label>💿 Albums they can add</label><input class="xp mtnum" id="mtLimAlbums" type="number" min="1" max="5">
+          <label>❤️ Hearts they can give</label><input class="xp mtnum" id="mtLimHearts" type="number" min="0" max="50">
+          <label>💛 Gold hearts they can give</label><input class="xp mtnum" id="mtLimGold" type="number" min="0" max="5">
+        </div>
+        <button class="xp small" type="button" id="mtLimSave">💾 Save for everyone</button>
+        <div class="hint2">Hearts for one person: use the 👥 People tab.</div>
       </fieldset>
     </div>
 
@@ -1217,8 +1245,33 @@
         <label class="row"><input type="checkbox" id="mtRadioShuffle"> Shuffle all songs (album tracks too)</label>
         <button class="xp small" type="button" id="mtFix">🔧 Fix song matches…</button>
       </fieldset>
+      <fieldset><legend>Vote to skip</legend>
+        <div class="mtgrid">
+          <label>⏱️ Voting time (seconds)</label><input class="xp mtnum" id="mtSkSecs" type="number" min="10" max="300">
+          <label>📊 Yes needed (%)</label><input class="xp mtnum" id="mtSkPct" type="number" min="1" max="100">
+          <label>🤷 People who don't vote count as</label><select class="xp" id="mtSkSilent"><option value="yes">Yes</option><option value="no">No</option><option value="ignore">Not counted</option></select>
+          <label>⏳ Wait before a new vote</label><span><input class="xp mtnum" id="mtSkCool" type="number" min="0" max="120"> min <small>(0 = until the next song)</small></span>
+          <label>✅ Message stays after a skip</label><span><input class="xp mtnum" id="mtSkKeepPass" type="number" min="0" max="600"> sec</span>
+          <label>✋ Message stays if not skipped</label><span><input class="xp mtnum" id="mtSkKeepFail" type="number" min="0" max="600"> sec <small>(0 = until the song ends)</small></span>
+        </div>
+        <button class="xp small" type="button" id="mtSkSave">💾 Save</button>
+      </fieldset>
     </div>
 
+    <div class="mtpane" id="mt_points" hidden>
+      <fieldset><legend>Points people get</legend>
+        <div class="mtgrid">
+          <label>🕒 Every 10 minutes online</label><input class="xp mtnum" id="mtPtOnline" type="number" min="0" max="50">
+          <label>💬 A chat message (max 1 a minute)</label><input class="xp mtnum" id="mtPtMessage" type="number" min="0" max="50">
+          <label>🎧 Adding a find</label><input class="xp mtnum" id="mtPtFind" type="number" min="0" max="50">
+          <label>❤️ Giving a heart</label><input class="xp mtnum" id="mtPtHeart" type="number" min="0" max="50">
+          <label>📊 Making a poll</label><input class="xp mtnum" id="mtPtPoll" type="number" min="0" max="50">
+          <label>📅 Adding an event</label><input class="xp mtnum" id="mtPtEvent" type="number" min="0" max="50">
+        </div>
+        <button class="xp small" type="button" id="mtPtSave">💾 Save</button>
+        <div class="hint2">Everyone's points show on their profile.</div>
+      </fieldset>
+    </div>
     <div class="mtpane" id="mt_layout" hidden>
       <fieldset><legend>Sizes for everyone</legend>
         <div class="hint2" style="margin-bottom:6px">Window sizes and text sizes for events, messages, the chat and the side panel.</div>
@@ -2237,7 +2290,18 @@ function firebaseBackend() {
     getEvInvites: (uid) => req("GET", "evInvites/" + uid),
     addEvInvite: (to, eventId, from, fromName) => req("PUT", "evInvites/".concat(to, "/").concat(eventId), { from, name: fromName, ts: TS }),
     getPrefs: (uid) => req("GET", "prefs/" + uid),
-    savePrefs: (uid, p) => req("PUT", "prefs/" + uid, { lang: p.lang, dark: !!p.dark, bg: p.bg }),
+    savePrefs: (uid, p) => req("PUT", "prefs/" + uid, { lang: p.lang, dark: !!p.dark, bg: p.bg, joins: p.joins || "auto", leaves: p.leaves || "auto", dmKeep: p.dmKeep || "off" }),
+    getShared() {
+      return __async(this, null, function* () {
+        const st = (yield req("GET", "settings", void 0, false).catch(() => null)) || {};
+        return { notices: st.notices, skip: st.skip, points: st.points };
+      });
+    },
+    setNotices: (n) => req("PUT", "settings/notices", n),
+    setSkipCfg: (c) => req("PUT", "settings/skip", c),
+    setPointValues: (p) => req("PUT", "settings/points", p),
+    getPoints: (uid) => req("GET", "points/" + uid, void 0, false),
+    setPoints: (uid, n) => req("PUT", "points/" + uid, n),
     deleteAccount(uid, name, week, wasMod) {
       const up = {};
       ["profiles", "online", "friends", "friendOf", "dmIndex", "dmRead", "seen", "privateEvents", "heartLimits", "findPass", "friendRequests", "prefs"].forEach((n) => {
@@ -2312,12 +2376,14 @@ function firebaseBackend() {
     },
     setPersonHearts: (uid, lim) => lim ? req("PUT", "heartLimits/" + uid, lim) : req("DELETE", "heartLimits/" + uid),
     getEvents: () => req("GET", "events", void 0, false),
-    giveGold(week, owner, n, giver) {
+    giveGold(week, owner, n, giver, count) {
       const up = {};
       up["finds/".concat(week, "/").concat(owner, "/").concat(n, "/likes/").concat(giver)] = "gold";
-      up["golds/".concat(week, "/").concat(giver)] = owner + "/" + n;
+      up["heartsUsed/".concat(week, "/").concat(giver, "/gold")] = count;
       return req("PATCH", "", up);
     },
+    getFindLimits: () => req("GET", "settings/findLimits", void 0, false),
+    setFindLimits: (l) => req("PUT", "settings/findLimits", l),
     // ---- mod inbox ----
     sendInbox: (x) => req("POST", "inbox", Object.assign({}, x, { ts: TS })),
     getInbox: () => req("GET", "inbox"),
@@ -2882,7 +2948,44 @@ function demoBackend() {
     },
     savePrefs(uid, p) {
       return __async(this, null, function* () {
-        this._set("prefs/" + uid, { lang: p.lang, dark: !!p.dark, bg: p.bg });
+        this._set("prefs/" + uid, { lang: p.lang, dark: !!p.dark, bg: p.bg, joins: p.joins || "auto", leaves: p.leaves || "auto", dmKeep: p.dmKeep || "off" });
+      });
+    },
+    getShared() {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        return { notices: st.notices, skip: st.skip, points: st.points };
+      });
+    },
+    setNotices(n) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st.notices = n;
+        save("demo-settings", st);
+      });
+    },
+    setSkipCfg(c) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st.skip = c;
+        save("demo-settings", st);
+      });
+    },
+    setPointValues(p) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st.points = p;
+        save("demo-settings", st);
+      });
+    },
+    getPoints(uid) {
+      return __async(this, null, function* () {
+        return this._get("points/" + uid);
+      });
+    },
+    setPoints(uid, n) {
+      return __async(this, null, function* () {
+        this._set("points/" + uid, n);
       });
     },
     deleteAccount(uid, name) {
@@ -3020,12 +3123,21 @@ function demoBackend() {
         this._set("heartLimits/" + uid, lim || null);
       });
     },
-    giveGold(week, owner, n, giver) {
+    getFindLimits() {
       return __async(this, null, function* () {
-        const golds = load("demo-golds", {});
-        if (golds[week + "/" + giver]) throw new Error("Permission denied (check the database rules).");
-        golds[week + "/" + giver] = owner + "/" + n;
-        save("demo-golds", golds);
+        return load("demo-settings", {}).findLimits || null;
+      });
+    },
+    setFindLimits(l) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st.findLimits = l;
+        save("demo-settings", st);
+      });
+    },
+    giveGold(week, owner, n, giver, count) {
+      return __async(this, null, function* () {
+        this._set("heartsUsed/".concat(week, "/").concat(giver, "/gold"), count);
         const f = load("demo-finds", {});
         const e = f[week] && f[week][owner] && f[week][owner][n];
         if (e) {
@@ -3365,12 +3477,14 @@ $$(".menubar .mi").forEach((mi) => {
     }
     if (mi.id === "dmTab") {
       $$(".mi.open").forEach((x) => x.classList.remove("open"));
-      openMessages();
+      if (!$("msgWin").hidden) closeWin("msgWin");
+      else openMessages();
       return;
     }
     if (mi.id === "eventsTab") {
       $$(".mi.open").forEach((x) => x.classList.remove("open"));
-      openEvents();
+      if (!$("eventsWin").hidden) closeWin("eventsWin");
+      else openEvents();
       return;
     }
     if (mi.id === "radioTab") {
@@ -3427,7 +3541,7 @@ var prefs = (() => {
     return { lang: "en", dark: false, bg: "bliss" };
   }
 })();
-var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "by": "door", "Public (request)": "Openbaar (verzoek)", "Movie/Theater": "Film/Theater", "Food": "Eten", "Other": "Overig", "All": "Alles", "Layout settings": "Indeling", "Events window width": "Breedte evenementenvenster", "Events window height": "Hoogte evenementenvenster", "Description text size": "Tekstgrootte beschrijving", "Reset to default": "Standaard herstellen", "Save for everyone": "Opslaan voor iedereen", "Full screen": "Volledig scherm", "Back to normal size": "Terug naar normale grootte", "All your friends can see it. It goes in the calendar right away, no mod check.": "Al je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Only the friends you pick below can see it, and they get an invitation. It goes in the calendar right away.": "Alleen de vrienden die je hieronder kiest kunnen het zien, en ze krijgen een uitnodiging. Het komt meteen in de kalender.", "Friends event": "Vriendenevenement", "Private invite": "Privé-uitnodiging", "Edit": "Bewerken", "Save changes": "Wijzigingen opslaan", "Cancel editing": "Bewerken annuleren", "friends event": "vriendenevenement", "private invite": "privé-uitnodiging", "Friends event · all your friends can see it": "Vriendenevenement · al je vrienden kunnen het zien", "Who's invited?": "Wie is uitgenodigd?", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
+var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "by": "door", "Chat notices": "Meldingen in de chat", "Like the mods set it": "Zoals de mods het instellen", "Show": "Tonen", "Hide": "Verbergen", "Private messages": "Privéberichten", "Never": "Nooit", "1 day": "1 dag", "3 days": "3 dagen", "1 week": "1 week", "1 month": "1 maand", "Delete my private messages after": "Verwijder mijn privéberichten na", "Older messages are deleted for both people in the chat when you open it.": "Oudere berichten worden voor beide mensen verwijderd als je de chat opent.", "Public (request)": "Openbaar (verzoek)", "Movie/Theater": "Film/Theater", "Food": "Eten", "Other": "Overig", "All": "Alles", "Layout settings": "Indeling", "Events window width": "Breedte evenementenvenster", "Events window height": "Hoogte evenementenvenster", "Description text size": "Tekstgrootte beschrijving", "Reset to default": "Standaard herstellen", "Save for everyone": "Opslaan voor iedereen", "Full screen": "Volledig scherm", "Back to normal size": "Terug naar normale grootte", "All your friends can see it. It goes in the calendar right away, no mod check.": "Al je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Only the friends you pick below can see it, and they get an invitation. It goes in the calendar right away.": "Alleen de vrienden die je hieronder kiest kunnen het zien, en ze krijgen een uitnodiging. Het komt meteen in de kalender.", "Friends event": "Vriendenevenement", "Private invite": "Privé-uitnodiging", "Edit": "Bewerken", "Save changes": "Wijzigingen opslaan", "Cancel editing": "Bewerken annuleren", "friends event": "vriendenevenement", "private invite": "privé-uitnodiging", "Friends event · all your friends can see it": "Vriendenevenement · al je vrienden kunnen het zien", "Who's invited?": "Wie is uitgenodigd?", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
 var NL_WORDS = {"Monday": "maandag", "Tuesday": "dinsdag", "Wednesday": "woensdag", "Thursday": "donderdag", "Friday": "vrijdag", "Saturday": "zaterdag", "Sunday": "zondag", "Mon": "ma", "Tue": "di", "Wed": "wo", "Thu": "do", "Fri": "vr", "Sat": "za", "Sun": "zo", "Mo": "Ma", "Tu": "Di", "We": "Wo", "Th": "Do", "Fr": "Vr", "Sa": "Za", "Su": "Zo", "January": "januari", "February": "februari", "March": "maart", "April": "april", "May": "mei", "June": "juni", "July": "juli", "August": "augustus", "September": "september", "October": "oktober", "November": "november", "December": "december", "Jan": "jan", "Feb": "feb", "Mar": "mrt", "Apr": "apr", "Jun": "jun", "Jul": "jul", "Aug": "aug", "Sep": "sep", "Oct": "okt", "Nov": "nov", "Dec": "dec"};
 var NL_PATTERNS = [
   [/^Friends \((\d+)\)$/, "Vrienden ($1)"],
@@ -3443,6 +3557,12 @@ var NL_PATTERNS = [
   [/^Signed in as (.*)$/, "Ingelogd als $1"],
   [/^Private · from (.*)$/, "Privé · van $1"],
   [/^Private invite · (\d+) invited$/, "Privé-uitnodiging · $1 uitgenodigd"],
+  [/^Hearts given (\d+)\/(\d+)$/, "Hartjes gegeven $1/$2"],
+  [/^Gold hearts given (\d+)\/(\d+)$/, "Gouden hartjes gegeven $1/$2"],
+  [/^Songs added (\d+)\/(\d+)$/, "Nummers toegevoegd $1/$2"],
+  [/^Albums added (\d+)\/(\d+)$/, "Albums toegevoegd $1/$2"],
+  [/^Signed in as (.*) · ⭐ (\d+) points?$/, "Ingelogd als $1 · ⭐ $2 punten"],
+  [/^⭐ (\d+) points?$/, "⭐ $1 punten"],
   [/^by (.*)$/, "door $1"],
   [/^Invited by (.*)$/, "Uitgenodigd door $1"],
   [/^Friends event from (.*)$/, "Vriendenevenement van $1"],
@@ -3514,6 +3634,9 @@ function applyPrefs() {
   $("prefLang").value = prefs.lang;
   $("prefDark").checked = !!prefs.dark;
   $("prefBg").value = prefs.bg;
+  $("prefJoins").value = prefs.joins || "auto";
+  $("prefLeaves").value = prefs.leaves || "auto";
+  $("prefDmKeep").value = prefs.dmKeep || "off";
   const tc = document.querySelector('meta[name="theme-color"]');
   if (tc) tc.setAttribute("content", prefs.dark ? "#1b2a4a" : "#0058ee");
   startI18n();
@@ -3559,6 +3682,12 @@ $("prefDark").onchange = () => {
   applyPrefs();
   savePrefs(false);
 };
+["prefJoins", "prefLeaves", "prefDmKeep"].forEach((id) => {
+  $(id).onchange = () => {
+    prefs[{ prefJoins: "joins", prefLeaves: "leaves", prefDmKeep: "dmKeep" }[id]] = $(id).value;
+    savePrefs(false);
+  };
+});
 $("prefBg").onchange = () => {
   prefs.bg = $("prefBg").value;
   applyPrefs();
@@ -3692,6 +3821,7 @@ function enterChat(user) {
     front($("mainWin"));
     fitViewport();
     $("mainTitle").textContent = "".concat(me.name, " — AntiSocial");
+    drawPoints();
     $("statusText").textContent = "Signed in as ".concat(me.name);
     $("statusMode").textContent = backend.mode === "demo" ? "Demo mode (this browser only)" : "Online";
     if (!started) {
@@ -3719,6 +3849,9 @@ function enterChat(user) {
     loadChatClear();
     loadLayout();
     setInterval(loadLayout, 6e4);
+    loadShared();
+    setInterval(loadShared, 6e4);
+    loadPoints();
     watchDms();
     watchEvents();
     loadPrefs();
@@ -4127,12 +4260,12 @@ function renderBuddies(list) {
   if (lastOnline) {
     Object.keys(names).forEach((n) => {
       if (!lastOnline[n] && (!me || n !== me.name)) {
-        sysLine("".concat(n, " has signed in"));
+        if (showNotice("joins")) sysLine("".concat(n, " has signed in"));
         playSound("on");
       }
     });
     Object.keys(lastOnline).forEach((n) => {
-      if (!names[n] && (!me || n !== me.name)) sysLine("".concat(n, " has signed out"));
+      if (!names[n] && (!me || n !== me.name) && showNotice("leaves")) sysLine("".concat(n, " has signed out"));
     });
   }
   lastOnline = names;
@@ -4160,6 +4293,7 @@ $("sendForm").addEventListener("submit", (ev) => __async(null, null, function* (
     if (music) msg.music = music;
     if (replyTo) msg.re = replyTo;
     yield backend.send(msg);
+    addPoints("message");
     input.value = "";
     cancelReply();
   } catch (err) {
@@ -4728,7 +4862,16 @@ function startFinds() {
   loadHearts();
 }
 // everyone can add 1 album and 3 songs a week
-var SONG_SLOTS = ["song", "song2", "song3"];
+// how many songs / albums / hearts / gold hearts everyone gets each week (Mod tools → Finds & hearts)
+var findLimits = { songs: 5, albums: 1, hearts: 5, gold: 1 };
+const isAlbumN = (n) => /^album/.test(n || "");
+const slotList = (base, n) => {
+  const out = [base];
+  for (let i = 2; i <= n; i++) out.push(base + i);
+  return out;
+};
+const songSlots = () => slotList("song", findLimits.songs);
+const albumSlots = () => slotList("album", findLimits.albums);
 // a gold heart counts as 2 likes; you get one a week, for an album, and can't take it back
 function findsList() {
   const out = [];
@@ -4764,13 +4907,10 @@ function myGold() {
 function findsLeftText() {
   if (!me) return "";
   const mine = findsTree[me.uid] || {};
-  const albums = mine.album && mine.album.title ? 0 : 1;
-  const songs = SONG_SLOTS.filter((k) => !(mine[k] && mine[k].title)).length;
-  if (!albums && !songs) return "✅ You've added all your finds this week";
-  const parts = [];
-  if (albums) parts.push("1 album");
-  if (songs) parts.push(songs + (songs === 1 ? " song" : " songs"));
-  return "You can still add " + parts.join(" and ");
+  const filled = (k) => !!(mine[k] && mine[k].title);
+  const songs = Object.keys(mine).filter((k) => /^song/.test(k) && filled(k)).length;
+  const albums = Object.keys(mine).filter((k) => isAlbumN(k) && filled(k)).length;
+  return ["❤️ Hearts given " + (hearts.used.all || 0) + "/" + hearts.limit, "💛 Gold hearts given " + (hearts.used.gold || 0) + "/" + findLimits.gold, "🎵 Songs added " + songs + "/" + findLimits.songs, "💿 Albums added " + albums + "/" + findLimits.albums].join("\n");
 }
 function resetText() {
   const left = weekStart(backend.now()) + WEEK_MS - backend.now();
@@ -4790,7 +4930,7 @@ function renderFinds() {
       row.className = "find";
       row.tabIndex = 0;
       row.title = "Open";
-      const kind = f.n === "album" ? "Album" : /^song/.test(f.n) ? "Song" : "";
+      const kind = isAlbumN(f.n) ? "Album" : /^song/.test(f.n) ? "Song" : "";
       row.innerHTML = "".concat(safeUrl(f.cover) ? '<img src="'.concat(esc(f.cover), '" alt="">') : '<span class="noimg"></span>', '\n        <div class="info"><b>').concat(esc(f.title), "</b><span>").concat(esc([kind, f.artist, f.album].filter(Boolean).join(" · ")), "</span><small>added by ").concat(esc(f.name), "</small></div>");
       hideBrokenImgs(row);
       row.onclick = () => openMusic(f);
@@ -4799,7 +4939,7 @@ function renderFinds() {
       };
       const liked = !!(me && f.likes && f.likes[me.uid]);
       const goldHere = !!(me && f.likes && f.likes[me.uid] === "gold");
-      const goldAt = myGold();
+      const goldLeftNow = Math.max(0, findLimits.gold - (hearts.used.gold || 0));
       if (f.goldCount && !goldHere) {
         const gm = document.createElement("span");
         gm.className = "fgoldmark";
@@ -4807,13 +4947,13 @@ function renderFinds() {
         gm.textContent = "💛";
         row.appendChild(gm);
       }
-      if (me && f.uid !== me.uid && f.n === "album" && (!goldAt || goldHere)) {
+      if (me && f.uid !== me.uid && isAlbumN(f.n) && (goldLeftNow > 0 || goldHere)) {
         const gb = document.createElement("button");
         gb.type = "button";
         gb.className = "fgold" + (goldHere ? " on" : "");
         gb.textContent = "💛";
         gb.disabled = goldHere;
-        gb.title = goldHere ? "You gave this your gold heart" : "Give your gold heart (counts as 2 likes, one a week, can't be undone)";
+        gb.title = goldHere ? "You gave this a gold heart" : "Give a gold heart (counts as 2 likes, " + goldLeftNow + " left this week, can't be undone)";
         gb.onclick = (ev) => {
           ev.stopPropagation();
           giveGold(f);
@@ -4826,14 +4966,14 @@ function renderFinds() {
         like.type = "button";
         like.className = "flike" + (liked ? " on" : "");
         like.textContent = liked ? "❤️" : "🤍";
-        const left = heartsLeft(heartKind(f.n));
+        const left = heartsLeft();
         if (liked) {
           like.disabled = true;
           like.title = "You gave this a heart";
         } else if (left <= 0) {
           like.disabled = true;
-          like.title = "No ".concat(heartKind(f.n), " hearts left this week");
-        } else like.title = "Give a heart (".concat(left, " ").concat(heartKind(f.n), " heart").concat(left === 1 ? "" : "s", " left · can't be undone)");
+          like.title = "No hearts left this week";
+        } else like.title = "Give a heart (".concat(left, " heart").concat(left === 1 ? "" : "s", " left · can't be undone)");
         like.onclick = (ev) => {
           ev.stopPropagation();
           if (!liked) giveHeart(f);
@@ -4857,18 +4997,22 @@ function renderFinds() {
     });
   });
   $("findsWhen").textContent = $("findsWinWhen").textContent = resetText();
-  $("findsLeft").textContent = $("findsWinLeft").textContent = findsLeftText() + (me ? "\n" + heartsLeftText() : "");
+  $("findsLeft").textContent = $("findsWinLeft").textContent = findsLeftText();
 }
 function giveGold(f) {
-  if (!me || myGold()) return;
-  if (!confirm("Give your gold heart to \u201C".concat(f.title, "\u201D by ").concat(f.name, "?\n\nIt counts as 2 likes. You get one gold heart a week and can't take it back."))) return;
+  if (!me || (hearts.used.gold || 0) >= findLimits.gold) return;
+  if (!confirm("Give a gold heart to \u201C".concat(f.title, "\u201D by ").concat(f.name, "?\n\nIt counts as 2 likes and can't be taken back."))) return;
   const e = findsTree[f.uid] && findsTree[f.uid][f.n];
+  const count = (hearts.used.gold || 0) + 1;
+  hearts.used.gold = count;
   if (e) {
     e.likes = e.likes || {};
     e.likes[me.uid] = "gold";
     renderFinds();
   }
-  backend.giveGold(findsWeek, f.uid, f.n, me.uid).catch((err) => {
+  addPoints("heart");
+  backend.giveGold(findsWeek, f.uid, f.n, me.uid, count).catch((err) => {
+    hearts.used.gold = count - 1;
     if (e && e.likes) delete e.likes[me.uid];
     renderFinds();
     sysLine("Couldn't give the gold heart: " + (/permission/i.test(err.message) ? "you already gave one this week, or the database rules need updating." : friendly(err)));
@@ -4888,23 +5032,21 @@ function addFind() {
   if (!me) return;
   const mine = findsTree[me.uid] || {};
   const has = (k) => !!(mine[k] && mine[k].title);
-  if (has("album") && SONG_SLOTS.every(has) && !canReplaceFinds()) {
-    sysLine("You've added your album and 3 songs for this week. Finds can't be replaced (a mod can allow it).");
+  if (albumSlots().every(has) && songSlots().every(has) && !canReplaceFinds()) {
+    sysLine("You've added all your albums and songs for this week. Finds can't be replaced (a mod can allow it).");
     return;
   }
-  pickAlbum("Add your finds of the week (1 album, 3 songs)", (item) => {
+  const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+  pickAlbum("Add your finds of the week (" + plural(findLimits.albums, "album") + ", " + plural(findLimits.songs, "song") + ")", (item) => {
     const now = findsTree[me.uid] || {};
     const filled = (k) => !!(now[k] && now[k].title);
-    let n;
-    if (item.kind === "album") n = "album";
-    else {
-      n = SONG_SLOTS.filter((k) => !filled(k))[0];
-      // all 3 songs used: replacing means swapping out the oldest one
-      if (!n) n = SONG_SLOTS.slice().sort((a, b) => (now[a].ts || 0) - (now[b].ts || 0))[0];
-    }
+    const isAlb = item.kind === "album", slots = isAlb ? albumSlots() : songSlots();
+    let n = slots.filter((k) => !filled(k))[0];
+    // all slots used: replacing means swapping out the oldest one
+    if (!n) n = slots.slice().sort((a, b) => (now[a].ts || 0) - (now[b].ts || 0))[0];
     const old = now[n];
-    const what = n === "album" ? "album" : "3 songs";
-    if (old && old.title && !canReplaceFinds()) throw new Error("You already added your ".concat(what, " this week, and finds can't be replaced.").concat(n === "album" ? has("album") && SONG_SLOTS.every(has) ? "" : " Add a song instead," : has("album") ? "" : " Add an album instead,", " or ask a mod."));
+    const what = isAlb ? plural(findLimits.albums, "album") : plural(findLimits.songs, "song");
+    if (old && old.title && !canReplaceFinds()) throw new Error("You already added your ".concat(what, " this week, and finds can't be replaced.").concat(isAlb ? songSlots().every(has) ? "" : " Add a song instead," : albumSlots().every(has) ? "" : " Add an album instead,", " or ask a mod."));
     if (old && old.title && !confirm('Replace "'.concat(old.title, '" with this? (Its likes will be lost.)'))) return;
     const usePass = !!(old && old.title && !findRule.open && findRule.pass);
     const f = { name: me.name, title: clip(item.title, 120) };
@@ -4916,6 +5058,7 @@ function addFind() {
     if (item.service) f.service = clip(item.service, 30);
     return backend.addFind(findsWeek, me.uid, n, f, usePass).then(() => {
       if (usePass) findRule.pass = false;
+      if (!(old && old.title)) addPoints("find");
     }).catch((err) => __async(null, null, function* () {
       throw new Error(/permission/i.test(err.message) ? old && old.title ? "Finds can't be replaced right now (ask a mod)." : yield explainRefusal("add finds") : "Couldn't add it: " + err.message);
     }));
@@ -5165,7 +5308,7 @@ function cacheMatch(f, isAlbum, data) {
 }
 function ytResolve(it) {
   return __async(this, null, function* () {
-    const f = it.f, isAlbum = it.n === "album";
+    const f = it.f, isAlbum = isAlbumN(it.n);
     const q = [f.artist, f.title].filter(Boolean).join(" ");
     const pack = (list) => {
       const tracks = {};
@@ -5457,16 +5600,16 @@ function drawRadio() {
     const f = t.it.f;
     $("radioCover").src = safeUrl(f.cover) || "";
     $("radioCover").style.visibility = safeUrl(f.cover) ? "visible" : "hidden";
-    $("radioTitle").textContent = t.it.n === "album" && t.t ? t.t : f.title;
-    $("radioSub").textContent = [f.artist, t.it.n === "album" ? "from the album ".concat(f.title) : f.album].filter(Boolean).join(" · ");
+    $("radioTitle").textContent = isAlbumN(t.it.n) && t.t ? t.t : f.title;
+    $("radioSub").textContent = [f.artist, isAlbumN(t.it.n) ? "from the album ".concat(f.title) : f.album].filter(Boolean).join(" · ");
     $("radioWho").textContent = "added by ".concat(f.name, " · ").concat(weeksAgo(t.it.wi));
-    $("statusText").textContent = "📻 ".concat(f.artist ? f.artist + " – " : "").concat(t.it.n === "album" && t.t ? t.t : f.title);
+    $("statusText").textContent = "📻 ".concat(f.artist ? f.artist + " – " : "").concat(isAlbumN(t.it.n) && t.t ? t.t : f.title);
     const next = [];
     let p = radio.pos;
     for (let i = 1; i <= 3 && i < radio.tracks.length; i++) {
       p = nextPos(p);
       const x = radio.tracks[p.idx];
-      const name = x.it.n === "album" && x.t ? x.t : x.it.f.title;
+      const name = isAlbumN(x.it.n) && x.t ? x.t : x.it.f.title;
       next.push("".concat(name).concat(x.it.f.artist ? " – " + x.it.f.artist : ""));
     }
     $("radioNext").textContent = next.length ? "Up next: " + next.filter((x, i, a) => a.indexOf(x) === i).join(" · ") : "";
@@ -5482,7 +5625,7 @@ function drawRadio() {
   $("radioLive").textContent = radio.live && !radio.paused ? "● LIVE" : "↻ Go live";
   $("radioLive").className = "xp small" + (radio.live && !radio.paused ? " islive" : "");
   $("radioLive").disabled = radio.live && !radio.paused;
-  $("radioModBtn").hidden = !isMod;
+  $("radioModBtn").hidden = true; // radio settings are in Mod → Mod tools → Radio
   if (!isMod) $("radioModBox").hidden = true;
   drawRadioProgress();
   keepOnScreen($("radioWin"));
@@ -6236,6 +6379,7 @@ function sendEventRequest() {
           x.only[u] = true;
         });
         const k = yield backend.addInviteEvent(me.uid, x);
+        addPoints("event");
         const eid = "i_" + me.uid + "_" + k;
         yield sendInvites(eid, x, picked);
         clearEventForm();
@@ -6244,6 +6388,7 @@ function sendEventRequest() {
         loadEvents();
       } else if (evVis === "private") {
         yield backend.addPrivateEvent(me.uid, x);
+        addPoints("event");
         clearEventForm();
         closeWin("eventsWin");
         const nf = Object.keys(social.friends).length;
@@ -6251,6 +6396,7 @@ function sendEventRequest() {
         loadEvents();
       } else {
         const rk = yield backend.requestEvent(x);
+        addPoints("event");
         if (rk) {
           const mine = myReqIds();
           mine.push(rk);
@@ -6624,8 +6770,26 @@ function drawRequestsBox() {
   });
 }
 const msgOpen = () => !$("msgWin").hidden;
+function dmAvatar(uid, name, cls) {
+  const box = elx("span", "dmav" + (cls ? " " + cls : ""));
+  box.textContent = (name || "?").charAt(0).toUpperCase();
+  box.style.background = colorFor(name || "?");
+  getProfile(uid).then((p) => {
+    if (p && PHOTO_RE.test(p.photo || "")) {
+      box.textContent = "";
+      box.style.background = "none";
+      const img = document.createElement("img");
+      img.src = p.photo;
+      img.alt = "";
+      box.appendChild(img);
+    }
+  }).catch(() => {
+  });
+  return box;
+}
 function dmRow(uid, name, sub, unread) {
   const row = elx("div", "dmrow" + (uid === dm.open ? " on" : "") + (unread ? " unread" : ""));
+  row.appendChild(dmAvatar(uid, name));
   const t = elx("div", "dmn");
   t.appendChild(elx("b", "", name));
   if (sub) t.appendChild(elx("small", "", sub));
@@ -6661,7 +6825,9 @@ function openChat(uid, name) {
   dm.open = uid;
   dm.openName = name;
   dm.msgs = {};
-  $("dmTo").textContent = "💬 " + name;
+  $("dmTo").textContent = "";
+  $("dmTo").appendChild(dmAvatar(uid, name, "big"));
+  $("dmTo").appendChild(document.createTextNode(" " + name));
   $("dmTo").onclick = () => showProfile(uid);
   $("dmInput").disabled = $("dmSend").disabled = false;
   $("dmNote").textContent = isFriend(uid) ? "" : name + " isn't in your friends, so this chat won't show under Chats. Add them on their profile.";
@@ -6682,6 +6848,17 @@ function loadConv() {
     if (!uid) return;
     const v = yield backend.getDms(convId(me.uid, uid)).catch(() => void 0);
     if (v === void 0 || uid !== dm.open) return;
+    const KEEP = { "1d": 864e5, "3d": 2592e5, "7d": 6048e5, "30d": 2592e6 }[prefs.dmKeep];
+    if (KEEP && v) {
+      const conv = convId(me.uid, uid), cutoff = backend.now() - KEEP;
+      Object.keys(v).forEach((k) => {
+        if (v[k] && v[k].ts && v[k].ts < cutoff) {
+          backend.deleteDm(conv, k).catch(() => {
+          });
+          delete v[k];
+        }
+      });
+    }
     const same = JSON.stringify(Object.keys(v || {})) === JSON.stringify(Object.keys(dm.msgs)) && $("dmMsgs").children.length;
     dm.msgs = v || {};
     if (!same) drawConv();
@@ -6709,6 +6886,7 @@ function drawConv() {
     }
     const row = elx("div", "dmm" + (m.from === me.uid ? " mine" : ""));
     row.dataset.key = k;
+    if (m.from !== me.uid) row.appendChild(dmAvatar(m.from, dm.openName, "inmsg"));
     const bubble = elx("div");
     if (m.re && typeof m.re.text === "string") {
       // the message this one answers, shown small on top
@@ -6791,43 +6969,41 @@ $("dmForm").addEventListener("submit", (e) => __async(null, null, function* () {
   $("dmInput").focus();
 }));
 // ---------- hearts budget for this week's finds ----------
-var hearts = { limit: { album: 1, song: 5 }, used: { album: 0, song: 0 } };
-const heartKind = (n) => n === "album" ? "album" : "song";
-const heartsLeft = (k) => Math.max(0, hearts.limit[k] - (hearts.used[k] || 0));
+// hearts: one weekly pool for albums and songs (gold hearts are counted separately)
+var hearts = { limit: 5, used: { all: 0, gold: 0 } };
+const heartKind = () => "all";
+const heartsLeft = () => Math.max(0, hearts.limit - (hearts.used.all || 0));
 function loadHearts() {
   return __async(this, null, function* () {
     if (!me || !findsWeek) return;
+    const fl = backend.getFindLimits ? yield backend.getFindLimits().catch(() => null) : null;
+    if (fl) ["songs", "albums", "hearts", "gold"].forEach((k) => {
+      if (typeof fl[k] === "number") findLimits[k] = fl[k];
+    });
     const h = yield backend.getHeartInfo(me.uid, findsWeek).catch(() => null);
     if (!h) return;
-    ["album", "song"].forEach((k) => {
-      const own = h.own[k], glob = h.global[k];
-      hearts.limit[k] = typeof own === "number" ? own : typeof glob === "number" ? glob : k === "album" ? 1 : 5;
-      hearts.used[k] = typeof h.used[k] === "number" ? h.used[k] : 0;
-    });
+    hearts.limit = typeof h.own.all === "number" ? h.own.all : findLimits.hearts;
+    hearts.used.all = typeof h.used.all === "number" ? h.used.all : 0;
+    hearts.used.gold = typeof h.used.gold === "number" ? h.used.gold : 0;
     renderFinds();
   });
 }
-function heartsLeftText() {
-  if (!me) return "";
-  const a = heartsLeft("album"), s2 = heartsLeft("song");
-  return "❤️ Hearts left: ".concat(a, " for albums · ").concat(s2, " for songs");
-}
 function giveHeart(f) {
-  const k = heartKind(f.n);
-  if (heartsLeft(k) <= 0) {
-    sysLine("You've used all your ".concat(k, " hearts this week."));
+  if (heartsLeft() <= 0) {
+    sysLine("You've given all your hearts this week.");
     return;
   }
-  const count = (hearts.used[k] || 0) + 1;
-  hearts.used[k] = count;
+  const count = (hearts.used.all || 0) + 1;
+  hearts.used.all = count;
   const e = findsTree[f.uid] && findsTree[f.uid][f.n];
   if (e) {
     e.likes = e.likes || {};
     e.likes[me.uid] = true;
   }
   renderFinds();
-  backend.heartFind(findsWeek, f.uid, f.n, me.uid, k, count).catch((err) => {
-    hearts.used[k] = count - 1;
+  addPoints("heart");
+  backend.heartFind(findsWeek, f.uid, f.n, me.uid, "all", count).catch((err) => {
+    hearts.used.all = count - 1;
     if (e && e.likes) delete e.likes[me.uid];
     renderFinds();
     sysLine("Couldn't give the heart: " + (/permission/i.test(err.message) ? "no hearts left, or the database rules need updating." : friendly(err)));
@@ -7270,10 +7446,21 @@ function openModTools(tab) {
     $("mtFindsReplace").checked = r.open;
   }).catch(() => {
   });
-  backend.getHeartInfo(me.uid, findsWeek).then((h) => {
-    $("mtGa").value = typeof h.global.album === "number" ? h.global.album : 1;
-    $("mtGs").value = typeof h.global.song === "number" ? h.global.song : 5;
-  }).catch(() => {
+  $("mtLimSongs").value = findLimits.songs;
+  $("mtLimAlbums").value = findLimits.albums;
+  $("mtLimHearts").value = findLimits.hearts;
+  $("mtLimGold").value = findLimits.gold;
+  $("mtHa").value = findLimits.hearts;
+  $("mtJoins").checked = notices.joins;
+  $("mtLeaves").checked = notices.leaves;
+  $("mtSkSecs").value = skipCfg.secs;
+  $("mtSkPct").value = skipCfg.pct;
+  $("mtSkSilent").value = skipCfg.silent;
+  $("mtSkCool").value = skipCfg.cooldown;
+  $("mtSkKeepPass").value = skipCfg.keepPass;
+  $("mtSkKeepFail").value = skipCfg.keepFail;
+  ["online", "message", "find", "heart", "poll", "event"].forEach((k) => {
+    $("mtPt" + k.charAt(0).toUpperCase() + k.slice(1)).value = pointValues[k];
   });
   backend.getRadioSettings().then((st) => {
     $("mtRadioLive").checked = st.strict;
@@ -7283,7 +7470,7 @@ function openModTools(tab) {
 }
 function mtTab(t) {
   $$("#mtTabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
-  ["people", "chat", "finds", "invites", "radio", "layout"].forEach((x) => {
+  ["people", "chat", "finds", "invites", "radio", "points", "layout"].forEach((x) => {
     $("mt_" + x).hidden = x !== t;
   });
   keepOnScreen($("modToolsWin"));
@@ -7321,13 +7508,53 @@ $("mtMute").onclick = () => {
   if (n) mtRun("/mute " + n + ($("mtMins").value ? " " + $("mtMins").value : ""));
 };
 $("mtBanlist").onclick = () => mtRun("/banlist");
-$("mtHeartsSet").onclick = () => {
+function mtTarget(fn) {
   const n = mtName();
-  if (n) mtRun("/hearts " + n + " album " + (+$("mtHa").value || 0) + " song " + (+$("mtHs").value || 0));
+  if (!n) return;
+  targetFor(n, "").then(fn).catch((err) => mtDone(err.message, true));
+}
+$("mtHeartsSet").onclick = () => mtTarget((t) => backend.setPersonHearts(t.uid, { all: Math.max(0, Math.min(50, +$("mtHa").value || 0)) }).then(() => mtDone("✅ " + t.name + " can now give " + (+$("mtHa").value || 0) + " hearts a week.")));
+$("mtHeartsReset").onclick = () => mtTarget((t) => backend.setPersonHearts(t.uid, null).then(() => mtDone("✅ " + t.name + " has the normal number of hearts again.")));
+$("mtLimSave").onclick = () => __async(null, null, function* () {
+  const cl = (v, a, b, d) => Math.max(a, Math.min(b, Math.round(+v) || d));
+  const l = { songs: cl($("mtLimSongs").value, 1, 10, 5), albums: cl($("mtLimAlbums").value, 1, 5, 1), hearts: cl($("mtLimHearts").value, 0, 50, 5), gold: Math.max(0, Math.min(5, Math.round(+$("mtLimGold").value || 0))) };
+  try {
+    yield backend.setFindLimits(l);
+    Object.assign(findLimits, l);
+    loadHearts();
+    mtDone("✅ Saved: " + l.songs + " songs, " + l.albums + " album(s), " + l.hearts + " hearts and " + l.gold + " gold heart(s) per week.");
+  } catch (err) {
+    mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true);
+  }
+});
+function mtSave(fn, okText) {
+  return __async(null, null, function* () {
+    try {
+      yield fn();
+      mtDone("✅ " + okText);
+    } catch (err) {
+      mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true);
+    }
+  });
+}
+$("mtJoins").onchange = $("mtLeaves").onchange = () => mtSave(() => backend.setNotices({ joins: $("mtJoins").checked, leaves: $("mtLeaves").checked }).then(() => {
+  notices.joins = $("mtJoins").checked;
+  notices.leaves = $("mtLeaves").checked;
+}), "Saved.");
+$("mtSkSave").onclick = () => {
+  const cl = (v, a, b, d) => {
+    const n = Math.round(+v);
+    return isNaN(n) ? d : Math.max(a, Math.min(b, n));
+  };
+  const c = { secs: cl($("mtSkSecs").value, 10, 300, 30), pct: cl($("mtSkPct").value, 1, 100, 60), silent: $("mtSkSilent").value, cooldown: cl($("mtSkCool").value, 0, 120, 0), keepPass: cl($("mtSkKeepPass").value, 0, 600, 3), keepFail: cl($("mtSkKeepFail").value, 0, 600, 0) };
+  mtSave(() => backend.setSkipCfg(c).then(() => Object.assign(skipCfg, c)), "Saved the vote-to-skip rules.");
 };
-$("mtHeartsReset").onclick = () => {
-  const n = mtName();
-  if (n) mtRun("/hearts " + n + " reset");
+$("mtPtSave").onclick = () => {
+  const p = {};
+  ["online", "message", "find", "heart", "poll", "event"].forEach((k) => {
+    p[k] = Math.max(0, Math.min(50, Math.round(+$("mtPt" + k.charAt(0).toUpperCase() + k.slice(1)).value) || 0));
+  });
+  mtSave(() => backend.setPointValues(p).then(() => Object.assign(pointValues, p)), "Saved the points.");
 };
 $("mtManageMods").onclick = () => openMods();
 $("mtDelete").onclick = () => {
@@ -7347,7 +7574,6 @@ $("mtPollSave").onclick = () => __async(null, null, function* () {
   }
 });
 $("mtFindsReplace").onchange = () => mtRun("/findreplace " + ($("mtFindsReplace").checked ? "on" : "off"));
-$("mtGlobalHearts").onclick = () => mtRun("/hearts album " + (+$("mtGa").value || 0) + " song " + (+$("mtGs").value || 0));
 $("mtNewCode").onclick = () => __async(null, null, function* () {
   try {
     const code = yield makeInvite();
@@ -7363,6 +7589,67 @@ $("mtRadioShuffle").onchange = () => setRadioOption("radioShuffle", $("mtRadioSh
 $("mtFix").onclick = () => openFixWin();
 $("mtLayout").onclick = () => openLayoutWin();
 $("pollBtnBar").onclick = () => openPollMaker();
+
+// ---------- shared settings: chat notices, vote-to-skip rules, points ----------
+var notices = { joins: true, leaves: true };
+var skipCfg = { secs: 30, pct: 60, silent: "yes", cooldown: 0, keepPass: 3, keepFail: 0 };
+var pointValues = { online: 1, message: 1, find: 5, heart: 1, poll: 3, event: 10 };
+function loadShared() {
+  return __async(this, null, function* () {
+    if (!backend.getShared) return;
+    const st = yield backend.getShared().catch(() => null);
+    if (!st) return;
+    if (st.notices) Object.assign(notices, st.notices);
+    if (st.skip) Object.assign(skipCfg, st.skip);
+    if (st.points) Object.assign(pointValues, st.points);
+    SKIP_VOTE_MS = skipCfg.secs * 1e3;
+  });
+}
+function showNotice(kind) {
+  const mine = prefs[kind] || "auto";
+  return mine === "auto" ? notices[kind] !== false : mine === "on";
+}
+// ---------- points ----------
+var myPoints = 0, pointsLoaded = false, lastMsgPoint = 0;
+function loadPoints() {
+  return __async(this, null, function* () {
+    if (!me || !backend.getPoints) return;
+    const v = yield backend.getPoints(me.uid).catch(() => null);
+    myPoints = typeof v === "number" ? v : 0;
+    pointsLoaded = true;
+    drawPoints();
+  });
+}
+function drawPoints() {
+  if (!me) return;
+  $("statusText").textContent = "Signed in as ".concat(me.name, " · ⭐ ").concat(myPoints, myPoints === 1 ? " point" : " points");
+}
+function addPoints(what) {
+  if (!me || !pointsLoaded || !backend.setPoints) return;
+  if (what === "message") {
+    if (Date.now() - lastMsgPoint < 6e4) return;
+    lastMsgPoint = Date.now();
+  }
+  const n = pointValues[what] || 0;
+  if (n <= 0) return;
+  myPoints += n;
+  drawPoints();
+  backend.setPoints(me.uid, myPoints).catch(() => {
+    myPoints -= n;
+    drawPoints();
+  });
+}
+setInterval(() => {
+  // a little for being online (only while the page is actually open in front of you)
+  if (me && !document.hidden) addPoints("online");
+}, 6e5);
+// ---------- skip vote: loud alert so listeners notice ----------
+var skipAlerted = {};
+function alertSkip(id, v) {
+  if (skipAlerted[id] || !v || v.uid === (me && me.uid) || v.result || backend.now() - v.ts > SKIP_VOTE_MS) return;
+  skipAlerted[id] = 1;
+  if (tunedIn() || radio.open) playSound("skip");
+}
 
 // ---------- radio: vote to skip ----------
 // Anyone listening can start a vote. Listeners have 30 seconds: Yes = skip, No = keep.
@@ -7403,11 +7690,15 @@ function activeSkipVote() {
   const now = backend.now();
   return Object.keys(skipVotes).filter((id) => {
     const v = skipVotes[id];
-    return v && !v.result && now - v.ts < SKIP_VOTE_MS + 5e3;
+    if (!v || v.gone) return false;
+    if (!v.result && now - v.ts < SKIP_VOTE_MS + 5e3) return true;
+    // the wait before a new vote: minutes, or (0) until the song of the last vote has ended
+    if (skipCfg.cooldown > 0) return now - v.ts < SKIP_VOTE_MS + skipCfg.cooldown * 6e4;
+    return !!(v.trackEnd && now < v.trackEnd);
   })[0] || "";
 }
 function trackName(t) {
-  const name = t.it.n === "album" && t.t ? t.t : t.it.f.title;
+  const name = isAlbumN(t.it.n) && t.t ? t.t : t.it.f.title;
   return clip(name + (t.it.f.artist ? " – " + t.it.f.artist : ""), 180);
 }
 function startSkipVote() {
@@ -7420,8 +7711,9 @@ function startSkipVote() {
       sysLine("Press ↻ Go live first: a vote skips the live station for everyone.");
       return;
     }
-    if (activeSkipVote()) {
-      sysLine("There's already a skip vote going. Vote on that one!");
+    const act = activeSkipVote();
+    if (act) {
+      sysLine(skipVotes[act] && skipVotes[act].result ? "Wait a bit before starting a new vote (the mods set a waiting time)." : "There's already a skip vote going. Vote on that one!");
       return;
     }
     const pos = radioPosition();
@@ -7468,7 +7760,13 @@ function tickSkipSeconds() {
 }
 // the vote message disappears once the song was skipped or is over
 function skipIsDone(v) {
-  return !!(v && (v.gone || v.result === "skip" || v.result === "ended" || v.trackEnd && backend.now() > v.trackEnd || backend.now() - v.ts > 3 * 36e5));
+  if (!v) return false;
+  const now = backend.now(), end = v.ts + SKIP_VOTE_MS;
+  if (v.gone || v.result === "ended" || now - v.ts > 3 * 36e5) return true;
+  // how long the message stays is set by the mods
+  if (v.result === "skip") return now > end - SKIP_VOTE_MS + 1 && (skipCfg.keepPass <= 0 || now - (v.doneAt || now) >= skipCfg.keepPass * 1e3);
+  if (v.result === "keep") return skipCfg.keepFail > 0 ? now - (v.doneAt || now) >= skipCfg.keepFail * 1e3 : !!(v.trackEnd && now > v.trackEnd);
+  return !!(v.trackEnd && now > v.trackEnd);
 }
 function dropSkipMsg(id) {
   const key = skipMsgKey[id];
@@ -7491,11 +7789,16 @@ function skipCard(id, key) {
 function fetchSkip(id) {
   return __async(this, null, function* () {
     const v = yield backend.getSkipVote(id).catch(() => null);
-    if (v) skipVotes[id] = v;
-    else if (v === null) skipVotes[id] = skipVotes[id] || { gone: true };
+    if (v) {
+      if (skipVotes[id] && skipVotes[id].doneAt) v.doneAt = skipVotes[id].doneAt;
+      skipVotes[id] = v;
+    } else if (v === null) skipVotes[id] = skipVotes[id] || { gone: true };
     yield decideSkip(id);
     drawSkip(id);
-    if (skipIsDone(skipVotes[id])) setTimeout(() => dropSkipMsg(id), skipVotes[id].result === "skip" ? 2500 : 0);
+    const sv = skipVotes[id];
+    if (sv && sv.result && !sv.doneAt) sv.doneAt = backend.now();
+    alertSkip(id, sv);
+    if (skipIsDone(sv)) dropSkipMsg(id);
   });
 }
 var listenCache = { at: 0, map: {} };
@@ -7531,10 +7834,18 @@ function decideSkip(id) {
     const ls = yield listeners();
     v.ls = ls;
     const t = skipTally(v, ls), now = backend.now(), over = now - v.ts >= SKIP_VOTE_MS;
+    const pct = skipCfg.pct / 100, voted = t.yes + t.no;
     let result = "";
-    if (t.yes * 5 >= t.total * 3) result = "skip"; // 60% already said yes
-    else if (t.no * 5 > t.total * 2) result = "keep"; // yes can't reach 60% any more
-    else if (over) result = (t.total - t.no) * 5 >= t.total * 3 ? "skip" : "keep"; // silence counts as yes
+    if (skipCfg.silent === "ignore") {
+      // only the people who voted count
+      if (voted >= t.total || over) result = voted && t.yes >= voted * pct ? "skip" : "keep";
+    } else {
+      const need = t.total * pct;
+      if (t.yes >= need) result = "skip"; // enough people already said yes
+      else if (skipCfg.silent === "yes" && t.total - t.no < need) result = "keep"; // can't get enough any more
+      else if (skipCfg.silent === "no" && t.yes + t.silent < need) result = "keep";
+      else if (over) result = (skipCfg.silent === "yes" ? t.total - t.no : t.yes) >= need ? "skip" : "keep";
+    }
     if (!result) return;
     if (now - v.ts > SKIP_VOTE_MS + 6e4) result = "ended"; // nobody was around to count it in time
     const secs = Math.round((v.trackEnd - now) / 1e3);
@@ -7624,9 +7935,10 @@ function fillSkip(el, id) {
   const left = Math.max(0, Math.ceil((v.ts + SKIP_VOTE_MS - backend.now()) / 1e3));
   const meter = document.createElement("div");
   meter.className = "sk-meter";
-  meter.title = "Green = yes (incl. people who haven't voted no), red = no. 60% green skips the song.";
+  meter.title = "Green = yes, red = no. " + skipCfg.pct + "% green skips the song.";
   const yesShare = (t.total - t.no) / t.total, noShare = t.no / t.total;
   meter.innerHTML = '<div class="sk-yes"></div><div class="sk-no"></div><div class="sk-half"></div>';
+  meter.style.setProperty("--sk-pct", skipCfg.pct + "%");
   meter.firstChild.style.width = Math.round(yesShare * 100) + "%";
   meter.children[1].style.width = Math.round(noShare * 100) + "%";
   el.appendChild(meter);
@@ -7638,7 +7950,7 @@ function fillSkip(el, id) {
   } else {
     const rule = document.createElement("div");
     rule.className = "sk-rule";
-    rule.textContent = "60% needs to say yes. Not voting No within 30 seconds counts as Yes.";
+    rule.textContent = skipCfg.pct + "% needs to say yes. " + (skipCfg.silent === "yes" ? "Not voting No within " + skipCfg.secs + " seconds counts as Yes." : skipCfg.silent === "no" ? "Not voting within " + skipCfg.secs + " seconds counts as No." : "Only the votes cast within " + skipCfg.secs + " seconds count.");
     el.appendChild(rule);
     const btns = document.createElement("div");
     btns.className = "sk-btns";
@@ -7739,7 +8051,7 @@ function drawFix() {
     if (tr && tr.none) status = tr.fixed ? "⛔ Left off the radio by a mod" : "❓ No match found on YouTube";
     else if (tracks.length) status = (tr.fixed ? "🔧 " : "▶️ ") + (tracks.length > 1 ? "".concat(tracks.length, ' tracks, starting with "').concat(tracks[0].t || tracks[0].v, '"') : '"'.concat(tracks[0].t || tracks[0].v, '"'));
     else status = it.looking ? "🔎 Looking it up now…" : it.failed ? "⚠️ Lookup failed, trying again in a few minutes" : radio.quota ? "⏳ Waiting: YouTube's daily search limit is reached" : "⏳ In the queue to be looked up";
-    row.innerHTML = '<div class="fixhead">'.concat(safeUrl(f.cover) ? '<img src="'.concat(esc(f.cover), '" alt="">') : '<span class="noimg"></span>', '\n      <div class="info"><b>').concat(esc(f.title), "</b><span>").concat(esc([it.n === "album" ? "Album" : "Song", f.artist, "added by " + f.name, weeksAgo(it.wi)].filter(Boolean).join(" · ")), '</span>\n      <small class="fixstatus"></small></div></div>\n      <div class="fixbtns"></div><form class="searchrow fixform" hidden><input class="xp" placeholder="').concat(it.n === "album" ? "YouTube playlist or video link" : "YouTube video link", '"><button class="xp small">Use</button></form><div class="err fixerr"></div>');
+    row.innerHTML = '<div class="fixhead">'.concat(safeUrl(f.cover) ? '<img src="'.concat(esc(f.cover), '" alt="">') : '<span class="noimg"></span>', '\n      <div class="info"><b>').concat(esc(f.title), "</b><span>").concat(esc([isAlbumN(it.n) ? "Album" : "Song", f.artist, "added by " + f.name, weeksAgo(it.wi)].filter(Boolean).join(" · ")), '</span>\n      <small class="fixstatus"></small></div></div>\n      <div class="fixbtns"></div><form class="searchrow fixform" hidden><input class="xp" placeholder="').concat(isAlbumN(it.n) ? "YouTube playlist or video link" : "YouTube video link", '"><button class="xp small">Use</button></form><div class="err fixerr"></div>');
     hideBrokenImgs(row);
     const st = row.querySelector(".fixstatus");
     if (tracks.length) {
@@ -7791,7 +8103,7 @@ function saveMatch(it, data) {
   return __async(this, null, function* () {
     data.at = backend.now(); // a fixed match goes live for everyone at the next full hour
     yield backend.setRadioTracks(it.week, it.uid, it.n, data);
-    if (data.tracks) cacheMatch(it.f, it.n === "album", data);
+    if (data.tracks) cacheMatch(it.f, isAlbumN(it.n), data);
     it.tr = data;
     it.failed = false;
   });
@@ -7800,11 +8112,11 @@ function fixWithLink(it, url) {
   return __async(this, null, function* () {
     const vid = ytIdFrom(url), list = ytListFrom(url);
     let tracks = [];
-    if (list && (it.n === "album" || !vid)) {
+    if (list && (isAlbumN(it.n) || !vid)) {
       const items = yield ytGet("playlistItems", { part: "contentDetails", playlistId: list, maxResults: 50 });
       tracks = (yield ytVideos((items.items || []).map((x) => x.contentDetails.videoId))).filter((x) => x.d <= 1500).slice(0, 40);
     } else if (vid) tracks = yield ytVideos([vid]);
-    else throw new Error("Paste a YouTube link, like https://www.youtube.com/watch?v=… " + (it.n === "album" ? "or a playlist link with list=…" : ""));
+    else throw new Error("Paste a YouTube link, like https://www.youtube.com/watch?v=… " + (isAlbumN(it.n) ? "or a playlist link with list=…" : ""));
     if (!tracks.length) throw new Error("That video can't be played on other websites (or doesn't exist). Try another upload of the same song.");
     const t = {};
     tracks.forEach((x, i) => {
@@ -8043,6 +8355,15 @@ function avatarEl(name, photo) {
   }
   return box;
 }
+var pointsCache = {};
+function profilePoints(uid) {
+  backend.getPoints(uid).then((v) => {
+    pointsCache[uid] = typeof v === "number" ? v : 0;
+    const el = $("profPoints");
+    if (el && viewing && viewing.uid === uid) el.textContent = "⭐ " + pointsCache[uid] + (pointsCache[uid] === 1 ? " point" : " points");
+  }).catch(() => {
+  });
+}
 function drawProfile() {
   const p = viewing, mine = me && p.uid === me.uid, editing = !!draft;
   const color = editing ? draft.color : p.color;
@@ -8053,6 +8374,10 @@ function drawProfile() {
   body.innerHTML = '\n    <div class="prof-top"><div class="prof-info">\n      <div class="prof-name" id="profName"></div>\n      <div class="prof-status"><span>💬</span>'.concat(editing ? '<input class="xp" id="statusEdit" maxlength="80" placeholder="Status message">' : "<span>".concat(esc(p.status || "No status"), "</span>"), "</div>\n      ").concat(since ? '<div class="prof-meta">Member since '.concat(esc(since), "</div>") : "", "\n      ").concat(presenceOf(p.uid) ? '<div class="prof-meta">'.concat(esc(presenceOf(p.uid)), "</div>") : "", "\n      ").concat(editing ? '<div class="picbtns"><button class="xp small" type="button" id="picBtn">📷 Change picture…</button>'.concat(PHOTO_RE.test(photo || "") ? '<button class="xp small" type="button" id="picRm">Remove picture</button>' : "", "</div>") : "", "\n    </div></div>\n    ").concat(editing ? '<fieldset><legend>Name color</legend><div class="swatches" id="swatches"></div><div class="colorpreview" id="colorPreview"></div><div class="err" id="colorErr"></div></fieldset>' : "", '\n    <fieldset><legend>Top 5 Albums</legend><ul class="albums sunken" id="albList"></ul></fieldset>\n    <div class="btnrow" id="profBtns"></div>');
   body.querySelector(".prof-top").insertBefore(avatarEl(p.name, photo), body.querySelector(".prof-info"));
   $("profName").textContent = p.name;
+  const pp = elx("div", "prof-points", pointsCache[p.uid] !== void 0 ? "⭐ " + pointsCache[p.uid] + (pointsCache[p.uid] === 1 ? " point" : " points") : "⭐ …");
+  pp.id = "profPoints";
+  $("profName").parentNode.insertBefore(pp, $("profName").nextSibling);
+  if (backend.getPoints) profilePoints(p.uid);
   if (goodColor(color)) $("profName").style.color = color;
   if (editing) {
     $("statusEdit").value = draft.status;
@@ -8321,17 +8646,24 @@ const SOUNDS = {
   // someone signs on: a soft rising chime
   on: (c, t) => {
     [587.33, 739.99, 880, 1174.66].forEach((f, i) => tone(c, f, t + i * 0.075, 0.4, 0.1, "sine"));
+  },
+  // a vote to skip started: a loud "beep-beep-beep" so you hear it over the music
+  skip: (c, t) => {
+    [0, 0.22, 0.44].forEach((d) => {
+      tone(c, 1318.5, t + d, 0.16, 0.32, "square");
+      tone(c, 1760, t + d + 0.08, 0.12, 0.22, "square");
+    });
   }
 };
 function playSound(kind, force) {
-  if (!force && (sndPrefs.muted || !sndPrefs[kind])) return;
+  if (!force && (sndPrefs.muted || kind !== "skip" && !sndPrefs[kind])) return;
   if (!force && kind === "msg") {
     if (Date.now() - lastDing < 1200) return; // don't ding ten times when a lot arrives at once
     lastDing = Date.now();
   }
   const c = audioCtx();
   if (!c) return;
-  duckRadio(kind === "on" ? 1500 : 1100);
+  duckRadio(kind === "on" ? 1500 : kind === "skip" ? 1800 : 1100);
   try { SOUNDS[kind](c, c.currentTime + 0.02); } catch (err) {}
 }
 // turn the radio down for a moment so the notification can be heard
