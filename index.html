@@ -121,7 +121,7 @@
   .warn .big { font-size: 30px; line-height: 1; margin-right: 10px; }
 
   /* ---------- main chat ---------- */
-  #mainWin { left: 3%; top: 3%; width: 94%; height: 92%; max-width: 980px; }
+  #mainWin { left: 12px; top: 12px; width: calc(100% - 24px); height: calc(100% - 24px); max-width: 1700px; }
   .chatwrap { flex: 1; display: flex; padding-top: 4px; min-height: 0; }
   .chatcol { flex: 1; display: flex; flex-direction: column; min-width: 0; }
   .chatcol > * + * { margin-top: 4px; }
@@ -168,7 +168,7 @@
   #msgInput { font: 13px Arial, sans-serif; padding: 6px; }
   #sendBtn { min-width: 70px; font-weight: bold; margin-left: 4px; }
 
-  .buddycol { width: 210px; display: flex; flex-direction: column; flex-shrink: 0; margin-left: 4px; }
+  .buddycol { width: 310px; display: flex; flex-direction: column; flex-shrink: 0; margin-left: 4px; }
   .buddyhead { font-weight: bold; padding: 4px 6px; background: #d6dff7 linear-gradient(#fff, #d6dff7); border-bottom: 1px solid #7f9db9; }
   #buddies { flex: 1 1 40%; overflow-y: auto; padding: 3px 0; min-height: 60px; }
   .findshead { display: flex; align-items: center; justify-content: space-between; padding: 3px 4px 3px 6px; }
@@ -178,9 +178,9 @@
   .findswhen { color: #777; font-size: 10px; padding: 3px 6px; border-top: 1px dotted #ccc; }
   .find { display: flex; align-items: center; padding: 3px 6px; cursor: pointer; border-bottom: 1px dotted #ddd; position: relative; }
   .find:hover, .find:focus { background: #e8f0ff; outline: none; }
-  .find img, .find .noimg { width: 34px; height: 34px; object-fit: cover; border: 1px solid #aca899; flex-shrink: 0; margin-right: 6px; background: #ddd; }
+  .find img, .find .noimg { width: 42px; height: 42px; object-fit: cover; border: 1px solid #aca899; flex-shrink: 0; margin-right: 6px; background: #ddd; }
   .find .info { flex: 1; min-width: 0; }
-  .find .info b, .find .info span, .find .info small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .find .info b, .find .info span, .find .info small { display: block; overflow-wrap: break-word; word-wrap: break-word; }
   .find .info span { color: #555; }
   .find .info small { color: #888; font-size: 10px; }
   .flike { border: 1px solid #c9c7ba; background: #fff; color: #c2185b; font: 11px Tahoma, sans-serif; padding: 1px 5px; margin-left: 4px; cursor: pointer; border-radius: 9px; flex-shrink: 0; white-space: nowrap; }
@@ -456,6 +456,74 @@
   body.dark .radiobar, body.dark .rb-mod { background: #26262b; border-color: #444; }
   body.dark .skipcard .sk-meter { background: #26262b; border-color: #444; }
   body.dark .ibx .ibkind, body.dark .rbadge { box-shadow: 0 0 0 1px #2b2b2e; }
+  /* ---------- easier to read (bigger text, more room) ---------- */
+  body { font-size: 12.5px; line-height: 1.45; }
+  .menubar > .mi > span { padding: 4px 10px; font-size: 13px; }
+  .menu div { font-size: 13px; padding: 6px 20px; }
+  button.xp, input.xp, textarea.xp, select.xp { font-size: 12.5px; }
+  button.xp.small { padding: 3px 9px; }
+  #messages { font-size: 14.5px; line-height: 1.5; padding: 8px 12px; }
+  .line .ts { font-size: 12px; }
+  #msgInput { font-size: 14.5px; padding: 8px; }
+  .toolbar .hint { font-size: 12px; }
+  .buddyhead { font-size: 13px; padding: 6px 8px; }
+  .buddy { font-size: 13.5px; padding: 4px 10px !important; }
+  .buddy { white-space: normal; overflow-wrap: break-word; }
+  .find { padding: 6px 8px; }
+  .find .info b { font-size: 13px; }
+  .find .info span { font-size: 12px; }
+  .find .info small { font-size: 11px; }
+  .flike, .fgold { font-size: 13px; padding: 2px 7px; }
+  .findsleft { font-size: 12px; padding: 6px 10px 0; }
+  .findswhen { font-size: 11.5px; padding: 5px 10px; }
+  .statusbar { font-size: 12px; }
+  .hint2 { font-size: 12px; }
+  .titlebar { height: 31px; font-size: 14px; }
+  #eventsWin { width: 640px; }
+  .evlist { max-height: 46vh; }
+  .evgrid td { height: 36px; font-size: 13px; }
+  .evgrid th { font-size: 12px; padding: 5px 0; }
+  .evnav b { font-size: 15px; }
+  .evtabs button { font-size: 12.5px; padding: 6px 8px; }
+  /* messages window as big as the events window */
+  #msgWin { width: 760px; }
+  .dmbody { height: 70vh; min-height: 420px; }
+  .dmside { width: 220px; }
+  .dmrow { padding: 7px 9px; }
+  .dmrow b { font-size: 13.5px; }
+  .dmrow small { font-size: 12px; }
+  .dmmsgs { font-size: 14px; padding: 10px; }
+  .dmm div { padding: 6px 11px; }
+  #dmInput { font-size: 14px; padding: 8px; }
+  /* event cards */
+  .evcard { padding: 12px 14px; }
+  .evdate { width: 52px; margin-right: 14px; }
+  .evdate small { font-size: 11px; }
+  .evdate b { font-size: 22px; line-height: 26px; }
+  .evhead { display: flex; align-items: flex-start; }
+  .evhead .evtitle { flex: 1; font-size: 16px; line-height: 1.3; }
+  .evtags { margin: 4px 0 6px; }
+  .evtags span { margin: 0 5px 3px 0 !important; font-size: 11.5px !important; padding: 1px 8px !important; }
+  .evinfo { margin: 4px 0 6px; font-size: 13px; }
+  .evinfo div { display: flex; margin: 2px 0; }
+  .evinfo div b { width: 22px; flex-shrink: 0; font-weight: normal; }
+  .evdesc { font-size: 13px; margin: 6px 0; padding: 6px 10px; background: rgba(49,106,197,.06); border-left: 3px solid #b9cbe8; border-radius: 0 4px 4px 0; }
+  .evstatus { margin: 6px 0 2px; font-size: 12.5px; }
+  .evstatus .evspots { display: inline-block; font-size: 12px; padding: 1px 9px; border-radius: 10px; background: #fff1de; margin: 0 6px 4px 0; }
+  .evstatus .evspots.full { background: #fde4e1; }
+  .evstatus .evgoing { font-size: 12.5px; }
+  .evbtns { display: flex; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dotted #c5d3ea; }
+  .evbtns > * { margin: 0 6px 4px 0 !important; }
+  .evbtns .evown { font-size: 12.5px; }
+  .evbtns .calbtn { display: inline-block; padding: 3px 9px; border: 1px solid #003c74; border-radius: 3px; text-decoration: none; color: #000; font-size: 12.5px; background: #ecebe6 linear-gradient(180deg, #fff, #ecebe6 86%, #d6d0c5); }
+  .evbtns .evdel { margin-left: auto !important; }
+  .evinvby { font-size: 12px; margin-bottom: 2px; }
+  .minehead { font-size: 13.5px; padding: 7px 12px; }
+  body.dark .evdesc { background: rgba(120,160,255,.08); border-left-color: #3d4b6a; }
+  body.dark .evbtns { border-top-color: #3d4b6a; }
+  body.dark .evbtns .calbtn { color: #eee; border-color: #6b7fa8; background: #3a3a3f linear-gradient(180deg, #4a4a50, #38383d 86%, #2e2e33); }
+  body.dark .evstatus .evspots { background: #4a3218; }
+  body.dark .evstatus .evspots.full { background: #4a2224; }
   /* red count badges, inbox, invites */
   .rbadge { display: inline-block; min-width: 14px; height: 14px; line-height: 14px; margin-left: 4px; padding: 0 3px; border-radius: 7px; background: #e0201b; color: #fff; font: bold 9px Tahoma, sans-serif; text-align: center; vertical-align: 1px; box-shadow: 0 0 0 1px #fff; box-sizing: border-box; }
   .rbadge[hidden] { display: none; }
@@ -1166,7 +1234,8 @@ function tooLight(hex) {
   return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255 > 0.78;
 }
 const goodColor = (c) => COLOR_RE.test(c || "") && !tooLight(c);
-const PALETTE = ["#1f22c9", "#d4001b", "#008a00", "#7a1fa2", "#e06c00", "#008b8b", "#c2185b", "#0277bd", "#5d4037", "#9e9d24", "#ff1493", "#000000"];
+// 10 name colours: red, blue, green, yellow (a deeper yellow so it stays readable), and six more
+const PALETTE = ["#d4001b", "#1f4fd8", "#1e8a1e", "#d4a000", "#e06c00", "#7a1fa2", "#e0287d", "#008b8b", "#6d4c41", "#000000"];
 const MUSIC_RE = /https?:\/\/(?:[\w-]+\.)*(spotify\.com|spotify\.link|qobuz\.com|music\.apple\.com|itunes\.apple\.com|deezer\.com|deezer\.page\.link|tidal\.com|soundcloud\.com|music\.youtube\.com|youtube\.com|youtu\.be|bandcamp\.com|music\.amazon\.[a-z.]+|audiomack\.com|napster\.com)\/[^\s]*/i;
 const SERVICE_NAMES = {
   "spotify.com": "Spotify",
@@ -1942,6 +2011,8 @@ function firebaseBackend() {
         return count;
       });
     },
+    getYtCache: (k) => req("GET", "ytCache/" + encodeURIComponent(k), void 0, false),
+    setYtCache: (k, v) => req("PUT", "ytCache/" + encodeURIComponent(k), v),
     getEvInvites: (uid) => req("GET", "evInvites/" + uid),
     addEvInvite: (to, eventId, from, fromName) => req("PUT", "evInvites/".concat(to, "/").concat(eventId), { from, name: fromName, ts: TS }),
     getPrefs: (uid) => req("GET", "prefs/" + uid),
@@ -2486,6 +2557,16 @@ function demoBackend() {
         return 1;
       });
     },
+    getYtCache(k) {
+      return __async(this, null, function* () {
+        return load("demo-ytcache", {})[k] || null;
+      });
+    },
+    setYtCache(k, v) {
+      return __async(this, null, function* () {
+        map("demo-ytcache", k, v);
+      });
+    },
     getEvInvites(uid) {
       return __async(this, null, function* () {
         return this._get("evInvites/" + uid);
@@ -3025,7 +3106,7 @@ var prefs = (() => {
     return { lang: "en", dark: false, bg: "bliss" };
   }
 })();
-var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan kalender", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
+var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
 var NL_WORDS = {"Monday": "maandag", "Tuesday": "dinsdag", "Wednesday": "woensdag", "Thursday": "donderdag", "Friday": "vrijdag", "Saturday": "zaterdag", "Sunday": "zondag", "Mon": "ma", "Tue": "di", "Wed": "wo", "Thu": "do", "Fri": "vr", "Sat": "za", "Sun": "zo", "Mo": "Ma", "Tu": "Di", "We": "Wo", "Th": "Do", "Fr": "Vr", "Sa": "Za", "Su": "Zo", "January": "januari", "February": "februari", "March": "maart", "April": "april", "May": "mei", "June": "juni", "July": "juli", "August": "augustus", "September": "september", "October": "oktober", "November": "november", "December": "december", "Jan": "jan", "Feb": "feb", "Mar": "mrt", "Apr": "apr", "Jun": "jun", "Jul": "jul", "Aug": "aug", "Sep": "sep", "Oct": "okt", "Nov": "nov", "Dec": "dec"};
 var NL_PATTERNS = [
   [/^Friends \((\d+)\)$/, "Vrienden ($1)"],
@@ -3037,6 +3118,7 @@ var NL_PATTERNS = [
   [/^(\d+) of (\d+) spots left$/, "$1 van $2 plekken over"],
   [/^Full: all (\d+) spots are taken$/, "Vol: alle $1 plekken zijn bezet"],
   [/^(\d+) going: (.*)$/, "$1 gaan: $2"],
+  [/^Going \((\d+)\): (.*)$/, "Gaan ($1): $2"],
   [/^Signed in as (.*)$/, "Ingelogd als $1"],
   [/^Private · from (.*)$/, "Privé · van $1"],
   [/^Sent in by (.*)$/, "Ingestuurd door $1"],
@@ -4714,6 +4796,48 @@ const ytIdFrom = (url) => {
   const m = /(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|music\.youtube\.com\/watch\?(?:.*&)?v=)([A-Za-z0-9_-]{11})/.exec(url || "");
   return m ? m[1] : "";
 };
+// ---------- song.link (Odesli): turns a Spotify / Apple Music / Deezer… link into a YouTube link ----------
+// Free and it doesn't use any of YouTube's 100 searches a day. Without a key: max 10 requests a minute,
+// so we wait 6.5 seconds between requests. A key (free, ask developers@song.link) raises that limit.
+var SONGLINK_KEY = ""; // optional: paste your song.link API key between the quotes
+var songLinkLast = 0;
+function songLinkYouTube(url) {
+  return __async(this, null, function* () {
+    if (!/^https?:\/\//.test(url || "") || /youtube\.com|youtu\.be/.test(url)) return null;
+    const wait = songLinkLast + (SONGLINK_KEY ? 1500 : 6500) - Date.now();
+    if (wait > 0) yield new Promise((r) => setTimeout(r, wait));
+    songLinkLast = Date.now();
+    let j;
+    try {
+      const r = yield fetchT("https://api.song.link/v1-alpha.1/links?url=" + enc(url) + "&userCountry=NL" + (SONGLINK_KEY ? "&key=" + enc(SONGLINK_KEY) : ""));
+      if (!r.ok) return null;
+      j = yield r.json();
+    } catch (err) {
+      return null;
+    }
+    const links = j && j.linksByPlatform || {};
+    const out = { video: "", playlist: "" };
+    ["youtubeMusic", "youtube"].forEach((k) => {
+      const u = links[k] && links[k].url || "";
+      if (!out.video) out.video = ytIdFrom(u);
+      const pl = /[?&]list=([A-Za-z0-9_-]{10,})/.exec(u);
+      if (!out.playlist && pl) out.playlist = pl[1];
+    });
+    return out.video || out.playlist ? out : null;
+  });
+}
+// ---------- shared song library: every song/album is looked up on YouTube only once, ever ----------
+// ytCache/<kind:artist:title> keeps the YouTube match, so the same song added again later
+// (another week, another person) costs nothing.
+function ytCacheKey(f, isAlbum) {
+  const k = ((isAlbum ? "album" : "song") + ":" + (f.artist || "") + ":" + f.title).toLowerCase().replace(/\s+/g, " ").replace(/[.#$\[\]\/\x00-\x1f\x7f]/g, "_").trim();
+  return k.length > 300 ? k.slice(0, 300) : k;
+}
+function cacheMatch(f, isAlbum, data) {
+  if (!data || !data.tracks || !backend.setYtCache) return;
+  backend.setYtCache(ytCacheKey(f, isAlbum), { tracks: data.tracks, at: backend.now() }).catch(() => {
+  });
+}
 function ytResolve(it) {
   return __async(this, null, function* () {
     const f = it.f, isAlbum = it.n === "album";
@@ -4723,13 +4847,32 @@ function ytResolve(it) {
       list.forEach((x, i) => {
         tracks[i] = x;
       });
-      return { for: f.ts, tracks };
+      const data = { for: f.ts, tracks };
+      cacheMatch(f, isAlbum, data);
+      return data;
     };
+    // 0) already in the shared library? (no lookups at all)
+    if (backend.getYtCache) {
+      const hit = yield backend.getYtCache(ytCacheKey(f, isAlbum)).catch(() => null);
+      if (hit && hit.tracks) return { for: f.ts, tracks: hit.tracks };
+    }
     const direct = ytIdFrom(f.url);
     if (direct) {
       const v = yield ytVideos([direct]);
       if (v.length) return pack(v);
     }
+    // 1) ask song.link first (costs no YouTube searches)
+    const sl = yield songLinkYouTube(f.url);
+    if (sl && sl.playlist) {
+      const items = yield ytGet("playlistItems", { part: "contentDetails", playlistId: sl.playlist, maxResults: 30 }).catch(() => null);
+      const vids = items ? (yield ytVideos((items.items || []).map((x) => x.contentDetails.videoId))).filter((x) => x.d <= 1500).slice(0, 25) : [];
+      if (vids.length >= (isAlbum ? 2 : 1)) return pack(isAlbum ? vids : [vids[0]]);
+    }
+    if (sl && sl.video) {
+      const v = (yield ytVideos([sl.video])).filter((x) => isAlbum ? x.d >= 600 && x.d <= 1e4 : x.d >= 30 && x.d <= 1500);
+      if (v.length) return pack(v);
+    }
+    // 2) not found there: search YouTube (uses the daily search limit)
     if (isAlbum) {
       const pl = yield ytGet("search", { part: "snippet", type: "playlist", maxResults: 3, q: q + " album" });
       for (let p of pl.items || []) {
@@ -5437,6 +5580,10 @@ function drawRequests() {
   if (!keys.length) box.appendChild(elx("div", "empty-note", "No requests right now. 🎉"));
   keys.forEach((k) => box.appendChild(eventCard(k, ev.reqs[k], true)));
 }
+function priceText(p) {
+  // "41" -> "€41"; anything with words or a currency stays as typed
+  return /^\d+([.,]\d{1,2})?$/.test(String(p).trim()) ? "€" + String(p).trim() : String(p);
+}
 function eventCard(id, x, isReq) {
   const card = elx("div", "evcard"), d = dayDate(x.date), past = x.date < todayKey();
   const date = elx("div", "evdate");
@@ -5445,19 +5592,41 @@ function eventCard(id, x, isReq) {
   date.appendChild(elx("small", "", WEEKDAYS[d.getDay()].slice(0, 3)));
   card.appendChild(date);
   const body = elx("div", "evbody");
-  body.appendChild(elx("div", "evtitle", x.title));
-  body.appendChild(elx("span", "evtype", x.type === "custom" && x.custom ? "✨ " + x.custom : EV_TYPES[x.type] || "✨ Event"));
-  if (x.priv) body.appendChild(elx("span", "evpriv", x.priv === (me && me.uid) ? "🔒 Private · your friends can see it" : "🔒 Private · from " + (x.name || "a friend")));
-  else if (!isReq && !x.pending) body.appendChild(elx("span", "evpub", "🌍 Public event"));
-  if (x.pending) body.appendChild(elx("span", "evpub", "⏳ Waiting for a mod"));
-  const meta = [];
-  if (x.time) meta.push("🕗 " + x.time + (x.end ? "–" + x.end : ""));
-  if (x.loc) meta.push("📍 " + x.loc);
-  if (x.price) meta.push(L("Price") + ": " + x.price);
-  if (meta.length) body.appendChild(elx("div", "evmeta", meta.join("  ·  ")));
+  // title
+  const head = elx("div", "evhead");
+  head.appendChild(elx("div", "evtitle", x.title));
+  body.appendChild(head);
+  // tags: type + public/private
+  const tags = elx("div", "evtags");
+  tags.appendChild(elx("span", "evtype", x.type === "custom" && x.custom ? "✨ " + x.custom : EV_TYPES[x.type] || "✨ Event"));
+  if (x.priv) tags.appendChild(elx("span", "evpriv", x.priv === (me && me.uid) ? "🔒 Private · your friends can see it" : "🔒 Private · from " + (x.name || "a friend")));
+  else if (!isReq && !x.pending) tags.appendChild(elx("span", "evpub", "🌍 Public event"));
+  if (x.pending) tags.appendChild(elx("span", "evpub", "⏳ Waiting for a mod"));
+  body.appendChild(tags);
+  // the details, one per line
+  const info = elx("div", "evinfo evmeta");
+  const row = (icon, text) => {
+    const r = elx("div");
+    r.appendChild(elx("b", "", icon));
+    r.appendChild(elx("span", "", text));
+    info.appendChild(r);
+  };
+  row("📅", longDay(x.date));
+  if (x.time) row("🕗", x.time + (x.end ? " – " + x.end : ""));
+  if (x.loc) row("📍", x.loc);
+  if (x.price) row("💶", L("Price") + ": " + priceText(x.price));
+  body.appendChild(info);
   if (x.desc) body.appendChild(elx("div", "evdesc", x.desc));
   if (x.music && x.music.title) body.appendChild(musicRow(x.music));
   const btns = elx("div", "evbtns");
+  const calBtn = () => {
+    const gc = elx("a", "calbtn", "📅 Add to calendar");
+    gc.href = googleEventLink(x);
+    gc.target = "_blank";
+    gc.rel = "noopener noreferrer";
+    gc.title = "Add this event to your Google Calendar";
+    return gc;
+  };
   if (isReq) {
     body.appendChild(elx("div", "hint2", "Sent in by " + (x.name || "someone") + (past ? " · ⚠ this date has passed" : "")));
     const ok = elx("button", "xp small", "✓ Approve");
@@ -5472,19 +5641,19 @@ function eventCard(id, x, isReq) {
     const going = x.going || {}, names = Object.keys(going).map((u) => String(going[u])).filter(Boolean);
     const mine = !!(me && going[me.uid]);
     const spots = typeof x.spots === "number" && x.spots > 0 ? x.spots : 0, full = spots && names.length >= spots;
-    if (spots) body.appendChild(elx("div", "evspots" + (full ? " full" : ""), full ? "🎟 Full: all " + spots + " spots are taken" : "🎟 " + (spots - names.length) + " of " + spots + " spots left"));
-    if (names.length) body.appendChild(elx("div", "evgoing", "👥 " + names.length + " going: " + names.slice(0, 12).join(", ") + (names.length > 12 ? " +" + (names.length - 12) : "")));
+    if (spots || names.length) {
+      const st = elx("div", "evstatus");
+      if (spots) st.appendChild(elx("span", "evspots" + (full ? " full" : ""), full ? "🎟 Full: all " + spots + " spots are taken" : "🎟 " + (spots - names.length) + " of " + spots + " spots left"));
+      if (names.length) st.appendChild(elx("div", "evgoing", "👥 Going (" + names.length + "): " + names.slice(0, 12).join(", ") + (names.length > 12 ? " +" + (names.length - 12) : "")));
+      body.appendChild(st);
+    }
     const own = !!(me && x.uid === me.uid);
     if (!past && own && x.pending) {
       btns.appendChild(elx("span", "evown", "⭐ Your event"));
     } else if (!past && own) {
       btns.appendChild(elx("span", "evown", "⭐ Your event"));
       btns.appendChild(inviteBtn(id, x));
-      const gc = elx("a", "evcal", "＋ my calendar");
-      gc.href = googleEventLink(x);
-      gc.target = "_blank";
-      gc.rel = "noopener noreferrer";
-      btns.appendChild(gc);
+      btns.appendChild(calBtn());
     } else if (!past) {
       const g = elx("button", "xp small" + (mine ? " going" : ""), mine ? "✓ You're going" : full ? "Full" : "✋ I'm going");
       if (full && !mine) g.disabled = true;
@@ -5492,16 +5661,11 @@ function eventCard(id, x, isReq) {
       g.title = mine ? "Click if you can't make it after all" : "Let everyone know you're coming";
       g.onclick = () => toggleGoing(id, g);
       btns.appendChild(g);
-      const gc = elx("a", "evcal", "＋ my calendar");
-      gc.href = googleEventLink(x);
-      gc.target = "_blank";
-      gc.rel = "noopener noreferrer";
-      gc.title = "Add this event to your Google Calendar";
-      btns.appendChild(gc);
       btns.appendChild(inviteBtn(id, x));
+      btns.appendChild(calBtn());
     } else body.appendChild(elx("div", "hint2", "This event is over."));
     if (x.priv ? me && x.priv === me.uid || isMod : isMod) {
-      const del = elx("button", "xp small", "🗑 Delete");
+      const del = elx("button", "xp small evdel", "🗑 Delete");
       del.type = "button";
       del.onclick = () => deleteEvent(id);
       btns.appendChild(del);
@@ -5511,7 +5675,7 @@ function eventCard(id, x, isReq) {
   card.appendChild(body);
   if (!isReq && isNewEvent(id, x)) {
     card.classList.add("evnew");
-    body.insertBefore(elx("span", "evnewtag", "NEW"), body.firstChild);
+    head.appendChild(elx("span", "evnewtag", "NEW"));
     // seen as soon as you click on it
     card.addEventListener("click", () => markEventSeen(id), true);
   }
@@ -6234,15 +6398,17 @@ function drawMine() {
   goingTo.forEach((k) => box.appendChild(eventCard(k, ev.events[k], false)));
   // 2) events I've been invited to (and haven't said I'm going to yet)
   const inv = ev.invites || {};
+  // invited = someone sent you an invite, or it's a friend's private event (you can join those anyway)
   const invited = sortedEvents((x) => true).filter((k) => {
     const x = ev.events[k];
-    return inv[k] && x.uid !== me.uid && !(x.going && x.going[me.uid]) && x.date >= todayKey();
+    return (inv[k] || x.priv && x.priv !== me.uid) && x.uid !== me.uid && !(x.going && x.going[me.uid]) && x.date >= todayKey();
   });
   box.appendChild(elx("div", "minehead split", "📨 Invited to"));
   if (!invited.length) box.appendChild(elx("div", "empty-note", "No invitations right now."));
   invited.forEach((k) => {
     const c = eventCard(k, ev.events[k], false);
-    c.querySelector(".evbody").insertBefore(elx("div", "evinvby", "Invited by " + (inv[k].name || "a friend")), c.querySelector(".evtitle").nextSibling);
+    const by = inv[k] ? "✉ Invited by " + (inv[k].name || "a friend") : "🔒 Private event from your friend " + (ev.events[k].name || "");
+    c.querySelector(".evbody").insertBefore(elx("div", "evinvby", by), c.querySelector(".evtags"));
     box.appendChild(c);
   });
   // 3) events I made
@@ -6830,6 +6996,7 @@ function saveMatch(it, data) {
   return __async(this, null, function* () {
     data.at = backend.now(); // a fixed match goes live for everyone at the next full hour
     yield backend.setRadioTracks(it.week, it.uid, it.n, data);
+    if (data.tracks) cacheMatch(it.f, it.n === "album", data);
     it.tr = data;
     it.failed = false;
   });
@@ -7062,7 +7229,7 @@ function showProfile(uid) {
 function albumsArray(p) {
   const a = p.albums || {};
   const out = [];
-  for (let i = 0; i < 10; i++) if (a[i]) out.push(a[i]);
+  for (let i = 0; i < 5; i++) if (a[i]) out.push(a[i]);
   return out;
 }
 function avatarEl(name, photo) {
@@ -7088,7 +7255,7 @@ function drawProfile() {
   $("profTitle").textContent = "".concat(p.name, " — Profile");
   const body = $("profBody");
   const since = p.created ? new Date(p.created).toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" }) : "";
-  body.innerHTML = '\n    <div class="prof-top"><div class="prof-info">\n      <div class="prof-name" id="profName"></div>\n      <div class="prof-status"><span>💬</span>'.concat(editing ? '<input class="xp" id="statusEdit" maxlength="80" placeholder="Status message">' : "<span>".concat(esc(p.status || "No status"), "</span>"), "</div>\n      ").concat(since ? '<div class="prof-meta">Member since '.concat(esc(since), "</div>") : "", "\n      ").concat(presenceOf(p.uid) ? '<div class="prof-meta">'.concat(esc(presenceOf(p.uid)), "</div>") : "", "\n      ").concat(editing ? '<div class="picbtns"><button class="xp small" type="button" id="picBtn">📷 Change picture…</button>'.concat(PHOTO_RE.test(photo || "") ? '<button class="xp small" type="button" id="picRm">Remove picture</button>' : "", "</div>") : "", "\n    </div></div>\n    ").concat(editing ? '<fieldset><legend>Name color</legend><div class="swatches" id="swatches"></div><div class="colorpreview" id="colorPreview"></div><div class="err" id="colorErr"></div></fieldset>' : "", '\n    <fieldset><legend>Top 10 Albums</legend><ul class="albums sunken" id="albList"></ul></fieldset>\n    <div class="btnrow" id="profBtns"></div>');
+  body.innerHTML = '\n    <div class="prof-top"><div class="prof-info">\n      <div class="prof-name" id="profName"></div>\n      <div class="prof-status"><span>💬</span>'.concat(editing ? '<input class="xp" id="statusEdit" maxlength="80" placeholder="Status message">' : "<span>".concat(esc(p.status || "No status"), "</span>"), "</div>\n      ").concat(since ? '<div class="prof-meta">Member since '.concat(esc(since), "</div>") : "", "\n      ").concat(presenceOf(p.uid) ? '<div class="prof-meta">'.concat(esc(presenceOf(p.uid)), "</div>") : "", "\n      ").concat(editing ? '<div class="picbtns"><button class="xp small" type="button" id="picBtn">📷 Change picture…</button>'.concat(PHOTO_RE.test(photo || "") ? '<button class="xp small" type="button" id="picRm">Remove picture</button>' : "", "</div>") : "", "\n    </div></div>\n    ").concat(editing ? '<fieldset><legend>Name color</legend><div class="swatches" id="swatches"></div><div class="colorpreview" id="colorPreview"></div><div class="err" id="colorErr"></div></fieldset>' : "", '\n    <fieldset><legend>Top 5 Albums</legend><ul class="albums sunken" id="albList"></ul></fieldset>\n    <div class="btnrow" id="profBtns"></div>');
   body.querySelector(".prof-top").insertBefore(avatarEl(p.name, photo), body.querySelector(".prof-info"));
   $("profName").textContent = p.name;
   if (goodColor(color)) $("profName").style.color = color;
@@ -7173,7 +7340,7 @@ function drawProfile() {
     }
     list.appendChild(li);
   });
-  if (editing && albums.length < 10) {
+  if (editing && albums.length < 5) {
     const li = document.createElement("li");
     li.className = "alb";
     li.innerHTML = '<span class="n">'.concat(albums.length + 1, ".</span>");
