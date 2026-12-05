@@ -383,8 +383,14 @@
   .profsocial button { margin-right: 5px; }
   .dmquote { display: block; margin: -1px -3px 4px; padding: 2px 7px; border-left: 3px solid #316ac5; background: rgba(255,255,255,.55); border-radius: 0 4px 4px 0; font-size: 12px; color: #555; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
   .dmquote b { color: #1f55c6; margin-right: 5px; }
-  .dmrbtn { border: 0; background: none; color: #1f55c6; font-size: 11px; cursor: pointer; padding: 0 4px; }
-  .dmm:hover .dmrbtn, .dmrbtn:focus { visibility: visible; }
+  .dmrbtn { border: 0; background: none; color: #1f55c6; font-size: 11px; cursor: pointer; padding: 0 4px; visibility: hidden; }
+  .dmm:hover .dmrbtn, .dmm.act .dmrbtn, .dmrbtn:focus { visibility: visible; }
+  .dmrbtn.rm { color: #b3261e; }
+  .dmm div.dmremoved { font-style: italic; color: #888; background: #f4f4f4; }
+  body.dark .dmm div.dmremoved { background: #2a2c31; color: #999; }
+  .dmimg { display: block; max-width: 240px; max-height: 240px; border-radius: 6px; cursor: zoom-in; margin: 2px 0; }
+  #dmPicBtn { margin-right: 4px; padding: 0 8px; min-width: 0 !important; width: auto; flex: none; }
+  #picZoom .pzfull { max-width: 94vw; max-height: 88vh; border: 3px solid #fff; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.6); }
   .dmm.flash div { animation: msgflash 1.6s; }
   #dmReplyBar { display: flex; align-items: center; margin: 4px 0 0; padding: 4px 8px; background: #eef3fd; border: 1px solid #b9cbe8; border-left: 3px solid #316ac5; font-size: 12px; }
   #dmReplyBar[hidden] { display: none; }
@@ -393,7 +399,6 @@
   #dmReplyBar button { border: 0; background: none; color: #666; cursor: pointer; }
   body.dark .dmquote { background: rgba(0,0,0,.25); color: #bbb; }
   body.dark #dmReplyBar { background: #26304a; border-color: #3d4b6a; color: #bbb; }
-  @media (max-width: 640px) { .dmrbtn { visibility: visible; } }
   /* events: private + spots */
   .evpriv { display: inline-block; margin: 2px 0 2px 4px; padding: 0 6px; font-size: 10px; border-radius: 8px; background: #f2e6ff; color: #6a2ca8; }
   .minehead { font-weight: bold; padding: 5px 8px; background: #eef3fd; border-bottom: 1px solid #c5d3ea; color: #1a2a55; }
@@ -624,7 +629,6 @@
   #eventsWin #evNewList { max-height: none !important; overflow: visible; }
   .mtgrid { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; margin-bottom: 8px; }
   .mtgrid label { font-weight: normal; }
-  .prof-points { font-weight: bold; color: #b8860b; margin: 2px 0; }
   .dmav { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 4px; color: #fff; font-weight: bold; font-size: 13px; flex-shrink: 0; overflow: hidden; margin-right: 8px; vertical-align: middle; }
   .dmav img { width: 100%; height: 100%; object-fit: cover; }
   .dmav.big { width: 30px; height: 30px; margin-right: 4px; }
@@ -712,31 +716,6 @@
   #picZoom .pz { width: var(--prof-zoom, 420px); height: var(--prof-zoom, 420px); max-width: 94vw; max-height: 88vh; border: 3px solid #fff; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.6); overflow: hidden; display: flex; align-items: center; justify-content: center; font: bold 160px "Trebuchet MS", sans-serif; color: #fff; }
   #picZoom .pz img { width: 100%; height: 100%; object-fit: cover; }
   #picZoom .pzname { position: absolute; bottom: 4vh; left: 0; right: 0; text-align: center; color: #fff; font: bold 18px "Trebuchet MS", sans-serif; text-shadow: 0 1px 3px #000; }
-  .rolepfx { margin-right: 4px; font-weight: normal; }
-  .rolepfx:empty { display: none; }
-  .prof-name .rolepfx { font-size: var(--prof-role, 14px); vertical-align: middle; }
-  .mck { font-family: "Courier New", monospace; }
-  .shopitem { display: flex; align-items: center; padding: 7px 4px; border-bottom: 1px solid #ddd; }
-  .shopitem:last-child { border-bottom: 0; }
-  .shopitem .si-main { flex: 1; min-width: 0; }
-  .shopitem .si-pv { font-size: 15px; }
-  .shopitem .si-desc { color: #555; font-size: 12.5px; margin-top: 2px; }
-  .shopitem .si-price { font-weight: bold; color: #b8860b; margin: 0 10px; white-space: nowrap; }
-  .shophead { display: flex; align-items: flex-start; margin-bottom: 8px; }
-  .shophead #shopIntro { flex: 1; margin-right: 10px; }
-  .shopbal { font: bold 16px "Trebuchet MS", sans-serif; color: #b8860b; white-space: nowrap; }
-  #shopWin { width: 470px; }
-  #shopList, #shopMine { max-height: 42vh; overflow-y: auto; }
-  #skrillaWin { width: 400px; }
-  .earn { width: 100%; border-collapse: collapse; }
-  .earn td { padding: 5px 6px; border-bottom: 1px solid #ddd; }
-  .earn td:last-child { text-align: right; font-weight: bold; color: #b8860b; white-space: nowrap; }
-  .mtrolelist { max-height: 160px; overflow-y: auto; background: #fff; padding: 2px 4px; }
-  .mtrole { display: flex; align-items: center; padding: 4px 2px; border-bottom: 1px solid #eee; }
-  .mtrole .mr-pv { flex: 1; min-width: 0; }
-  .mtrole small { color: #666; margin: 0 6px; white-space: nowrap; }
-  .mtrpv { display: inline-block; padding: 3px 8px; background: #fff; border: 1px solid #ccc; min-width: 120px; }
-  .mtstyles label { margin-right: 6px; white-space: nowrap; }
   .winbody { padding: 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; flex: 1 1 auto; }
   .prof-top { display: flex; align-items: center; margin-bottom: 10px; }
   .avatar { width: var(--prof-av, 92px); height: var(--prof-av, 92px); flex-shrink: 0; margin-right: 12px; }
@@ -744,8 +723,19 @@
   .prof-info { min-width: 0; flex: 1; }
   .prof-name { font: bold var(--prof-name, 18px) "Trebuchet MS", sans-serif; word-wrap: break-word; }
   .prof-status { display: flex; align-items: center; margin-top: 4px; font-size: var(--prof-status, 13px); }
-  #profBody .prof-meta, #profBody .prof-points { font-size: var(--prof-meta, 13px); }
+  #profBody .prof-meta { font-size: var(--prof-meta, 13px); }
   #profBody .albums { font-size: var(--prof-alb, 13px); }
+  #profBody.hasbg { background-size: cover; background-position: center; background-repeat: no-repeat; }
+  #profBody.bgimg .prof-info, #profBody.bgimg fieldset, #profBody.bgimg .btnrow { background: rgba(255,255,255,.86); border-radius: 6px; }
+  #profBody.bgimg .prof-info { padding: 6px 8px; }
+  #profBody.bgimg .btnrow { padding: 4px; }
+  #profBody.bgdark .prof-status, #profBody.bgdark .prof-meta, #profBody.bgdark fieldset legend, #profBody.bgdark .profsocial { color: #fff; }
+  #profBody.bgdark fieldset { border-color: rgba(255,255,255,.5); }
+  #profBody.bgdark .prof-name:not([style*="color"]) { color: #fff; }
+  #profBody.bgimg fieldset legend { background: rgba(255,255,255,.86); border-radius: 4px; padding: 0 4px; }
+  body.dark #profBody.bgimg .prof-info, body.dark #profBody.bgimg fieldset, body.dark #profBody.bgimg .btnrow { background: rgba(30,32,36,.86); }
+  .bgbtns { margin-top: 6px; }
+  .bgbtns button { margin-right: 5px; }
   .prof-status > span:first-child { margin-right: 5px; }
   .prof-meta { color: #666; margin-top: 4px; }
   .picbtns { margin-top: 6px; }
@@ -901,7 +891,6 @@
     <div class="mi" id="radioTab" hidden><span tabindex="0">📻 Radio</span></div>
     <div class="mi" id="eventsTab"><span tabindex="0">📅 Events</span></div>
     <div class="mi" id="dmTab"><span tabindex="0">💬 Messages<b class="rbadge" id="dmBadge" hidden></b></span></div>
-    <div class="mi" id="shopTab"><span tabindex="0">🛒 Shop</span></div>
     <div class="mi" id="modMenu" hidden><span tabindex="0">Mod<b class="rbadge" id="modBadge" hidden></b></span><div class="menu">
       <div data-act="modtools" tabindex="0">🛠️ Mod tools…</div><hr>
       <div data-act="inbox" tabindex="0">📬 Inbox<b class="rbadge" id="inboxBadge" hidden></b></div>
@@ -913,7 +902,6 @@
     <div class="mi"><span tabindex="0">Help</span><div class="menu">
       <div data-act="cmds" tabindex="0">Chat commands (/help)</div>
       <div data-act="help" tabindex="0">How music links work</div>
-      <div data-act="skrilla" tabindex="0">⛃ How to earn Skrilla</div>
       <div data-act="ads" tabindex="0">Remove ads</div>
       <div data-act="suggest" tabindex="0">💬 Send a suggestion / ask for help…</div></div></div>
   </div>
@@ -983,6 +971,7 @@
 <div class="window float" id="profileWin" hidden>
   <div class="titlebar"><span class="ico">👤</span><span class="ttl" id="profTitle">Profile</span><button class="tbtn close" data-close="profileWin">✕</button></div>
   <div class="winbody" id="profBody"></div>
+  <input type="file" id="bgInput" accept="image/*" hidden>
 </div>
 <input type="file" id="photoInput" accept="image/*" hidden>
 
@@ -1025,7 +1014,7 @@
       <label class="row">"… has signed out"&nbsp;<select class="xp" id="prefLeaves"><option value="auto">Like the mods set it</option><option value="on">Show</option><option value="off">Hide</option></select></label>
     </fieldset>
     <fieldset><legend>Private messages</legend>
-      <label class="row">Delete my private messages after&nbsp;<select class="xp" id="prefDmKeep"><option value="off">Never</option><option value="1d">1 day</option><option value="3d">3 days</option><option value="7d">1 week</option><option value="30d">1 month</option></select></label>
+      <label class="row">Delete my private messages sooner, after&nbsp;<select class="xp" id="prefDmKeep"><option value="off">Never</option><option value="1d">1 day</option><option value="3d">3 days</option><option value="7d">1 week</option><option value="30d">1 month</option></select></label>
       <div class="hint2">Older messages are deleted for both people in the chat when you open it.</div>
     </fieldset>
     <fieldset><legend>Change PIN</legend>
@@ -1054,26 +1043,6 @@
 </div>
 
 <!-- ================= REMOVE ADS (help) ================= -->
-<div class="window float" id="shopWin" hidden>
-  <div class="titlebar"><span class="ico">🛒</span><span class="ttl" id="shopTitle">Shop</span><button class="tbtn close" data-close="shopWin">✕</button></div>
-  <div class="winbody">
-    <div class="shophead"><div id="shopIntro"></div><div class="shopbal" id="shopBal"></div></div>
-    <div class="hint2" id="shopClosed" hidden>🔒 The shop is closed right now. You can still use the prefixes you have.</div>
-    <fieldset><legend>Prefixes for sale</legend><div id="shopList"></div></fieldset>
-    <fieldset><legend>My prefixes</legend><div id="shopMine"></div></fieldset>
-    <div class="mtstatus" id="shopMsg"></div>
-    <div class="btnrow"><button class="xp" type="button" id="shopHow">⛃ How to earn Skrilla</button><button class="xp" type="button" data-close="shopWin">Close</button></div>
-  </div>
-</div>
-<div class="window float" id="skrillaWin" hidden>
-  <div class="titlebar"><span class="ico">⛃</span><span class="ttl">How to earn Skrilla</span><button class="tbtn close" data-close="skrillaWin">✕</button></div>
-  <div class="winbody">
-    <p style="margin-top:0">Skrilla ⛃ is the money of AntiSocial. You get it for joining in, and you can spend it in the 🛒 Shop.</p>
-    <table class="earn" id="earnTable"></table>
-    <p class="hint2" id="earnMine"></p>
-    <div class="btnrow"><button class="xp" type="button" id="earnShop">🛒 Open the shop</button><button class="xp" type="button" data-close="skrillaWin">Close</button></div>
-  </div>
-</div>
 <div id="picZoom" hidden></div>
 <div class="window float" id="adsWin" hidden>
   <div class="titlebar"><span class="ico">🚫</span><span class="ttl">Remove ads</span><button class="tbtn close" data-close="adsWin">✕</button></div>
@@ -1165,7 +1134,7 @@
       <div class="dmto" id="dmTo">Pick a chat</div>
       <div class="dmmsgs sunken" id="dmMsgs"><div class="empty-note">Choose a friend on the left, or type /message name in the chat.</div></div>
       <div id="dmReplyBar" hidden><div class="rq"><b id="dmReplyName"></b><span id="dmReplyText"></span></div><button type="button" id="dmReplyCancel" title="Cancel reply">✕</button></div>
-      <form class="sendrow" id="dmForm"><input class="xp" id="dmInput" maxlength="1000" autocomplete="off" placeholder="Write a private message…" disabled><button class="xp" id="dmSend" disabled>Send</button></form>
+      <form class="sendrow" id="dmForm"><button class="xp" type="button" id="dmPicBtn" title="Send a picture" disabled>📷</button><input type="file" id="dmPicInput" accept="image/*" hidden><input class="xp" id="dmInput" maxlength="1000" autocomplete="off" placeholder="Write a private message…" disabled><button class="xp" id="dmSend" disabled>Send</button></form>
       <div class="hint2" id="dmNote"></div>
     </div>
   </div>
@@ -1224,7 +1193,7 @@
 <div class="window float" id="modToolsWin" hidden>
   <div class="titlebar"><span class="ico">🛠️</span><span class="ttl">Mod tools</span><button class="tbtn close" data-close="modToolsWin">✕</button></div>
   <div class="winbody">
-    <div class="ptype mttabs" id="mtTabs"><button type="button" data-t="people" class="on">👥 People</button><button type="button" data-t="chat">💬 Chat</button><button type="button" data-t="finds">🎧 Finds &amp; hearts</button><button type="button" data-t="invites">🎟️ Invites</button><button type="button" data-t="radio">📻 Radio</button><button type="button" data-t="points">⛃ Skrilla</button><button type="button" data-t="roles">🏷️ Roles &amp; shop</button><button type="button" data-t="layout">📐 Layout</button></div>
+    <div class="ptype mttabs" id="mtTabs"><button type="button" data-t="people" class="on">👥 People</button><button type="button" data-t="chat">💬 Chat</button><button type="button" data-t="finds">🎧 Finds &amp; hearts</button><button type="button" data-t="invites">🎟️ Invites</button><button type="button" data-t="radio">📻 Radio</button><button type="button" data-t="layout">📐 Layout</button></div>
 
     <div class="mtpane" id="mt_people">
       <div class="mtrow"><label for="mtName">Screen name</label><input class="xp" id="mtName" maxlength="20" autocomplete="off" placeholder="e.g. Bob99"></div>
@@ -1263,6 +1232,10 @@
         <label class="row"><input type="checkbox" id="mtJoins"> Show "… has signed in"</label>
         <label class="row"><input type="checkbox" id="mtLeaves"> Show "… has signed out"</label>
         <div class="hint2">People can still choose differently for themselves in ⚙️ Settings.</div>
+      </fieldset>
+      <fieldset><legend>Private messages</legend>
+        <label class="row">Delete private messages after&nbsp;<select class="xp" id="mtDmKeep"><option value="off">Never</option><option value="1d">1 day</option><option value="3d">3 days</option><option value="7d">1 week</option><option value="30d">1 month</option></select></label>
+        <div class="hint2">For everyone. People can pick a shorter time for their own chats in ⚙️ Settings.</div>
       </fieldset>
       <fieldset><legend>Polls</legend>
         <label class="row"><input type="checkbox" id="mtPollOn"> Wait between polls</label>
@@ -1315,60 +1288,6 @@
       </fieldset>
     </div>
 
-    <div class="mtpane" id="mt_points" hidden>
-      <fieldset><legend>⛃ Skrilla people get</legend>
-        <div class="mtgrid">
-          <label>🕒 Every 10 minutes online</label><input class="xp mtnum" id="mtPtOnline" type="number" min="0" max="50">
-          <label>💬 A chat message (max 1 a minute)</label><input class="xp mtnum" id="mtPtMessage" type="number" min="0" max="50">
-          <label>🎧 Adding a find</label><input class="xp mtnum" id="mtPtFind" type="number" min="0" max="50">
-          <label>❤️ Giving a heart</label><input class="xp mtnum" id="mtPtHeart" type="number" min="0" max="50">
-          <label>📊 Making a poll</label><input class="xp mtnum" id="mtPtPoll" type="number" min="0" max="50">
-          <label>🟠 Public event (request)</label><input class="xp mtnum" id="mtPtEventPublic" type="number" min="0" max="50">
-          <label>🔵 Friends event</label><input class="xp mtnum" id="mtPtEventPrivate" type="number" min="0" max="50">
-          <label>🟣 Private invite</label><input class="xp mtnum" id="mtPtEventInvite" type="number" min="0" max="50">
-        </div>
-        <button class="xp small" type="button" id="mtPtSave">💾 Save</button>
-        <div class="hint2">Everyone's Skrilla shows on their profile. Everyone can see this list in Help → How to earn Skrilla.</div>
-      </fieldset>
-      <fieldset><legend>Give or take Skrilla</legend>
-        Name <input class="xp" id="mtSkrWho" maxlength="20" autocomplete="off" placeholder="e.g. Bob99" style="width:110px">
-        ⛃ <input class="xp mtnum" id="mtSkrAmt" type="number" min="-1000000" max="1000000" placeholder="100">
-        <button class="xp small" type="button" id="mtSkrGive">➕ Give</button>
-        <button class="xp small" type="button" id="mtSkrTake">➖ Take</button>
-        <button class="xp small" type="button" id="mtSkrSet">✏️ Set to this</button>
-      </fieldset>
-    </div>
-    <div class="mtpane" id="mt_roles" hidden>
-      <fieldset><legend>Roles (prefixes)</legend><div class="sunken mtrolelist" id="mtRoleList"></div></fieldset>
-      <fieldset><legend id="mtRLegend">➕ New role</legend>
-        <div class="mtgrid">
-          <label>Prefix text</label><input class="xp" id="mtRName" maxlength="60" autocomplete="off" placeholder="e.g. [VIP]">
-          <label>Color</label><span><input type="color" id="mtRColor" value="#d4001b"> <label><input type="checkbox" id="mtRNoColor"> use their name color</label></span>
-          <label>Style</label><span class="mtstyles"><label><input type="checkbox" id="mtRB"> <b>Bold</b></label><label><input type="checkbox" id="mtRI"> <i>Italic</i></label><label><input type="checkbox" id="mtRU"> <u>Underline</u></label><label><input type="checkbox" id="mtRS"> <s>Strike</s></label><label><input type="checkbox" id="mtRK"> 🔀 Changing letters</label></span>
-          <label>Sell in the shop</label><span><input type="checkbox" id="mtRShop"> for ⛃ <input class="xp mtnum" id="mtRPrice" type="number" min="0" max="1000000" value="100"></span>
-          <label>Text in the shop</label><input class="xp" id="mtRDesc" maxlength="120" placeholder="e.g. Show everyone you're a VIP">
-          <label>Place in the shop (1 = first)</label><input class="xp mtnum" id="mtROrder" type="number" min="0" max="999" value="1">
-        </div>
-        <div style="margin-bottom:6px">Preview: <span class="mtrpv" id="mtRPreview"></span></div>
-        <div class="hint2" style="margin-bottom:6px">Minecraft codes work in the text too: <code>&amp;l</code> bold, <code>&amp;o</code> italic, <code>&amp;n</code> underline, <code>&amp;m</code> strike, <code>&amp;k</code> changing letters, <code>&amp;0</code>–<code>&amp;9</code> and <code>&amp;a</code>–<code>&amp;f</code> colors, <code>&amp;r</code> back to normal. Example: <code>&amp;6&amp;l[&amp;e&amp;kVIP&amp;6&amp;l]</code></div>
-        <button class="xp small" type="button" id="mtRSave">💾 Create role</button> <button class="xp small" type="button" id="mtRCancel" hidden>Cancel</button>
-      </fieldset>
-      <fieldset><legend>Give or take a role</legend>
-        Name <input class="xp" id="mtRWho" maxlength="20" autocomplete="off" placeholder="e.g. Bob99" style="width:110px">
-        <select class="xp" id="mtRPick"></select>
-        <button class="xp small" type="button" id="mtRGive">➕ Give</button>
-        <button class="xp small" type="button" id="mtRTake">➖ Take away</button>
-        <div class="hint2">A role you give shows before their name straight away. They can switch prefixes in the 🛒 Shop.</div>
-      </fieldset>
-      <fieldset><legend>🛒 Shop</legend>
-        <div class="mtgrid">
-          <label>Shop name</label><input class="xp" id="mtShopTitle" maxlength="40" placeholder="Shop">
-          <label>Welcome text</label><input class="xp" id="mtShopIntro" maxlength="200" placeholder="Spend your Skrilla on a prefix…">
-          <label>Shop is open</label><input type="checkbox" id="mtShopOpen">
-        </div>
-        <button class="xp small" type="button" id="mtShopSave">💾 Save shop</button>
-      </fieldset>
-    </div>
     <div class="mtpane" id="mt_layout" hidden>
       <fieldset><legend>Sizes for everyone</legend>
         <div class="hint2" style="margin-bottom:6px">Window sizes and text sizes for events, messages, the chat and the side panel.</div>
@@ -2357,7 +2276,7 @@ function firebaseBackend() {
           paths.push("radioTracks/".concat(w, "/").concat(uid));
         });
         yield del(paths.filter((x, i) => paths.indexOf(x) === i));
-        const core = ["profiles", "online", "friends", "friendOf", "dmIndex", "dmRead", "seen", "privateEvents", "heartLimits", "findPass", "pollPass", "friendRequests", "prefs", "evInvites", "mutes", "inviteEvents"].map((x) => x + "/" + uid);
+        const core = ["profiles", "online", "friends", "friendOf", "dmIndex", "dmRead", "seen", "privateEvents", "heartLimits", "findPass", "pollPass", "friendRequests", "prefs", "evInvites", "mutes", "inviteEvents", "profileBg"].map((x) => x + "/" + uid);
         core.push("names/" + name.toLowerCase());
         if (wasMod) core.push("mods/" + uid);
         yield del(core);
@@ -2391,7 +2310,7 @@ function firebaseBackend() {
     getShared() {
       return __async(this, null, function* () {
         const st = (yield req("GET", "settings", void 0, false).catch(() => null)) || {};
-        return { notices: st.notices, skip: st.skip, points: st.points };
+        return { notices: st.notices, skip: st.skip, dmKeep: st.dmKeep };
       });
     },
     setNotices: (n) => req("PUT", "settings/notices", n),
@@ -2399,6 +2318,7 @@ function firebaseBackend() {
     setPointValues: (p) => req("PUT", "settings/points", p),
     getPoints: (uid) => req("GET", "points/" + uid, void 0, false),
     getPath: (path) => req("GET", path, void 0, false),
+    removeDm: (conv, k, from, ts) => req("PUT", "dms/".concat(conv, "/").concat(k), { from, ts, removed: true }),
     patchRoot: (up) => req("PATCH", "", up),
     setPoints: (uid, n) => req("PUT", "points/" + uid, n),
     deleteAccount(uid, name, week, wasMod) {
@@ -2437,12 +2357,14 @@ function firebaseBackend() {
     getDmRead: (uid) => req("GET", "dmRead/" + uid),
     setDmRead: (uid, other) => req("PUT", "dmRead/".concat(uid, "/").concat(other), TS),
     getDms: (conv) => req("GET", "dms/" + conv + '?orderBy="$key"&limitToLast=150'),
-    sendDm(conv, from, fromName, to, toName, text, eventId, re) {
-      const up = {}, m = { from, text, ts: TS };
+    sendDm(conv, from, fromName, to, toName, text, eventId, re, img) {
+      const up = {}, m = { from, ts: TS };
+      if (text) m.text = text;
+      if (img) m.img = img;
       if (eventId) m.event = eventId;
       if (re) m.re = re;
       up["dms/".concat(conv, "/").concat(newKey())] = m;
-      const last = text.length > 100 ? text.slice(0, 99) + "…" : text;
+      const last = !text && img ? "📷 Picture" : text.length > 100 ? text.slice(0, 99) + "…" : text;
       up["dmIndex/".concat(from, "/").concat(to)] = { name: toName, last, from, ts: TS };
       up["dmIndex/".concat(to, "/").concat(from)] = { name: fromName, last, from, ts: TS };
       return req("PATCH", "", up);
@@ -3053,7 +2975,7 @@ function demoBackend() {
     getShared() {
       return __async(this, null, function* () {
         const st = load("demo-settings", {});
-        return { notices: st.notices, skip: st.skip, points: st.points };
+        return { notices: st.notices, skip: st.skip, dmKeep: this._get("settings/dmKeep") };
       });
     },
     setNotices(n) {
@@ -3080,6 +3002,11 @@ function demoBackend() {
     getPoints(uid) {
       return __async(this, null, function* () {
         return this._get("points/" + uid);
+      });
+    },
+    removeDm(conv, k, from, ts) {
+      return __async(this, null, function* () {
+        this._set("dms/".concat(conv, "/").concat(k), { from, ts, removed: true });
       });
     },
     getPath(path) {
@@ -3160,10 +3087,12 @@ function demoBackend() {
         return this._get("dms/" + conv);
       });
     },
-    sendDm(conv, from, fromName, to, toName, text, eventId, re) {
+    sendDm(conv, from, fromName, to, toName, text, eventId, re, img) {
       return __async(this, null, function* () {
         guard();
-        const ts = Date.now(), last = text.length > 100 ? text.slice(0, 99) + "…" : text, m = { from, text, ts };
+        const ts = Date.now(), last = !text && img ? "📷 Picture" : text.length > 100 ? text.slice(0, 99) + "…" : text, m = { from, ts };
+        if (text) m.text = text;
+        if (img) m.img = img;
         if (eventId) m.event = eventId;
         if (re) m.re = re;
         this._set("dms/".concat(conv, "/").concat(newKey()), m);
@@ -3585,12 +3514,6 @@ $$(".menubar .mi").forEach((mi) => {
       openFindsWin();
       return;
     }
-    if (mi.id === "shopTab") {
-      $$(".mi.open").forEach((x) => x.classList.remove("open"));
-      if (!$("shopWin").hidden) closeWin("shopWin");
-      else openShop();
-      return;
-    }
     if (mi.id === "dmTab") {
       $$(".mi.open").forEach((x) => x.classList.remove("open"));
       if (!$("msgWin").hidden) closeWin("msgWin");
@@ -3635,7 +3558,6 @@ $("menubar").addEventListener("click", (ev) => {
   if (act === "inbox") openInbox();
   if (act === "invites") openInvites();
   if (act === "ads") openWin("adsWin");
-  if (act === "skrilla") openSkrillaHelp();
   if (act === "help") sysLine("Paste a link from Spotify, Qobuz, Apple Music, Deezer, Tidal, YouTube Music, SoundCloud or Bandcamp and it shows the song, artist and cover. Choose which app opens them in File → Settings. Click a name to see their profile.");
   if (act.indexOf("u:") === 0) showProfile(act.slice(2));
   ev.stopPropagation();
@@ -3658,7 +3580,7 @@ var prefs = (() => {
     return { lang: "en", dark: false, bg: "bliss" };
   }
 })();
-var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "by": "door", "Prefixes for sale": "Prefixen te koop", "My prefixes": "Mijn prefixen", "Nothing for sale yet.": "Nog niets te koop.", "You don't have a prefix yet.": "Je hebt nog geen prefix.", "Use": "Gebruiken", "Stop using": "Niet meer gebruiken", "🛒 Buy": "🛒 Kopen", "✅ In use": "✅ In gebruik", "⛃ How to earn Skrilla": "⛃ Zo verdien je Skrilla", "How to earn Skrilla": "Zo verdien je Skrilla", "🛒 Open the shop": "🛒 Open de shop", "Close": "Sluiten", "🕒 Every 10 minutes you're online": "🕒 Elke 10 minuten dat je online bent", "💬 Sending a chat message (once a minute)": "💬 Een chatbericht sturen (1 keer per minuut)", "🎧 Adding a song or album to the finds": "🎧 Een nummer of album toevoegen aan de finds", "❤️ Giving someone's find a heart": "❤️ Iemands find een hartje geven", "📊 Making a poll": "📊 Een poll maken", "🟠 Asking for a public event": "🟠 Een openbaar event aanvragen", "🔵 Making a friends event": "🔵 Een vriendenevent maken", "🟣 Making a private invite": "🟣 Een privé-uitnodiging maken", "Chat notices": "Meldingen in de chat", "Like the mods set it": "Zoals de mods het instellen", "Show": "Tonen", "Hide": "Verbergen", "Private messages": "Privéberichten", "Never": "Nooit", "1 day": "1 dag", "3 days": "3 dagen", "1 week": "1 week", "1 month": "1 maand", "Delete my private messages after": "Verwijder mijn privéberichten na", "Older messages are deleted for both people in the chat when you open it.": "Oudere berichten worden voor beide mensen verwijderd als je de chat opent.", "Public (request)": "Openbaar (verzoek)", "Movie/Theater": "Film/Theater", "Food": "Eten", "Other": "Overig", "All": "Alles", "Layout settings": "Indeling", "Events window width": "Breedte evenementenvenster", "Events window height": "Hoogte evenementenvenster", "Description text size": "Tekstgrootte beschrijving", "Reset to default": "Standaard herstellen", "Save for everyone": "Opslaan voor iedereen", "Full screen": "Volledig scherm", "Back to normal size": "Terug naar normale grootte", "All your friends can see it. It goes in the calendar right away, no mod check.": "Al je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Only the friends you pick below can see it, and they get an invitation. It goes in the calendar right away.": "Alleen de vrienden die je hieronder kiest kunnen het zien, en ze krijgen een uitnodiging. Het komt meteen in de kalender.", "Friends event": "Vriendenevenement", "Private invite": "Privé-uitnodiging", "Edit": "Bewerken", "Save changes": "Wijzigingen opslaan", "Cancel editing": "Bewerken annuleren", "friends event": "vriendenevenement", "private invite": "privé-uitnodiging", "Friends event · all your friends can see it": "Vriendenevenement · al je vrienden kunnen het zien", "Who's invited?": "Wie is uitgenodigd?", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
+var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "by": "door", "Chat notices": "Meldingen in de chat", "Like the mods set it": "Zoals de mods het instellen", "Show": "Tonen", "Hide": "Verbergen", "Private messages": "Privéberichten", "Never": "Nooit", "1 day": "1 dag", "3 days": "3 dagen", "1 week": "1 week", "1 month": "1 maand", "Delete my private messages sooner, after": "Verwijder mijn privéberichten eerder, na", "🗑️ Remove": "🗑️ Verwijderen", "Profile background": "Achtergrond van je profiel", "📷 Picture or GIF…": "📷 Foto of GIF…", "Remove picture": "Foto weghalen", "Pictures are made smaller automatically. A GIF stays moving and can be up to 400 KB.": "Foto's worden automatisch kleiner gemaakt. Een GIF blijft bewegen en mag tot 400 KB zijn.", "🚫 message removed": "🚫 bericht verwijderd", "Delete private messages after": "Verwijder privéberichten na", "Older messages are deleted for both people in the chat when you open it.": "Oudere berichten worden voor beide mensen verwijderd als je de chat opent.", "Public (request)": "Openbaar (verzoek)", "Movie/Theater": "Film/Theater", "Food": "Eten", "Other": "Overig", "All": "Alles", "Layout settings": "Indeling", "Events window width": "Breedte evenementenvenster", "Events window height": "Hoogte evenementenvenster", "Description text size": "Tekstgrootte beschrijving", "Reset to default": "Standaard herstellen", "Save for everyone": "Opslaan voor iedereen", "Full screen": "Volledig scherm", "Back to normal size": "Terug naar normale grootte", "All your friends can see it. It goes in the calendar right away, no mod check.": "Al je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Only the friends you pick below can see it, and they get an invitation. It goes in the calendar right away.": "Alleen de vrienden die je hieronder kiest kunnen het zien, en ze krijgen een uitnodiging. Het komt meteen in de kalender.", "Friends event": "Vriendenevenement", "Private invite": "Privé-uitnodiging", "Edit": "Bewerken", "Save changes": "Wijzigingen opslaan", "Cancel editing": "Bewerken annuleren", "friends event": "vriendenevenement", "private invite": "privé-uitnodiging", "Friends event · all your friends can see it": "Vriendenevenement · al je vrienden kunnen het zien", "Who's invited?": "Wie is uitgenodigd?", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
 var NL_WORDS = {"Monday": "maandag", "Tuesday": "dinsdag", "Wednesday": "woensdag", "Thursday": "donderdag", "Friday": "vrijdag", "Saturday": "zaterdag", "Sunday": "zondag", "Mon": "ma", "Tue": "di", "Wed": "wo", "Thu": "do", "Fri": "vr", "Sat": "za", "Sun": "zo", "Mo": "Ma", "Tu": "Di", "We": "Wo", "Th": "Do", "Fr": "Vr", "Sa": "Za", "Su": "Zo", "January": "januari", "February": "februari", "March": "maart", "April": "april", "May": "mei", "June": "juni", "July": "juli", "August": "augustus", "September": "september", "October": "oktober", "November": "november", "December": "december", "Jan": "jan", "Feb": "feb", "Mar": "mrt", "Apr": "apr", "Jun": "jun", "Jul": "jul", "Aug": "aug", "Sep": "sep", "Oct": "okt", "Nov": "nov", "Dec": "dec"};
 var NL_PATTERNS = [
   [/^Friends \((\d+)\)$/, "Vrienden ($1)"],
@@ -3678,8 +3600,6 @@ var NL_PATTERNS = [
   [/^Gold hearts given (\d+)\/(\d+)$/, "Gouden hartjes gegeven $1/$2"],
   [/^Songs added (\d+)\/(\d+)$/, "Nummers toegevoegd $1/$2"],
   [/^Albums added (\d+)\/(\d+)$/, "Albums toegevoegd $1/$2"],
-  [/^Signed in as (.*) · ⛃ (-?\d+) Skrilla$/, "Ingelogd als $1 · ⛃ $2 Skrilla"],
-  [/^You need (\d+) more Skrilla$/, "Je hebt nog $1 Skrilla nodig"],
   [/^by (.*)$/, "door $1"],
   [/^Invited by (.*)$/, "Uitgenodigd door $1"],
   [/^Friends event from (.*)$/, "Vriendenevenement van $1"],
@@ -3689,7 +3609,7 @@ var NL_PATTERNS = [
   [/^(\d+)s left$/, "nog $1 s"]
 ];
 // never translate what people typed (messages, titles, names...)
-var I18N_SKIP = ".rolepfx, #mtRPreview, .si-pv, #picZoom, #messages .line .text, #messages .nick, .dmmsgs, .evtitle, .evdesc, .evmeta, .find .info, .ibtext, .pq, .popt .pl, .prof-name, .prof-status, .albums, .quote, #pickResults, .buddy, .dmrow, .frq b, .evmusic, #replyBar, .sk-song, textarea, script, style, .music, #radioTitle, #radioSub, #radioWho, .inv code, #dmTo, .ibhead .lnk, #evInvList label, #profName, #statusEdit";
+var I18N_SKIP = "#picZoom, #messages .line .text, #messages .nick, .dmmsgs, .evtitle, .evdesc, .evmeta, .find .info, .ibtext, .pq, .popt .pl, .prof-name, .prof-status, .albums, .quote, #pickResults, .buddy, .dmrow, .frq b, .evmusic, #replyBar, .sk-song, textarea, script, style, .music, #radioTitle, #radioSub, #radioWho, .inv code, #dmTo, .ibhead .lnk, #evInvList label, #profName, #statusEdit";
 function L(t) {
   return prefs.lang === "nl" && NL_DICT[t] ? NL_DICT[t] : t;
 }
@@ -3938,7 +3858,6 @@ function enterChat(user) {
     front($("mainWin"));
     fitViewport();
     $("mainTitle").textContent = "".concat(me.name, " — AntiSocial");
-    drawPoints();
     $("statusText").textContent = "Signed in as ".concat(me.name);
     $("statusMode").textContent = backend.mode === "demo" ? "Demo mode (this browser only)" : "Online";
     if (!started) {
@@ -3968,9 +3887,6 @@ function enterChat(user) {
     setInterval(loadLayout, 6e4);
     loadShared();
     setInterval(loadShared, 6e4);
-    loadRoles();
-    setInterval(loadRoles, 6e4);
-    loadPoints();
     watchDms();
     watchEvents();
     loadPrefs();
@@ -4017,8 +3933,7 @@ function sysLine(text) {
 function nickEl(name, uid, color) {
   const n = document.createElement("span");
   n.className = "nick" + (me && uid === me.uid ? " me" : "");
-  if (uid) n.appendChild(prefixFor(uid));
-  n.appendChild(document.createTextNode(name));
+  n.textContent = name;
   n.dataset.uid = uid || "";
   if (goodColor(color)) n.style.color = color;
   if (uid) n.onclick = () => showProfile(uid);
@@ -4290,7 +4205,6 @@ function renderBuddies(list) {
     const dot = document.createElement("span");
     dot.className = "dot";
     d.appendChild(dot);
-    d.appendChild(prefixFor(b.uid));
     d.appendChild(document.createTextNode(b.name));
     if (isOn && goodColor(b.color)) d.style.color = b.color;
     d.onclick = () => showProfile(b.uid);
@@ -4414,7 +4328,6 @@ $("sendForm").addEventListener("submit", (ev) => __async(null, null, function* (
     if (music) msg.music = music;
     if (replyTo) msg.re = replyTo;
     yield backend.send(msg);
-    addPoints("message");
     input.value = "";
     cancelReply();
   } catch (err) {
@@ -4785,7 +4698,6 @@ $("pollPost").onclick = () => __async(null, null, function* () {
   $("pollPost").disabled = true;
   try {
     yield backend.createPoll(poll, msg, pollDraft.usePass);
-    addPoints("poll");
     pollDraft = null;
     closeWin("pollWin");
   } catch (e2) {
@@ -5132,7 +5044,6 @@ function giveGold(f) {
     e.likes[me.uid] = "gold";
     renderFinds();
   }
-  addPoints("heart");
   backend.giveGold(findsWeek, f.uid, f.n, me.uid, count).catch((err) => {
     hearts.used.gold = count - 1;
     if (e && e.likes) delete e.likes[me.uid];
@@ -5180,7 +5091,6 @@ function addFind() {
     if (item.service) f.service = clip(item.service, 30);
     return backend.addFind(findsWeek, me.uid, n, f, usePass).then(() => {
       if (usePass) findRule.pass = false;
-      if (!(old && old.title)) addPoints("find");
     }).catch((err) => __async(null, null, function* () {
       throw new Error(/permission/i.test(err.message) ? old && old.title ? "Finds can't be replaced right now (ask a mod)." : yield explainRefusal("add finds") : "Couldn't add it: " + err.message);
     }));
@@ -6501,7 +6411,6 @@ function sendEventRequest() {
           x.only[u] = true;
         });
         const k = yield backend.addInviteEvent(me.uid, x);
-        addPoints("eventInvite");
         const eid = "i_" + me.uid + "_" + k;
         yield sendInvites(eid, x, picked);
         clearEventForm();
@@ -6510,7 +6419,6 @@ function sendEventRequest() {
         loadEvents();
       } else if (evVis === "private") {
         yield backend.addPrivateEvent(me.uid, x);
-        addPoints("eventPrivate");
         clearEventForm();
         closeWin("eventsWin");
         const nf = Object.keys(social.friends).length;
@@ -6518,7 +6426,6 @@ function sendEventRequest() {
         loadEvents();
       } else {
         const rk = yield backend.requestEvent(x);
-        addPoints("eventPublic");
         if (rk) {
           const mine = myReqIds();
           mine.push(rk);
@@ -6951,7 +6858,7 @@ function openChat(uid, name) {
   $("dmTo").appendChild(dmAvatar(uid, name, "big"));
   $("dmTo").appendChild(document.createTextNode(" " + name));
   $("dmTo").onclick = () => showProfile(uid);
-  $("dmInput").disabled = $("dmSend").disabled = false;
+  $("dmInput").disabled = $("dmSend").disabled = $("dmPicBtn").disabled = false;
   $("dmNote").textContent = isFriend(uid) ? "" : name + " isn't in your friends, so this chat won't show under Chats. Add them on their profile.";
   $("dmMsgs").innerHTML = '<div class="empty-note">Loading…</div>';
   openWin("msgWin");
@@ -6970,7 +6877,9 @@ function loadConv() {
     if (!uid) return;
     const v = yield backend.getDms(convId(me.uid, uid)).catch(() => void 0);
     if (v === void 0 || uid !== dm.open) return;
-    const KEEP = { "1d": 864e5, "3d": 2592e5, "7d": 6048e5, "30d": 2592e6 }[prefs.dmKeep];
+    const KMS = { "1d": 864e5, "3d": 2592e5, "7d": 6048e5, "30d": 2592e6 };
+    const ks = [KMS[prefs.dmKeep], KMS[dmKeepAll]].filter(Boolean);
+    const KEEP = ks.length ? Math.min.apply(null, ks) : 0;
     if (KEEP && v) {
       const conv = convId(me.uid, uid), cutoff = backend.now() - KEEP;
       Object.keys(v).forEach((k) => {
@@ -7000,7 +6909,7 @@ function drawConv() {
   let day = "";
   keys.forEach((k) => {
     const m = dm.msgs[k];
-    if (!m || typeof m.text !== "string") return;
+    if (!m || typeof m.text !== "string" && !m.img && !m.removed) return;
     const d = new Date(m.ts || 0), dk = ymd(d);
     if (dk !== day) {
       day = dk;
@@ -7008,8 +6917,23 @@ function drawConv() {
     }
     const row = elx("div", "dmm" + (m.from === me.uid ? " mine" : ""));
     row.dataset.key = k;
+    // tap a message to show its buttons (for touch screens)
+    row.onclick = (e) => {
+      if (e.target.tagName === "BUTTON" || e.target.tagName === "A" || e.target.tagName === "IMG") return;
+      const on = row.classList.contains("act");
+      $$("#dmMsgs .dmm.act").forEach((x) => x.classList.remove("act"));
+      if (!on) row.classList.add("act");
+    };
     if (m.from !== me.uid) row.appendChild(dmAvatar(m.from, dm.openName, "inmsg"));
     const bubble = elx("div");
+    if (m.removed) {
+      bubble.className = "dmremoved";
+      bubble.textContent = "🚫 message removed";
+      row.appendChild(bubble);
+      row.appendChild(elx("small", "", pad2(d.getHours()) + ":" + pad2(d.getMinutes())));
+      box.appendChild(row);
+      return;
+    }
     if (m.re && typeof m.re.text === "string") {
       // the message this one answers, shown small on top
       const q = elx("span", "dmquote");
@@ -7026,9 +6950,22 @@ function drawConv() {
       };
       bubble.appendChild(q);
     }
-    const txt = elx("span");
-    txt.innerHTML = linkify(m.text);
-    bubble.appendChild(txt);
+    if (PHOTO_RE.test(m.img || "")) {
+      const im = document.createElement("img");
+      im.className = "dmimg";
+      im.src = m.img;
+      im.alt = "picture";
+      im.onload = () => {
+        box.scrollTop = box.scrollHeight;
+      };
+      im.onclick = () => zoomImg(m.img);
+      bubble.appendChild(im);
+    }
+    if (typeof m.text === "string" && m.text) {
+      const txt = elx("span");
+      txt.innerHTML = linkify(m.text);
+      bubble.appendChild(txt);
+    }
     if (typeof m.event === "string") {
       const ob = elx("button", "xp small dminv", "📅 Open event");
       ob.type = "button";
@@ -7053,13 +6990,27 @@ function drawConv() {
       const rb = elx("button", "dmrbtn", "↩️ Reply");
       rb.type = "button";
       rb.onclick = () => {
-        dm.replyTo = { id: k, name: m.from === me.uid ? me.name : dm.openName, text: clip(m.text.replace(/\s+/g, " "), 140) };
+        dm.replyTo = { id: k, name: m.from === me.uid ? me.name : dm.openName, text: m.text ? clip(m.text.replace(/\s+/g, " "), 140) : "📷 Picture" };
         $("dmReplyName").textContent = dm.replyTo.name;
         $("dmReplyText").textContent = dm.replyTo.text;
         $("dmReplyBar").hidden = false;
         $("dmInput").focus();
       };
       meta.appendChild(rb);
+      if (m.from === me.uid) {
+        const xb = elx("button", "dmrbtn rm", "🗑️ Remove");
+        xb.type = "button";
+        xb.onclick = () => {
+          if (!confirm("Remove this message? It will say \u201Cmessage removed\u201D for both of you.")) return;
+          backend.removeDm(convId(me.uid, dm.open), k, me.uid, m.ts).then(() => {
+            dm.msgs[k] = { from: me.uid, ts: m.ts, removed: true };
+            drawConv();
+          }).catch((err) => {
+            $("dmNote").textContent = "Couldn't remove it: " + (/permission/i.test(err.message) ? "the database rules need updating." : err.message);
+          });
+        };
+        meta.appendChild(xb);
+      }
     }
     row.appendChild(meta);
     box.appendChild(row);
@@ -7073,6 +7024,64 @@ function dmCancelReply() {
   $("dmReplyBar").hidden = true;
 }
 $("dmReplyCancel").onclick = dmCancelReply;
+function zoomImg(src) {
+  const z = $("picZoom");
+  z.innerHTML = "";
+  const img = document.createElement("img");
+  img.className = "pzfull";
+  img.src = src;
+  img.alt = "";
+  z.appendChild(img);
+  z.hidden = false;
+}
+$("dmPicBtn").onclick = () => {
+  if (!dm.open) return;
+  $("dmPicInput").value = "";
+  $("dmPicInput").click();
+};
+$("dmPicInput").addEventListener("change", () => {
+  const f = $("dmPicInput").files && $("dmPicInput").files[0];
+  if (!f || !dm.open) return;
+  const to = dm.open, toName = dm.openName;
+  $("dmNote").textContent = "📷 Sending picture…";
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      // make it smaller so it fits in the database (max 900px, about 200 KB)
+      const MAX = 900, sc = Math.min(1, MAX / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * sc));
+      c.height = Math.max(1, Math.round(img.height * sc));
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      let q = 0.82, data = c.toDataURL("image/jpeg", q);
+      while (data.length > 25e4 && q > 0.3) {
+        q -= 0.12;
+        data = c.toDataURL("image/jpeg", q);
+      }
+      if (data.length > 28e4) {
+        $("dmNote").textContent = "That picture is too big. Try a smaller one.";
+        return;
+      }
+      backend.sendDm(convId(me.uid, to), me.uid, me.name, to, toName, "", null, dm.replyTo || null, data).then(() => {
+        $("dmNote").textContent = "";
+        dmCancelReply();
+        loadDmIndex();
+        return loadConv();
+      }).catch((err) => {
+        $("dmNote").textContent = "Couldn't send the picture: " + (/permission/i.test(err.message) ? "you may be muted, or the database rules need updating." : err.message);
+      });
+    };
+    img.onerror = () => {
+      $("dmNote").textContent = "That picture couldn't be opened. Try a JPG or PNG.";
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+});
 $("dmForm").addEventListener("submit", (e) => __async(null, null, function* () {
   e.preventDefault();
   const text = $("dmInput").value.trim();
@@ -7123,7 +7132,6 @@ function giveHeart(f) {
     e.likes[me.uid] = true;
   }
   renderFinds();
-  addPoints("heart");
   backend.heartFind(findsWeek, f.uid, f.n, me.uid, "all", count).catch((err) => {
     hearts.used.all = count - 1;
     if (e && e.likes) delete e.likes[me.uid];
@@ -7453,7 +7461,7 @@ var LAYOUT_FIELDS = [
   ["profile", "profName", "Name", 12, 34, 1, "px", 18, "--prof-name"],
   ["profile", "profRole", "Prefix (role)", 9, 30, 0.5, "px", 14, "--prof-role"],
   ["profile", "profStatus", "Status", 10, 22, 0.5, "px", 13, "--prof-status"],
-  ["profile", "profMeta", "Member since, online, Skrilla", 9, 20, 0.5, "px", 13, "--prof-meta"],
+  ["profile", "profMeta", "Member since, online", 9, 20, 0.5, "px", 13, "--prof-meta"],
   ["profile", "profAlb", "Top 5 albums", 10, 20, 0.5, "px", 13, "--prof-alb"]
 ];
 var layout = {}, layoutDraft = null, lyTab = "events";
@@ -7582,6 +7590,7 @@ function openModTools(tab) {
   $("mtLimGold").value = findLimits.gold;
   $("mtHa").value = findLimits.hearts;
   $("mtJoins").checked = notices.joins;
+  $("mtDmKeep").value = dmKeepAll;
   $("mtLeaves").checked = notices.leaves;
   $("mtSkSecs").value = skipCfg.secs;
   $("mtSkPct").value = skipCfg.pct;
@@ -7589,11 +7598,6 @@ function openModTools(tab) {
   $("mtSkCool").value = skipCfg.cooldown;
   $("mtSkKeepPass").value = skipCfg.keepPass;
   $("mtSkKeepFail").value = skipCfg.keepFail;
-  PT_KEYS.forEach((k) => {
-    $("mtPt" + k.charAt(0).toUpperCase() + k.slice(1)).value = pointValues[k];
-  });
-  drawRolesPane();
-  loadRoles();
   backend.getRadioSettings().then((st) => {
     $("mtRadioLive").checked = st.strict;
     $("mtRadioShuffle").checked = st.shuffle;
@@ -7602,7 +7606,7 @@ function openModTools(tab) {
 }
 function mtTab(t) {
   $$("#mtTabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
-  ["people", "chat", "finds", "invites", "radio", "points", "roles", "layout"].forEach((x) => {
+  ["people", "chat", "finds", "invites", "radio", "layout"].forEach((x) => {
     $("mt_" + x).hidden = x !== t;
   });
   keepOnScreen($("modToolsWin"));
@@ -7673,6 +7677,12 @@ $("mtJoins").onchange = $("mtLeaves").onchange = () => mtSave(() => backend.setN
   notices.joins = $("mtJoins").checked;
   notices.leaves = $("mtLeaves").checked;
 }), "Saved.");
+$("mtDmKeep").onchange = () => {
+  const v = $("mtDmKeep").value;
+  mtSave(() => backend.patchRoot({ "settings/dmKeep": v }).then(() => {
+    dmKeepAll = v;
+  }), v === "off" ? "Private messages are kept now." : "Private messages are now deleted after " + $("mtDmKeep").selectedOptions[0].textContent + ".");
+};
 $("mtSkSave").onclick = () => {
   const cl = (v, a, b, d) => {
     const n = Math.round(+v);
@@ -7680,13 +7690,6 @@ $("mtSkSave").onclick = () => {
   };
   const c = { secs: cl($("mtSkSecs").value, 10, 300, 30), pct: cl($("mtSkPct").value, 1, 100, 60), silent: $("mtSkSilent").value, cooldown: cl($("mtSkCool").value, 0, 120, 0), keepPass: cl($("mtSkKeepPass").value, 0, 600, 3), keepFail: cl($("mtSkKeepFail").value, 0, 600, 0) };
   mtSave(() => backend.setSkipCfg(c).then(() => Object.assign(skipCfg, c)), "Saved the vote-to-skip rules.");
-};
-$("mtPtSave").onclick = () => {
-  const p = {};
-  PT_KEYS.forEach((k) => {
-    p[k] = Math.max(0, Math.min(50, Math.round(+$("mtPt" + k.charAt(0).toUpperCase() + k.slice(1)).value) || 0));
-  });
-  mtSave(() => backend.setPointValues(p).then(() => Object.assign(pointValues, p)), "Saved. Everyone sees the new amounts in Help → How to earn Skrilla.");
 };
 $("mtManageMods").onclick = () => openMods();
 $("mtDelete").onclick = () => {
@@ -7723,14 +7726,8 @@ $("mtLayout").onclick = () => openLayoutWin();
 $("pollBtnBar").onclick = () => openPollMaker();
 
 // ---------- shared settings: chat notices, vote-to-skip rules, points ----------
-var notices = { joins: true, leaves: true };
+var notices = { joins: true, leaves: true }, dmKeepAll = "off";
 var skipCfg = { secs: 30, pct: 60, silent: "yes", cooldown: 0, keepPass: 3, keepFail: 0 };
-var pointValues = { online: 1, message: 1, find: 5, heart: 1, poll: 3, eventPublic: 10, eventPrivate: 5, eventInvite: 5 };
-var PT_KEYS = ["online", "message", "find", "heart", "poll", "eventPublic", "eventPrivate", "eventInvite"];
-var PT_LABEL = { online: "🕒 Every 10 minutes you're online", message: "💬 Sending a chat message (once a minute)", find: "🎧 Adding a song or album to the finds", heart: "❤️ Giving someone's find a heart", poll: "📊 Making a poll", eventPublic: "🟠 Asking for a public event", eventPrivate: "🔵 Making a friends event", eventInvite: "🟣 Making a private invite" };
-function skr(n) {
-  return "⛃ " + n + " Skrilla";
-}
 function loadShared() {
   return __async(this, null, function* () {
     if (!backend.getShared) return;
@@ -7738,7 +7735,7 @@ function loadShared() {
     if (!st) return;
     if (st.notices) Object.assign(notices, st.notices);
     if (st.skip) Object.assign(skipCfg, st.skip);
-    if (st.points) Object.assign(pointValues, st.points);
+    dmKeepAll = st.dmKeep || "off";
     SKIP_VOTE_MS = skipCfg.secs * 1e3;
   });
 }
@@ -7746,41 +7743,6 @@ function showNotice(kind) {
   const mine = prefs[kind] || "auto";
   return mine === "auto" ? notices[kind] !== false : mine === "on";
 }
-// ---------- points ----------
-var myPoints = 0, pointsLoaded = false, lastMsgPoint = 0;
-function loadPoints() {
-  return __async(this, null, function* () {
-    if (!me || !backend.getPoints) return;
-    const v = yield backend.getPoints(me.uid).catch(() => null);
-    myPoints = typeof v === "number" ? v : 0;
-    pointsLoaded = true;
-    drawPoints();
-  });
-}
-function drawPoints() {
-  if (!me) return;
-  $("statusText").textContent = "Signed in as ".concat(me.name, " · ", skr(myPoints));
-  if (!$("shopWin").hidden) $("shopBal").textContent = skr(myPoints);
-}
-function addPoints(what) {
-  if (!me || !pointsLoaded || !backend.setPoints) return;
-  if (what === "message") {
-    if (Date.now() - lastMsgPoint < 6e4) return;
-    lastMsgPoint = Date.now();
-  }
-  const n = pointValues[what] || 0;
-  if (n <= 0) return;
-  myPoints += n;
-  drawPoints();
-  backend.setPoints(me.uid, myPoints).catch(() => {
-    myPoints -= n;
-    drawPoints();
-  });
-}
-setInterval(() => {
-  // a little for being online (only while the page is actually open in front of you)
-  if (me && !document.hidden) addPoints("online");
-}, 6e5);
 // ---------- skip vote: loud alert so listeners notice ----------
 var skipAlerted = {};
 function alertSkip(id, v) {
@@ -7789,104 +7751,6 @@ function alertSkip(id, v) {
   if (tunedIn() || radio.open) playSound("skip");
 }
 
-// ---------- roles / prefixes (Minecraft-style formatting) ----------
-var MC_COLORS = { "0": "#000000", "1": "#0000aa", "2": "#00aa00", "3": "#00aaaa", "4": "#aa0000", "5": "#aa00aa", "6": "#ffaa00", "7": "#aaaaaa", "8": "#555555", "9": "#5555ff", a: "#55ff55", b: "#55ffff", c: "#ff5555", d: "#ff55ff", e: "#ffff55", f: "#ffffff" };
-function stripCodes(t) {
-  return String(t || "").replace(/[&§][0-9a-fklmnor]/gi, "");
-}
-function roleEl(r, cls) {
-  const box = elx("span", "rolepfx" + (cls ? " " + cls : ""));
-  if (!r || !r.name) return box;
-  const base = { c: COLOR_RE.test(r.color || "") ? r.color : "", b: !!r.b, i: !!r.i, u: !!r.u, s: !!r.s, k: !!r.k };
-  let cur = Object.assign({}, base), buf = "";
-  const flush = () => {
-    if (!buf) return;
-    const sp = document.createElement("span");
-    sp.textContent = buf;
-    if (cur.c) sp.style.color = cur.c;
-    sp.style.fontWeight = cur.b ? "bold" : "normal";
-    if (cur.i) sp.style.fontStyle = "italic";
-    const dec = [];
-    if (cur.u) dec.push("underline");
-    if (cur.s) dec.push("line-through");
-    if (dec.length) sp.style.textDecoration = dec.join(" ");
-    if (cur.k) {
-      sp.className = "mck";
-      sp.setAttribute("data-t", buf);
-    }
-    box.appendChild(sp);
-    buf = "";
-  };
-  const t = String(r.name);
-  for (let i = 0; i < t.length; i++) {
-    const ch = t.charAt(i), nx = t.charAt(i + 1).toLowerCase();
-    if ((ch === "&" || ch === "§") && /^[0-9a-fklmnor]$/.test(nx)) {
-      flush();
-      i++;
-      if (MC_COLORS[nx]) cur = { c: MC_COLORS[nx], b: false, i: false, u: false, s: false, k: false };
-      else if (nx === "l") cur.b = true;
-      else if (nx === "o") cur.i = true;
-      else if (nx === "n") cur.u = true;
-      else if (nx === "m") cur.s = true;
-      else if (nx === "k") cur.k = true;
-      else if (nx === "r") cur = Object.assign({}, base);
-    } else buf += ch;
-  }
-  flush();
-  return box;
-}
-// the "changing letters" (Minecraft &k)
-var MCK_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789#$%&?@";
-setInterval(() => {
-  const els = document.querySelectorAll(".mck");
-  for (let i = 0; i < els.length; i++) {
-    const e = els[i];
-    if (!e.offsetParent) continue;
-    const t = e.getAttribute("data-t") || "";
-    let o = "";
-    for (let j = 0; j < t.length; j++) o += t.charAt(j) === " " ? " " : MCK_CHARS.charAt(Math.floor(Math.random() * MCK_CHARS.length));
-    e.textContent = o;
-  }
-}, 70);
-var roleData = { roles: {}, have: {}, active: {}, shop: {}, loaded: false };
-function loadRoles() {
-  return __async(this, null, function* () {
-    if (!backend.getPath) return;
-    const r = yield Promise.all(["roles", "userRoles", "activeRole", "settings/shop"].map((x) => backend.getPath(x).catch(() => null)));
-    roleData.roles = r[0] || {};
-    roleData.have = r[1] || {};
-    roleData.active = r[2] || {};
-    roleData.shop = r[3] || {};
-    roleData.loaded = true;
-    refreshPrefixes();
-    if (!$("shopWin").hidden) drawShop();
-    if (!$("modToolsWin").hidden) drawRolesPane();
-  });
-}
-function roleOf(uid) {
-  const id = roleData.active[uid], r = id && roleData.roles[id];
-  return r && roleData.have[uid] && roleData.have[uid][id] ? r : null;
-}
-function prefixFor(uid, cls) {
-  const e = roleEl(roleOf(uid), cls);
-  e.setAttribute("data-uid", uid || "");
-  return e;
-}
-function refreshPrefixes() {
-  $$(".rolepfx[data-uid]").forEach((e) => {
-    const n = prefixFor(e.getAttribute("data-uid"), e.className.replace(/\brolepfx\b/, "").trim());
-    if (e.parentNode) e.parentNode.replaceChild(n, e);
-  });
-}
-function roleIds(onlyShop) {
-  return Object.keys(roleData.roles).filter((id) => !onlyShop || roleData.roles[id].shop).sort((a, b) => {
-    const x = roleData.roles[a], y = roleData.roles[b];
-    return (x.order || 0) - (y.order || 0) || (stripCodes(x.name) < stripCodes(y.name) ? -1 : 1);
-  });
-}
-function holdersOf(id) {
-  return Object.keys(roleData.have).filter((u) => roleData.have[u] && roleData.have[u][id]);
-}
 // ---------- zoomed-in profile picture ----------
 function zoomPic(name, photo) {
   const z = $("picZoom");
@@ -7911,327 +7775,6 @@ $("picZoom").onclick = () => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") $("picZoom").hidden = true;
 });
-// ---------- shop ----------
-function shopMsg(t, bad) {
-  $("shopMsg").textContent = t;
-  $("shopMsg").className = "mtstatus" + (bad ? " bad" : "");
-}
-function openShop() {
-  shopMsg("");
-  drawShop();
-  openWin("shopWin");
-  loadPoints();
-  loadRoles();
-}
-function drawShop() {
-  if (!me) return;
-  const sh = roleData.shop || {}, open = sh.open !== false;
-  $("shopTitle").textContent = sh.title || "Shop";
-  $("shopIntro").textContent = sh.intro || "Spend your Skrilla on a prefix that shows before your name in the chat, the online list and on your profile.";
-  $("shopBal").textContent = skr(myPoints);
-  $("shopClosed").hidden = open;
-  const mine = roleData.have[me.uid] || {}, act = roleData.active[me.uid];
-  const list = $("shopList");
-  list.innerHTML = "";
-  const ids = roleIds(true);
-  if (!ids.length) list.appendChild(elx("div", "empty-note", "Nothing for sale yet."));
-  const row = (id, buyable) => {
-    const r = roleData.roles[id], price = r.price || 0;
-    const d = elx("div", "shopitem"), m = elx("div", "si-main"), pv = elx("div", "si-pv");
-    pv.appendChild(roleEl(r));
-    const nm = elx("b", "", me.name);
-    if (goodColor(me.color)) nm.style.color = me.color;
-    pv.appendChild(nm);
-    m.appendChild(pv);
-    if (buyable && r.desc) m.appendChild(elx("div", "si-desc", r.desc));
-    d.appendChild(m);
-    if (buyable && !mine[id]) d.appendChild(elx("span", "si-price", "⛃ " + price));
-    const b = elx("button", "xp small");
-    b.type = "button";
-    if (mine[id]) {
-      b.textContent = act === id ? "✅ In use" : "Use";
-      b.disabled = act === id;
-      b.onclick = () => useRole(id);
-      d.appendChild(b);
-      if (!buyable && act === id) {
-        const off = elx("button", "xp small", "Stop using");
-        off.type = "button";
-        off.style.marginLeft = "4px";
-        off.onclick = () => useRole(null);
-        d.appendChild(off);
-      }
-    } else {
-      b.textContent = "🛒 Buy";
-      b.disabled = !open || myPoints < price;
-      if (myPoints < price) b.title = "You need " + (price - myPoints) + " more Skrilla";
-      b.onclick = () => buyRole(id);
-      d.appendChild(b);
-    }
-    return d;
-  };
-  ids.forEach((id) => list.appendChild(row(id, true)));
-  const mbox = $("shopMine");
-  mbox.innerHTML = "";
-  const owned = roleIds(false).filter((id) => mine[id]);
-  if (!owned.length) mbox.appendChild(elx("div", "empty-note", "You don't have a prefix yet."));
-  owned.forEach((id) => mbox.appendChild(row(id, false)));
-}
-function useRole(id) {
-  return __async(this, null, function* () {
-    const up = {};
-    up["activeRole/" + me.uid] = id || null;
-    try {
-      yield backend.patchRoot(up);
-      if (id) roleData.active[me.uid] = id;
-      else delete roleData.active[me.uid];
-      refreshPrefixes();
-      drawShop();
-      shopMsg(id ? "✅ Your prefix changed." : "✅ You don't show a prefix now.");
-    } catch (err) {
-      shopMsg(err.message, true);
-    }
-  });
-}
-function buyRole(id) {
-  return __async(this, null, function* () {
-    const r = roleData.roles[id];
-    if (!r || !me) return;
-    const price = r.price || 0;
-    yield loadPoints();
-    if (myPoints < price) {
-      shopMsg("You need " + (price - myPoints) + " more Skrilla.", true);
-      return;
-    }
-    if (!confirm("Buy the prefix “" + stripCodes(r.name) + "” for ⛃ " + price + " Skrilla?")) return;
-    const up = {};
-    up["userRoles/" + me.uid + "/" + id] = true;
-    up["lastBuy/" + me.uid] = { role: id, ts: { ".sv": "timestamp" } };
-    if (price > 0) up["points/" + me.uid] = myPoints - price;
-    up["activeRole/" + me.uid] = id;
-    try {
-      yield backend.patchRoot(up);
-      myPoints -= price;
-      drawPoints();
-      shopMsg("✅ You bought it! It now shows before your name.");
-      yield loadRoles();
-    } catch (err) {
-      shopMsg(/permission/i.test(err.message) ? "That didn't work. Maybe the price just changed. Close the shop and try again." : err.message, true);
-      loadRoles();
-      loadPoints();
-    }
-  });
-}
-$("shopHow").onclick = () => openSkrillaHelp();
-// ---------- help: how to earn skrilla ----------
-function openSkrillaHelp() {
-  const t = $("earnTable");
-  t.innerHTML = "";
-  PT_KEYS.forEach((k) => {
-    const tr = document.createElement("tr");
-    tr.appendChild(elx("td", "", PT_LABEL[k]));
-    tr.appendChild(elx("td", "", "⛃ " + (pointValues[k] || 0)));
-    t.appendChild(tr);
-  });
-  $("earnMine").textContent = me ? "You have " + skr(myPoints) + " right now. The mods decide these amounts and can change them." : "";
-  openWin("skrillaWin");
-  loadShared().then(() => {
-    if (!$("skrillaWin").hidden) {
-      Array.prototype.forEach.call(t.rows, (tr, i) => {
-        tr.cells[1].textContent = "⛃ " + (pointValues[PT_KEYS[i]] || 0);
-      });
-    }
-  });
-}
-$("earnShop").onclick = () => {
-  closeWin("skrillaWin");
-  openShop();
-};
-// ---------- mod tools: roles & shop ----------
-var mtREdit = "";
-function mtRoleForm() {
-  return {
-    name: $("mtRName").value.trim().slice(0, 60),
-    color: $("mtRNoColor").checked ? "" : $("mtRColor").value.toLowerCase(),
-    b: $("mtRB").checked,
-    i: $("mtRI").checked,
-    u: $("mtRU").checked,
-    s: $("mtRS").checked,
-    k: $("mtRK").checked,
-    shop: $("mtRShop").checked,
-    price: Math.max(0, Math.min(1e6, Math.round(+$("mtRPrice").value) || 0)),
-    desc: $("mtRDesc").value.trim().slice(0, 120),
-    order: Math.max(0, Math.min(999, Math.round(+$("mtROrder").value) || 0))
-  };
-}
-function mtRPreview() {
-  const pv = $("mtRPreview");
-  pv.innerHTML = "";
-  const f = mtRoleForm();
-  pv.appendChild(roleEl(f.name ? f : { name: "[Role]", color: f.color, b: f.b, i: f.i, u: f.u, s: f.s, k: f.k }));
-  pv.appendChild(elx("b", "", me ? me.name : "Name"));
-}
-["mtRName", "mtRColor", "mtRNoColor", "mtRB", "mtRI", "mtRU", "mtRS", "mtRK"].forEach((id) => {
-  $(id).addEventListener("input", mtRPreview);
-  $(id).addEventListener("change", mtRPreview);
-});
-function mtRFill(r, id) {
-  mtREdit = id || "";
-  r = r || {};
-  $("mtRName").value = r.name || "";
-  $("mtRNoColor").checked = !!id && !COLOR_RE.test(r.color || "");
-  $("mtRColor").value = COLOR_RE.test(r.color || "") ? r.color : "#d4001b";
-  $("mtRB").checked = !!r.b;
-  $("mtRI").checked = !!r.i;
-  $("mtRU").checked = !!r.u;
-  $("mtRS").checked = !!r.s;
-  $("mtRK").checked = !!r.k;
-  $("mtRShop").checked = !!r.shop;
-  $("mtRPrice").value = typeof r.price === "number" ? r.price : 100;
-  $("mtRDesc").value = r.desc || "";
-  $("mtROrder").value = typeof r.order === "number" ? r.order : Object.keys(roleData.roles).length + 1;
-  $("mtRLegend").textContent = id ? "✏️ Change role" : "➕ New role";
-  $("mtRSave").textContent = id ? "💾 Save changes" : "💾 Create role";
-  $("mtRCancel").hidden = !id;
-  mtRPreview();
-}
-function drawRolesPane() {
-  const box = $("mtRoleList");
-  box.innerHTML = "";
-  const ids = roleIds(false);
-  if (!ids.length) box.appendChild(elx("div", "empty-note", "No roles yet. Make one below."));
-  ids.forEach((id) => {
-    const r = roleData.roles[id], d = elx("div", "mtrole"), pv = elx("span", "mr-pv");
-    pv.appendChild(roleEl(r));
-    d.appendChild(pv);
-    const n = holdersOf(id).length;
-    d.appendChild(elx("small", "", n + (n === 1 ? " person" : " people") + (r.shop ? " · 🛒 ⛃ " + (r.price || 0) : " · not for sale")));
-    const e = elx("button", "xp small", "✏️");
-    e.type = "button";
-    e.title = "Change";
-    e.onclick = () => mtRFill(r, id);
-    const x = elx("button", "xp small", "🗑️");
-    x.type = "button";
-    x.title = "Delete";
-    x.onclick = () => mtRDelete(id);
-    d.appendChild(e);
-    d.appendChild(x);
-    box.appendChild(d);
-  });
-  const pick = $("mtRPick"), was = pick.value;
-  pick.innerHTML = "";
-  ids.forEach((id) => {
-    const o = document.createElement("option");
-    o.value = id;
-    o.textContent = stripCodes(roleData.roles[id].name);
-    pick.appendChild(o);
-  });
-  if (was && roleData.roles[was]) pick.value = was;
-  const sh = roleData.shop || {};
-  if (document.activeElement !== $("mtShopTitle")) $("mtShopTitle").value = sh.title || "";
-  if (document.activeElement !== $("mtShopIntro")) $("mtShopIntro").value = sh.intro || "";
-  $("mtShopOpen").checked = sh.open !== false;
-  if (!$("mtRName").value && !mtREdit) mtRPreview();
-}
-function mtErr(err) {
-  mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true);
-}
-$("mtRCancel").onclick = () => mtRFill(null, "");
-$("mtRSave").onclick = () => __async(null, null, function* () {
-  const f = mtRoleForm();
-  if (!stripCodes(f.name).trim()) {
-    mtDone("Type the prefix text first.", true);
-    return;
-  }
-  const id = mtREdit || "r" + Date.now().toString(36);
-  try {
-    yield backend.patchRoot({ ["roles/" + id]: f });
-    mtDone("✅ " + (mtREdit ? "Saved " : "Made the role ") + stripCodes(f.name) + ".");
-    mtRFill(null, "");
-    yield loadRoles();
-  } catch (err) {
-    mtErr(err);
-  }
-});
-function mtRDelete(id) {
-  return __async(this, null, function* () {
-    const r = roleData.roles[id];
-    if (!r || !confirm("Delete the role " + stripCodes(r.name) + "? Everyone who has it loses it.")) return;
-    const up = {};
-    up["roles/" + id] = null;
-    holdersOf(id).forEach((u) => {
-      up["userRoles/" + u + "/" + id] = null;
-      if (roleData.active[u] === id) up["activeRole/" + u] = null;
-    });
-    try {
-      yield backend.patchRoot(up);
-      mtDone("✅ Deleted " + stripCodes(r.name) + ".");
-      if (mtREdit === id) mtRFill(null, "");
-      yield loadRoles();
-    } catch (err) {
-      mtErr(err);
-    }
-  });
-}
-function mtRWhoTarget(fn) {
-  const n = $("mtRWho").value.trim(), id = $("mtRPick").value;
-  if (!n) {
-    mtDone("Type a screen name first.", true);
-    return;
-  }
-  if (!id) {
-    mtDone("Make a role first.", true);
-    return;
-  }
-  targetFor(n, "").then((t) => fn(t, id)).catch(mtErr);
-}
-$("mtRGive").onclick = () => mtRWhoTarget((t, id) => {
-  const up = {};
-  up["userRoles/" + t.uid + "/" + id] = true;
-  up["activeRole/" + t.uid] = id;
-  return backend.patchRoot(up).then(() => {
-    mtDone("✅ " + t.name + " now has " + stripCodes(roleData.roles[id].name) + ".");
-    return loadRoles();
-  });
-});
-$("mtRTake").onclick = () => mtRWhoTarget((t, id) => {
-  const up = {};
-  up["userRoles/" + t.uid + "/" + id] = null;
-  if (roleData.active[t.uid] === id) up["activeRole/" + t.uid] = null;
-  return backend.patchRoot(up).then(() => {
-    mtDone("✅ Took " + stripCodes(roleData.roles[id].name) + " away from " + t.name + ".");
-    return loadRoles();
-  });
-});
-$("mtShopSave").onclick = () => {
-  const sh = { title: $("mtShopTitle").value.trim().slice(0, 40), intro: $("mtShopIntro").value.trim().slice(0, 200), open: $("mtShopOpen").checked };
-  mtSave(() => backend.patchRoot({ "settings/shop": sh }).then(() => {
-    roleData.shop = sh;
-  }), "Saved the shop.");
-};
-function mtSkr(mode) {
-  const n = $("mtSkrWho").value.trim(), amt = Math.round(+$("mtSkrAmt").value);
-  if (!n) {
-    mtDone("Type a screen name first.", true);
-    return;
-  }
-  if (isNaN(amt) || $("mtSkrAmt").value === "") {
-    mtDone("Type an amount first.", true);
-    return;
-  }
-  targetFor(n, "").then((t) => __async(null, null, function* () {
-    const cur = (yield backend.getPoints(t.uid)) || 0;
-    const nv = Math.max(0, mode === "set" ? amt : mode === "take" ? cur - Math.abs(amt) : cur + Math.abs(amt));
-    yield backend.setPoints(t.uid, nv);
-    if (me && t.uid === me.uid) {
-      myPoints = nv;
-      drawPoints();
-    }
-    mtDone("✅ " + t.name + " now has " + skr(nv) + ".");
-  })).catch(mtErr);
-}
-$("mtSkrGive").onclick = () => mtSkr("give");
-$("mtSkrTake").onclick = () => mtSkr("take");
-$("mtSkrSet").onclick = () => mtSkr("set");
 
 // ---------- radio: vote to skip ----------
 // Anyone listening can start a vote. Listeners have 30 seconds: Yes = skip, No = keep.
@@ -8911,8 +8454,14 @@ function showProfile(uid) {
     }
     viewing = Object.assign({ uid }, p);
     draft = null;
+    profBg = { uid, color: "", img: "" };
     drawProfile();
     openWin("profileWin");
+    const pb = backend.getPath ? yield backend.getPath("profileBg/" + uid).catch(() => null) : null;
+    if (viewing && viewing.uid === uid) {
+      profBg = { uid, color: pb && goodBg(pb.color) ? pb.color : "", img: pb && BG_RE.test(pb.img || "") ? pb.img : "" };
+      if (!draft) drawProfile();
+    }
   });
 }
 function albumsArray(p) {
@@ -8937,14 +8486,30 @@ function avatarEl(name, photo) {
   }
   return box;
 }
-var pointsCache = {};
-function profilePoints(uid) {
-  backend.getPoints(uid).then((v) => {
-    pointsCache[uid] = typeof v === "number" ? v : 0;
-    const el = $("profPoints");
-    if (el && viewing && viewing.uid === uid) el.textContent = skr(pointsCache[uid]);
-  }).catch(() => {
-  });
+// profile background: a color, or a picture / GIF (kept apart from the profile so it only loads when you open it)
+var profBg = { uid: "", color: "", img: "" };
+var BG_RE = /^data:image\/(jpeg|png|gif);base64,[A-Za-z0-9+/=]+$/;
+function goodBg(c) {
+  return COLOR_RE.test(c || "");
+}
+function isDarkColor(c) {
+  const n = parseInt(c.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+  return 0.299 * r + 0.587 * g + 0.114 * b < 140;
+}
+function applyProfBg(color, img) {
+  const body = $("profBody");
+  body.classList.remove("hasbg", "bgimg", "bgdark");
+  body.style.backgroundImage = "";
+  body.style.backgroundColor = "";
+  if (BG_RE.test(img || "")) {
+    body.classList.add("hasbg", "bgimg");
+    body.style.backgroundImage = 'url("' + img + '")';
+    if (goodBg(color)) body.style.backgroundColor = color;
+  } else if (goodBg(color)) {
+    body.classList.add("hasbg");
+    body.style.backgroundColor = color;
+    if (isDarkColor(color)) body.classList.add("bgdark");
+  }
 }
 function drawProfile() {
   const p = viewing, mine = me && p.uid === me.uid, editing = !!draft;
@@ -8956,18 +8521,62 @@ function drawProfile() {
   body.innerHTML = '\n    <div class="prof-top"><div class="prof-info">\n      <div class="prof-name" id="profName"></div>\n      <div class="prof-status"><span>💬</span>'.concat(editing ? '<input class="xp" id="statusEdit" maxlength="80" placeholder="Status message">' : "<span>".concat(esc(p.status || "No status"), "</span>"), "</div>\n      ").concat(since ? '<div class="prof-meta">Member since '.concat(esc(since), "</div>") : "", "\n      ").concat(presenceOf(p.uid) ? '<div class="prof-meta">'.concat(esc(presenceOf(p.uid)), "</div>") : "", "\n      ").concat(editing ? '<div class="picbtns"><button class="xp small" type="button" id="picBtn">📷 Change picture…</button>'.concat(PHOTO_RE.test(photo || "") ? '<button class="xp small" type="button" id="picRm">Remove picture</button>' : "", "</div>") : "", "\n    </div></div>\n    ").concat(editing ? '<fieldset><legend>Name color</legend><div class="swatches" id="swatches"></div><div class="colorpreview" id="colorPreview"></div><div class="err" id="colorErr"></div></fieldset>' : "", '\n    <fieldset><legend>Top 5 Albums</legend><ul class="albums sunken" id="albList"></ul></fieldset>\n    <div class="btnrow" id="profBtns"></div>');
   const av = avatarEl(p.name, photo);
   body.querySelector(".prof-top").insertBefore(av, body.querySelector(".prof-info"));
+  if (editing) applyProfBg(draft.bgColor, draft.bgImg);
+  else applyProfBg(profBg.uid === p.uid ? profBg.color : "", profBg.uid === p.uid ? profBg.img : "");
+  if (editing) {
+    const fs = document.createElement("fieldset");
+    fs.innerHTML = '<legend>Profile background</legend><div class="swatches" id="bgSwatches"></div><div class="bgbtns"><button class="xp small" type="button" id="bgPicBtn">📷 Picture or GIF…</button>' + (draft.bgImg ? '<button class="xp small" type="button" id="bgPicRm">Remove picture</button>' : "") + '</div><div class="hint2">Pictures are made smaller automatically. A GIF stays moving and can be up to 400 KB.</div><div class="err" id="bgErr"></div>';
+    body.insertBefore(fs, $("albList").parentNode);
+    const sw = $("bgSwatches");
+    const none = elx("button", "sw none" + (!draft.bgColor ? " on" : ""), "–");
+    none.type = "button";
+    none.title = "No color";
+    none.onclick = () => {
+      keepStatus();
+      draft.bgColor = "";
+      drawProfile();
+    };
+    sw.appendChild(none);
+    ["#fde2e4", "#fff1c1", "#d8f3dc", "#d6ecff", "#e8dcff", "#ffd6a5", "#1d3557", "#2b2d42", "#6a040f", "#14532d", "#3c096c", "#000000"].forEach((c) => {
+      const b = elx("button", "sw" + (draft.bgColor === c ? " on" : ""));
+      b.type = "button";
+      b.style.background = c;
+      b.title = c;
+      b.onclick = () => {
+        keepStatus();
+        draft.bgColor = c;
+        drawProfile();
+      };
+      sw.appendChild(b);
+    });
+    const pick = document.createElement("input");
+    pick.type = "color";
+    pick.title = "Pick any color";
+    pick.value = goodBg(draft.bgColor) ? draft.bgColor : "#d6ecff";
+    pick.style.cssText = "width:32px;height:24px;padding:0;border:1px solid #888;margin:0 6px 6px 0;cursor:pointer";
+    pick.onchange = () => {
+      keepStatus();
+      draft.bgColor = pick.value.toLowerCase();
+      drawProfile();
+    };
+    sw.appendChild(pick);
+    $("bgPicBtn").onclick = () => {
+      keepStatus();
+      $("bgInput").value = "";
+      $("bgInput").click();
+    };
+    if ($("bgPicRm")) $("bgPicRm").onclick = () => {
+      keepStatus();
+      draft.bgImg = "";
+      drawProfile();
+    };
+  }
   if (!editing) {
     av.classList.add("zoomable");
     av.title = "Click to make the picture bigger";
     av.onclick = () => zoomPic(p.name, photo);
   }
-  $("profName").textContent = "";
-  $("profName").appendChild(prefixFor(p.uid));
-  $("profName").appendChild(document.createTextNode(p.name));
-  const pp = elx("div", "prof-points", pointsCache[p.uid] !== void 0 ? skr(pointsCache[p.uid]) : "⛃ …");
-  pp.id = "profPoints";
-  $("profName").parentNode.insertBefore(pp, $("profName").nextSibling);
-  if (backend.getPoints) profilePoints(p.uid);
+  $("profName").textContent = p.name;
   if (goodColor(color)) $("profName").style.color = color;
   if (editing) {
     $("statusEdit").value = draft.status;
@@ -9082,7 +8691,7 @@ function drawProfile() {
   } else if (mine) {
     btns.innerHTML = '<button class="xp" type="button" id="profEdit">Edit Profile</button><button class="xp" type="button" data-close="profileWin">Close</button>';
     $("profEdit").onclick = () => {
-      draft = { status: p.status || "", albums: albumsArray(p), color: goodColor(p.color) ? p.color : "", photo: PHOTO_RE.test(p.photo || "") ? p.photo : "" };
+      draft = { status: p.status || "", albums: albumsArray(p), color: goodColor(p.color) ? p.color : "", photo: PHOTO_RE.test(p.photo || "") ? p.photo : "", bgColor: profBg.uid === p.uid ? profBg.color : "", bgImg: profBg.uid === p.uid ? profBg.img : "" };
       drawProfile();
     };
   } else {
@@ -9131,6 +8740,54 @@ $("photoInput").addEventListener("change", () => {
   };
   reader.readAsDataURL(f);
 });
+$("bgInput").addEventListener("change", () => {
+  const f = $("bgInput").files && $("bgInput").files[0];
+  if (!f || !draft) return;
+  const err = (t) => {
+    if ($("bgErr")) $("bgErr").textContent = t;
+  };
+  const reader = new FileReader();
+  if (f.type === "image/gif") {
+    // GIFs are kept as they are, so they keep moving
+    if (f.size > 4e5) {
+      err("That GIF is too big (" + Math.round(f.size / 1024) + " KB). It can be up to 400 KB.");
+      return;
+    }
+    reader.onload = () => {
+      if (!BG_RE.test(reader.result)) {
+        err("That GIF couldn't be read.");
+        return;
+      }
+      draft.bgImg = reader.result;
+      drawProfile();
+    };
+    reader.readAsDataURL(f);
+    return;
+  }
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const MAX = 800, sc = Math.min(1, MAX / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * sc));
+      c.height = Math.max(1, Math.round(img.height * sc));
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      let q = 0.82, data = c.toDataURL("image/jpeg", q);
+      while (data.length > 25e4 && q > 0.3) {
+        q -= 0.12;
+        data = c.toDataURL("image/jpeg", q);
+      }
+      draft.bgImg = data;
+      drawProfile();
+    };
+    img.onerror = () => err("That picture couldn't be opened. Try a JPG, PNG or GIF.");
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+});
 function saveMyProfile() {
   return __async(this, null, function* () {
     keepStatus();
@@ -9147,8 +8804,15 @@ function saveMyProfile() {
     const btn = $("profSave");
     btn.disabled = true;
     btn.textContent = "Saving…";
+    const bg = {};
+    if (goodBg(draft.bgColor)) bg.color = draft.bgColor;
+    if (BG_RE.test(draft.bgImg || "")) bg.img = draft.bgImg;
     try {
       yield backend.saveProfile(me.uid, data);
+      if (draft.bgColor !== profBg.color || draft.bgImg !== profBg.img) {
+        yield backend.patchRoot({ ["profileBg/" + me.uid]: bg.color || bg.img ? bg : null });
+        profBg = { uid: me.uid, color: bg.color || "", img: bg.img || "" };
+      }
       Object.keys(data).forEach((k) => {
         if (data[k] === null) delete viewing[k];
         else viewing[k] = data[k];
