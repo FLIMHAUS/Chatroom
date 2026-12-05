@@ -383,7 +383,7 @@
   .profsocial button { margin-right: 5px; }
   .dmquote { display: block; margin: -1px -3px 4px; padding: 2px 7px; border-left: 3px solid #316ac5; background: rgba(255,255,255,.55); border-radius: 0 4px 4px 0; font-size: 12px; color: #555; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
   .dmquote b { color: #1f55c6; margin-right: 5px; }
-  .dmrbtn { border: 0; background: none; color: #1f55c6; font-size: 11px; cursor: pointer; padding: 0 4px; visibility: hidden; }
+  .dmrbtn { border: 0; background: none; color: #1f55c6; font-size: 11px; cursor: pointer; padding: 0 4px; }
   .dmm:hover .dmrbtn, .dmrbtn:focus { visibility: visible; }
   .dmm.flash div { animation: msgflash 1.6s; }
   #dmReplyBar { display: flex; align-items: center; margin: 4px 0 0; padding: 4px 8px; background: #eef3fd; border: 1px solid #b9cbe8; border-left: 3px solid #316ac5; font-size: 12px; }
@@ -582,6 +582,43 @@
   #eventsWin.fullwin #evMineList.evlist { max-height: calc(100vh - 140px) !important; }
   #msgWin.fullwin .dmbody { height: calc(100vh - 56px); }
   #msgWin.fullwin .dmside { width: 280px; }
+  /* every size a mod can set (Mod → Layout settings) */
+  .evhead .evtitle { font-size: var(--ev-title, 16px); }
+  .evby { font-size: var(--ev-by, 13px); }
+  .evinfo { font-size: var(--ev-info, 13px); }
+  .evtags span { font-size: var(--ev-tags, 11.5px) !important; }
+  .evbtns button.xp, .evbtns .calbtn, .evbtns .evown { font-size: var(--ev-btn, 12.5px); }
+  .evgrid td { font-size: var(--ev-cal, 13px); }
+  #msgWin { width: var(--dm-w, 760px); }
+  .dmbody { height: var(--dm-h, 70vh); }
+  .dmmsgs, #dmInput { font-size: var(--dm-text, 14px); }
+  .dmrow b { font-size: var(--dm-list, 13.5px); }
+  .dmside { width: var(--dm-side, 220px); }
+  #messages { font-size: var(--chat-text, 14.5px); }
+  .line .ts { font-size: var(--chat-time, 12px); }
+  #msgInput { font-size: var(--chat-input, 14.5px); }
+  .menubar > .mi > span, .menu div { font-size: var(--menu-text, 13px); }
+  .buddycol { width: var(--side-w, 310px); }
+  .buddy { font-size: var(--side-names, 13.5px); }
+  .buddyhead { font-size: var(--side-head, 13px); }
+  .find .info b { font-size: var(--find-title, 13px); }
+  .find .info span, .find .info small { font-size: var(--find-sub, 12px); }
+  #lyRows { margin-top: 8px; }
+  #layoutWin { width: 470px; }
+  /* mod tools */
+  #modToolsWin { width: 560px; }
+  .mttabs { flex-wrap: wrap; }
+  .mttabs button { flex: 1 1 auto; }
+  .mtpane { margin-top: 10px; }
+  .mtpane fieldset button { margin: 0 4px 6px 0; }
+  .mtrow { display: flex; align-items: center; margin: 0 0 10px; }
+  .mtrow label { width: 100px; flex-shrink: 0; font-weight: bold; }
+  .mtnum { width: 62px !important; display: inline-block; margin: 0 4px; }
+  .mtdanger { border-color: #e3a0a0; }
+  .mtdanger legend { color: #b3261e; }
+  .mtcode { font: bold 18px Consolas, monospace; letter-spacing: 3px; color: #1a2a55; margin-top: 6px; }
+  .mtstatus { min-height: 16px; margin-top: 6px; color: #2e7d1f; font-weight: bold; }
+  .mtstatus.bad { color: #c00; }
   /* red count badges, inbox, invites */
   .rbadge { display: inline-block; min-width: 14px; height: 14px; line-height: 14px; margin-left: 4px; padding: 0 3px; border-radius: 7px; background: #e0201b; color: #fff; font: bold 9px Tahoma, sans-serif; text-align: center; vertical-align: 1px; box-shadow: 0 0 0 1px #fff; box-sizing: border-box; }
   .rbadge[hidden] { display: none; }
@@ -812,23 +849,22 @@
     <button class="tbtn close" title="Sign out" id="tbClose">✕</button>
   </div>
   <div class="menubar" id="menubar">
-    <div class="mi"><span tabindex="0">File</span><div class="menu">
-      <div data-act="profile" tabindex="0">My Profile…</div>
-      <div data-act="settings" tabindex="0">Settings…</div>
-      <div data-act="poll" tabindex="0">📊 Make a poll…</div><hr>
-      <div data-act="signout" tabindex="0">Sign Out</div></div></div>
+    <div class="mi"><span tabindex="0">⚙️ Settings</span><div class="menu">
+      <div data-act="profile" tabindex="0">👤 My Profile…</div>
+      <div data-act="settings" tabindex="0">⚙️ Settings…</div><hr>
+      <div data-act="signout" tabindex="0">🚪 Sign Out</div></div></div>
     <div class="mi" id="findsTab"><span tabindex="0">🎧 Finds</span></div>
     <div class="mi" id="radioTab" hidden><span tabindex="0">📻 Radio</span></div>
     <div class="mi" id="eventsTab"><span tabindex="0">📅 Events</span></div>
     <div class="mi" id="dmTab"><span tabindex="0">💬 Messages<b class="rbadge" id="dmBadge" hidden></b></span></div>
     <div class="mi" id="modMenu" hidden><span tabindex="0">Mod<b class="rbadge" id="modBadge" hidden></b></span><div class="menu">
+      <div data-act="modtools" tabindex="0">🛠️ Mod tools…</div><hr>
       <div data-act="inbox" tabindex="0">📬 Inbox<b class="rbadge" id="inboxBadge" hidden></b></div>
-      <div data-act="invites" tabindex="0">🎟 Invite codes…</div>
       <div data-act="evreq" id="evReqItem" tabindex="0">📅 Event requests…</div>
-      <div data-act="clearall" tabindex="0">Clear chat for everyone…</div>
-      <div data-act="autoclear" tabindex="0">🧹 Auto-clear chat…</div>
+      <div data-act="mt:radio" tabindex="0">📻 Radio settings…</div>
+      <div data-act="mt:chat" tabindex="0">⏱️ Poll cooldown…</div>
       <div data-act="layout" tabindex="0">📐 Layout settings…</div>
-      <div data-act="mods" id="manageModsItem" tabindex="0">Manage mods…</div></div></div>
+      <div data-act="mods" id="manageModsItem" tabindex="0" hidden>🛡️ Manage mods…</div></div></div>
     <div class="mi"><span tabindex="0">Help</span><div class="menu">
       <div data-act="cmds" tabindex="0">Chat commands (/help)</div>
       <div data-act="help" tabindex="0">How music links work</div>
@@ -843,7 +879,7 @@
         <div id="radioStart" class="rb-row">
           <span class="rb-logo">📻</span>
           <div class="info"><b>AntiSocial Radio</b><span>Everyone's finds from the last 4 weeks, live for everyone.</span><small class="err" id="radioMsg"></small></div>
-          <button class="xp small" id="radioTune" type="button" hidden>▶ Play</button>
+          <button class="xp small" id="radioTune" type="button" hidden>▶️ Play</button>
           <button class="rb-x" type="button" data-close="radioWin" title="Close the radio">✕</button>
         </div>
         <div id="radioMain" hidden>
@@ -851,8 +887,8 @@
             <img id="radioCover" alt="">
             <div class="info"><div class="radio-mode" id="radioMode"></div><b id="radioTitle"></b><span id="radioSub"></span><small id="radioWho"></small></div>
             <div class="rb-ctl">
-              <button class="xp small" id="radioPauseBtn" type="button">⏸ Pause</button>
-              <button class="xp small" id="radioSkipBtn" type="button" title="Skip just for you; the next song rejoins the live station">⏭ Skip</button>
+              <button class="xp small" id="radioPauseBtn" type="button">⏸️ Pause</button>
+              <button class="xp small" id="radioSkipBtn" type="button" title="Skip just for you; the next song rejoins the live station">⏭️ Skip</button>
               <button class="xp small" id="radioVoteBtn" type="button" title="Ask everyone listening to skip this song">Vote skip</button>
               <button class="xp small" id="radioLive" type="button">● LIVE</button>
               <span class="vol" title="Volume">🔊 <input type="range" id="radioVol" min="0" max="100" value="70"></span>
@@ -861,7 +897,7 @@
           </div>
           <div class="radio-prog"><div class="radio-track"><div id="radioBar"></div></div><span id="radioTime"></span></div>
         </div>
-        <div class="rb-foot"><span class="radio-next" id="radioNext"></span><span class="rb-info" id="radioInfo"></span><button class="xp small" id="radioModBtn" type="button" hidden>⚙ Radio settings</button></div>
+        <div class="rb-foot"><span class="radio-next" id="radioNext"></span><span class="rb-info" id="radioInfo"></span><button class="xp small" id="radioModBtn" type="button" hidden>⚙️ Radio settings</button></div>
         <fieldset id="radioModBox" class="rb-mod" hidden><legend>Radio settings (for everyone)</legend>
           <label class="row"><input type="checkbox" id="radioStrictChk"> Live only: no Skip or Go live buttons</label>
           <label class="row"><input type="checkbox" id="radioShuffleChk"> Shuffle all songs (album tracks too)</label>
@@ -873,6 +909,7 @@
         <button id="emojiBtn" title="Emoticons" type="button">🙂</button>
         <button id="musicBtn" title="Share an album" type="button">🎵</button>
         <button id="radioBtn" title="Radio" type="button" hidden>📻</button>
+        <button id="pollBtnBar" title="Make a poll" type="button">📊</button>
         <button id="eventsBtn" title="Events calendar" type="button">📅</button>
         <button id="sndBtn" title="Sounds on/off" type="button">🔔</button>
         <span class="hint">type /help for commands · paste a Spotify / Qobuz / Apple Music link</span>
@@ -885,7 +922,7 @@
       </form>
     </div>
     <div class="buddycol sunken" id="buddycol">
-      <div class="buddyhead fold" id="buddyHead" tabindex="0" title="Show / hide">▶ Online (0)</div>
+      <div class="buddyhead fold" id="buddyHead" tabindex="0" title="Show / hide">▶️ Online (0)</div>
       <div id="buddies"></div>
       <div class="buddyhead sub findshead"><span>🎧 This week's finds</span><button class="xp small" id="findsAdd" type="button">＋ Add</button></div>
       <div id="findsList"></div>
@@ -934,7 +971,7 @@
     <fieldset><legend>Sounds</legend>
       <label class="row"><input type="checkbox" id="sndMsg"> Play a sound for new messages</label>
       <label class="row"><input type="checkbox" id="sndOn"> Play a sound when someone signs in</label>
-      <div class="btnrow" style="margin-top:4px"><button class="xp small" id="sndTestMsg" type="button">▶ Message sound</button><button class="xp small" id="sndTestOn" type="button">▶ Sign-in sound</button></div>
+      <div class="btnrow" style="margin-top:4px"><button class="xp small" id="sndTestMsg" type="button">▶️ Message sound</button><button class="xp small" id="sndTestOn" type="button">▶️ Sign-in sound</button></div>
       <div class="hint2">Saved on this device. The 🔔 button next to the message box mutes everything.</div>
     </fieldset>
     <fieldset><legend>Change PIN</legend>
@@ -969,7 +1006,7 @@
     <p style="margin-top:0">The ads on the radio come from YouTube, not from this chat, so the chat itself can't remove them. You can get rid of them on your own computer:</p>
     <fieldset><legend>Option 1: a free ad blocker</legend>
       Install <b>AdGuard</b>, a free ad-blocking extension for Chrome, Firefox, Edge and Opera. It works in your own browser only.<br><br>
-      <a class="lnk" href="https://adguard.com/en/adguard-browser-extension/overview.html" target="_blank" rel="noopener noreferrer">⬇ Get the AdGuard browser extension</a>
+      <a class="lnk" href="https://adguard.com/en/adguard-browser-extension/overview.html" target="_blank" rel="noopener noreferrer">⬇️ Get the AdGuard browser extension</a>
       <div class="hint2" style="margin-top:6px">YouTube sometimes changes things so ad blockers stop working for a while. Updating the extension usually fixes it.</div>
     </fieldset>
     <fieldset><legend>Option 2: YouTube Premium</legend>
@@ -992,9 +1029,9 @@
 
 <!-- ================= EVENTS CALENDAR ================= -->
 <div class="window float" id="eventsWin" hidden>
-  <div class="titlebar"><span class="ico">📅</span><span class="ttl">Events</span><button class="tbtn" data-full="eventsWin" title="Full screen">⛶</button><button class="tbtn close" data-close="eventsWin">✕</button></div>
+  <div class="titlebar"><span class="ico">📅</span><span class="ttl">Events</span><button class="tbtn" data-full="eventsWin" title="Full screen">🖥️</button><button class="tbtn close" data-close="eventsWin">✕</button></div>
   <div class="winbody">
-    <div class="ptype evtabs"><button type="button" id="evTab_cal" class="on">📅 Calendar</button><button type="button" id="evTab_mine">⭐ My events</button><button type="button" id="evTab_add">＋ Add event</button><button type="button" id="evTab_req" hidden>🛡 Requests</button></div>
+    <div class="ptype evtabs"><button type="button" id="evTab_cal" class="on">📅 Calendar</button><button type="button" id="evTab_mine">⭐ My events</button><button type="button" id="evTab_add">＋ Add event</button><button type="button" id="evTab_req" hidden>🛡️ Requests</button></div>
     <div id="evPane_cal">
       <div id="evNewBox" hidden><div class="evnewhead" id="evNewHead">🔔 New events</div><div class="sunken evlist" id="evNewList"></div></div>
       <div class="evnav"><button class="xp small" type="button" id="evPrev" title="Previous month">◀</button><b id="evMonth"></b><button class="xp small" type="button" id="evNext" title="Next month">▶</button></div>
@@ -1008,7 +1045,7 @@
       <div class="sunken evlist" id="evMineList" style="max-height:420px"></div>
     </div>
     <div id="evPane_add" hidden>
-      <div class="evediting" id="evEditing" hidden>✏ You're editing <b id="evEditName"></b> <button class="xp small" type="button" id="evEditCancel">Cancel editing</button></div>
+      <div class="evediting" id="evEditing" hidden>✏️ You're editing <b id="evEditName"></b> <button class="xp small" type="button" id="evEditCancel">Cancel editing</button></div>
       <div class="field" id="evVisField"><label>Who can see it?</label>
         <div class="evtypes" id="evVis"><button type="button" data-vis="private" class="vfr on">👥 Friends event</button><button type="button" data-vis="invite" class="vinv">🔒 Private invite</button><button type="button" data-vis="public">🌍 Public (request)</button></div>
         <div class="hint2" id="evVisHint">All your friends can see it. It goes in the calendar right away, no mod check.</div>
@@ -1041,7 +1078,7 @@
 
 <!-- ================= PRIVATE MESSAGES ================= -->
 <div class="window float" id="msgWin" hidden>
-  <div class="titlebar"><span class="ico">💬</span><span class="ttl">Messages</span><button class="tbtn" data-full="msgWin" title="Full screen">⛶</button><button class="tbtn close" data-close="msgWin">✕</button></div>
+  <div class="titlebar"><span class="ico">💬</span><span class="ttl">Messages</span><button class="tbtn" data-full="msgWin" title="Full screen">🖥️</button><button class="tbtn close" data-close="msgWin">✕</button></div>
   <div class="winbody dmbody">
     <div class="dmside">
       <div id="frqBox" hidden><div class="dmhead">Friend requests</div><div class="dmlist sunken frqlist" id="frqList"></div></div>
@@ -1061,7 +1098,7 @@
 
 <!-- ================= INVITE FRIENDS TO AN EVENT ================= -->
 <div class="window float" id="evInviteWin" hidden>
-  <div class="titlebar"><span class="ico">✉</span><span class="ttl">Invite friends</span><button class="tbtn close" data-close="evInviteWin">✕</button></div>
+  <div class="titlebar"><span class="ico">✉️</span><span class="ttl">Invite friends</span><button class="tbtn close" data-close="evInviteWin">✕</button></div>
   <div class="winbody">
     <div class="hint2" id="evInvTitle" style="margin:0 0 6px"></div>
     <div class="sunken" id="evInvList"></div>
@@ -1096,7 +1133,7 @@
 
 <!-- ================= INVITE CODES (mods) ================= -->
 <div class="window float" id="inviteWin" hidden>
-  <div class="titlebar"><span class="ico">🎟</span><span class="ttl">Invite codes</span><button class="tbtn close" data-close="inviteWin">✕</button></div>
+  <div class="titlebar"><span class="ico">🎟️</span><span class="ttl">Invite codes</span><button class="tbtn close" data-close="inviteWin">✕</button></div>
   <div class="winbody">
     <div class="hint2" style="margin:0 0 6px">New people need a code to make an account. Each code works once, then it's gone.</div>
     <div class="btnrow" style="justify-content:flex-start;margin:0 0 6px"><button class="xp" id="invMake" type="button">＋ Make a new code</button></div>
@@ -1108,16 +1145,99 @@
   </div>
 </div>
 
+<!-- ================= MOD TOOLS ================= -->
+<div class="window float" id="modToolsWin" hidden>
+  <div class="titlebar"><span class="ico">🛠️</span><span class="ttl">Mod tools</span><button class="tbtn close" data-close="modToolsWin">✕</button></div>
+  <div class="winbody">
+    <div class="ptype mttabs" id="mtTabs"><button type="button" data-t="people" class="on">👥 People</button><button type="button" data-t="chat">💬 Chat</button><button type="button" data-t="finds">🎧 Finds &amp; hearts</button><button type="button" data-t="invites">🎟️ Invites</button><button type="button" data-t="radio">📻 Radio</button><button type="button" data-t="layout">📐 Layout</button></div>
+
+    <div class="mtpane" id="mt_people">
+      <div class="mtrow"><label for="mtName">Screen name</label><input class="xp" id="mtName" maxlength="20" autocomplete="off" placeholder="e.g. Bob99"></div>
+      <fieldset><legend>Ban and mute</legend>
+        <button class="xp small" type="button" data-mt="/ban">🚫 Ban</button>
+        <button class="xp small" type="button" data-mt="/unban">✅ Unban</button>
+        <button class="xp small" type="button" id="mtMute">🔇 Mute for</button> <input class="xp mtnum" id="mtMins" type="number" min="1" max="100000" placeholder="∞"> min
+        <button class="xp small" type="button" data-mt="/unmute">🔊 Unmute</button>
+        <button class="xp small" type="button" id="mtBanlist">📋 Who is banned?</button>
+      </fieldset>
+      <fieldset><legend>Passes (one time)</legend>
+        <button class="xp small" type="button" data-mt="/pollpass">📊 Extra poll without waiting</button>
+        <button class="xp small" type="button" data-mt="/findpass">🎧 Replace one find</button>
+      </fieldset>
+      <fieldset><legend>Hearts for this person (per week)</legend>
+        Albums <input class="xp mtnum" id="mtHa" type="number" min="0" max="50"> Songs <input class="xp mtnum" id="mtHs" type="number" min="0" max="50">
+        <button class="xp small" type="button" id="mtHeartsSet">❤️ Set</button>
+        <button class="xp small" type="button" id="mtHeartsReset">↩️ Back to normal</button>
+      </fieldset>
+      <fieldset id="mtOwnerBox"><legend>Mods (head mod only)</legend>
+        <button class="xp small" type="button" data-mt="/mod">🛡️ Make mod</button>
+        <button class="xp small" type="button" data-mt="/unmod">➖ Remove mod</button>
+        <button class="xp small" type="button" id="mtManageMods">🛡️ See all mods…</button>
+      </fieldset>
+      <fieldset class="mtdanger"><legend>Danger zone</legend>
+        <button class="xp small" type="button" id="mtDelete">🗑️ Delete this account and everything from it</button>
+      </fieldset>
+    </div>
+
+    <div class="mtpane" id="mt_chat" hidden>
+      <fieldset><legend>Clear the chat</legend>
+        <button class="xp small" type="button" id="mtClearNow">🧹 Clear the chat now (for everyone)</button>
+        <button class="xp small" type="button" id="mtAutoClear">⏰ Automatic clearing…</button>
+      </fieldset>
+      <fieldset><legend>Polls</legend>
+        <label class="row"><input type="checkbox" id="mtPollOn"> Wait between polls</label>
+        <div class="mtrow">Everyone can make a poll every <input class="xp mtnum" id="mtPollMins" type="number" min="1" max="10080"> minutes</div>
+        <button class="xp small" type="button" id="mtPollSave">💾 Save</button>
+      </fieldset>
+    </div>
+
+    <div class="mtpane" id="mt_finds" hidden>
+      <fieldset><legend>Weekly finds</legend>
+        <label class="row"><input type="checkbox" id="mtFindsReplace"> Everyone may replace their finds (off = a find is locked once added)</label>
+      </fieldset>
+      <fieldset><legend>Hearts per week for everyone</legend>
+        Albums <input class="xp mtnum" id="mtGa" type="number" min="0" max="50"> Songs <input class="xp mtnum" id="mtGs" type="number" min="0" max="50">
+        <button class="xp small" type="button" id="mtGlobalHearts">💾 Save</button>
+        <div class="hint2">For one person: use the 👥 People tab.</div>
+      </fieldset>
+    </div>
+
+    <div class="mtpane" id="mt_invites" hidden>
+      <fieldset><legend>Invite codes</legend>
+        <div class="hint2" style="margin-bottom:6px">New people need a one-time code to make an account.</div>
+        <button class="xp small" type="button" id="mtNewCode">➕ Make a new code</button>
+        <button class="xp small" type="button" id="mtCodes">🎟️ All codes…</button>
+        <div class="mtcode" id="mtCodeOut"></div>
+      </fieldset>
+    </div>
+
+    <div class="mtpane" id="mt_radio" hidden>
+      <fieldset><legend>Radio for everyone</legend>
+        <label class="row"><input type="checkbox" id="mtRadioLive"> Live only: nobody can skip songs</label>
+        <label class="row"><input type="checkbox" id="mtRadioShuffle"> Shuffle all songs (album tracks too)</label>
+        <button class="xp small" type="button" id="mtFix">🔧 Fix song matches…</button>
+      </fieldset>
+    </div>
+
+    <div class="mtpane" id="mt_layout" hidden>
+      <fieldset><legend>Sizes for everyone</legend>
+        <div class="hint2" style="margin-bottom:6px">Window sizes and text sizes for events, messages, the chat and the side panel.</div>
+        <button class="xp small" type="button" id="mtLayout">📐 Open layout settings…</button>
+      </fieldset>
+    </div>
+    <div class="mtstatus" id="mtStatus"></div>
+  </div>
+</div>
+
 <!-- ================= LAYOUT SETTINGS (mods, for everyone) ================= -->
 <div class="window float" id="layoutWin" hidden>
-  <div class="titlebar"><span class="ico">📐</span><span class="ttl">Layout settings</span><button class="tbtn close" data-close="layoutWin">✕</button></div>
+  <div class="titlebar"><span class="ico">📐</span><span class="ttl">Layout settings</span><button class="tbtn close" data-close="layoutWin" id="lyX">✕</button></div>
   <div class="winbody">
-    <div class="hint2" style="margin:0 0 8px">These sizes are the same for everyone (on laptops and computers). Open 📅 Events next to this window to see the changes as you slide.</div>
-    <div class="lyrow"><label for="lyW">Events window width</label><input type="range" id="lyW" min="420" max="1000" step="10"><b id="lyWv"></b></div>
-    <div class="lyrow"><label for="lyH">Events window height</label><input type="range" id="lyH" min="50" max="98" step="1"><b id="lyHv"></b></div>
-    <div class="lyrow"><label for="lyD">Description text size</label><input type="range" id="lyD" min="11" max="20" step="1"><b id="lyDv"></b></div>
+    <div class="hint2" style="margin:0 0 8px">Sizes for everyone (on laptops and computers). Open the window you're changing next to this one to see it change as you slide.</div>
+    <div class="ptype" id="lyTabs"><button type="button" data-t="events" class="on">📅 Events</button><button type="button" data-t="messages">💬 Messages</button><button type="button" data-t="chat">🗨️ Chat</button><button type="button" data-t="side">📋 Side panel</button></div>
+    <div id="lyRows"></div>
     <div class="err" id="lyErr"></div>
-    <div class="btnrow"><button class="xp" id="lyReset" type="button">Reset to default</button><button class="xp" data-close="layoutWin" type="button">Cancel</button><button class="xp" id="lySave" type="button">Save for everyone</button></div>
+    <div class="btnrow"><button class="xp" id="lyReset" type="button">↩️ Reset all to default</button><button class="xp" data-close="layoutWin" id="lyCancel" type="button">Cancel</button><button class="xp" id="lySave" type="button">💾 Save for everyone</button></div>
   </div>
 </div>
 
@@ -1923,6 +2043,13 @@ function firebaseBackend() {
       });
     },
     setPollCooldown: (on) => req("PUT", "settings/pollCooldown", !!on),
+    pollCooldownMins() {
+      return __async(this, null, function* () {
+        const v = yield req("GET", "settings/pollCooldownMins", void 0, false).catch(() => null);
+        return typeof v === "number" && v > 0 ? v : 60;
+      });
+    },
+    setPollCooldownMins: (m) => req("PUT", "settings/pollCooldownMins", m),
     getRadioSettings() {
       return __async(this, null, function* () {
         const v = (yield req("GET", "settings", void 0, false).catch(() => null)) || {};
@@ -2504,6 +2631,18 @@ function demoBackend() {
         return load("demo-settings", {}).pollCooldown !== false;
       });
     },
+    pollCooldownMins() {
+      return __async(this, null, function* () {
+        return load("demo-settings", {}).pollCooldownMins || 60;
+      });
+    },
+    setPollCooldownMins(m) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st.pollCooldownMins = m;
+        save("demo-settings", st);
+      });
+    },
     setPollCooldown(on) {
       return __async(this, null, function* () {
         const st = load("demo-settings", {});
@@ -2538,7 +2677,7 @@ function demoBackend() {
       return __async(this, null, function* () {
         guard();
         const me2 = current();
-        const cooling = load("demo-settings", {}).pollCooldown !== false && Date.now() - (load(K.lastPoll, {})[me2.uid] || 0) < 36e5;
+        const cooling = load("demo-settings", {}).pollCooldown !== false && Date.now() - (load(K.lastPoll, {})[me2.uid] || 0) < (load("demo-settings", {}).pollCooldownMins || 60) * 6e4;
         if (cooling && !(usePass && load("demo-pollpass", {})[me2.uid])) throw new Error("Permission denied (check the database rules).");
         if (usePass) map("demo-pollpass", me2.uid, null);
         const id = newKey();
@@ -3093,7 +3232,8 @@ let zTop = 10;
 const phone = () => window.innerWidth <= 700;
 function front(win) {
   $$(".window").forEach((w) => w.classList.toggle("inactive", w !== win));
-  win.style.zIndex = ++zTop;
+  // the main chat stays underneath: other windows are always on top of it
+  win.style.zIndex = win.id === "mainWin" ? 1 : ++zTop;
 }
 function openWin(id) {
   const w = $(id);
@@ -3258,6 +3398,8 @@ $("menubar").addEventListener("click", (ev) => {
   if (act === "poll") openPollMaker();
   if (act === "evreq") openEvents("req");
   if (act === "autoclear") openClearWin();
+  if (act === "modtools") openModTools("people");
+  if (act.indexOf("mt:") === 0) openModTools(act.slice(3));
   if (act === "layout") openLayoutWin();
   if (act === "suggest") openSuggest();
   if (act === "inbox") openInbox();
@@ -3767,7 +3909,7 @@ function addMsg(key, m) {
       rb.type = "button";
       rb.className = "rbtn";
       rb.title = "Reply";
-      rb.textContent = "↩ Reply";
+      rb.textContent = "↩️ Reply";
       rb.onclick = () => startReply(key, m);
       line.appendChild(rb);
     }
@@ -4058,25 +4200,16 @@ const COMMANDS = [
   { cmd: "/help", who: "all", info: "show the commands you can use" },
   { cmd: "/poll", who: "all", info: "make a poll (one every hour)" },
   { cmd: "/profile name", who: "all", info: "open someone's profile" },
+  { cmd: "/message name", who: "all", info: "start a private chat with someone" },
   { cmd: "/mute name [minutes]", who: "mod", info: "stop someone sending messages (no minutes = until /unmute)" },
   { cmd: "/unmute name", who: "mod", info: "let someone talk again" },
   { cmd: "/ban name", who: "mod", info: "ban someone from the chat" },
   { cmd: "/unban name", who: "mod", info: "remove a ban" },
   { cmd: "/banlist", who: "mod", info: "see who is banned" },
-  { cmd: "/clear", who: "mod", info: "delete all messages for everyone" },
   { cmd: "/pollcooldown on|off", who: "mod", info: "turn the 1-hour wait between polls on or off for everyone" },
   { cmd: "/pollpass name", who: "mod", info: "let one person make one extra poll without waiting" },
   { cmd: "/radiolive on|off", who: "mod", info: "radio live-only mode: nobody can skip songs" },
-  { cmd: "/radioshuffle on|off", who: "mod", info: "play the radio on shuffle or in order" },
-  { cmd: "/message name", who: "all", info: "start a private chat with someone" },
-  { cmd: "/hearts album N song N", who: "mod", info: "how many hearts everyone can give a week (/hearts name album N song N for one person)" },
-  { cmd: "/permanentlydelete name", who: "mod", info: "delete an account and everything from it, straight away (no questions)" },
-  { cmd: "/invite", who: "mod", info: "make a one-time invite code for a new person" },
-  { cmd: "/findreplace on|off", who: "mod", info: "let everyone replace their weekly finds (off = locked once added)" },
-  { cmd: "/findpass name", who: "mod", info: "let one person replace one find, one time" },
-  { cmd: "/chatclear off|day|3days|week|month", who: "mod", info: "how often the chat is cleared automatically" },
-  { cmd: "/mod name", who: "owner", info: "make someone a mod" },
-  { cmd: "/unmod name", who: "owner", info: "take mod away from someone" }
+  { cmd: "/radioshuffle on|off", who: "mod", info: "play the radio on shuffle or in order" }
 ];
 function showHelp() {
   const owner = isOwnerName(me.name);
@@ -4097,10 +4230,16 @@ function announce(text) {
   return backend.send({ uid: me.uid, name: me.name, text, sys: true }).catch(() => sysLine(text));
 }
 const friendly = (err) => /permission/i.test(err.message) ? "You can't do that to this person. Only the head mod can ban or mute other mods." : err.message;
-function runCommand(raw) {
+// commands people can type; everything else mods do in Mod → Mod tools (which still uses the code below)
+var TYPED_COMMANDS = ["/help", "/poll", "/profile", "/message", "/msg", "/mute", "/unmute", "/ban", "/unban", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle"];
+function runCommand(raw, fromTools) {
   return __async(this, null, function* () {
     const parts = raw.trim().split(/\s+/);
     const cmd = parts[0].toLowerCase(), arg = parts[1] || "", arg2 = parts[2] || "";
+    if (!fromTools && TYPED_COMMANDS.indexOf(cmd) < 0) {
+      sysLine(isMod ? "".concat(cmd, " isn't a command any more: it's in Mod → 🛠️ Mod tools.") : "Unknown command. Type /help to see what you can use.");
+      return;
+    }
     const needMod = ["/ban", "/unban", "/mute", "/unmute", "/clear", "/banlist", "/pollcooldown", "/pollpass", "/radiolive", "/radioshuffle", "/findreplace", "/findpass", "/chatclear", "/invite", "/hearts", "/permanentlydelete", "/permanentalydelete"].indexOf(cmd) >= 0;
     const needOwner = ["/mod", "/unmod"].indexOf(cmd) >= 0;
     if (needMod && !isMod || needOwner && !isOwnerName(me.name)) {
@@ -4142,7 +4281,7 @@ function runCommand(raw) {
         yield heartsCommand(parts);
       } else if (cmd === "/invite") {
         const code = yield makeInvite();
-        sysLine("🎟 New invite code: " + code + " (works once; only you see this). All codes: Mod → Invite codes.");
+        sysLine("🎟️ New invite code: " + code + " (works once; only you see this). All codes: Mod → Invite codes.");
       } else if (cmd === "/findreplace") {
         // not announced in the chat: only the mod sees this
         const a = arg.toLowerCase();
@@ -4251,7 +4390,8 @@ function pollWait() {
   return __async(this, null, function* () {
     if (!(yield backend.pollCooldownOn())) return 0;
     const last = yield backend.lastPoll(me.uid);
-    return Math.max(0, last + 36e5 - backend.now());
+    const mins = backend.pollCooldownMins ? yield backend.pollCooldownMins().catch(() => 60) : 60;
+    return Math.max(0, last + mins * 6e4 - backend.now());
   });
 }
 function keepPollText() {
@@ -4514,7 +4654,7 @@ function fillPoll(el, id) {
   const foot = document.createElement("div");
   foot.className = "pfoot";
   if (voted) {
-    foot.innerHTML = "<span>✓ You voted · ".concat(voters, " vote").concat(voters === 1 ? "" : "s", "</span><span>🔒 final</span>");
+    foot.innerHTML = "<span>✅ You voted · ".concat(voters, " vote").concat(voters === 1 ? "" : "s", "</span><span>🔒 final</span>");
   } else {
     foot.innerHTML = "<span>".concat(max > 1 ? "Pick up to ".concat(max) : "Pick one", " · results show after you vote</span>");
     const btn = document.createElement("button");
@@ -4626,7 +4766,7 @@ function findsLeftText() {
   const mine = findsTree[me.uid] || {};
   const albums = mine.album && mine.album.title ? 0 : 1;
   const songs = SONG_SLOTS.filter((k) => !(mine[k] && mine[k].title)).length;
-  if (!albums && !songs) return "✓ You've added all your finds this week";
+  if (!albums && !songs) return "✅ You've added all your finds this week";
   const parts = [];
   if (albums) parts.push("1 album");
   if (songs) parts.push(songs + (songs === 1 ? " song" : " songs"));
@@ -4685,7 +4825,7 @@ function renderFinds() {
         const like = document.createElement("button");
         like.type = "button";
         like.className = "flike" + (liked ? " on" : "");
-        like.textContent = liked ? "♥" : "♡";
+        like.textContent = liked ? "❤️" : "🤍";
         const left = heartsLeft(heartKind(f.n));
         if (liked) {
           like.disabled = true;
@@ -5181,7 +5321,7 @@ function tuneIn() {
           radio.paused = true;
           setListening(false);
           drawRadio();
-          $("statusText").textContent = "📻 Your browser blocked autoplay: press ▶ Play on the radio.";
+          $("statusText").textContent = "📻 Your browser blocked autoplay: press ▶️ Play on the radio.";
         }
       }, 6e3);
     } catch (err) {
@@ -5232,7 +5372,7 @@ function applyRadioSettings(st) {
   $("radioShuffleChk").checked = st.shuffle;
   $("radioSkipBtn").hidden = st.strict;
   $("radioLive").hidden = st.strict;
-  $("radioMode").textContent = (st.shuffle ? "🔀 Shuffle" : "▶ In order") + (st.strict ? " · live only" : "");
+  $("radioMode").textContent = (st.shuffle ? "🔀 Shuffle" : "▶️ In order") + (st.strict ? " · live only" : "");
   if (radio.player && !radio.paused && radio.cur >= 0 && (changedShuffle || st.strict && !radio.live)) radioGoLive();
   drawRadio();
 }
@@ -5337,7 +5477,7 @@ function drawRadio() {
     $("radioNext").textContent = "";
     $("radioCover").style.visibility = "hidden";
   }
-  $("radioPauseBtn").textContent = radio.paused ? "▶ Play" : "⏸ Pause";
+  $("radioPauseBtn").textContent = radio.paused ? "▶️ Play" : "⏸️ Pause";
   $("radioVoteBtn").disabled = radio.paused || !radio.live || radio.cur < 0 || typeof skipVotes === "object" && !!activeSkipVote();
   $("radioLive").textContent = radio.live && !radio.paused ? "● LIVE" : "↻ Go live";
   $("radioLive").className = "xp small" + (radio.live && !radio.paused ? " islive" : "");
@@ -5592,7 +5732,7 @@ function drawInbox() {
     head.appendChild(elx("small", "", d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes())));
     row.appendChild(head);
     row.appendChild(elx("div", "ibtext", x.text));
-    const done = elx("button", "xp small", "✓ Done");
+    const done = elx("button", "xp small", "✅ Done");
     done.type = "button";
     done.onclick = () => __async(null, null, function* () {
       done.disabled = true;
@@ -5650,7 +5790,7 @@ function drawInvites() {
       const cp = elx("button", "xp small", "Copy");
       cp.type = "button";
       cp.onclick = () => copyText(code, cp);
-      const del = elx("button", "xp small", "🗑");
+      const del = elx("button", "xp small", "🗑️");
       del.type = "button";
       del.title = "Delete this code";
       del.onclick = () => __async(null, null, function* () {
@@ -5691,7 +5831,7 @@ $("invMake").onclick = () => __async(null, null, function* () {
     const code = yield makeInvite();
     yield drawInvites();
     $("invErr").textContent = "";
-    sysLine("🎟 New invite code: " + code + " (works once).");
+    sysLine("🎟️ New invite code: " + code + " (works once).");
   } catch (err) {
     $("invErr").textContent = /permission/i.test(err.message) ? "The database rules need updating (publish the new database-rules.json)." : err.message;
   }
@@ -5710,7 +5850,7 @@ function drawEvBadge() {
   const fresh = newEventCount();
   $("eventsTab").querySelector("span").innerHTML = "📅 Events" + badgeHtml(n + fresh);
   $("eventsTab").querySelector("span").title = fresh ? fresh + " new event" + (fresh === 1 ? "" : "s") + " since you last looked" : "";
-  $("evTab_req").innerHTML = "🛡 Requests" + badgeHtml(n);
+  $("evTab_req").innerHTML = "🛡️ Requests" + badgeHtml(n);
   $("evReqItem").innerHTML = "📅 Event requests" + badgeHtml(n) + "…";
   $("eventsBtn").title = n ? "Events calendar (" + n + " waiting for approval)" : "Events calendar";
   setBadge($("inboxBadge"), m);
@@ -5849,11 +5989,11 @@ function eventCard(id, x, isReq) {
     return gc;
   };
   if (isReq) {
-    body.appendChild(elx("div", "hint2", "Sent in by " + (x.name || "someone") + (past ? " · ⚠ this date has passed" : "")));
-    const ok = elx("button", "xp small", "✓ Approve");
+    body.appendChild(elx("div", "hint2", "Sent in by " + (x.name || "someone") + (past ? " · ⚠️ this date has passed" : "")));
+    const ok = elx("button", "xp small", "✅ Approve");
     ok.type = "button";
     ok.onclick = () => approveEvent(id, ok);
-    const no = elx("button", "xp small", "✕ Reject");
+    const no = elx("button", "xp small", "❌ Reject");
     no.type = "button";
     no.onclick = () => rejectEvent(id);
     btns.appendChild(ok);
@@ -5864,13 +6004,13 @@ function eventCard(id, x, isReq) {
     const spots = typeof x.spots === "number" && x.spots > 0 ? x.spots : 0, full = spots && names.length >= spots;
     if (spots || names.length) {
       const st = elx("div", "evstatus");
-      if (spots) st.appendChild(elx("span", "evspots" + (full ? " full" : ""), full ? "🎟 Full: all " + spots + " spots are taken" : "🎟 " + (spots - names.length) + " of " + spots + " spots left"));
+      if (spots) st.appendChild(elx("span", "evspots" + (full ? " full" : ""), full ? "🎟️ Full: all " + spots + " spots are taken" : "🎟️ " + (spots - names.length) + " of " + spots + " spots left"));
       if (names.length) st.appendChild(elx("div", "evgoing", "👥 Going (" + names.length + "): " + names.slice(0, 12).join(", ") + (names.length > 12 ? " +" + (names.length - 12) : "")));
       body.appendChild(st);
     }
     const own = !!(me && x.uid === me.uid);
     const editBtn = () => {
-      const eb = elx("button", "xp small", "✏ Edit");
+      const eb = elx("button", "xp small", "✏️ Edit");
       eb.type = "button";
       eb.onclick = (e) => {
         e.stopPropagation();
@@ -5880,14 +6020,12 @@ function eventCard(id, x, isReq) {
     };
     if (!past && own && x.pending) {
       btns.appendChild(elx("span", "evown", "⭐ Your event"));
-      btns.appendChild(editBtn());
     } else if (!past && own) {
-      btns.appendChild(editBtn());
       btns.appendChild(elx("span", "evown", "⭐ Your event"));
       btns.appendChild(inviteBtn(id, x));
       btns.appendChild(calBtn());
     } else if (!past) {
-      const g = elx("button", "xp small" + (mine ? " going" : ""), mine ? "✓ You're going" : full ? "Full" : "✋ I'm going");
+      const g = elx("button", "xp small" + (mine ? " going" : ""), mine ? "✅ You're going" : full ? "Full" : "✋ I'm going");
       if (full && !mine) g.disabled = true;
       g.type = "button";
       g.title = mine ? "Click if you can't make it after all" : "Let everyone know you're coming";
@@ -5896,8 +6034,13 @@ function eventCard(id, x, isReq) {
       btns.appendChild(inviteBtn(id, x));
       btns.appendChild(calBtn());
     } else body.appendChild(elx("div", "hint2", "This event is over."));
+    if (!past && own) {
+      const eb = editBtn();
+      eb.className += " evdel"; // pushes edit + delete to the right, next to each other
+      btns.appendChild(eb);
+    }
     if (x.priv ? me && x.priv === me.uid || isMod : isMod) {
-      const del = elx("button", "xp small evdel", "🗑 Delete");
+      const del = elx("button", "xp small" + (!past && own ? "" : " evdel"), "🗑️ Delete");
       del.type = "button";
       del.onclick = () => deleteEvent(id);
       btns.appendChild(del);
@@ -6082,7 +6225,7 @@ function sendEventRequest() {
         });
         if (!friendsOnly) f.spots = null;
         yield backend.updateEvent(eventPath(evEdit.id, evEdit.x), f);
-        sysLine("✏ Saved your changes to “" + x.title + "”.");
+        sysLine("✏️ Saved your changes to “" + x.title + "”.");
         stopEditing();
         evTab("mine");
         myPending = {};
@@ -6369,13 +6512,13 @@ function profileSocial(p) {
   const box = elx("div", "profsocial");
   let fb;
   if (isFriend(p.uid)) {
-    fb = elx("button", "xp small", "✓ Friends");
+    fb = elx("button", "xp small", "✅ Friends");
     fb.title = "Click to remove from your friends";
     fb.onclick = () => {
       if (confirm("Remove ".concat(p.name, " from your friends?"))) toggleFriend(p.uid, p.name);
     };
   } else if (social.requests[p.uid]) {
-    fb = elx("button", "xp small", "✓ Accept friend request");
+    fb = elx("button", "xp small", "✅ Accept friend request");
     fb.onclick = () => answerRequest(p.uid, true);
     const ig = elx("button", "xp small", "Ignore");
     ig.type = "button";
@@ -6469,7 +6612,7 @@ function drawRequestsBox() {
     const row = elx("div", "frq"), nm = elx("b", "", "👋 " + social.requests[u].name);
     nm.onclick = () => showProfile(u);
     row.appendChild(nm);
-    const ok = elx("button", "xp small", "✓ Accept");
+    const ok = elx("button", "xp small", "✅ Accept");
     ok.type = "button";
     ok.onclick = () => answerRequest(u, true);
     const no = elx("button", "xp small", "Ignore");
@@ -6607,7 +6750,7 @@ function drawConv() {
     row.appendChild(bubble);
     const meta = elx("small", "", pad2(d.getHours()) + ":" + pad2(d.getMinutes()));
     if (typeof m.event !== "string") {
-      const rb = elx("button", "dmrbtn", "↩ Reply");
+      const rb = elx("button", "dmrbtn", "↩️ Reply");
       rb.type = "button";
       rb.onclick = () => {
         dm.replyTo = { id: k, name: m.from === me.uid ? me.name : dm.openName, text: clip(m.text.replace(/\s+/g, " "), 140) };
@@ -6667,7 +6810,7 @@ function loadHearts() {
 function heartsLeftText() {
   if (!me) return "";
   const a = heartsLeft("album"), s2 = heartsLeft("song");
-  return "♥ Hearts left: ".concat(a, " for albums · ").concat(s2, " for songs");
+  return "❤️ Hearts left: ".concat(a, " for albums · ").concat(s2, " for songs");
 }
 function giveHeart(f) {
   const k = heartKind(f.n);
@@ -6806,7 +6949,7 @@ function drawMine() {
   if (!invited.length) box.appendChild(elx("div", "empty-note", "No invitations right now."));
   invited.forEach((k) => {
     const c = eventCard(k, ev.events[k], false);
-    const by = inv[k] ? "✉ Invited by " + (inv[k].name || "a friend") : "👥 Friends event from " + (ev.events[k].name || "a friend");
+    const by = inv[k] ? "✉️ Invited by " + (inv[k].name || "a friend") : "👥 Friends event from " + (ev.events[k].name || "a friend");
     c.querySelector(".evbody").insertBefore(elx("div", "evinvby", by), c.querySelector(".evtags"));
     box.appendChild(c);
   });
@@ -6876,7 +7019,7 @@ var evInv = { id: "", x: null };
 function inviteBtn(id, x) {
   // private events: only the person who made it can invite
   if (x.priv && (!me || x.priv !== me.uid)) return document.createTextNode("");
-  const b = elx("button", "xp small", "✉ Invite");
+  const b = elx("button", "xp small", "✉️ Invite");
   b.type = "button";
   b.title = "Invite friends with a private message";
   b.onclick = (e) => {
@@ -6920,7 +7063,7 @@ $("evInvSend").onclick = () => __async(null, null, function* () {
     $("evInvSend").disabled = false;
     if (n) {
       closeWin("evInviteWin");
-      sysLine("✉ Invitation sent to " + n + " friend" + (n === 1 ? "" : "s") + ". They can see the event now.");
+      sysLine("✉️ Invitation sent to " + n + " friend" + (n === 1 ? "" : "s") + ". They can see the event now.");
       loadEvents();
     }
     return;
@@ -6942,7 +7085,7 @@ $("evInvSend").onclick = () => __async(null, null, function* () {
   $("evInvSend").disabled = false;
   if (ok) {
     closeWin("evInviteWin");
-    sysLine("✉ Invitation sent to ".concat(ok, " friend").concat(ok === 1 ? "" : "s", " as a private message."));
+    sysLine("✉️ Invitation sent to ".concat(ok, " friend").concat(ok === 1 ? "" : "s", " as a private message."));
     loadDmIndex();
   }
 });
@@ -6954,9 +7097,9 @@ function permanentlyDelete(uid, name) {
     const mods = yield backend.listMods().catch(() => []);
     const wasMod = mods.indexOf(uid) >= 0;
     if (wasMod && me.name.toLowerCase() !== OWNER.toLowerCase()) throw new Error("Only the head mod can delete another mod.");
-    sysLine("🗑 Deleting ".concat(name, " and everything from them…"));
+    sysLine("🗑️ Deleting ".concat(name, " and everything from them…"));
     const n = yield backend.purgeAccount(uid, name, radioWeeks(), wasMod);
-    sysLine("🗑 ".concat(name, "'s account is deleted, with their messages, finds, events, friends and everything else (not announced)."));
+    sysLine("🗑️ ".concat(name, "'s account is deleted, with their messages, finds, events, friends and everything else (not announced)."));
     if (lastPresence) renderBuddies(lastPresence.filter((b) => b.uid !== uid));
     Object.keys(msgEls).forEach((k) => {
       if (msgEls[k].dataset.uid === uid) removeMsg(k);
@@ -6974,85 +7117,252 @@ function deleteAccount(uid, name) {
     if (typed.trim().toLowerCase() !== name.toLowerCase()) throw new Error("The name didn't match, nothing was deleted.");
     const wasMod = (yield backend.listMods().catch(() => [])).some((m) => m.uid === uid || m === uid);
     yield backend.deleteAccount(uid, name, findsWeek, wasMod);
-    sysLine("🗑 ".concat(name, "'s account was deleted (not announced)."));
+    sysLine("🗑️ ".concat(name, "'s account was deleted (not announced)."));
     if (lastPresence) renderBuddies(lastPresence.filter((b) => b.uid !== uid));
     return true;
   });
 }
 
-// ---------- layout sizes, set by a mod for everyone ----------
-var LAYOUT_DEFAULT = { evW: 580, evH: 94, desc: 13 };
-var layout = Object.assign({}, LAYOUT_DEFAULT);
+// ---------- layout sizes, set by a mod for everyone (Mod → Layout settings) ----------
+// [tab, key, label, min, max, step, unit, default, css variable]; "%" means % of the screen height
+var LAYOUT_FIELDS = [
+  ["events", "evW", "Window width", 420, 1000, 10, "px", 580, "--ev-w"],
+  ["events", "evH", "Window height", 50, 98, 1, "%", 94, "--ev-h"],
+  ["events", "evTitle", "Event title", 12, 26, 1, "px", 16, "--ev-title"],
+  ["events", "evBy", "Who made it", 10, 20, 0.5, "px", 13, "--ev-by"],
+  ["events", "evInfo", "Date, time, place, price", 10, 20, 0.5, "px", 13, "--ev-info"],
+  ["events", "evTags", "Labels (type, friends…)", 9, 18, 0.5, "px", 11.5, "--ev-tags"],
+  ["events", "desc", "Description", 10, 22, 0.5, "px", 13, "--ev-desc"],
+  ["events", "evBtn", "Buttons on events", 10, 18, 0.5, "px", 12.5, "--ev-btn"],
+  ["events", "evCal", "Calendar day numbers", 10, 20, 0.5, "px", 13, "--ev-cal"],
+  ["messages", "dmW", "Window width", 420, 1100, 10, "px", 760, "--dm-w"],
+  ["messages", "dmH", "Window height", 40, 90, 1, "%", 70, "--dm-h"],
+  ["messages", "dmText", "Message text", 11, 22, 0.5, "px", 14, "--dm-text"],
+  ["messages", "dmList", "Names in the chat list", 11, 20, 0.5, "px", 13.5, "--dm-list"],
+  ["messages", "dmSide", "Chat list width", 140, 360, 10, "px", 220, "--dm-side"],
+  ["chat", "chatText", "Chat messages", 11, 22, 0.5, "px", 14.5, "--chat-text"],
+  ["chat", "chatTime", "Times next to messages", 9, 16, 0.5, "px", 12, "--chat-time"],
+  ["chat", "chatInput", "Typing box", 11, 22, 0.5, "px", 14.5, "--chat-input"],
+  ["chat", "menuText", "Top menu", 10, 18, 0.5, "px", 13, "--menu-text"],
+  ["side", "sideW", "Side panel width", 220, 480, 10, "px", 310, "--side-w"],
+  ["side", "sideNames", "Names (online, friends)", 10, 20, 0.5, "px", 13.5, "--side-names"],
+  ["side", "sideHead", "Section headers", 10, 18, 0.5, "px", 13, "--side-head"],
+  ["side", "findTitle", "Finds: titles", 10, 20, 0.5, "px", 13, "--find-title"],
+  ["side", "findSub", "Finds: artist, added by", 9, 18, 0.5, "px", 12, "--find-sub"]
+];
+var layout = {}, layoutDraft = null, lyTab = "events";
+LAYOUT_FIELDS.forEach((f) => {
+  layout[f[1]] = f[7];
+});
 function applyLayout(l) {
   const r = document.documentElement.style;
-  r.setProperty("--ev-w", l.evW + "px");
-  r.setProperty("--ev-h", l.evH + "vh");
-  r.setProperty("--ev-desc", l.desc + "px");
-  if (!$("eventsWin").hidden) keepOnScreen($("eventsWin"));
+  LAYOUT_FIELDS.forEach((f) => {
+    const v = typeof l[f[1]] === "number" ? l[f[1]] : f[7];
+    r.setProperty(f[8], v + (f[6] === "%" ? "vh" : "px"));
+  });
+  ["eventsWin", "msgWin"].forEach((id) => {
+    if (!$(id).hidden) keepOnScreen($(id));
+  });
 }
 function loadLayout() {
   return __async(this, null, function* () {
     if (!backend.getLayout) return;
     const v = yield backend.getLayout().catch(() => null);
-    if (!v || !$("layoutWin").hidden) return; // don't overwrite while a mod is sliding
-    layout = Object.assign({}, LAYOUT_DEFAULT, v);
+    if (!v || layoutDraft) return; // don't overwrite while a mod is sliding
+    LAYOUT_FIELDS.forEach((f) => {
+      if (typeof v[f[1]] === "number") layout[f[1]] = v[f[1]];
+    });
     applyLayout(layout);
   });
 }
-function drawLayoutValues() {
-  $("lyWv").textContent = $("lyW").value + " px";
-  $("lyHv").textContent = $("lyH").value + "%";
-  $("lyDv").textContent = $("lyD").value + " px";
-}
-function sliderLayout() {
-  return { evW: +$("lyW").value, evH: +$("lyH").value, desc: +$("lyD").value };
+function drawLayoutRows() {
+  const box = $("lyRows");
+  box.innerHTML = "";
+  LAYOUT_FIELDS.filter((f) => f[0] === lyTab).forEach((f) => {
+    const row = elx("div", "lyrow"), lab = elx("label", "", f[2]), inp = document.createElement("input"), out = elx("b");
+    inp.type = "range";
+    inp.min = f[3];
+    inp.max = f[4];
+    inp.step = f[5];
+    inp.value = layoutDraft[f[1]];
+    const show = () => {
+      out.textContent = inp.value + (f[6] === "%" ? "%" : " px");
+    };
+    show();
+    inp.oninput = () => {
+      layoutDraft[f[1]] = +inp.value;
+      show();
+      applyLayout(layoutDraft); // live preview
+    };
+    row.appendChild(lab);
+    row.appendChild(inp);
+    row.appendChild(out);
+    box.appendChild(row);
+  });
 }
 function openLayoutWin() {
-  $("lyW").value = layout.evW;
-  $("lyH").value = layout.evH;
-  $("lyD").value = layout.desc;
+  layoutDraft = Object.assign({}, layout);
   $("lyErr").textContent = "";
-  drawLayoutValues();
+  drawLayoutRows();
   openWin("layoutWin");
 }
-["lyW", "lyH", "lyD"].forEach((id) => {
-  $(id).oninput = () => {
-    drawLayoutValues();
-    applyLayout(sliderLayout()); // live preview
-  };
-});
+function endLayoutPreview() {
+  layoutDraft = null;
+  applyLayout(layout);
+}
+$("lyTabs").onclick = (e) => {
+  const b = e.target.closest && e.target.closest("button[data-t]");
+  if (!b) return;
+  lyTab = b.dataset.t;
+  Array.prototype.forEach.call($("lyTabs").children, (x) => x.classList.toggle("on", x === b));
+  drawLayoutRows();
+};
 $("lyReset").onclick = () => {
-  $("lyW").value = LAYOUT_DEFAULT.evW;
-  $("lyH").value = LAYOUT_DEFAULT.evH;
-  $("lyD").value = LAYOUT_DEFAULT.desc;
-  drawLayoutValues();
-  applyLayout(LAYOUT_DEFAULT);
+  LAYOUT_FIELDS.forEach((f) => {
+    layoutDraft[f[1]] = f[7];
+  });
+  drawLayoutRows();
+  applyLayout(layoutDraft);
 };
 $("lySave").onclick = () => __async(null, null, function* () {
-  const l = sliderLayout();
+  const l = Object.assign({}, layoutDraft);
   try {
     yield backend.setLayout(l);
     layout = l;
+    layoutDraft = null;
     closeWin("layoutWin");
-    sysLine("📐 Layout saved for everyone: Events window " + l.evW + " px wide, " + l.evH + "% high, descriptions " + l.desc + " px.");
+    sysLine("📐 Layout saved for everyone.");
   } catch (err) {
     $("lyErr").textContent = /permission/i.test(err.message) ? "The database rules need updating (publish the new database-rules.json)." : err.message;
   }
 });
-// closing the window without saving puts the saved sizes back
-document.querySelector('#layoutWin [data-close="layoutWin"]').addEventListener("click", () => applyLayout(layout));
-document.querySelector('#layoutWin .tbtn.close').addEventListener("click", () => applyLayout(layout));
+$("lyCancel").addEventListener("click", endLayoutPreview);
+$("lyX").addEventListener("click", endLayoutPreview);
 // ---------- full screen for Events and Messages ----------
 $$("[data-full]").forEach((b) => {
   b.onclick = (e) => {
     e.stopPropagation();
     const w = $(b.dataset.full), on = !w.classList.contains("fullwin");
     w.classList.toggle("fullwin", on);
-    b.textContent = on ? "❐" : "⛶";
+    b.textContent = on ? "↙️" : "🖥️";
     b.title = on ? "Back to normal size" : "Full screen";
     front(w);
   };
 });
+
+// ---------- Mod tools (everything mods can do, in one place) ----------
+function openModTools(tab) {
+  if (!isMod) return;
+  mtTab(tab || "people");
+  $("mtStatus").textContent = "";
+  $("mtOwnerBox").hidden = !isOwnerName(me.name);
+  openWin("modToolsWin");
+  // fill in the current settings
+  backend.pollCooldownOn().then((on) => {
+    $("mtPollOn").checked = on;
+  }).catch(() => {
+  });
+  backend.pollCooldownMins().then((m) => {
+    $("mtPollMins").value = m;
+  }).catch(() => {
+  });
+  backend.getFindRule(me.uid).then((r) => {
+    $("mtFindsReplace").checked = r.open;
+  }).catch(() => {
+  });
+  backend.getHeartInfo(me.uid, findsWeek).then((h) => {
+    $("mtGa").value = typeof h.global.album === "number" ? h.global.album : 1;
+    $("mtGs").value = typeof h.global.song === "number" ? h.global.song : 5;
+  }).catch(() => {
+  });
+  backend.getRadioSettings().then((st) => {
+    $("mtRadioLive").checked = st.strict;
+    $("mtRadioShuffle").checked = st.shuffle;
+  }).catch(() => {
+  });
+}
+function mtTab(t) {
+  $$("#mtTabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+  ["people", "chat", "finds", "invites", "radio", "layout"].forEach((x) => {
+    $("mt_" + x).hidden = x !== t;
+  });
+  keepOnScreen($("modToolsWin"));
+}
+$("mtTabs").onclick = (e) => {
+  const b = e.target.closest && e.target.closest("button[data-t]");
+  if (b) mtTab(b.dataset.t);
+};
+function mtDone(text, bad) {
+  $("mtStatus").textContent = text;
+  $("mtStatus").className = "mtstatus" + (bad ? " bad" : "");
+}
+function mtName() {
+  const n = $("mtName").value.trim();
+  if (!n) {
+    mtDone("Type a screen name first.", true);
+    $("mtName").focus();
+  }
+  return n;
+}
+function mtRun(cmd) {
+  return __async(this, null, function* () {
+    yield runCommand(cmd, true);
+    mtDone("✅ Done. The details are in the chat.");
+  });
+}
+$$("#modToolsWin [data-mt]").forEach((b) => {
+  b.onclick = () => {
+    const n = mtName();
+    if (n) mtRun(b.dataset.mt + " " + n);
+  };
+});
+$("mtMute").onclick = () => {
+  const n = mtName();
+  if (n) mtRun("/mute " + n + ($("mtMins").value ? " " + $("mtMins").value : ""));
+};
+$("mtBanlist").onclick = () => mtRun("/banlist");
+$("mtHeartsSet").onclick = () => {
+  const n = mtName();
+  if (n) mtRun("/hearts " + n + " album " + (+$("mtHa").value || 0) + " song " + (+$("mtHs").value || 0));
+};
+$("mtHeartsReset").onclick = () => {
+  const n = mtName();
+  if (n) mtRun("/hearts " + n + " reset");
+};
+$("mtManageMods").onclick = () => openMods();
+$("mtDelete").onclick = () => {
+  const n = mtName();
+  if (n && confirm("Delete " + n + "'s account and everything from it? This can't be undone.")) mtRun("/permanentlydelete " + n);
+};
+$("mtClearNow").onclick = () => clearAll();
+$("mtAutoClear").onclick = () => openClearWin();
+$("mtPollSave").onclick = () => __async(null, null, function* () {
+  try {
+    const mins = Math.max(1, Math.min(10080, Math.round(+$("mtPollMins").value || 60)));
+    yield backend.setPollCooldown($("mtPollOn").checked);
+    yield backend.setPollCooldownMins(mins);
+    mtDone($("mtPollOn").checked ? "✅ Saved: one poll every " + mins + " minutes per person." : "✅ Saved: polls any time.");
+  } catch (err) {
+    mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true);
+  }
+});
+$("mtFindsReplace").onchange = () => mtRun("/findreplace " + ($("mtFindsReplace").checked ? "on" : "off"));
+$("mtGlobalHearts").onclick = () => mtRun("/hearts album " + (+$("mtGa").value || 0) + " song " + (+$("mtGs").value || 0));
+$("mtNewCode").onclick = () => __async(null, null, function* () {
+  try {
+    const code = yield makeInvite();
+    $("mtCodeOut").textContent = code;
+    mtDone("✅ New code made. It works once.");
+  } catch (err) {
+    mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true);
+  }
+});
+$("mtCodes").onclick = () => openInvites();
+$("mtRadioLive").onchange = () => setRadioOption("radioStrict", $("mtRadioLive").checked).then(() => mtDone("✅ Saved.")).catch((err) => mtDone(err.message, true));
+$("mtRadioShuffle").onchange = () => setRadioOption("radioShuffle", $("mtRadioShuffle").checked).then(() => mtDone("✅ Saved.")).catch((err) => mtDone(err.message, true));
+$("mtFix").onclick = () => openFixWin();
+$("mtLayout").onclick = () => openLayoutWin();
+$("pollBtnBar").onclick = () => openPollMaker();
 
 // ---------- radio: vote to skip ----------
 // Anyone listening can start a vote. Listeners have 30 seconds: Yes = skip, No = keep.
@@ -7131,7 +7441,7 @@ function startSkipVote() {
           v[me.uid] = true;
           return v;
         })() },
-        { uid: me.uid, name: me.name, color: me.color || void 0, text: "⏭ wants to skip “".concat(title, "” on the radio. Vote below!") }
+        { uid: me.uid, name: me.name, color: me.color || void 0, text: "⏭️ wants to skip “".concat(title, "” on the radio. Vote below!") }
       );
       setListening(true);
     } catch (err) {
@@ -7292,7 +7602,7 @@ function fillSkip(el, id) {
   el.innerHTML = "";
   const head = document.createElement("div");
   head.className = "phead";
-  head.innerHTML = "<span>⏭ Vote to skip</span>";
+  head.innerHTML = "<span>⏭️ Vote to skip</span>";
   el.appendChild(head);
   if (!v || v.gone) {
     const n = document.createElement("div");
@@ -7323,7 +7633,7 @@ function fillSkip(el, id) {
   if (v.result) {
     const r = document.createElement("div");
     r.className = "sk-res " + (v.result === "skip" ? "ok" : "no");
-    r.textContent = v.result === "skip" ? "⏭ Skipped! The radio moved on to the next song." : v.result === "ended" ? "The song ended before the vote finished." : "✋ Not skipped: not enough people wanted to.";
+    r.textContent = v.result === "skip" ? "⏭️ Skipped! The radio moved on to the next song." : v.result === "ended" ? "The song ended before the vote finished." : "✋ Not skipped: not enough people wanted to.";
     el.appendChild(r);
   } else {
     const rule = document.createElement("div");
@@ -7351,7 +7661,7 @@ function fillSkip(el, id) {
         btns.appendChild(hint);
       }
     } else {
-      btns.textContent = "✓ You voted " + (mine ? "Yes" : "No") + " · 🔒 final";
+      btns.textContent = "✅ You voted " + (mine ? "Yes" : "No") + " · 🔒 final";
     }
     el.appendChild(btns);
   }
@@ -7415,7 +7725,7 @@ function drawFix() {
   }, 0);
   box.innerHTML = "";
   const miss = radio.items.filter((x) => !x.tr).length;
-  $("fixSum").textContent = miss ? miss + " find" + (miss === 1 ? " is" : "s are") + " still waiting to be looked up on YouTube." + (radio.quota ? " YouTube's daily search limit is reached (it resets every morning at 09:00); they'll be done after that." : " This happens automatically every minute while this window or the radio is open.") : "✓ Every find has a YouTube match.";
+  $("fixSum").textContent = miss ? miss + " find" + (miss === 1 ? " is" : "s are") + " still waiting to be looked up on YouTube." + (radio.quota ? " YouTube's daily search limit is reached (it resets every morning at 09:00); they'll be done after that." : " This happens automatically every minute while this window or the radio is open.") : "✅ Every find has a YouTube match.";
   const items = radio.items.slice().sort((a, b) => b.f.ts - a.f.ts);
   if (!items.length) {
     box.innerHTML = '<div class="empty-note">No finds in the last 4 weeks.</div>';
@@ -7427,7 +7737,7 @@ function drawFix() {
     const tr = it.tr, tracks = tr && tr.tracks ? Object.keys(tr.tracks).map((k) => tr.tracks[k]).filter(Boolean) : [];
     let status;
     if (tr && tr.none) status = tr.fixed ? "⛔ Left off the radio by a mod" : "❓ No match found on YouTube";
-    else if (tracks.length) status = (tr.fixed ? "🔧 " : "▶ ") + (tracks.length > 1 ? "".concat(tracks.length, ' tracks, starting with "').concat(tracks[0].t || tracks[0].v, '"') : '"'.concat(tracks[0].t || tracks[0].v, '"'));
+    else if (tracks.length) status = (tr.fixed ? "🔧 " : "▶️ ") + (tracks.length > 1 ? "".concat(tracks.length, ' tracks, starting with "').concat(tracks[0].t || tracks[0].v, '"') : '"'.concat(tracks[0].t || tracks[0].v, '"'));
     else status = it.looking ? "🔎 Looking it up now…" : it.failed ? "⚠️ Lookup failed, trying again in a few minutes" : radio.quota ? "⏳ Waiting: YouTube's daily search limit is reached" : "⏳ In the queue to be looked up";
     row.innerHTML = '<div class="fixhead">'.concat(safeUrl(f.cover) ? '<img src="'.concat(esc(f.cover), '" alt="">') : '<span class="noimg"></span>', '\n      <div class="info"><b>').concat(esc(f.title), "</b><span>").concat(esc([it.n === "album" ? "Album" : "Song", f.artist, "added by " + f.name, weeksAgo(it.wi)].filter(Boolean).join(" · ")), '</span>\n      <small class="fixstatus"></small></div></div>\n      <div class="fixbtns"></div><form class="searchrow fixform" hidden><input class="xp" placeholder="').concat(it.n === "album" ? "YouTube playlist or video link" : "YouTube video link", '"><button class="xp small">Use</button></form><div class="err fixerr"></div>');
     hideBrokenImgs(row);
