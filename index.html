@@ -555,6 +555,33 @@
   body.dark .evbtns .calbtn { color: #eee; border-color: #6b7fa8; background: #3a3a3f linear-gradient(180deg, #4a4a50, #38383d 86%, #2e2e33); }
   body.dark .evstatus .evspots { background: #4a3218; }
   body.dark .evstatus .evspots.full { background: #4a2224; }
+  /* sizes a mod can set for everyone (Mod → Layout settings) */
+  :root { --ev-w: 580px; --ev-h: 94vh; --ev-desc: 13px; }
+  #eventsWin { width: var(--ev-w); }
+  #eventsWin .winbody { max-height: var(--ev-h); }
+  #eventsWin .evlist { max-height: calc(var(--ev-h) - 330px); min-height: 140px; }
+  #evMineList.evlist { max-height: calc(var(--ev-h) - 110px) !important; }
+  .evdesc { font-size: var(--ev-desc) !important; }
+  #eventsWin #evNewList { max-height: 170px; min-height: 0; }
+  #layoutWin { width: 420px; }
+  .lyrow { display: flex; align-items: center; margin: 8px 0; }
+  .lyrow label { width: 160px; flex-shrink: 0; }
+  .lyrow input { flex: 1; margin: 0 8px; }
+  .lyrow b { width: 56px; text-align: right; }
+  /* filter chips */
+  .evfilter { display: flex; flex-wrap: wrap; margin: 8px 0 0; }
+  .evfilter button { font: 12px Tahoma, sans-serif; padding: 3px 9px; margin: 0 5px 5px 0; border: 1px solid #7f9db9; border-radius: 12px; background: #fff linear-gradient(#fff, #e9e9e2); cursor: pointer; }
+  .evfilter button.on { background: #c1d2ee linear-gradient(#d5e3fb, #b5cbf0); font-weight: bold; color: #0b3a9e; }
+  body.dark .evfilter button { background: #3a3a3f; color: #eee; border-color: #6b7fa8; }
+  body.dark .evfilter button.on { background: #2e4a80; color: #fff; }
+  /* full screen windows */
+  .window.fullwin { left: 0 !important; top: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; border-radius: 0; z-index: 400 !important; }
+  .window.fullwin .titlebar { border-radius: 0; }
+  #eventsWin.fullwin .winbody { max-height: none; height: calc(100vh - 34px); }
+  #eventsWin.fullwin .evlist { max-height: calc(100vh - 390px); }
+  #eventsWin.fullwin #evMineList.evlist { max-height: calc(100vh - 140px) !important; }
+  #msgWin.fullwin .dmbody { height: calc(100vh - 56px); }
+  #msgWin.fullwin .dmside { width: 280px; }
   /* red count badges, inbox, invites */
   .rbadge { display: inline-block; min-width: 14px; height: 14px; line-height: 14px; margin-left: 4px; padding: 0 3px; border-radius: 7px; background: #e0201b; color: #fff; font: bold 9px Tahoma, sans-serif; text-align: center; vertical-align: 1px; box-shadow: 0 0 0 1px #fff; box-sizing: border-box; }
   .rbadge[hidden] { display: none; }
@@ -800,6 +827,7 @@
       <div data-act="evreq" id="evReqItem" tabindex="0">📅 Event requests…</div>
       <div data-act="clearall" tabindex="0">Clear chat for everyone…</div>
       <div data-act="autoclear" tabindex="0">🧹 Auto-clear chat…</div>
+      <div data-act="layout" tabindex="0">📐 Layout settings…</div>
       <div data-act="mods" id="manageModsItem" tabindex="0">Manage mods…</div></div></div>
     <div class="mi"><span tabindex="0">Help</span><div class="menu">
       <div data-act="cmds" tabindex="0">Chat commands (/help)</div>
@@ -964,7 +992,7 @@
 
 <!-- ================= EVENTS CALENDAR ================= -->
 <div class="window float" id="eventsWin" hidden>
-  <div class="titlebar"><span class="ico">📅</span><span class="ttl">Events</span><button class="tbtn close" data-close="eventsWin">✕</button></div>
+  <div class="titlebar"><span class="ico">📅</span><span class="ttl">Events</span><button class="tbtn" data-full="eventsWin" title="Full screen">⛶</button><button class="tbtn close" data-close="eventsWin">✕</button></div>
   <div class="winbody">
     <div class="ptype evtabs"><button type="button" id="evTab_cal" class="on">📅 Calendar</button><button type="button" id="evTab_mine">⭐ My events</button><button type="button" id="evTab_add">＋ Add event</button><button type="button" id="evTab_req" hidden>🛡 Requests</button></div>
     <div id="evPane_cal">
@@ -972,6 +1000,7 @@
       <div class="evnav"><button class="xp small" type="button" id="evPrev" title="Previous month">◀</button><b id="evMonth"></b><button class="xp small" type="button" id="evNext" title="Next month">▶</button></div>
       <table class="evgrid" id="evGrid"></table>
       <div class="evlegend"><i style="background:#e07b00"></i>public event<i style="background:#1f6fd8"></i>friends event<i style="background:#8e44ad"></i>private invite</div>
+      <div class="evfilter" id="evFilter"><button type="button" data-f="" class="on">All</button><button type="button" data-f="club">🪩 Club evening</button><button type="button" data-f="concert">🎤 Concert</button><button type="button" data-f="theater">🎬 Movie/Theater</button><button type="button" data-f="food">🍽 Food</button><button type="button" data-f="custom">✨ Other</button></div>
       <div class="evlisthead"><b id="evListTitle">Upcoming events</b><a href="#" class="lnk" id="evShowAll" hidden>show all upcoming</a></div>
       <div class="sunken evlist" id="evList"></div>
     </div>
@@ -981,12 +1010,12 @@
     <div id="evPane_add" hidden>
       <div class="evediting" id="evEditing" hidden>✏ You're editing <b id="evEditName"></b> <button class="xp small" type="button" id="evEditCancel">Cancel editing</button></div>
       <div class="field" id="evVisField"><label>Who can see it?</label>
-        <div class="evtypes" id="evVis"><button type="button" data-vis="public" class="on">🌍 Public</button><button type="button" data-vis="private" class="vfr">👥 Friends event</button><button type="button" data-vis="invite" class="vinv">🔒 Private invite</button></div>
-        <div class="hint2" id="evVisHint">Everyone can see it. A mod checks it first before it shows up in the calendar.</div>
+        <div class="evtypes" id="evVis"><button type="button" data-vis="private" class="vfr on">👥 Friends event</button><button type="button" data-vis="invite" class="vinv">🔒 Private invite</button><button type="button" data-vis="public">🌍 Public (request)</button></div>
+        <div class="hint2" id="evVisHint">All your friends can see it. It goes in the calendar right away, no mod check.</div>
         <div id="evPickBox" hidden><div class="hint2" style="margin-top:6px"><b>Who's invited?</b> Only the friends you tick can see it.</div><div class="sunken" id="evPickList"></div></div></div>
       <div class="field"><label for="evTitle">Title</label><input class="xp" id="evTitle" maxlength="100" autocomplete="off"></div>
       <div class="field"><label>Type</label>
-        <div class="evtypes" id="evTypes"><button type="button" data-type="club" class="on">🪩 Club evening</button><button type="button" data-type="concert">🎤 Concert</button><button type="button" data-type="theater">🎭 Theater</button><button type="button" data-type="custom">✨ Custom…</button></div>
+        <div class="evtypes" id="evTypes"><button type="button" data-type="club" class="on">🪩 Club evening</button><button type="button" data-type="concert">🎤 Concert</button><button type="button" data-type="theater">🎬 Movie/Theater</button><button type="button" data-type="food">🍽 Food</button><button type="button" data-type="custom">✨ Custom…</button></div>
         <input class="xp" id="evCustom" maxlength="40" autocomplete="off" placeholder="What kind of event?" hidden>
       </div>
       <div class="field"><label for="evDesc">Description</label><textarea class="xp" id="evDesc" maxlength="1000" rows="3"></textarea></div>
@@ -997,11 +1026,11 @@
       <div class="field"><label>Music <span class="opt">(optional)</span></label>
         <div id="evMusicRow"></div>
         <button class="xp small" id="evMusicBtn" type="button">🎵 Add a song or album…</button></div>
-      <div class="field" id="evSpotsRow" hidden><label for="evSpots">How many people can come? <span class="opt">(optional, shows tickets left)</span></label><input class="xp" id="evSpots" type="number" min="1" max="10000" inputmode="numeric" style="width:90px"></div>
+      <div class="field" id="evSpotsRow"><label for="evSpots">How many people can come? <span class="opt">(optional, shows tickets left)</span></label><input class="xp" id="evSpots" type="number" min="1" max="10000" inputmode="numeric" style="width:90px"></div>
       <div class="field"><label for="evPrice">Price <span class="opt">(optional)</span></label><input class="xp" id="evPrice" maxlength="40" autocomplete="off" placeholder="e.g. €15, free"></div>
       <div class="err" id="evErr"></div>
       <div class="evok" id="evOk" hidden></div>
-      <div class="btnrow"><button class="xp" data-close="eventsWin" type="button">Close</button><button class="xp" id="evSend" type="button">Send request</button></div>
+      <div class="btnrow"><button class="xp" data-close="eventsWin" type="button">Close</button><button class="xp" id="evSend" type="button">Add to calendar</button></div>
     </div>
     <div id="evPane_req" hidden>
       <div class="hint2" style="margin:0 0 6px">Events people sent in. Approve them to put them in the calendar for everyone.</div>
@@ -1012,7 +1041,7 @@
 
 <!-- ================= PRIVATE MESSAGES ================= -->
 <div class="window float" id="msgWin" hidden>
-  <div class="titlebar"><span class="ico">💬</span><span class="ttl">Messages</span><button class="tbtn close" data-close="msgWin">✕</button></div>
+  <div class="titlebar"><span class="ico">💬</span><span class="ttl">Messages</span><button class="tbtn" data-full="msgWin" title="Full screen">⛶</button><button class="tbtn close" data-close="msgWin">✕</button></div>
   <div class="winbody dmbody">
     <div class="dmside">
       <div id="frqBox" hidden><div class="dmhead">Friend requests</div><div class="dmlist sunken frqlist" id="frqList"></div></div>
@@ -1076,6 +1105,19 @@
     <div class="sunken evlist invlist" id="invList"></div>
     <b style="display:block;margin-top:8px">Used codes</b>
     <div class="sunken evlist invlist" id="invUsed"></div>
+  </div>
+</div>
+
+<!-- ================= LAYOUT SETTINGS (mods, for everyone) ================= -->
+<div class="window float" id="layoutWin" hidden>
+  <div class="titlebar"><span class="ico">📐</span><span class="ttl">Layout settings</span><button class="tbtn close" data-close="layoutWin">✕</button></div>
+  <div class="winbody">
+    <div class="hint2" style="margin:0 0 8px">These sizes are the same for everyone (on laptops and computers). Open 📅 Events next to this window to see the changes as you slide.</div>
+    <div class="lyrow"><label for="lyW">Events window width</label><input type="range" id="lyW" min="420" max="1000" step="10"><b id="lyWv"></b></div>
+    <div class="lyrow"><label for="lyH">Events window height</label><input type="range" id="lyH" min="50" max="98" step="1"><b id="lyHv"></b></div>
+    <div class="lyrow"><label for="lyD">Description text size</label><input type="range" id="lyD" min="11" max="20" step="1"><b id="lyDv"></b></div>
+    <div class="err" id="lyErr"></div>
+    <div class="btnrow"><button class="xp" id="lyReset" type="button">Reset to default</button><button class="xp" data-close="layoutWin" type="button">Cancel</button><button class="xp" id="lySave" type="button">Save for everyone</button></div>
   </div>
 </div>
 
@@ -2061,6 +2103,8 @@ function firebaseBackend() {
     // edit a listing you made (only the fields; going lists etc. stay)
     updateEvent: (path, fields) => req("PATCH", path, fields),
     deleteDm: (conv, key) => req("DELETE", "dms/".concat(conv, "/").concat(key)),
+    getLayout: () => req("GET", "settings/layout", void 0, false),
+    setLayout: (l) => req("PUT", "settings/layout", l),
     getYtCache: (k) => req("GET", "ytCache/" + encodeURIComponent(k), void 0, false),
     setYtCache: (k, v) => req("PUT", "ytCache/" + encodeURIComponent(k), v),
     getEvInvites: (uid) => req("GET", "evInvites/" + uid),
@@ -2660,6 +2704,18 @@ function demoBackend() {
         this._set("dms/".concat(conv, "/").concat(key), null);
       });
     },
+    getLayout() {
+      return __async(this, null, function* () {
+        return load("demo-settings", {}).layout || null;
+      });
+    },
+    setLayout(l) {
+      return __async(this, null, function* () {
+        const st = load("demo-settings", {});
+        st.layout = l;
+        save("demo-settings", st);
+      });
+    },
     getYtCache(k) {
       return __async(this, null, function* () {
         return load("demo-ytcache", {})[k] || null;
@@ -3202,6 +3258,7 @@ $("menubar").addEventListener("click", (ev) => {
   if (act === "poll") openPollMaker();
   if (act === "evreq") openEvents("req");
   if (act === "autoclear") openClearWin();
+  if (act === "layout") openLayoutWin();
   if (act === "suggest") openSuggest();
   if (act === "inbox") openInbox();
   if (act === "invites") openInvites();
@@ -3228,7 +3285,7 @@ var prefs = (() => {
     return { lang: "en", dark: false, bg: "bliss" };
   }
 })();
-var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "by": "door", "Friends event": "Vriendenevenement", "Private invite": "Privé-uitnodiging", "Edit": "Bewerken", "Save changes": "Wijzigingen opslaan", "Cancel editing": "Bewerken annuleren", "friends event": "vriendenevenement", "private invite": "privé-uitnodiging", "Friends event · all your friends can see it": "Vriendenevenement · al je vrienden kunnen het zien", "Who's invited?": "Wie is uitgenodigd?", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
+var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "by": "door", "Public (request)": "Openbaar (verzoek)", "Movie/Theater": "Film/Theater", "Food": "Eten", "Other": "Overig", "All": "Alles", "Layout settings": "Indeling", "Events window width": "Breedte evenementenvenster", "Events window height": "Hoogte evenementenvenster", "Description text size": "Tekstgrootte beschrijving", "Reset to default": "Standaard herstellen", "Save for everyone": "Opslaan voor iedereen", "Full screen": "Volledig scherm", "Back to normal size": "Terug naar normale grootte", "All your friends can see it. It goes in the calendar right away, no mod check.": "Al je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Only the friends you pick below can see it, and they get an invitation. It goes in the calendar right away.": "Alleen de vrienden die je hieronder kiest kunnen het zien, en ze krijgen een uitnodiging. Het komt meteen in de kalender.", "Friends event": "Vriendenevenement", "Private invite": "Privé-uitnodiging", "Edit": "Bewerken", "Save changes": "Wijzigingen opslaan", "Cancel editing": "Bewerken annuleren", "friends event": "vriendenevenement", "private invite": "privé-uitnodiging", "Friends event · all your friends can see it": "Vriendenevenement · al je vrienden kunnen het zien", "Who's invited?": "Wie is uitgenodigd?", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
 var NL_WORDS = {"Monday": "maandag", "Tuesday": "dinsdag", "Wednesday": "woensdag", "Thursday": "donderdag", "Friday": "vrijdag", "Saturday": "zaterdag", "Sunday": "zondag", "Mon": "ma", "Tue": "di", "Wed": "wo", "Thu": "do", "Fri": "vr", "Sat": "za", "Sun": "zo", "Mo": "Ma", "Tu": "Di", "We": "Wo", "Th": "Do", "Fr": "Vr", "Sa": "Za", "Su": "Zo", "January": "januari", "February": "februari", "March": "maart", "April": "april", "May": "mei", "June": "juni", "July": "juli", "August": "augustus", "September": "september", "October": "oktober", "November": "november", "December": "december", "Jan": "jan", "Feb": "feb", "Mar": "mrt", "Apr": "apr", "Jun": "jun", "Jul": "jul", "Aug": "aug", "Sep": "sep", "Oct": "okt", "Nov": "nov", "Dec": "dec"};
 var NL_PATTERNS = [
   [/^Friends \((\d+)\)$/, "Vrienden ($1)"],
@@ -3518,6 +3575,8 @@ function enterChat(user) {
     $("modMenu").hidden = !isMod;
     watchEventRequests();
     loadChatClear();
+    loadLayout();
+    setInterval(loadLayout, 6e4);
     watchDms();
     watchEvents();
     loadPrefs();
@@ -5364,7 +5423,7 @@ document.addEventListener("click", (ev) => {
 // ---------- events calendar ----------
 // Anyone can send in an event (eventRequests). Mods approve it, which moves it to events.
 // Everyone can see the calendar and say they're going.
-var EV_TYPES = { club: "🪩 Club evening", concert: "🎤 Concert", theater: "🎭 Theater", custom: "✨ Event" };
+var EV_TYPES = { club: "🪩 Club evening", concert: "🎤 Concert", theater: "🎬 Movie/Theater", food: "🍽 Food", custom: "✨ Event" };
 var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 var ev = { events: {}, reqs: {}, month: null, sel: "", type: "club", timer: 0, reqTimer: 0 };
@@ -5406,6 +5465,7 @@ function evTab(t) {
   if (t === "req") loadEventRequests();
   if (t === "mine") drawMine();
   if (t === "add") {
+    if (!evEdit && typeof setVis === "function") setVis(evVis); // refresh the friend list for private invites
     $("evOk").hidden = true;
     $("evErr").textContent = "";
   }
@@ -5657,6 +5717,8 @@ function drawEvBadge() {
   setBadge($("inboxEvBadge"), n);
   setBadge($("modBadge"), n + m);
 }
+// filter on the calendar and the list: one kind of event, or "Other" = everything custom
+const evFilterOk = (x) => !ev.filter || (ev.filter === "custom" ? !EV_TYPES[x.type] || x.type === "custom" : x.type === ev.filter);
 function hiddenFull(x) {
   const going = x.going || {};
   return typeof x.spots === "number" && x.spots > 0 && Object.keys(going).length >= x.spots && !(me && (x.uid === me.uid || going[me.uid]));
@@ -5673,7 +5735,7 @@ function drawCalendar() {
     ev.month = new Date(n.getFullYear(), n.getMonth(), 1);
   }
   const m = ev.month, today = todayKey(), count = {}, kinds = {};
-  sortedEvents(() => true).forEach((k) => {
+  sortedEvents(evFilterOk).forEach((k) => {
     const x = ev.events[k];
     count[x.date] = (count[x.date] || 0) + 1;
     kinds[x.date] = kinds[x.date] || {};
@@ -5686,7 +5748,7 @@ function drawCalendar() {
   for (let i = 0; i < first; i++) html += '<td class="blank"></td>';
   for (let d = 1; d <= days; d++) {
     const key = ymd(new Date(m.getFullYear(), m.getMonth(), d)), n = count[key] || 0;
-    const unseen = Object.keys(ev.events).some((k) => ev.events[k] && ev.events[k].date === key && isNewEvent(k, ev.events[k]));
+    const unseen = Object.keys(ev.events).some((k) => ev.events[k] && ev.events[k].date === key && evFilterOk(ev.events[k]) && isNewEvent(k, ev.events[k]));
     const cls = [key === today ? "today" : "", key < today ? "past" : "", n ? "has" : "", key === ev.sel ? "sel" : "", unseen ? "unseen" : ""].join(" ");
     html += '<td class="' + cls + '" data-day="' + key + '" title="' + (n ? [kinds[key].pub ? kinds[key].pub + " public" : "", kinds[key].prv ? kinds[key].prv + " friends" : "", kinds[key].inv ? kinds[key].inv + " private invite" : ""].filter(Boolean).join(", ") + (n === 1 ? " event" : " events") : "") + '"><span>' + d + "</span>" + (n ? '<em class="dots">' + (kinds[key].pub ? '<i class="pub"></i>' : "") + (kinds[key].prv ? '<i class="prv"></i>' : "") + (kinds[key].inv ? '<i class="ivt"></i>' : "") + "</em>" : "") + "</td>";
     if ((first + d) % 7 === 0 && d < days) html += "</tr><tr>";
@@ -5709,12 +5771,12 @@ function drawEventList() {
   if (ev.sel) {
     $("evListTitle").textContent = longDay(ev.sel);
     $("evShowAll").hidden = false;
-    keys = sortedEvents((x) => x.date === ev.sel);
+    keys = sortedEvents((x) => x.date === ev.sel && evFilterOk(x));
     if (!keys.length) box.appendChild(elx("div", "empty-note", "Nothing on this day yet."));
   } else {
     $("evListTitle").textContent = "Upcoming events";
     $("evShowAll").hidden = true;
-    keys = sortedEvents((x) => x.date >= today).slice(0, 40);
+    keys = sortedEvents((x) => x.date >= today && evFilterOk(x)).slice(0, 40);
     if (!keys.length) box.appendChild(elx("div", "empty-note", "No upcoming events yet. Know of one? Add it!"));
   }
   keys.forEach((k) => box.appendChild(eventCard(k, ev.events[k], false)));
@@ -5973,7 +6035,7 @@ function stopEditing() {
   $("evEditing").hidden = true;
   $("evVisField").hidden = false;
   clearEventForm();
-  setVis("public");
+  setVis("private");
 }
 $("evEditCancel").onclick = () => {
   stopEditing();
@@ -6042,7 +6104,7 @@ function sendEventRequest() {
         clearEventForm();
         closeWin("eventsWin");
         const nf = Object.keys(social.friends).length;
-        sysLine("👥 Your friends event is in the calendar. " + (nf ? "All your " + nf + " friend" + (nf === 1 ? "" : "s") + " can see it." : "Add friends on their profile so they can see it."));
+        sysLine("👥 Your friends event is in the calendar. " + (nf ? (nf === 1 ? "Your 1 friend can see it." : "All your " + nf + " friends can see it.") : "Add friends on their profile so they can see it."));
         loadEvents();
       } else {
         const rk = yield backend.requestEvent(x);
@@ -6085,6 +6147,14 @@ function sendInvites(eid, x, uids) {
     return ok;
   });
 }
+$("evFilter").onclick = (e) => {
+  const b = e.target.closest && e.target.closest("button[data-f]");
+  if (!b) return;
+  ev.filter = b.dataset.f;
+  Array.prototype.forEach.call($("evFilter").children, (x) => x.classList.toggle("on", x === b));
+  drawCalendar();
+  drawEventList();
+};
 $("evTab_cal").onclick = () => evTab("cal");
 $("evTab_add").onclick = () => evTab("add");
 $("evTab_mine").onclick = () => evTab("mine");
@@ -6126,7 +6196,7 @@ $("evSend").onclick = sendEventRequest;
   const t = $(id), d = t.value.replace(/[^0-9]/g, "").slice(0, 4);
   t.value = d.length > 2 ? d.slice(0, 2) + ":" + d.slice(2) : d;
 }));
-var evVis = "public";
+var evVis = "private";
 var VIS_HINT = {
   public: "Everyone can see it. A mod checks it first before it shows up in the calendar.",
   private: "All your friends can see it. It goes in the calendar right away, no mod check.",
@@ -6909,6 +6979,80 @@ function deleteAccount(uid, name) {
     return true;
   });
 }
+
+// ---------- layout sizes, set by a mod for everyone ----------
+var LAYOUT_DEFAULT = { evW: 580, evH: 94, desc: 13 };
+var layout = Object.assign({}, LAYOUT_DEFAULT);
+function applyLayout(l) {
+  const r = document.documentElement.style;
+  r.setProperty("--ev-w", l.evW + "px");
+  r.setProperty("--ev-h", l.evH + "vh");
+  r.setProperty("--ev-desc", l.desc + "px");
+  if (!$("eventsWin").hidden) keepOnScreen($("eventsWin"));
+}
+function loadLayout() {
+  return __async(this, null, function* () {
+    if (!backend.getLayout) return;
+    const v = yield backend.getLayout().catch(() => null);
+    if (!v || !$("layoutWin").hidden) return; // don't overwrite while a mod is sliding
+    layout = Object.assign({}, LAYOUT_DEFAULT, v);
+    applyLayout(layout);
+  });
+}
+function drawLayoutValues() {
+  $("lyWv").textContent = $("lyW").value + " px";
+  $("lyHv").textContent = $("lyH").value + "%";
+  $("lyDv").textContent = $("lyD").value + " px";
+}
+function sliderLayout() {
+  return { evW: +$("lyW").value, evH: +$("lyH").value, desc: +$("lyD").value };
+}
+function openLayoutWin() {
+  $("lyW").value = layout.evW;
+  $("lyH").value = layout.evH;
+  $("lyD").value = layout.desc;
+  $("lyErr").textContent = "";
+  drawLayoutValues();
+  openWin("layoutWin");
+}
+["lyW", "lyH", "lyD"].forEach((id) => {
+  $(id).oninput = () => {
+    drawLayoutValues();
+    applyLayout(sliderLayout()); // live preview
+  };
+});
+$("lyReset").onclick = () => {
+  $("lyW").value = LAYOUT_DEFAULT.evW;
+  $("lyH").value = LAYOUT_DEFAULT.evH;
+  $("lyD").value = LAYOUT_DEFAULT.desc;
+  drawLayoutValues();
+  applyLayout(LAYOUT_DEFAULT);
+};
+$("lySave").onclick = () => __async(null, null, function* () {
+  const l = sliderLayout();
+  try {
+    yield backend.setLayout(l);
+    layout = l;
+    closeWin("layoutWin");
+    sysLine("📐 Layout saved for everyone: Events window " + l.evW + " px wide, " + l.evH + "% high, descriptions " + l.desc + " px.");
+  } catch (err) {
+    $("lyErr").textContent = /permission/i.test(err.message) ? "The database rules need updating (publish the new database-rules.json)." : err.message;
+  }
+});
+// closing the window without saving puts the saved sizes back
+document.querySelector('#layoutWin [data-close="layoutWin"]').addEventListener("click", () => applyLayout(layout));
+document.querySelector('#layoutWin .tbtn.close').addEventListener("click", () => applyLayout(layout));
+// ---------- full screen for Events and Messages ----------
+$$("[data-full]").forEach((b) => {
+  b.onclick = (e) => {
+    e.stopPropagation();
+    const w = $(b.dataset.full), on = !w.classList.contains("fullwin");
+    w.classList.toggle("fullwin", on);
+    b.textContent = on ? "❐" : "⛶";
+    b.title = on ? "Back to normal size" : "Full screen";
+    front(w);
+  };
+});
 
 // ---------- radio: vote to skip ----------
 // Anyone listening can start a vote. Listeners have 30 seconds: Yes = skip, No = keep.
