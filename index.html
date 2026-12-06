@@ -778,7 +778,7 @@
   .invrow.locked { opacity: .5; }
   .mtcardprev { display: inline-block; padding: 3px 8px; background: #fff; border: 1px solid #ccc; min-width: 120px; }
   .mtstyles label { margin-right: 6px; white-space: nowrap; }
-  .pbadge { margin: 0 4px 4px; padding: 0; border: 0; background: none; display: inline-flex; flex-direction: column; align-items: center; }
+  .pbadge { margin: 0 calc(var(--badge-gap, 8px) / 2) var(--badge-gap, 8px); padding: 0; border: 0; background: none; display: inline-flex; flex-direction: column; align-items: center; }
   .pbadges.pick .pbadge { cursor: pointer; opacity: .45; border-bottom: 3px solid transparent; }
   .pbadges.pick .pbadge.on { opacity: 1; border-bottom-color: #f2a33a; }
   .msg .badgeline .bimg { width: 20px; height: 20px; margin: 0 4px; }
@@ -817,6 +817,10 @@
   .mtlist { background: #fff; max-height: 200px; overflow-y: auto; margin-bottom: 8px; }
   .mtlist.big { max-height: 420px; }
   .mtitem.picked { background: #e6f6e0; }
+  .mttr { display: flex; align-items: center; padding: 2px 4px; border-bottom: 1px dotted #ccc; }
+  .mttr-o { flex: 1; min-width: 0; margin-right: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mttr input { flex: 1; min-width: 0; }
+  .mtgroup { background: #ece9d8; color: #0046d5; font-weight: bold; font-size: 11px; padding: 2px 6px; border-bottom: 1px solid #d0cfc4; position: sticky; top: 0; z-index: 1; }
   #mtGiveItem { width: 100%; }
   .mtsubs button { margin-bottom: 3px; }
   .mtitem { display: flex; align-items: center; padding: 4px 6px; border-bottom: 1px solid #eee; }
@@ -975,7 +979,10 @@
   #profBody.bgimg fieldset legend, .copybody.copybody.bgimg fieldset legend { background: none; padding: 0 2px; }
   body.dark #profBody.bgimg .prof-info, body.dark #profBody.bgimg fieldset, body.dark .copybody.copybody.bgimg .prof-info, body.dark .copybody.copybody.bgimg fieldset { background: rgba(30,32,36,var(--pbox-a, .86)); }
   .bgtxt label { margin-right: 10px; white-space: nowrap; font-weight: normal; }
-  #profBody.bgimg fieldset legend, .copybody.copybody.bgimg fieldset legend { float: none; }
+  #profBody.bgimg fieldset legend, .copybody.copybody.bgimg fieldset legend { float: left; width: 100%; box-sizing: border-box; padding: 3px 2px 2px; margin: 0; }
+  #profBody.bgimg fieldset > legend + *, .copybody.copybody.bgimg fieldset > legend + * { clear: both; }
+  #profBody.bgimg fieldset, .copybody.copybody.bgimg fieldset { padding-top: 0; }
+  #profBody.bgimg.tight fieldset legend, .copybody.copybody.bgimg.tight fieldset legend { width: auto; padding: 0 4px; margin: 2px 0; }
   .bgsl input[type=color] { width: 40px; height: 22px; padding: 0; border: 1px solid #888; margin-right: 6px; cursor: pointer; }
   .bgbtns { margin-top: 6px; }
   .bgbtns button { margin-right: 5px; }
@@ -1583,6 +1590,7 @@
       <fieldset><legend>Profiles with a picture or GIF background</legend>
         <label class="row"><input type="radio" name="mtBoxStyle" id="mtBoxBig"> Big boxes behind each part</label>
         <label class="row"><input type="radio" name="mtBoxStyle" id="mtBoxTight"> Small boxes just around each piece of text (more of the picture shows)</label>
+        <div class="hint2">This is the normal look. Everyone can also pick Big or Small for their own profile in Edit Profile.</div>
       </fieldset>
       <button class="xp small" type="button" id="mtProfSave">💾 Save for everyone</button>
     </div>
@@ -1670,7 +1678,7 @@
       <div id="mts_add" hidden>
         <fieldset><legend id="mtItemLegend">➕ Add an item</legend>
           <div class="mtgrid">
-            <label>What is it</label><select class="xp" id="mtItemKindSel"><option value="namecolor">A name color</option><option value="bgcolor">A profile background color</option><option value="picker">Any color (unlocks the color picker)</option><option value="bgimg">Background picture (unlock)</option><option value="bggif">Moving GIF background (unlock)</option><option value="bgpreset">A background picture or GIF (made by you)</option><option value="card">A calling card (text under the name)</option><option value="badge">A badge</option><option value="color">A color for name and background</option></select>
+            <label>What is it</label><select class="xp" id="mtItemKindSel"><option value="namecolor">A name color</option><option value="bgcolor">A profile background color</option><option value="picker">Any color (unlocks the color picker)</option><option value="bgimg">Background picture (unlock)</option><option value="bggif">Moving GIF background (unlock)</option><option value="card">A calling card (text under the name)</option><option value="badge">A badge</option><option value="color">A color for name and background</option><option value="bgpreset">A background picture or GIF (made by you)</option></select>
             <label>Name (needed)</label><input class="xp" id="mtItemName" maxlength="40" placeholder="e.g. Hot pink">
             <label id="mtItemCardRow">Calling card text</label><span id="mtItemCardRowB"><input class="xp" id="mtItemCardText" maxlength="60" placeholder="e.g. &amp;6Radio legend" style="width:100%"></span>
             <label id="mtItemCardStyleL">Style</label><span id="mtItemCardStyle" class="mtstyles"><label><input type="checkbox" id="mtCardB"> <b>Bold</b></label> <label><input type="checkbox" id="mtCardI"> <i>Italic</i></label> <label><input type="checkbox" id="mtCardU"> <u>Underline</u></label> <label><input type="checkbox" id="mtCardS"> <s>Strike</s></label> <label><input type="checkbox" id="mtCardK"> 🔀 Changing letters</label></span>
@@ -1730,7 +1738,7 @@
             <label id="mtRotDayRow">On</label><select class="xp" id="mtRotDay"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select>
             <label id="mtRotDateRow">On day</label><input class="xp mtnum" id="mtRotDate" type="number" min="1" max="28">
             <label>At (hour)</label><input class="xp mtnum" id="mtRotHour" type="number" min="0" max="23">
-            <label id="mtRotCountL">Items in the rotating shop</label><span id="mtRotCountR"><input class="xp mtnum" id="mtRotCount" type="number" min="0" max="60"> <small id="mtRotCountHint"></small></span>
+            <label id="mtRotCountL">How many items</label><span id="mtRotCountR"><input class="xp mtnum" id="mtRotCount" type="number" min="0" max="60"> <small id="mtRotCountHint"></small></span>
             <label>How to pick</label><select class="xp" id="mtRotPick"><option value="random">Random from the list</option><option value="order">In list order</option><option value="hand">I pick them by hand</option></select>
             <label></label><label class="row"><input type="checkbox" id="mtRotNoRepeat" checked disabled> Items that were just in the shop don't come back the next time (when the list has enough other items)</label>
           </div>
@@ -1868,9 +1876,10 @@
           <label>Size in chat and list</label><span><input type="range" id="mtCardSizeSmall" min="8" max="18"> <b id="mtCardSizeSmallV"></b></span>
         </div>
       </fieldset>
-      <fieldset><legend>Badges on profiles</legend>
+      <fieldset><legend>Badges (profiles and "How to earn")</legend>
         <div class="mtgrid">
           <label>Badge size</label><span><input type="range" id="mtBadgeSize" min="20" max="120" step="4"> <b id="mtBadgeSizeV"></b></span>
+          <label>Space between badges</label><span><input type="range" id="mtBadgeGap" min="0" max="40" step="1"> <b id="mtBadgeGapV"></b></span>
           <label>Show the text after</label><span><input type="range" id="mtTipDelay" min="0" max="1500" step="50"> <b id="mtTipDelayV"></b></span>
           <label>Text size</label><span><input type="range" id="mtTipScale" min="70" max="200" step="5"> <b id="mtTipScaleV"></b></span>
         </div>
@@ -1879,6 +1888,12 @@
         <div class="mtrow">Preview: <span class="tipdemo" id="mtTipDemo"></span></div>
       </fieldset>
       <button class="xp small" type="button" id="mtLookSave">💾 Save for everyone</button>
+      <fieldset><legend>🌐 Translations of badges, items and shop texts</legend>
+        <div class="hint2">Names and descriptions you write are translated automatically for people who use the site in the other language (made-up words stay as they are). New badges and items are translated the first time someone sees them. Fix a translation here if it's wrong. Empty = keep it as written.</div>
+        <div class="mtrow">Language <select class="xp" id="mtTrLang"><option value="en">English</option><option value="nl">Nederlands</option></select> <input class="xp" id="mtTrSearch" placeholder="🔍 Search" autocomplete="off"></div>
+        <div class="sunken mtlist" id="mtTrList"></div>
+        <button class="xp small" type="button" id="mtTrSave">💾 Save translations</button> <button class="xp small" type="button" id="mtTrAgain">🔄 Translate everything again</button>
+      </fieldset>
     </div>
     <div class="mtstatus" id="mtStatus"></div>
   </div>
@@ -8305,12 +8320,15 @@ function mtCardSizeShow() {
 }
 $("mtCardSize").oninput = $("mtCardSizeSmall").oninput = mtCardSizeShow;
 function mtLookDraw() {
+  $("mtTrLang").value = prefs.lang === "nl" ? "nl" : "en";
+  mtTrDraw();
   $("mtCardProfile").checked = cardWhere("profile");
   $("mtCardChat").checked = cardWhere("chat");
   $("mtCardSide").checked = cardWhere("side");
   $("mtCardSize").value = profileCfg.cardSize || 13;
   $("mtCardSizeSmall").value = profileCfg.cardSizeSmall || 11;
   $("mtBadgeSize").value = profileCfg.badgeSize || 40;
+  $("mtBadgeGap").value = profileCfg.badgeGap === void 0 ? 8 : profileCfg.badgeGap;
   $("mtTipDelay").value = profileCfg.tipDelay === void 0 ? 150 : profileCfg.tipDelay;
   $("mtTipScale").value = profileCfg.tipScale || 100;
   $("mtTipClick").checked = profileCfg.tipClick !== false;
@@ -8320,13 +8338,15 @@ function mtLookDraw() {
 }
 function mtLookShow() {
   $("mtBadgeSizeV").textContent = $("mtBadgeSize").value + " px";
+  $("mtBadgeGapV").textContent = $("mtBadgeGap").value + " px";
+  document.documentElement.style.setProperty("--badge-gap", $("mtBadgeGap").value + "px");
   $("mtTipDelayV").textContent = +$("mtTipDelay").value === 0 ? "right away" : (+$("mtTipDelay").value / 1000).toFixed(2).replace(/0$/, "") + " sec";
   $("mtTipScaleV").textContent = $("mtTipScale").value + "%";
   const d = $("mtTipDemo");
   d.style.fontSize = 12 * +$("mtTipScale").value / 100 + "px";
   d.textContent = "Added 25 songs to the radio";
 }
-["mtBadgeSize", "mtTipDelay", "mtTipScale"].forEach((id) => {
+["mtBadgeSize", "mtBadgeGap", "mtTipDelay", "mtTipScale"].forEach((id) => {
   $(id).oninput = mtLookShow;
 });
 $("mtLookSave").onclick = () => {
@@ -8335,6 +8355,7 @@ $("mtLookSave").onclick = () => {
     "settings/profile/cardSize": +$("mtCardSize").value,
     "settings/profile/cardSizeSmall": +$("mtCardSizeSmall").value,
     "settings/profile/badgeSize": +$("mtBadgeSize").value,
+    "settings/profile/badgeGap": +$("mtBadgeGap").value,
     "settings/profile/tipDelay": +$("mtTipDelay").value,
     "settings/profile/tipScale": +$("mtTipScale").value,
     "settings/profile/tipClick": $("mtTipClick").checked,
@@ -8353,6 +8374,7 @@ $("mtLookSave").onclick = () => {
 function applyCardSizes() {
   document.documentElement.style.setProperty("--card-size", (profileCfg.cardSize || 13) + "px");
   document.documentElement.style.setProperty("--card-size-s", (profileCfg.cardSizeSmall || 11) + "px");
+  document.documentElement.style.setProperty("--badge-gap", (profileCfg.badgeGap === void 0 ? 8 : profileCfg.badgeGap) + "px");
 }
 $("mtRealColorReset").onclick = () => {
   $("mtRealColor").value = "#6b6b6b";
@@ -8582,6 +8604,177 @@ function badgeImg(b, size) {
 }
 
 // ---------- loading ----------
+// ---------- translations of badges, items and shop texts ----------
+// translated once (by the first person who needs it), kept in the database for everyone
+var ctrMap = {}, ctrLang = "", ctrDone = {}, ctrQueue = [], ctrBusy = false, ctrObs = null;
+const CTR_ZONES = "#shopWin, #buyWin, #badgeTip, #badgeInfoWin, #badgeWin, #giftWin, #profileWin, .profcopy, #mockWin";
+function ctrKey(t) {
+  return hashStr(t).toString(36) + t.length.toString(36);
+}
+function ctrTexts() {
+  const out = [], add = (t) => {
+    t = String(t || "").trim();
+    if (t && /[A-Za-zÀ-ÿ]/.test(t) && t.length <= 300 && out.indexOf(t) < 0) out.push(t);
+  };
+  Object.keys(shopData.items).forEach((id) => shopData.items[id] && add(shopData.items[id].name));
+  Object.keys(badgeDefs).forEach((id) => {
+    const b = badgeDefs[id];
+    if (!b) return;
+    add(b.name);
+    add(b.desc);
+    add(b.earnText);
+  });
+  const st = shopData.settings;
+  ["rotTitle", "rotNote", "alwaysTitle", "offersTitle", "offerLabel"].forEach((k) => add(st[k]));
+  if (st.daily) add(st.daily.label);
+  return out;
+}
+function ctrFetch(text, to) {
+  if (typeof fetch === "undefined") return Promise.resolve(null);
+  const same = (o) => !o || o.trim().toLowerCase() === text.trim().toLowerCase();
+  return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + to + "&dt=t&q=" + encodeURIComponent(text)).then((r) => {
+    if (!r.ok) throw new Error("no");
+    return r.json();
+  }).then((j) => {
+    const o = (j[0] || []).map((x) => x && x[0] || "").join("");
+    // already in that language, or a made-up word: keep it as it is
+    return j[2] === to || same(o) ? "=" : o;
+  }).catch(() => fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=" + (to === "en" ? "nl|en" : "en|nl")).then((r) => r.json()).then((j) => {
+    const o = j && j.responseData && j.responseData.translatedText || "";
+    return /MYMEMORY|INVALID|PLEASE SELECT|QUERY LENGTH/i.test(o) || same(o) ? "=" : o;
+  })).catch(() => null);
+}
+function ctrLoad() {
+  return __async(this, null, function* () {
+    const lang = prefs.lang === "nl" ? "nl" : "en";
+    if (lang !== ctrLang) {
+      ctrLang = lang;
+      ctrMap = {};
+      ctrDone = {};
+      ctrQueue = [];
+    }
+    const have = (yield backend.getPath("i18n/" + lang).catch(() => null)) || {};
+    ctrTexts().forEach((t) => {
+      const v = have[ctrKey(t)];
+      if (typeof v === "string") {
+        ctrDone[t] = true;
+        if (v !== "=" && v !== t) ctrMap[t] = v;
+        else delete ctrMap[t];
+      } else if (!ctrDone[t] && ctrQueue.indexOf(t) < 0) ctrQueue.push(t);
+    });
+    ctrStart();
+    ctrApplyAll();
+    ctrRun();
+  });
+}
+function ctrRun() {
+  if (ctrBusy || !ctrQueue.length) return;
+  ctrBusy = true;
+  const t = ctrQueue.shift(), lang = ctrLang;
+  ctrDone[t] = true;
+  ctrFetch(t, lang).then((v) => {
+    if (v && lang === ctrLang) {
+      if (v !== "=") ctrMap[t] = v;
+      if (me) backend.patchRoot({ ["i18n/" + lang + "/" + ctrKey(t)]: clip(v, 600) }).catch(() => {
+      });
+      ctrApplyAll();
+    }
+  }).then(() => setTimeout(() => {
+    ctrBusy = false;
+    ctrRun();
+  }, 200));
+}
+function ctrText(t) {
+  if (ctrMap[t]) return ctrMap[t];
+  const m = /^([^A-Za-zÀ-ÿ0-9]*)([\s\S]*?)([^A-Za-zÀ-ÿ0-9)]*)$/.exec(t);
+  if (m && m[2] && ctrMap[m[2]]) return m[1] + ctrMap[m[2]] + m[3];
+  return t;
+}
+function ctrNode(root) {
+  if (!root) return;
+  if (root.nodeType === 3) {
+    const el = root.parentNode;
+    if (!el || !el.closest || !el.closest(CTR_ZONES) || el.closest(I18N_SKIP)) return;
+    const t = root.nodeValue, n = /[A-Za-zÀ-ÿ]/.test(t) ? ctrText(t) : t;
+    if (n !== t) root.nodeValue = n;
+    return;
+  }
+  if (root.nodeType !== 1) return;
+  if (root.closest && root.closest(I18N_SKIP)) return;
+  for (let c = root.firstChild; c; c = c.nextSibling) ctrNode(c);
+}
+function ctrApplyAll() {
+  if (!Object.keys(ctrMap).length) return;
+  Array.prototype.slice.call(document.querySelectorAll(CTR_ZONES)).forEach(ctrNode);
+}
+function ctrStart() {
+  if (ctrObs || typeof MutationObserver === "undefined") return;
+  ctrObs = new MutationObserver((list) => {
+    if (!Object.keys(ctrMap).length) return;
+    list.forEach((m) => {
+      if (m.type === "characterData") ctrNode(m.target);
+      else Array.prototype.forEach.call(m.addedNodes, ctrNode);
+    });
+  });
+  ctrObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+// mods can fix a translation in Mod tools → Layout
+function mtTrDraw() {
+  const lang = $("mtTrLang").value, list = $("mtTrList");
+  list.innerHTML = '<div class="empty-note">Loading…</div>';
+  backend.getPath("i18n/" + lang).catch(() => null).then((have) => {
+    have = have || {};
+    list.innerHTML = "";
+    const q = $("mtTrSearch").value.trim().toLowerCase();
+    const texts = ctrTexts().filter((t) => !q || t.toLowerCase().indexOf(q) >= 0);
+    if (!texts.length) list.appendChild(elx("div", "empty-note", "Nothing to translate."));
+    texts.forEach((t) => {
+      const k = ctrKey(t), v = have[k], r = elx("div", "mttr");
+      r.appendChild(elx("span", "mttr-o", t));
+      const inp = document.createElement("input");
+      inp.className = "xp";
+      inp.value = typeof v === "string" && v !== "=" ? v : "";
+      inp.placeholder = typeof v === "string" ? "(kept as it is)" : "(not translated yet)";
+      inp.dataset.k = k;
+      inp.dataset.o = t;
+      r.appendChild(inp);
+      list.appendChild(r);
+    });
+  });
+}
+$("mtTrLang").onchange = mtTrDraw;
+$("mtTrSearch").oninput = mtTrDraw;
+$("mtTrSave").onclick = () => {
+  const lang = $("mtTrLang").value, up = {};
+  Array.prototype.slice.call($("mtTrList").querySelectorAll("input[data-k]")).forEach((i) => {
+    up["i18n/" + lang + "/" + i.dataset.k] = clip(i.value, 600) || "=";
+  });
+  if (!Object.keys(up).length) return;
+  backend.patchRoot(up).then(() => {
+    mtDone("✅ Saved the translations.");
+    ctrLang = "";
+    ctrLoad();
+  }).catch((err) => mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true));
+};
+$("mtTrAgain").onclick = () => {
+  if (!confirm("Translate everything again automatically? Your own fixes are replaced.")) return;
+  const lang = $("mtTrLang").value, texts = ctrTexts();
+  mtDone("Translating " + texts.length + " texts…");
+  let i = 0;
+  const step = () => {
+    if (i >= texts.length) {
+      mtDone("✅ Translated everything again.");
+      ctrLang = "";
+      ctrLoad();
+      mtTrDraw();
+      return;
+    }
+    const t = texts[i++];
+    ctrFetch(t, lang).then((v) => v ? backend.patchRoot({ ["i18n/" + lang + "/" + ctrKey(t)]: clip(v, 600) }) : null).catch(() => {
+    }).then(() => setTimeout(step, 150));
+  };
+  step();
+};
 function mtTyping() {
   const a = document.activeElement;
   return !!(a && $("modToolsWin").contains(a) && (a.tagName === "TEXTAREA" || a.tagName === "INPUT" && a.type !== "checkbox" && a.type !== "radio" && a.type !== "button"));
@@ -8614,6 +8807,7 @@ function loadShopData() {
     celebrateNew();
     scheduleBadgeCheck();
     if (me) showGifts();
+    ctrLoad();
   });
 }
 // presents from the mods, shown once
@@ -9869,7 +10063,7 @@ function drawEarn(box) {
     box.appendChild(h);
     auto.forEach((k) => {
       const b = badgeDefs[k], row = elx("div", "earnbadge" + (myBadges[k] ? " got" : ""));
-      row.appendChild(badgeImg(b, 40));
+      row.appendChild(badgeImg(b, Math.min(80, profileCfg.badgeSize || 40)));
       const tx = elx("div", "");
       tx.appendChild(elx("b", "", b.name + (myBadges[k] ? " ✅" : "")));
       tx.appendChild(elx("div", "", b.earnText || b.desc || condList(b).map((c) => condLabel(c.type) + (c.type === "hasBadge" ? " " + (badgeDefs[c.badge] ? badgeDefs[c.badge].name : "") : " " + (c.cmp === "most" ? "at most " : c.cmp === "exactly" ? "exactly " : "") + c.n + (c.period === "week" ? " this week" : c.period === "month" ? " this month" : ""))).join(b.auto.mode === "any" ? " or " : " and ")));
@@ -10054,14 +10248,33 @@ $("mtShopSubs").onclick = (e) => {
   mtShopDraw();
 };
 const WHERE_LABEL = { always: "Always", rotation: "Rotation", daily: "Daily list", hidden: "Hidden" };
+// the mod list: same kinds together (pictures with pictures, GIFs with GIFs), common to legendary inside each
+const ITEM_GROUPS = ["namecolor", "bgcolor", "color", "card", "badge", "picker", "bgimg", "bggif", "pic", "gif"];
+const ITEM_GROUP_LABEL = { namecolor: "Name colors", bgcolor: "Background colors", color: "Colors for name and background", card: "Calling cards", badge: "Badges", picker: "Color picker", bgimg: "Picture unlocks", bggif: "GIF unlocks", pic: "Background pictures (made by you)", gif: "Background GIFs (made by you)" };
+function itemGroup(it) {
+  if (it.kind === "bgpreset") return it.gif ? "gif" : "pic";
+  return it.kind;
+}
+function mtSortItems(ids) {
+  const I = shopData.items, gi = (id) => {
+    const k = ITEM_GROUPS.indexOf(itemGroup(I[id]));
+    return k < 0 ? 99 : k;
+  };
+  return ids.map((x, i) => [x, i]).sort((a, b) => gi(a[0]) - gi(b[0]) || RARITY.indexOf(I[a[0]].rarity || "Common") - RARITY.indexOf(I[b[0]].rarity || "Common") || a[1] - b[1]).map((x) => x[0]);
+}
 function mtItemsDraw() {
   const list = $("mtItemList"), f = $("mtItemFilter").value;
   list.innerHTML = "";
-  const ids = itemIds().filter((id) => f === "all" || shopData.items[id].kind === f || f === "bg" && /^bg(img|gif|preset)$/.test(shopData.items[id].kind));
+  const ids = mtSortItems(itemIds().filter((id) => f === "all" || shopData.items[id].kind === f || f === "bg" && /^bg(img|gif|preset)$/.test(shopData.items[id].kind)));
   if (!ids.length) list.appendChild(elx("div", "empty-note", "No items yet. Add one below."));
+  let lastGroup = "";
   const offerItems = activeOffers().map((k) => shopData.offers[k].item);
   ids.forEach((id) => {
-    const it = shopData.items[id], r = elx("div", "mtitem");
+    const it = shopData.items[id], r = elx("div", "mtitem"), g = itemGroup(it);
+    if (g !== lastGroup) {
+      list.appendChild(elx("div", "mtgroup", ITEM_GROUP_LABEL[g] || g));
+      lastGroup = g;
+    }
     const pv = itemPreview(it);
     pv.className += " small";
     r.appendChild(pv);
@@ -10381,8 +10594,9 @@ function mtRotDraw() {
 }
 function mtRotShow() {
   const month = $("mtRotMonth").checked;
-  $("mtRotDayRow").hidden = month;
-  $("mtRotDateRow").hidden = !month;
+  // hide the label and its box together, or the rows below slide out of line
+  $("mtRotDayRow").hidden = $("mtRotDay").hidden = month;
+  $("mtRotDateRow").hidden = $("mtRotDate").hidden = !month;
   const now = rotationNow(), pool = itemIds().filter((id) => shopData.items[id].where === "rotation"), hand = $("mtRotPick").value === "hand";
   const handMap = shopData.settings.hand || {}, picked = pool.filter((id) => handMap[id]);
   $("mtRotNext").textContent = hand ? "You choose: the items you tick stay in the shop until you untick them." : "Next change: " + new Date(rotInfo(backend.now()).next).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
@@ -11845,7 +12059,7 @@ function showProfile(uid) {
     const pb = backend.getPath ? yield backend.getPath("profileBg/" + uid).catch(() => null) : null;
     if (viewing && viewing.uid === uid) {
       const presetImg = pb && typeof pb.preset === "string" ? yield getShopImg(pb.preset) : "";
-      profBg = { uid, color: pb && goodBg(pb.color) ? pb.color : "", img: presetImg || (pb && BG_RE.test(pb.img || "") ? pb.img : ""), preset: presetImg ? pb.preset : "", op: numIn(pb && pb.boxOp, 0, 100, 86), txt: pb && TXT_RE.test(pb.boxTxt || "") ? pb.boxTxt : "auto" };
+      profBg = { uid, color: pb && goodBg(pb.color) ? pb.color : "", img: presetImg || (pb && BG_RE.test(pb.img || "") ? pb.img : ""), preset: presetImg ? pb.preset : "", op: numIn(pb && pb.boxOp, 0, 100, 86), txt: pb && TXT_RE.test(pb.boxTxt || "") ? pb.boxTxt : "auto", box: pb && /^(big|small)$/.test(pb.boxStyle || "") ? pb.boxStyle : "" };
       if (!draft) drawProfile();
     }
   });
@@ -11992,10 +12206,17 @@ function applyProfBox(op, txt) {
   body.style.setProperty("--pbox-a", String(op / 100));
   profTextColor();
 }
+// small boxes only behind the words: your own choice, else what the mods set
+function boxTight() {
+  const own = draft ? draft.bgBox : viewing && profBg.uid === viewing.uid ? profBg.box : "";
+  if (own === "small") return true;
+  if (own === "big") return false;
+  return profileCfg.boxStyle === "tight";
+}
 function applyProfBg(color, img) {
   const body = $("profBody");
   body.classList.remove("hasbg", "bgimg", "bgdark");
-  body.classList.toggle("tight", profileCfg.boxStyle === "tight" && !draft);
+  body.classList.toggle("tight", boxTight());
   body.style.backgroundImage = "";
   body.style.backgroundColor = "";
   curBg.img = BG_RE.test(img || "") ? img : "";
@@ -12029,7 +12250,7 @@ function drawProfile() {
   }
   if (editing) {
     const fs = document.createElement("fieldset");
-    fs.innerHTML = '<legend>Profile background</legend><div class="swatches" id="bgSwatches"></div><div class="bgbtns"><button class="xp small" type="button" id="bgPicBtn">📷 Picture or GIF…</button>' + (draft.bgImg ? '<button class="xp small" type="button" id="bgPicRm">Remove picture</button>' : "") + '</div><div class="hint2">Pictures up to 1600 pixels stay sharp. A GIF stays moving and can be up to ' + mb(USER_MAX_GIF) + ".</div>" + (draft.bgImg ? '<div class="bgsl"><label for="bgOp">Box opacity</label><input type="range" id="bgOp" min="0" max="100" step="1"><b id="bgOpV"></b></div><div class="bgsl"><label>Text color</label><span class="bgtxt"><label><input type="radio" name="bgTxt" value="auto"> Automatic</label><label><input type="radio" name="bgTxt" value="dark"> Black</label><label><input type="radio" name="bgTxt" value="light"> White</label></span></div><div class="hint2">Box opacity: 0% = you see your picture right through, 100% = fully white boxes. Automatic picks black or white text so it stays readable.</div>' : "") + '<div class="err" id="bgErr"></div>';
+    fs.innerHTML = '<legend>Profile background</legend><div class="swatches" id="bgSwatches"></div><div class="bgbtns"><button class="xp small" type="button" id="bgPicBtn">📷 Picture or GIF…</button>' + (draft.bgImg ? '<button class="xp small" type="button" id="bgPicRm">Remove picture</button>' : "") + '</div><div class="hint2">Pictures up to 1600 pixels stay sharp. A GIF stays moving and can be up to ' + mb(USER_MAX_GIF) + ".</div>" + (draft.bgImg ? '<div class="bgsl"><label for="bgOp">Box opacity</label><input type="range" id="bgOp" min="0" max="100" step="1"><b id="bgOpV"></b></div><div class="bgsl"><label>Text color</label><span class="bgtxt"><label><input type="radio" name="bgTxt" value="auto"> Automatic</label><label><input type="radio" name="bgTxt" value="dark"> Black</label><label><input type="radio" name="bgTxt" value="light"> White</label></span></div><div class="bgsl"><label>Boxes</label><span class="bgtxt"><label><input type="radio" name="bgBox" value=""> Normal</label><label><input type="radio" name="bgBox" value="big"> Big</label><label><input type="radio" name="bgBox" value="small"> Small, only behind the text</label></span></div><div class="hint2">Box opacity: 0% = you see your picture right through, 100% = fully white boxes. Automatic picks black or white text so it stays readable.</div><div class="hint2" id="bgBoxNote"' + (draft.bgBox === "small" ? "" : " hidden") + '>Small boxes show after you press Save (while editing you see the normal boxes).</div>' : "") + '<div class="err" id="bgErr"></div>';
     body.insertBefore(fs, $("albList").parentNode);
     const sw = $("bgSwatches");
     const none = elx("button", "sw none" + (!draft.bgColor ? " on" : ""), "–");
@@ -12074,6 +12295,13 @@ function drawProfile() {
         draft.bgOp = +$("bgOp").value;
         show();
       };
+      $$('input[name="bgBox"]').forEach((r) => {
+        r.checked = r.value === (draft.bgBox || "");
+        r.onchange = () => {
+          draft.bgBox = r.value;
+          $("bgBoxNote").hidden = r.value !== "small";
+        };
+      });
       $$('input[name="bgTxt"]').forEach((r) => {
         r.checked = r.value === (draft.bgTxt || "auto");
         r.onchange = () => {
@@ -12237,7 +12465,7 @@ function drawProfile() {
   } else if (mine) {
     btns.innerHTML = '<button class="xp" type="button" id="profEdit">Edit Profile</button><button class="xp" type="button" data-close="profileWin">Close</button>';
     $("profEdit").onclick = () => {
-      draft = { status: p.status || "", albums: albumsArray(p), color: goodColor(p.color) ? p.color : "", photo: PHOTO_RE.test(p.photo || "") ? p.photo : "", bgColor: profBg.uid === p.uid ? profBg.color : "", bgImg: profBg.uid === p.uid ? profBg.img : "", bgPreset: profBg.uid === p.uid ? profBg.preset || "" : "", bgOp: profBg.uid === p.uid ? profBg.op : 86, bgTxt: profBg.uid === p.uid ? profBg.txt : "auto" };
+      draft = { status: p.status || "", albums: albumsArray(p), color: goodColor(p.color) ? p.color : "", photo: PHOTO_RE.test(p.photo || "") ? p.photo : "", bgColor: profBg.uid === p.uid ? profBg.color : "", bgImg: profBg.uid === p.uid ? profBg.img : "", bgPreset: profBg.uid === p.uid ? profBg.preset || "" : "", bgOp: profBg.uid === p.uid ? profBg.op : 86, bgTxt: profBg.uid === p.uid ? profBg.txt : "auto", bgBox: profBg.uid === p.uid ? profBg.box || "" : "" };
       drawProfile();
     };
   } else {
@@ -12418,10 +12646,12 @@ function saveMyProfile() {
       bg.preset = draft.bgPreset;
       bg.boxOp = numIn(draft.bgOp, 0, 100, 86);
       if (draft.bgTxt === "dark" || draft.bgTxt === "light") bg.boxTxt = draft.bgTxt;
+      if (draft.bgBox) bg.boxStyle = draft.bgBox;
     } else if (BG_RE.test(draft.bgImg || "")) {
       bg.img = draft.bgImg;
       bg.boxOp = numIn(draft.bgOp, 0, 100, 86);
       if (draft.bgTxt === "dark" || draft.bgTxt === "light") bg.boxTxt = draft.bgTxt;
+      if (draft.bgBox) bg.boxStyle = draft.bgBox;
     }
     keepStatus();
     try {
@@ -12434,9 +12664,9 @@ function saveMyProfile() {
           delete realCache[me.uid];
         }
       }
-      if (draft.bgColor !== profBg.color || draft.bgImg !== profBg.img || draft.bgOp !== profBg.op || (draft.bgTxt || "auto") !== profBg.txt) {
+      if (draft.bgColor !== profBg.color || draft.bgImg !== profBg.img || draft.bgOp !== profBg.op || (draft.bgTxt || "auto") !== profBg.txt || (draft.bgBox || "") !== (profBg.box || "")) {
         yield backend.patchRoot({ ["profileBg/" + me.uid]: bg.color || bg.img || bg.preset ? bg : null });
-        profBg = { uid: me.uid, color: bg.color || "", img: bg.img || (bg.preset ? draft.bgImg : ""), preset: bg.preset || "", op: numIn(draft.bgOp, 0, 100, 86), txt: draft.bgTxt === "dark" || draft.bgTxt === "light" ? draft.bgTxt : "auto" };
+        profBg = { uid: me.uid, color: bg.color || "", img: bg.img || (bg.preset ? draft.bgImg : ""), preset: bg.preset || "", op: numIn(draft.bgOp, 0, 100, 86), txt: draft.bgTxt === "dark" || draft.bgTxt === "light" ? draft.bgTxt : "auto", box: bg.boxStyle || "" };
       }
       Object.keys(data).forEach((k) => {
         if (data[k] === null) delete viewing[k];
