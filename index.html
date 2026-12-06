@@ -807,6 +807,9 @@
   .mtsubs { margin-bottom: 8px; }
   .mtsubs button.on { background: #fff7cc; border-color: #f2a33a; font-weight: bold; }
   .mtlist { background: #fff; max-height: 200px; overflow-y: auto; margin-bottom: 8px; }
+  .mtlist.big { max-height: 420px; }
+  #mtGiveItem { width: 100%; }
+  .mtsubs button { margin-bottom: 3px; }
   .mtitem { display: flex; align-items: center; padding: 4px 6px; border-bottom: 1px solid #eee; }
   .mtitem > * { margin-right: 6px; }
   .mtitem .mi-name { flex: 1; min-width: 0; }
@@ -817,6 +820,8 @@
   .mi-where { font-size: 12px; padding: 1px 6px; border-radius: 9px; background: #e6f4ea; color: #1e6b33; white-space: nowrap; }
   .mi-where.w-rotation { background: #e5efff; color: #1f55c6; }
   .mi-where.w-hidden { background: #eee; color: #666; }
+  .mi-where.w-daily { background: #fff1d6; color: #8a5a00; }
+  .offer.daily { background: #5a2d82; }
   .mtrow { margin: 6px 0; }
   .mtbadges { display: flex; }
   .mtb-left { width: 170px; flex-shrink: 0; margin-right: 10px; display: flex; flex-direction: column; }
@@ -1284,12 +1289,19 @@
       <div class="payrow"><span>You have</span><span id="buyHave"></span></div>
       <div class="payrow total"><span>Left after buying</span><b id="buyLeft"></b></div>
     </fieldset>
-    <label class="row" id="buyUseRow"><input type="checkbox" id="buyUse"> Use it right away</label>
+
     <div class="err" id="buyMsg"></div>
     <div class="btnrow"><button class="xp" type="button" data-close="buyWin">Cancel</button><button class="xp" type="button" id="buyGo"><b>🛒 Buy</b></button></div>
   </div>
 </div>
 <div id="badgeTip" hidden></div>
+<div class="window float" id="badgeInfoWin" hidden>
+  <div class="titlebar"><span class="ico">🏅</span><span class="ttl" id="biTtl">Badge</span><button class="tbtn close" data-close="badgeInfoWin">✕</button></div>
+  <div class="winbody">
+    <div class="bw-top"><div class="bw-img" id="biImg"></div><div><div class="bw-name" id="biName"></div><div class="bw-desc" id="biDesc"></div><div class="bw-why" id="biWhy"></div></div></div>
+    <div class="btnrow"><button class="xp" type="button" data-close="badgeInfoWin">OK</button></div>
+  </div>
+</div>
 <div class="window float" id="mockWin" hidden>
   <div class="titlebar"><span class="ico">👁️</span><span class="ttl" id="mockTtl">How it looks</span><button class="tbtn close" data-close="mockWin">✕</button></div>
   <div class="winbody"><div id="mockBox"></div><div class="hint2" id="mockHint"></div><div class="btnrow"><button class="xp" type="button" data-close="mockWin">OK</button></div></div>
@@ -1489,6 +1501,13 @@
 
     <div class="mtpane" id="mt_people">
       <div class="mtrow"><label for="mtName">Screen name</label><input class="xp" id="mtName" maxlength="20" autocomplete="off" placeholder="e.g. Bob99"></div>
+      <fieldset><legend>⛃ Money</legend>
+        <input class="xp mtnum" id="mtPplAmt" type="number" placeholder="100">
+        <button class="xp small" type="button" id="mtPplGive">➕ Give</button>
+        <button class="xp small" type="button" id="mtPplTake">➖ Take</button>
+        <button class="xp small" type="button" id="mtPplSet">✏️ Set to</button>
+        <button class="xp small" type="button" id="mtPplShow">👁️ How much?</button>
+      </fieldset>
       <fieldset><legend>Ban and mute</legend>
         <button class="xp small" type="button" data-mt="/ban">🚫 Ban</button>
         <button class="xp small" type="button" data-mt="/unban">✅ Unban</button>
@@ -1608,10 +1627,12 @@
     </div>
 
     <div class="mtpane" id="mt_shop" hidden>
-      <div class="mtsubs" id="mtShopSubs"><button class="xp small" type="button" data-s="items">Items</button><button class="xp small" type="button" data-s="rot">Rotation</button><button class="xp small" type="button" data-s="offers">Today only</button><button class="xp small" type="button" data-s="settings">Settings</button></div>
+      <div class="mtsubs" id="mtShopSubs"><button class="xp small" type="button" data-s="items">Items</button><button class="xp small" type="button" data-s="add">➕ Add item</button><button class="xp small" type="button" data-s="give">🎁 Give or take</button><button class="xp small" type="button" data-s="rot">Rotation</button><button class="xp small" type="button" data-s="daily">Daily item</button><button class="xp small" type="button" data-s="offers">Today only</button><button class="xp small" type="button" data-s="settings">Settings</button></div>
       <div id="mts_items">
         <div class="mtrow"><label for="mtItemFilter">Show</label> <select class="xp" id="mtItemFilter"><option value="all">All items</option><option value="namecolor">Name colors</option><option value="bgcolor">Background colors</option><option value="bg">Picture and GIF</option><option value="picker">Color picker</option><option value="card">Calling cards</option><option value="badge">Badges</option></select></div>
-        <div class="sunken mtlist" id="mtItemList"></div>
+        <div class="sunken mtlist big" id="mtItemList"></div>
+      </div>
+      <div id="mts_add" hidden>
         <fieldset><legend id="mtItemLegend">➕ Add an item</legend>
           <div class="mtgrid">
             <label>What is it</label><select class="xp" id="mtItemKindSel"><option value="namecolor">A name color</option><option value="bgcolor">A profile background color</option><option value="picker">Any color (unlocks the color picker)</option><option value="bgimg">Background picture (unlock)</option><option value="bggif">Moving GIF background (unlock)</option><option value="bgpreset">A background picture or GIF (made by you)</option><option value="card">A calling card (text under the name)</option><option value="badge">A badge</option><option value="color">A color for name and background</option></select>
@@ -1626,7 +1647,7 @@
             <label>Rarity</label><select class="xp" id="mtItemRarity"><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option></select>
             <label>NEW tag</label><label><input type="checkbox" id="mtItemNew"> Always show NEW (otherwise only the first days)</label>
             <label>Price</label><input class="xp mtnum" id="mtItemPrice" type="number" min="0">
-            <label>Where</label><select class="xp" id="mtItemWhere"><option value="always">Always in the shop</option><option value="rotation">Rotation list (this week/month)</option><option value="hidden">Hidden (not sold, mods give it)</option></select>
+            <label>Where</label><select class="xp" id="mtItemWhere"><option value="always">Always in the shop</option><option value="rotation">Rotation list (this week/month)</option><option value="daily">Daily list (item of the day)</option><option value="hidden">Hidden (not sold, mods give it)</option></select>
             <label>Place in the list</label><input class="xp mtnum" id="mtItemOrder" type="number" min="0">
           </div>
           <div class="hint2" id="mtItemBadgeHint" hidden>Badges can't be bought right now: turn it on in Settings.</div>
@@ -1634,11 +1655,35 @@
           <button class="xp small" type="button" id="mtItemSave">➕ Add to shop</button> <button class="xp small" type="button" id="mtItemCancel" hidden>Cancel</button>
           <div class="hint2">Shop colors are locked in Edit Profile until someone buys them (the normal colors stay free). The picture, GIF and color picker only work for people who own them.</div>
         </fieldset>
+      </div>
+      <div id="mts_give" hidden>
         <fieldset><legend>Give or take an item</legend>
-          Name <input class="xp" id="mtGiveWho" maxlength="20" autocomplete="off" placeholder="e.g. Bob99" style="width:110px">
-          <select class="xp" id="mtGiveItem"></select>
+          <div class="mtgrid">
+            <label>Screen name</label><input class="xp" id="mtGiveWho" maxlength="20" autocomplete="off" placeholder="e.g. Bob99">
+            <label>Search items</label><input class="xp" id="mtGiveSearch" autocomplete="off" placeholder="🔍 name, kind or rarity">
+            <label>Item</label><select class="xp" id="mtGiveItem" size="8"></select>
+          </div>
           <button class="xp small" type="button" id="mtGiveBtn">➕ Give</button> <button class="xp small" type="button" id="mtTakeBtn">➖ Take away</button>
           <div class="hint2">Works for every item, also Hidden ones (like a calling card you only hand out).</div>
+        </fieldset>
+      </div>
+      <div id="mts_daily" hidden>
+        <fieldset><legend>Item of the day</legend>
+          <label class="row"><input type="checkbox" id="mtDailyOn"> On: one item from the daily list shows at the top of the shop</label>
+          <div class="mtgrid">
+            <label>How often</label><select class="xp" id="mtDailyFreq"><option value="day">Every day</option><option value="week">Only on some random days each week</option></select>
+            <label id="mtDailyPerL">Days per week</label><input class="xp mtnum" id="mtDailyPer" type="number" min="1" max="7">
+            <label>Only this rarity</label><select class="xp" id="mtDailyRar"><option value="">Any rarity</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option></select>
+            <label>Label</label><input class="xp" id="mtDailyLabel" maxlength="24" placeholder="ITEM OF THE DAY">
+            <label>Banner color</label><span><label><input type="checkbox" id="mtDailyColorOn"> use</label> <input type="color" id="mtDailyColor"></span>
+          </div>
+          <div class="mtrow" id="mtDailyToday"></div>
+          <button class="xp small" type="button" id="mtDailySave">💾 Save</button> <button class="xp small" type="button" id="mtDailyNew">🔀 Pick again</button>
+          <div class="hint2">It changes at midnight. Items on the daily list are only sold on their day (people keep what they bought).</div>
+        </fieldset>
+        <fieldset><legend>Daily list</legend>
+          <div class="sunken mtlist" id="mtDailyList"></div>
+          <select class="xp" id="mtDailyAdd"></select>
         </fieldset>
       </div>
       <div id="mts_rot" hidden>
@@ -1788,7 +1833,8 @@
           <label>Show the text after</label><span><input type="range" id="mtTipDelay" min="0" max="1500" step="50"> <b id="mtTipDelayV"></b></span>
           <label>Text size</label><span><input type="range" id="mtTipScale" min="70" max="200" step="5"> <b id="mtTipScaleV"></b></span>
         </div>
-        <label class="row"><input type="checkbox" id="mtTipClick"> Clicking a badge also shows its text (handy on phones)</label>
+        <label class="row"><input type="checkbox" id="mtTipWhy"> Show how and when someone got it (off = only the description)</label>
+        <label class="row"><input type="checkbox" id="mtTipClick"> Clicking a badge opens it in a window</label>
         <div class="mtrow">Preview: <span class="tipdemo" id="mtTipDemo"></span></div>
       </fieldset>
       <button class="xp small" type="button" id="mtLookSave">💾 Save for everyone</button>
@@ -4112,7 +4158,7 @@ var prefs = (() => {
     return { lang: "en", dark: false, bg: "bliss" };
   }
 })();
-var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "by": "door", "Chat notices": "Meldingen in de chat", "Like the mods set it": "Zoals de mods het instellen", "Show": "Tonen", "Hide": "Verbergen", "Private messages": "Privéberichten", "Never": "Nooit", "1 day": "1 dag", "3 days": "3 dagen", "1 week": "1 week", "1 month": "1 maand", "Delete my private messages sooner, after": "Verwijder mijn privéberichten eerder, na", "🗑️ Remove": "🗑️ Verwijderen", "🛒 Shop": "🛒 Winkel", "🎒 Inventory": "🎒 Inventaris", "⛃ How to earn": "⛃ Zo verdien je", "Everything": "Alles", "Colors": "Kleuren", "Backgrounds": "Achtergronden", "Badges": "Badges", "This week": "Deze week", "This month": "Deze maand", "Always in the shop": "Altijd in de winkel", "🛒 Buy": "🛒 Kopen", "✅ Owned": "✅ Van jou", "Name or background": "Naam of achtergrond", "Name color": "Naamkleur", "Background color": "Achtergrondkleur", "You earned the badge": "Je hebt de badge verdiend", "Show on my profile": "Laat zien op mijn profiel", "Reward": "Beloning", "New badge!": "Nieuwe badge!", "Draw a badge": "Teken een badge", "Use this badge": "Gebruik deze badge", "Badges you can earn": "Badges die je kunt verdienen", "Calling cards": "Visitekaartjes", "Use it right away": "Meteen gebruiken", "Payment": "Betalen", "Price": "Prijs", "You have": "Je hebt", "Left after buying": "Over na het kopen", "Now": "Nu", "Search…": "Zoeken…", "All": "Alles", "Unlocks": "Ontgrendelingen", "Nothing matches.": "Niets gevonden.", "Calling card": "Visitekaartje", "Name colors": "Naamkleuren", "Background colors": "Achtergrondkleuren", "Unlocks": "Ontgrendelingen", "None": "Geen", "Nothing for sale here yet.": "Hier is nog niets te koop.", "Open Edit Profile": "Open Profiel bewerken", "Free for everyone": "Gratis voor iedereen", "Yours": "Van jou", "In the shop": "In de winkel", "Profile background": "Achtergrond van je profiel", "Box opacity": "Dekking van het vak", "Box outline": "Rand van het vak", "Text color": "Tekstkleur", "Privacy": "Privacy", "Who can see my real name": "Wie mijn echte naam kan zien", "My friends": "Mijn vrienden", "Nobody": "Niemand", "Automatic": "Automatisch", "Black": "Zwart", "White": "Wit", "Box opacity: 0% = you see your picture right through, 100% = fully white boxes. Automatic picks black or white text so it stays readable.": "Dekking: 0% = je ziet je foto er helemaal doorheen, 100% = helemaal witte vakken. Automatisch kiest zwarte of witte tekst zodat het leesbaar blijft.", "The boxes behind the text: 0% = you see the picture through them, 100% = fully white. More space around the boxes shows more of your picture.": "De vakken achter de tekst: 0% = je ziet de foto erdoorheen, 100% = helemaal wit. Meer ruimte rond de vakken laat meer van je foto zien.", "The boxes behind the text: 0% = you see the picture through them, 100% = fully white.": "De vakken achter de tekst: 0% = je ziet de foto erdoorheen, 100% = helemaal wit.", "📷 Picture or GIF…": "📷 Foto of GIF…", "Remove picture": "Foto weghalen", "Pictures are made smaller automatically. A GIF stays moving and can be up to 400 KB.": "Foto's worden automatisch kleiner gemaakt. Een GIF blijft bewegen en mag tot 400 KB zijn.", "🚫 message removed": "🚫 bericht verwijderd", "Delete private messages after": "Verwijder privéberichten na", "Older messages are deleted for both people in the chat when you open it.": "Oudere berichten worden voor beide mensen verwijderd als je de chat opent.", "Public (request)": "Openbaar (verzoek)", "Movie/Theater": "Film/Theater", "Food": "Eten", "Other": "Overig", "All": "Alles", "Layout settings": "Indeling", "Events window width": "Breedte evenementenvenster", "Events window height": "Hoogte evenementenvenster", "Description text size": "Tekstgrootte beschrijving", "Reset to default": "Standaard herstellen", "Save for everyone": "Opslaan voor iedereen", "Full screen": "Volledig scherm", "Back to normal size": "Terug naar normale grootte", "All your friends can see it. It goes in the calendar right away, no mod check.": "Al je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Only the friends you pick below can see it, and they get an invitation. It goes in the calendar right away.": "Alleen de vrienden die je hieronder kiest kunnen het zien, en ze krijgen een uitnodiging. Het komt meteen in de kalender.", "Friends event": "Vriendenevenement", "Private invite": "Privé-uitnodiging", "Edit": "Bewerken", "Save changes": "Wijzigingen opslaan", "Cancel editing": "Bewerken annuleren", "friends event": "vriendenevenement", "private invite": "privé-uitnodiging", "Friends event · all your friends can see it": "Vriendenevenement · al je vrienden kunnen het zien", "Who's invited?": "Wie is uitgenodigd?", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
+var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "by": "door", "Chat notices": "Meldingen in de chat", "Like the mods set it": "Zoals de mods het instellen", "Show": "Tonen", "Hide": "Verbergen", "Private messages": "Privéberichten", "Never": "Nooit", "1 day": "1 dag", "3 days": "3 dagen", "1 week": "1 week", "1 month": "1 maand", "Delete my private messages sooner, after": "Verwijder mijn privéberichten eerder, na", "🗑️ Remove": "🗑️ Verwijderen", "🛒 Shop": "🛒 Winkel", "🎒 Inventory": "🎒 Inventaris", "⛃ How to earn": "⛃ Zo verdien je", "Everything": "Alles", "Colors": "Kleuren", "Backgrounds": "Achtergronden", "Badges": "Badges", "This week": "Deze week", "This month": "Deze maand", "Always in the shop": "Altijd in de winkel", "🛒 Buy": "🛒 Kopen", "✅ Owned": "✅ Van jou", "Name or background": "Naam of achtergrond", "Name color": "Naamkleur", "Background color": "Achtergrondkleur", "You earned the badge": "Je hebt de badge verdiend", "Show on my profile": "Laat zien op mijn profiel", "Reward": "Beloning", "New badge!": "Nieuwe badge!", "Draw a badge": "Teken een badge", "Use this badge": "Gebruik deze badge", "Badges you can earn": "Badges die je kunt verdienen", "Calling cards": "Visitekaartjes", "Use it right away": "Meteen gebruiken", "Payment": "Betalen", "Price": "Prijs", "You have": "Je hebt", "Left after buying": "Over na het kopen", "Now": "Nu", "Search…": "Zoeken…", "All": "Alles", "Unlocks": "Ontgrendelingen", "Nothing matches.": "Niets gevonden.", "Calling card": "Visitekaartje", "Name colors": "Naamkleuren", "Background colors": "Achtergrondkleuren", "Unlocks": "Ontgrendelingen", "None": "Geen", "Nothing for sale here yet.": "Hier is nog niets te koop.", "Open Edit Profile": "Open Profiel bewerken", "Free for everyone": "Gratis voor iedereen", "Yours": "Van jou", "In the shop": "In de winkel", "Profile background": "Achtergrond van je profiel", "Box opacity": "Dekking van het vak", "Box outline": "Rand van het vak", "Text color": "Tekstkleur", "Privacy": "Privacy", "Who can see my real name": "Wie mijn echte naam kan zien", "My friends": "Mijn vrienden", "Nobody": "Niemand", "Automatic": "Automatisch", "Black": "Zwart", "White": "Wit", "Box opacity: 0% = you see your picture right through, 100% = fully white boxes. Automatic picks black or white text so it stays readable.": "Dekking: 0% = je ziet je foto er helemaal doorheen, 100% = helemaal witte vakken. Automatisch kiest zwarte of witte tekst zodat het leesbaar blijft.", "The boxes behind the text: 0% = you see the picture through them, 100% = fully white. More space around the boxes shows more of your picture.": "De vakken achter de tekst: 0% = je ziet de foto erdoorheen, 100% = helemaal wit. Meer ruimte rond de vakken laat meer van je foto zien.", "The boxes behind the text: 0% = you see the picture through them, 100% = fully white.": "De vakken achter de tekst: 0% = je ziet de foto erdoorheen, 100% = helemaal wit.", "📷 Picture or GIF…": "📷 Foto of GIF…", "Remove picture": "Foto weghalen", "Pictures up to 1600 pixels stay sharp. A GIF stays moving and can be up to 2 MB.": "Foto's tot 1600 pixels blijven scherp. Een GIF blijft bewegen en mag tot 2 MB zijn.", "🚫 message removed": "🚫 bericht verwijderd", "Delete private messages after": "Verwijder privéberichten na", "Older messages are deleted for both people in the chat when you open it.": "Oudere berichten worden voor beide mensen verwijderd als je de chat opent.", "Public (request)": "Openbaar (verzoek)", "Movie/Theater": "Film/Theater", "Food": "Eten", "Other": "Overig", "All": "Alles", "Layout settings": "Indeling", "Events window width": "Breedte evenementenvenster", "Events window height": "Hoogte evenementenvenster", "Description text size": "Tekstgrootte beschrijving", "Reset to default": "Standaard herstellen", "Save for everyone": "Opslaan voor iedereen", "Full screen": "Volledig scherm", "Back to normal size": "Terug naar normale grootte", "All your friends can see it. It goes in the calendar right away, no mod check.": "Al je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Only the friends you pick below can see it, and they get an invitation. It goes in the calendar right away.": "Alleen de vrienden die je hieronder kiest kunnen het zien, en ze krijgen een uitnodiging. Het komt meteen in de kalender.", "Friends event": "Vriendenevenement", "Private invite": "Privé-uitnodiging", "Edit": "Bewerken", "Save changes": "Wijzigingen opslaan", "Cancel editing": "Bewerken annuleren", "friends event": "vriendenevenement", "private invite": "privé-uitnodiging", "Friends event · all your friends can see it": "Vriendenevenement · al je vrienden kunnen het zien", "Who's invited?": "Wie is uitgenodigd?", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
 var NL_WORDS = {"Monday": "maandag", "Tuesday": "dinsdag", "Wednesday": "woensdag", "Thursday": "donderdag", "Friday": "vrijdag", "Saturday": "zaterdag", "Sunday": "zondag", "Mon": "ma", "Tue": "di", "Wed": "wo", "Thu": "do", "Fri": "vr", "Sat": "za", "Sun": "zo", "Mo": "Ma", "Tu": "Di", "We": "Wo", "Th": "Do", "Fr": "Vr", "Sa": "Za", "Su": "Zo", "January": "januari", "February": "februari", "March": "maart", "April": "april", "May": "mei", "June": "juni", "July": "juli", "August": "augustus", "September": "september", "October": "oktober", "November": "november", "December": "december", "Jan": "jan", "Feb": "feb", "Mar": "mrt", "Apr": "apr", "Jun": "jun", "Jul": "jul", "Aug": "aug", "Sep": "sep", "Oct": "okt", "Nov": "nov", "Dec": "dec"};
 var NL_PATTERNS = [
   [/^Friends \((\d+)\)$/, "Vrienden ($1)"],
@@ -8225,6 +8271,7 @@ function mtLookDraw() {
   $("mtTipDelay").value = profileCfg.tipDelay === void 0 ? 150 : profileCfg.tipDelay;
   $("mtTipScale").value = profileCfg.tipScale || 100;
   $("mtTipClick").checked = profileCfg.tipClick !== false;
+  $("mtTipWhy").checked = profileCfg.tipWhy !== false;
   mtCardSizeShow();
   mtLookShow();
 }
@@ -8247,7 +8294,8 @@ $("mtLookSave").onclick = () => {
     "settings/profile/badgeSize": +$("mtBadgeSize").value,
     "settings/profile/tipDelay": +$("mtTipDelay").value,
     "settings/profile/tipScale": +$("mtTipScale").value,
-    "settings/profile/tipClick": $("mtTipClick").checked
+    "settings/profile/tipClick": $("mtTipClick").checked,
+    "settings/profile/tipWhy": $("mtTipWhy").checked
   };
   backend.patchRoot(up).then(() => {
     Object.keys(up).forEach((k) => {
@@ -8847,7 +8895,7 @@ function showBadgeTip(el, b, have) {
   const t = $("badgeTip");
   t.innerHTML = "";
   t.appendChild(elx("div", "bt-desc", b.desc || b.name));
-  const why = badgeWhy(b, have);
+  const why = profileCfg.tipWhy !== false ? badgeWhy(b, have) : "";
   if (why) t.appendChild(elx("div", "bt-why", why));
   t.style.fontSize = 12 * (profileCfg.tipScale || 100) / 100 + "px";
   t.hidden = false;
@@ -8873,14 +8921,26 @@ function badgeTipOn(el, b, have) {
   el.addEventListener("click", (e) => {
     if (profileCfg.tipClick === false) return;
     e.stopPropagation();
-    if (tipFor === el && !$("badgeTip").hidden) hideBadgeTip();
-    else showBadgeTip(el, b, have);
+    hideBadgeTip();
+    openBadgeInfo(b, have);
   });
 }
 document.addEventListener("click", () => {
   if (!$("badgeTip").hidden) hideBadgeTip();
 });
 document.addEventListener("scroll", hideBadgeTip, true);
+
+// clicking a badge: the same kind of window as when you earn one
+function openBadgeInfo(b, have) {
+  $("biImg").innerHTML = "";
+  $("biImg").appendChild(badgeImg(b, 80));
+  $("biImg").firstChild.removeAttribute("title");
+  $("biName").textContent = b.name;
+  $("biDesc").textContent = b.desc || "";
+  $("biWhy").textContent = badgeWhy(b, have);
+  $("biTtl").textContent = b.name;
+  openWin("badgeInfoWin");
+}
 
 // ---------- what's for sale now ----------
 function hashStr(s) {
@@ -8926,6 +8986,38 @@ function rotationNow() {
     a[j] = x;
   }
   return a.slice(0, n);
+}
+// one item a day (or on a few random days a week), from the mods' daily list
+function dayIndex(t) {
+  const d = new Date(t);
+  return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() - new Date(2024, 0, 1).getTime()) / 864e5);
+}
+function seededPick(arr, seed, n) {
+  let h = hashStr(seed);
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    h = Math.imul(h ^ h >>> 13, 1597334677) >>> 0;
+    const j = h % (i + 1), x = a[i];
+    a[i] = a[j];
+    a[j] = x;
+  }
+  return a.slice(0, n);
+}
+function dailyPool() {
+  const dc = shopData.settings.daily || {};
+  return itemIds().filter((id) => shopData.items[id].where === "daily" && (!dc.rarity || (shopData.items[id].rarity || "Common") === dc.rarity));
+}
+function dailyFor(t) {
+  const dc = shopData.settings.daily || {};
+  if (!dc.on) return "";
+  const day = dayIndex(t), salt = dc.salt || 0;
+  if (dc.freq === "week") {
+    const n = Math.max(1, Math.min(7, dc.perWeek || 1));
+    if (seededPick([0, 1, 2, 3, 4, 5, 6], "dw" + Math.floor(day / 7) + ":" + salt, n).indexOf((day % 7 + 7) % 7) < 0) return "";
+  }
+  const pool = dailyPool();
+  if (!pool.length) return "";
+  return pool[hashStr("dd" + day + ":" + salt) % pool.length];
 }
 function activeOffers() {
   const now = backend.now();
@@ -9185,16 +9277,35 @@ function drawShop() {
     if (shopFilter.q && (it.name + " " + (KIND_LABEL[it.kind] || "")).toLowerCase().indexOf(shopFilter.q.toLowerCase()) < 0) return false;
     return true;
   };
-  const sortIds = (ids) => {
+  const sortIds = (ids, byRarity) => {
     const s = shopFilter.sort, I = shopData.items;
     if (s === "low") return ids.sort((a, b) => (I[a].price || 0) - (I[b].price || 0));
     if (s === "high") return ids.sort((a, b) => (I[b].price || 0) - (I[a].price || 0));
     if (s === "rarity") return ids.sort((a, b) => RARITY.indexOf(I[b].rarity || "Common") - RARITY.indexOf(I[a].rarity || "Common"));
     if (s === "new") return ids.sort((a, b) => (I[b].added || 0) - (I[a].added || 0));
+    // shop order: commons on top, legendary at the bottom (the mods' order inside each rarity)
+    if (byRarity) return ids.map((x, i) => [x, i]).sort((a, b) => RARITY.indexOf(I[a[0]].rarity || "Common") - RARITY.indexOf(I[b[0]].rarity || "Common") || a[1] - b[1]).map((x) => x[0]);
     return ids;
   };
   const sections = {
     offers: () => {
+      const dc = st.daily || {}, did = dailyFor(backend.now());
+      if (did && fits(did) && sellable(shopData.items[did])) {
+        const it = shopData.items[did], d = elx("div", "offer daily");
+        if (COLOR_RE.test(dc.color || "")) d.style.background = dc.color;
+        d.appendChild(itemPreview(it));
+        const t = elx("div", "of-main");
+        const now = new Date(backend.now()), end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+        t.appendChild(elx("div", "of-tag", (dc.label || "ITEM OF THE DAY") + " · ends in " + timeLeft(end - backend.now())));
+        t.appendChild(elx("div", "of-name", it.name));
+        const rr = elx("div", "of-left", it.rarity || "Common");
+        rr.style.color = "#fff";
+        t.appendChild(rr);
+        d.appendChild(t);
+        d.appendChild(elx("b", "of-now", priceTxt(it.price || 0)));
+        d.appendChild(buyButton(did, "", it.price || 0));
+        box.appendChild(d);
+      }
       if (st.showOffers === false) return;
       const ks = activeOffers().filter((k) => fits(shopData.offers[k].item) && sellable(shopData.items[shopData.offers[k].item]));
       if (!ks.length) return;
@@ -9247,7 +9358,7 @@ function drawShop() {
     return h;
   }
   function grid(title, ids, note, where) {
-    ids = sortIds(ids.filter((id) => fits(id) && sellable(shopData.items[id])));
+    ids = sortIds(ids.filter((id) => fits(id) && sellable(shopData.items[id])), where === "always");
     if (!ids.length) return;
     const rot = where === "rotation";
     box.appendChild(sectionHead(title, note, rot && COLOR_RE.test(st.rotColor || "") ? st.rotColor : "", rot ? st.rotNote : ""));
@@ -9283,7 +9394,7 @@ function shopCard(id, where) {
     e.title = "Edit this item (mods)";
     e.onclick = () => {
       openModTools("shop");
-      mtShopSub = "items";
+      mtShopSub = "add";
       mtShopDraw();
       mtItemFill(id);
     };
@@ -9442,15 +9553,13 @@ function openBuy(id, offer, cost) {
   $("buyHave").textContent = priceTxt(myPoints);
   $("buyLeft").textContent = priceTxt(myPoints - cost);
   $("buyLeft").className = myPoints - cost < 0 ? "bad" : "";
-  const usable = ["namecolor", "bgcolor", "card", "bgpreset"].indexOf(it.kind) >= 0 || it.kind === "color";
-  $("buyUseRow").hidden = !usable;
-  $("buyUse").checked = true;
+
   $("buyGo").textContent = "🛒 Buy for " + priceTxt(cost);
   $("buyGo").disabled = myPoints < cost;
   $("buyMsg").textContent = myPoints < cost ? "You need " + (cost - myPoints) + " more " + moneyName() + "." : "";
   $("buyGo").onclick = () => {
     closeWin("buyWin");
-    buyItem(id, offer, cost, usable && $("buyUse").checked);
+    buyItem(id, offer, cost, false);
   };
   openWin("buyWin");
 }
@@ -9796,10 +9905,12 @@ var mtShopSub = "items", mtItemEdit = "";
 function mtShopDraw() {
   const p = $("mt_shop");
   $$("#mtShopSubs button").forEach((b) => b.classList.toggle("on", b.dataset.s === mtShopSub));
-  ["items", "rot", "offers", "settings"].forEach((s) => {
+  ["items", "add", "give", "rot", "daily", "offers", "settings"].forEach((s) => {
     $("mts_" + s).hidden = s !== mtShopSub;
   });
-  if (mtShopSub === "items") mtItemsDraw();
+  if (mtShopSub === "items" || mtShopSub === "add" || mtShopSub === "give") mtItemsDraw();
+  if (mtShopSub === "give") mtGiveList();
+  if (mtShopSub === "daily") mtDailyDraw();
   if (mtShopSub === "rot") mtRotDraw();
   if (mtShopSub === "offers") mtOffersDraw();
   if (mtShopSub === "settings") mtShopSetDraw();
@@ -9811,7 +9922,7 @@ $("mtShopSubs").onclick = (e) => {
   mtShopSub = b.dataset.s;
   mtShopDraw();
 };
-const WHERE_LABEL = { always: "Always", rotation: "Rotation", hidden: "Hidden" };
+const WHERE_LABEL = { always: "Always", rotation: "Rotation", daily: "Daily list", hidden: "Hidden" };
 function mtItemsDraw() {
   const list = $("mtItemList"), f = $("mtItemFilter").value;
   list.innerHTML = "";
@@ -9844,7 +9955,7 @@ function mtItemsDraw() {
     r.appendChild(x);
     list.appendChild(r);
   });
-  $("mtGiveItem").innerHTML = itemIds().map((id) => '<option value="' + esc(id) + '">' + esc(shopData.items[id].name) + " (" + esc(KIND_LABEL[shopData.items[id].kind] || "") + ")</option>").join("") || '<option value="">(add items first)</option>';
+  mtGiveList();
   const bsel = $("mtItemBadge");
   bsel.innerHTML = badgeIds().map((k) => '<option value="' + esc(k) + '">' + esc(badgeDefs[k].name) + "</option>").join("") || '<option value="">(make a badge first)</option>';
   mtItemKind();
@@ -9884,6 +9995,10 @@ function mtCardPrev() {
   $(id).addEventListener("change", mtCardPrev);
 });
 function mtItemFill(id) {
+  if (id && mtShopSub !== "add") {
+    mtShopSub = "add";
+    mtShopDraw();
+  }
   const it = id ? shopData.items[id] : {};
   mtItemEdit = id || "";
   $("mtItemKindSel").value = it.kind || "namecolor";
@@ -9955,6 +10070,9 @@ $("mtItemPicLook").onclick = () => {
   else mtDone("Pick a picture or GIF first.", true);
 };
 var mtPresetImg = "", mtPresetThumb = "", mtPresetGif = false;
+// one value in the database can be at most 10 MB; pictures are stored as text, which makes them about 1.37× bigger
+var MOD_MAX_FILE = 7e6, USER_MAX_GIF = 2e6;
+const mb = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + " MB" : Math.max(1, Math.round(n / 1e3)) + " KB";
 $("mtItemPicBtn").onclick = () => {
   $("mtItemPicFile").value = "";
   $("mtItemPicFile").click();
@@ -9974,29 +10092,25 @@ $("mtItemPicFile").addEventListener("change", () => {
         x.drawImage(im, (160 - im.width * sc) / 2, (100 - im.height * sc) / 2, im.width * sc, im.height * sc);
         return c.toDataURL("image/jpeg", 0.75);
       })();
-      if (f.type === "image/gif") {
-        if (f.size > 4e5) return mtDone("That GIF is too big (" + Math.round(f.size / 1024) + " KB). It can be up to 400 KB.", true);
+      if (f.size > MOD_MAX_FILE) return mtDone("That file is " + mb(f.size) + ". The database can hold files up to about " + mb(MOD_MAX_FILE) + ".", true);
+      if (f.type === "image/gif" || f.type === "image/jpeg" || f.type === "image/png") {
+        // mods: kept exactly as it is, full size and quality
         mtPresetImg = r.result;
-        mtPresetGif = true;
+        mtPresetGif = f.type === "image/gif";
       } else {
-        const c = document.createElement("canvas"), sc = Math.min(1, 900 / Math.max(im.width, im.height));
+        const c = document.createElement("canvas"), sc = 1;
         c.width = Math.round(im.width * sc);
         c.height = Math.round(im.height * sc);
         const x = c.getContext("2d");
         x.fillStyle = "#fff";
         x.fillRect(0, 0, c.width, c.height);
         x.drawImage(im, 0, 0, c.width, c.height);
-        let q = 0.85, d = c.toDataURL("image/jpeg", q);
-        while (d.length > 35e4 && q > 0.3) {
-          q -= 0.1;
-          d = c.toDataURL("image/jpeg", q);
-        }
-        mtPresetImg = d;
+        mtPresetImg = c.toDataURL("image/jpeg", 0.92);
         mtPresetGif = false;
       }
       mtPresetThumb = thumb;
       $("mtItemPicPrev").style.backgroundImage = 'url("' + thumb + '")';
-      $("mtItemPicInfo").textContent = (mtPresetGif ? "Moving GIF" : "Picture") + " ready (" + Math.round(mtPresetImg.length / 1365) + " KB). Press Add to shop.";
+      $("mtItemPicInfo").textContent = (mtPresetGif ? "Moving GIF" : "Picture") + " ready (" + mb(mtPresetImg.length * 0.75) + "). Press Add to shop." + (mtPresetImg.length > 2e6 ? " Big files take longer to load on profiles." : "");
       showMock("How \u201C" + ($("mtItemName").value || f.name) + "\u201D looks", { name: "Example", color: "#1f55c6", status: "This is how a profile looks with this background", img: mtPresetImg, op: 86 }, "This is a made-up profile. People who buy it can make the boxes more or less see-through.");
       if (!$("mtItemName").value) $("mtItemName").value = f.name.replace(/\.[^.]+$/, "").slice(0, 40);
     };
@@ -10005,6 +10119,81 @@ $("mtItemPicFile").addEventListener("change", () => {
   };
   r.readAsDataURL(f);
 });
+function mtGiveList() {
+  const q = $("mtGiveSearch").value.trim().toLowerCase(), was = $("mtGiveItem").value;
+  const ids = itemIds().filter((id) => {
+    const it = shopData.items[id];
+    return !q || (it.name + " " + (KIND_LABEL[it.kind] || "") + " " + (it.rarity || "Common")).toLowerCase().indexOf(q) >= 0;
+  });
+  $("mtGiveItem").innerHTML = ids.map((id) => '<option value="' + esc(id) + '">' + esc(shopData.items[id].name) + " · " + esc(KIND_LABEL[shopData.items[id].kind] || "") + " · " + esc(shopData.items[id].rarity || "Common") + "</option>").join("") || '<option value="">' + (q ? "Nothing matches" : "(add items first)") + "</option>";
+  if (was && ids.indexOf(was) >= 0) $("mtGiveItem").value = was;
+  else if (ids.length) $("mtGiveItem").value = ids[0];
+}
+$("mtGiveSearch").oninput = mtGiveList;
+function mtDailyDraw() {
+  const dc = shopData.settings.daily || {};
+  $("mtDailyOn").checked = !!dc.on;
+  $("mtDailyFreq").value = dc.freq === "week" ? "week" : "day";
+  $("mtDailyPer").value = dc.perWeek || 1;
+  $("mtDailyRar").value = dc.rarity || "";
+  $("mtDailyLabel").value = dc.label || "";
+  $("mtDailyColorOn").checked = COLOR_RE.test(dc.color || "");
+  $("mtDailyColor").value = COLOR_RE.test(dc.color || "") ? dc.color : "#5a2d82";
+  mtDailyShow();
+}
+function mtDailyShow() {
+  $("mtDailyPerL").hidden = $("mtDailyPer").hidden = $("mtDailyFreq").value !== "week";
+  const list = $("mtDailyList"), pool = itemIds().filter((id) => shopData.items[id].where === "daily");
+  list.innerHTML = "";
+  if (!pool.length) list.appendChild(elx("div", "empty-note", "Nothing on the daily list yet. Add items below."));
+  pool.forEach((id) => {
+    const it = shopData.items[id], r = elx("div", "mtitem");
+    const pv = itemPreview(it);
+    pv.className += " small";
+    r.appendChild(pv);
+    r.appendChild(elx("span", "mi-name", it.name));
+    const rr = elx("small", "", it.rarity || "Common");
+    rr.style.color = RARITY_COLOR[it.rarity || "Common"];
+    r.appendChild(rr);
+    r.appendChild(elx("b", "mi-price", priceTxt(it.price || 0)));
+    const x = elx("button", "xp small", "×");
+    x.type = "button";
+    x.title = "Take it off the daily list (it becomes Hidden)";
+    x.onclick = () => mtSaveRoot({ ["shop/items/" + id + "/where"]: "hidden" }, it.name + " is off the daily list.").then(mtDailyShow);
+    r.appendChild(x);
+    list.appendChild(r);
+  });
+  $("mtDailyAdd").innerHTML = '<option value="">Add an item to the daily list…</option>' + itemIds().filter((id) => shopData.items[id].where !== "daily").map((id) => '<option value="' + esc(id) + '">' + esc(shopData.items[id].name) + " (" + esc(shopData.items[id].rarity || "Common") + ")</option>").join("");
+  // the coming days
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const t = backend.now() + i * 864e5, id = dailyFor(t);
+    days.push((i === 0 ? "Today" : new Date(t).toLocaleDateString("en-GB", { weekday: "short" })) + ": " + (id ? shopData.items[id].name : "—"));
+  }
+  $("mtDailyToday").textContent = (shopData.settings.daily || {}).on ? days.join(" · ") : "Turned off.";
+}
+$("mtDailyFreq").onchange = mtDailyShow;
+$("mtDailyAdd").onchange = () => {
+  const id = $("mtDailyAdd").value;
+  if (id) mtSaveRoot({ ["shop/items/" + id + "/where"]: "daily" }, shopData.items[id].name + " is on the daily list.").then(mtDailyShow);
+};
+$("mtDailySave").onclick = () => {
+  const dc = {
+    on: $("mtDailyOn").checked,
+    freq: $("mtDailyFreq").value,
+    perWeek: Math.max(1, Math.min(7, Math.round(+$("mtDailyPer").value) || 1)),
+    salt: (shopData.settings.daily || {}).salt || 0
+  };
+  if ($("mtDailyRar").value) dc.rarity = $("mtDailyRar").value;
+  if ($("mtDailyLabel").value.trim()) dc.label = clip($("mtDailyLabel").value, 24);
+  if ($("mtDailyColorOn").checked) dc.color = $("mtDailyColor").value.toLowerCase();
+  mtSaveRoot({ "shop/settings/daily": dc }, "Saved the item of the day.").then(mtDailyShow);
+};
+$("mtDailyNew").onclick = () => {
+  const dc = Object.assign({}, shopData.settings.daily || {});
+  dc.salt = (dc.salt || 0) + 1;
+  mtSaveRoot({ "shop/settings/daily": dc }, "Picked new daily items.").then(mtDailyShow);
+};
 function mtGiveItem(take) {
   const n = $("mtGiveWho").value.trim(), id = $("mtGiveItem").value, it = shopData.items[id];
   if (!n) return mtDone("Type a screen name first.", true);
@@ -10221,10 +10410,11 @@ $("mtShopSetSave").onclick = () => {
   up["settings/points"] = ev;
   mtSaveRoot(up, "Saved the shop settings.").then(() => Object.assign(earnValues, ev));
 };
-function mtSkr(mode) {
-  const n = $("mtSkrWho").value.trim(), amt = Math.round(+$("mtSkrAmt").value);
+function mtSkr(mode, who, amtEl) {
+  const n = (who || $("mtSkrWho")).value.trim(), ae = amtEl || $("mtSkrAmt"), amt = Math.round(+ae.value);
   if (!n) return mtDone("Type a screen name first.", true);
-  if (isNaN(amt) || $("mtSkrAmt").value === "") return mtDone("Type an amount first.", true);
+  if (mode === "show") return targetFor(n, "").then((t) => backend.getPath("points/" + t.uid).then((v) => mtDone(t.name + " has " + skr(v || 0) + "."))).catch((err) => mtDone(err.message, true));
+  if (isNaN(amt) || ae.value === "") return mtDone("Type an amount first.", true);
   targetFor(n, "").then((t) => __async(null, null, function* () {
     const cur = (yield backend.getPath("points/" + t.uid).catch(() => 0)) || 0;
     const nv = Math.max(0, mode === "set" ? amt : mode === "take" ? cur - Math.abs(amt) : cur + Math.abs(amt));
@@ -10237,6 +10427,10 @@ function mtSkr(mode) {
     mtDone("✅ " + t.name + " now has " + skr(nv) + ".");
   })).catch((err) => mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true));
 }
+$("mtPplGive").onclick = () => mtSkr("give", $("mtName"), $("mtPplAmt"));
+$("mtPplTake").onclick = () => mtSkr("take", $("mtName"), $("mtPplAmt"));
+$("mtPplSet").onclick = () => mtSkr("set", $("mtName"), $("mtPplAmt"));
+$("mtPplShow").onclick = () => mtSkr("show", $("mtName"), $("mtPplAmt"));
 $("mtSkrGive").onclick = () => mtSkr("give");
 $("mtSkrTake").onclick = () => mtSkr("take");
 $("mtSkrSet").onclick = () => mtSkr("set");
@@ -10568,7 +10762,7 @@ $("badgeFile").addEventListener("change", () => {
       } else newBadgeFromImage(img);
     };
     if (f.type === "image/gif") {
-      if (f.size > 1e5) return mtDone("That GIF is too big (" + Math.round(f.size / 1024) + " KB). Badges can be up to 100 KB.", true);
+      if (f.size > MOD_MAX_FILE) return mtDone("That GIF is " + mb(f.size) + ". The database can hold files up to about " + mb(MOD_MAX_FILE) + ".", true);
       return done(r.result);
     }
     const im = new Image();
@@ -11474,7 +11668,16 @@ function copyProfileWin() {
   const src = $("profileWin"), c = src.cloneNode(true);
   profCopies++;
   c.id = "profCopy" + profCopies;
-  Array.prototype.slice.call(c.querySelectorAll("[id]")).forEach((e) => e.removeAttribute("id"));
+  c.style.width = src.offsetWidth + "px";
+  // keep the inner ids for the look (the real window comes first in the page, so it still wins)
+  Array.prototype.slice.call(c.querySelectorAll("[id]")).forEach((e) => {
+    if (e.id !== "profBody") e.removeAttribute("id");
+  });
+  const body = c.querySelector("#profBody");
+  if (body) {
+    body.removeAttribute("id");
+    body.className += " copybody";
+  }
   const btns = c.querySelector(".btnrow");
   if (btns) {
     btns.innerHTML = "";
@@ -11491,13 +11694,12 @@ function copyProfileWin() {
   Array.prototype.slice.call(c.querySelectorAll(".prof-info button, .picbtns")).forEach((b) => b.parentNode && b.parentNode.removeChild(b));
   c.classList.add("profcopy");
   document.body.appendChild(c);
-  c.style.left = Math.max(0, src.offsetLeft - 40) + "px";
-  c.style.top = Math.max(0, src.offsetTop - 20) + "px";
+  c.style.left = src.style.left;
+  c.style.top = src.style.top;
   wireWindow(c);
-  front(c);
-  // the new profile opens a bit further along so both can be seen
-  src.style.left = Math.min(window.innerWidth - src.offsetWidth, src.offsetLeft + 60) + "px";
-  src.style.top = Math.min(window.innerHeight - 100, src.offsetTop + 40) + "px";
+  // the new profile opens a bit further along, the copy stays where the old one was
+  src.style.left = Math.max(0, Math.min(window.innerWidth - src.offsetWidth, src.offsetLeft + 40)) + "px";
+  src.style.top = Math.max(0, Math.min(window.innerHeight - 100, src.offsetTop + 30)) + "px";
 }
 function wireWindow(w) {
   w.addEventListener("mousedown", () => front(w));
@@ -11638,7 +11840,7 @@ function drawProfile() {
   }
   if (editing) {
     const fs = document.createElement("fieldset");
-    fs.innerHTML = '<legend>Profile background</legend><div class="swatches" id="bgSwatches"></div><div class="bgbtns"><button class="xp small" type="button" id="bgPicBtn">📷 Picture or GIF…</button>' + (draft.bgImg ? '<button class="xp small" type="button" id="bgPicRm">Remove picture</button>' : "") + '</div><div class="hint2">Pictures are made smaller automatically. A GIF stays moving and can be up to 400 KB.</div>' + (draft.bgImg ? '<div class="bgsl"><label for="bgOp">Box opacity</label><input type="range" id="bgOp" min="0" max="100" step="1"><b id="bgOpV"></b></div><div class="bgsl"><label>Text color</label><span class="bgtxt"><label><input type="radio" name="bgTxt" value="auto"> Automatic</label><label><input type="radio" name="bgTxt" value="dark"> Black</label><label><input type="radio" name="bgTxt" value="light"> White</label></span></div><div class="hint2">Box opacity: 0% = you see your picture right through, 100% = fully white boxes. Automatic picks black or white text so it stays readable.</div>' : "") + '<div class="err" id="bgErr"></div>';
+    fs.innerHTML = '<legend>Profile background</legend><div class="swatches" id="bgSwatches"></div><div class="bgbtns"><button class="xp small" type="button" id="bgPicBtn">📷 Picture or GIF…</button>' + (draft.bgImg ? '<button class="xp small" type="button" id="bgPicRm">Remove picture</button>' : "") + '</div><div class="hint2">Pictures up to 1600 pixels stay sharp. A GIF stays moving and can be up to ' + mb(USER_MAX_GIF) + ".</div>" + (draft.bgImg ? '<div class="bgsl"><label for="bgOp">Box opacity</label><input type="range" id="bgOp" min="0" max="100" step="1"><b id="bgOpV"></b></div><div class="bgsl"><label>Text color</label><span class="bgtxt"><label><input type="radio" name="bgTxt" value="auto"> Automatic</label><label><input type="radio" name="bgTxt" value="dark"> Black</label><label><input type="radio" name="bgTxt" value="light"> White</label></span></div><div class="hint2">Box opacity: 0% = you see your picture right through, 100% = fully white boxes. Automatic picks black or white text so it stays readable.</div>' : "") + '<div class="err" id="bgErr"></div>';
     body.insertBefore(fs, $("albList").parentNode);
     const sw = $("bgSwatches");
     const none = elx("button", "sw none" + (!draft.bgColor ? " on" : ""), "–");
@@ -11964,8 +12166,8 @@ $("bgInput").addEventListener("change", () => {
   }
   if (f.type === "image/gif") {
     // GIFs are kept as they are, so they keep moving
-    if (f.size > 4e5) {
-      err("That GIF is too big (" + Math.round(f.size / 1024) + " KB). It can be up to 400 KB.");
+    if (f.size > USER_MAX_GIF) {
+      err("That GIF is too big (" + mb(f.size) + "). It can be up to " + mb(USER_MAX_GIF) + ".");
       return;
     }
     reader.onload = () => {
@@ -11983,7 +12185,7 @@ $("bgInput").addEventListener("change", () => {
   reader.onload = () => {
     const img = new Image();
     img.onload = () => {
-      const MAX = 800, sc = Math.min(1, MAX / Math.max(img.width, img.height));
+      const MAX = 1600, sc = Math.min(1, MAX / Math.max(img.width, img.height));
       const c = document.createElement("canvas");
       c.width = Math.max(1, Math.round(img.width * sc));
       c.height = Math.max(1, Math.round(img.height * sc));
@@ -11991,9 +12193,9 @@ $("bgInput").addEventListener("change", () => {
       ctx.fillStyle = "#fff";
       ctx.fillRect(0, 0, c.width, c.height);
       ctx.drawImage(img, 0, 0, c.width, c.height);
-      let q = 0.82, data = c.toDataURL("image/jpeg", q);
-      while (data.length > 25e4 && q > 0.3) {
-        q -= 0.12;
+      let q = 0.9, data = c.toDataURL("image/jpeg", q);
+      while (data.length > 12e5 && q > 0.4) {
+        q -= 0.1;
         data = c.toDataURL("image/jpeg", q);
       }
       draft.bgImg = data;
