@@ -611,7 +611,7 @@
   #lyRows { margin-top: 8px; }
   #layoutWin { width: 470px; }
   /* mod tools */
-  #modToolsWin { width: 560px; }
+  #modToolsWin { width: 620px; max-width: 98vw; }
   #modToolsWin .winbody { max-height: calc(100vh - 60px); overflow-y: auto; }
   .mttabs { flex-wrap: wrap; }
   .mttabs button { flex: 1 1 auto; }
@@ -634,6 +634,136 @@
   .dmav.big { width: 30px; height: 30px; margin-right: 4px; }
   .dmav.inmsg { width: 24px; height: 24px; font-size: 11px; margin: 0 6px 0 0; float: left; }
   .dmto { display: flex; align-items: center; }
+  /* shop */
+  #shopWin { width: 640px; }
+  .shopbody { display: flex; padding: 0 !important; min-height: 420px; }
+  .shopside { width: 150px; flex-shrink: 0; background: linear-gradient(#7aa1e6, #6375d6); padding: 10px; }
+  .shopwallet { background: rgba(255,255,255,.95); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; }
+  .shopwallet small { display: block; color: #555; }
+  .shopwallet b { font: bold 20px "Trebuchet MS", sans-serif; color: #8a6200; }
+  #shopNav button { display: block; width: 100%; text-align: left; border: 0; background: none; color: #fff; padding: 6px 8px; border-radius: 4px; cursor: pointer; font: inherit; margin-bottom: 2px; }
+  #shopNav button.on { background: rgba(255,255,255,.25); font-weight: bold; }
+  .shopmainwrap { flex: 1; min-width: 0; background: #fff; padding: 10px 12px; max-height: 70vh; overflow-y: auto; }
+  .shoptabs { margin-bottom: 8px; }
+  .shophead2 { display: flex; align-items: baseline; justify-content: space-between; margin: 10px 0 6px; }
+  .shophead2 span { color: #555; font-size: 12px; }
+  .shopgrid { display: flex; flex-wrap: wrap; margin: 0 -4px; }
+  .shopcard { width: calc(25% - 8px); margin: 0 4px 8px; box-sizing: border-box; border: 1px solid #e0ddd0; border-radius: 6px; padding: 8px 4px; text-align: center; background: #fbfaf6; display: flex; flex-direction: column; align-items: center; }
+  .shopcard b { font-size: 12px; margin-top: 4px; }
+  .shopcard small { color: #666; font-size: 11px; }
+  .shopcard .price { font-weight: bold; color: #8a6200; margin: 3px 0; font-size: 12px; }
+  .si-pv { width: 44px; height: 30px; border-radius: 4px; border: 1px solid rgba(0,0,0,.2); display: flex; align-items: center; justify-content: center; font-size: 18px; background: #f1efe6; flex-shrink: 0; }
+  .si-pv.badge { border: 0; background: none; height: 40px; }
+  .si-pv.small { width: 22px; height: 18px; font-size: 12px; margin-right: 8px; }
+  .si-pv.small.badge { width: 24px; height: 24px; }
+  .si-pv.small.badge .bimg { width: 24px !important; height: 24px !important; }
+  .offer { display: flex; align-items: center; background: #16213e; color: #fff; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+  .offer .si-pv { margin-right: 10px; }
+  .offer .of-main { flex: 1; min-width: 0; }
+  .of-tag { font-size: 11px; font-weight: bold; color: #f2c14e; }
+  .of-name { font-weight: bold; }
+  .of-left { font-size: 12px; color: #c9d3e6; }
+  .of-was { color: #8a96ad; margin-right: 8px; }
+  .of-now { color: #f2c14e; margin-right: 8px; font-size: 15px; }
+  .invlist .invrow { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #eee; }
+  .invrow small { color: #777; }
+  .invrow small.ok { color: #1e6b33; font-weight: bold; }
+  .invcolors, .invbadges { display: flex; flex-wrap: wrap; }
+  .invsw { width: 24px; height: 24px; border-radius: 4px; border: 1px solid rgba(0,0,0,.2); margin: 0 5px 5px 0; }
+  .invsw.locked, .invbadge.locked { opacity: .3; }
+  .invbadge { margin: 0 6px 6px 0; }
+  .earnbadge { display: flex; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
+  .earnbadge .bimg { margin-right: 10px; flex-shrink: 0; }
+  .earnbadge small { color: #8a6200; font-weight: bold; }
+  .earnbadge:not(.got) .bimg { opacity: .45; }
+  .skrstat { margin-left: 10px; cursor: pointer; color: #8a6200; font-weight: bold; }
+  .sw.locked { position: relative; opacity: .55; font-size: 10px; }
+  .bimg { image-rendering: -moz-crisp-edges; image-rendering: crisp-edges; image-rendering: pixelated; vertical-align: middle; }
+  /* badges on profiles */
+  .pbadges { display: flex; flex-wrap: wrap; justify-content: center; }
+  .realname { font: normal 13px Tahoma, sans-serif; color: #6b6b6b; }
+  .realname.after { margin-left: 8px; }
+  .realname.after::before { content: "("; }
+  .realname.after::after { content: ")"; }
+  .realname.before { margin-right: 8px; }
+  .realname.below { display: block; margin: 1px 0 2px; }
+  .biocount { display: block; font-size: 11px; color: #777; margin: 2px 0 0 22px; }
+  .biocount.low { color: #b3261e; font-weight: bold; }
+  .realrow input { flex: 1; min-width: 0; }
+  .invcolors, .invbadges { justify-content: center; }
+  .pcard { font-size: 13px; }
+  .mck { font-family: "Courier New", monospace; }
+  .prof-card { margin: 1px 0 3px; }
+  .si-pv.card { width: auto; min-width: 44px; max-width: 130px; height: auto; min-height: 30px; padding: 2px 6px; background: #fff; overflow: hidden; font-size: 11px; text-align: center; }
+  .si-pv.namec { font: bold 15px "Trebuchet MS", sans-serif; }
+  .cardopt { display: block; width: 100%; text-align: left; border: 1px solid #ccc; background: #fff; border-radius: 4px; padding: 4px 8px; margin-bottom: 4px; cursor: pointer; font: inherit; }
+  .cardopt.on { border: 2px solid #f2a33a; background: #fff7cc; }
+  .cardopt.locked { opacity: .6; }
+  .invrow.locked { opacity: .5; }
+  .mtcardprev { display: inline-block; padding: 3px 8px; background: #fff; border: 1px solid #ccc; min-width: 120px; }
+  .mtstyles label { margin-right: 6px; white-space: nowrap; }
+  .pbadge { margin: 0 4px 4px; padding: 0; border: 0; background: none; display: inline-flex; flex-direction: column; align-items: center; }
+  .pbadges.pick .pbadge { cursor: pointer; opacity: .45; border-bottom: 3px solid transparent; }
+  .pbadges.pick .pbadge.on { opacity: 1; border-bottom-color: #f2a33a; }
+  .msg .badgeline .bimg { width: 20px; height: 20px; margin: 0 4px; }
+  /* you earned a badge */
+  #badgeDim { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0,0,0,.45); z-index: 100000; }
+  #badgeDim[hidden] { display: none; }
+  #badgeWin { width: 340px; }
+  .bw-top { display: flex; align-items: center; margin-bottom: 10px; }
+  .bw-img { width: 96px; height: 96px; background: #fff; border: 1px solid #7f9db9; display: flex; align-items: center; justify-content: center; margin-right: 14px; flex-shrink: 0; }
+  .bw-name { font: bold 18px "Trebuchet MS", sans-serif; color: #0046d5; }
+  .bw-rew { color: #8a6200; }
+  /* drawing program */
+  #badgeEdWin { width: 760px; max-width: 98vw; }
+  .bedbody { display: flex; }
+  .bedtools { width: 110px; flex-shrink: 0; display: flex; flex-direction: column; margin-right: 10px; }
+  .bedtools button { margin-bottom: 4px; text-align: left; }
+  .bedtools button.on { background: #fff7cc; border-color: #f2a33a; font-weight: bold; }
+  .bedmid { flex-shrink: 0; width: 404px; margin-right: 10px; }
+  .bedscroll { width: 404px; height: 404px; overflow: auto; border: 1px solid #7f9db9; background-color: #fff; background-image: linear-gradient(45deg, #e6e6e6 25%, transparent 25%, transparent 75%, #e6e6e6 75%), linear-gradient(45deg, #e6e6e6 25%, transparent 25%, transparent 75%, #e6e6e6 75%); background-size: 16px 16px; background-position: 0 0, 8px 8px; }
+  #bedCanvas { display: block; cursor: crosshair; image-rendering: -moz-crisp-edges; image-rendering: crisp-edges; image-rendering: pixelated; touch-action: none; }
+  .bedzoom { display: flex; align-items: center; margin: 6px 0; }
+  .bedzoom input { flex: 1; margin: 0 6px; }
+  .bedside { flex: 1; min-width: 0; }
+  .bedpal { display: flex; flex-wrap: wrap; margin: 4px 0 8px; }
+  .bsw { width: 22px; height: 20px; margin: 0 3px 3px 0; padding: 0; border: 1px solid #888; border-radius: 3px; cursor: pointer; }
+  .bedpal.small .bsw { width: 16px; height: 16px; }
+  .bsw.on { border: 3px solid #f2a33a; }
+  .bedprev { display: flex; align-items: center; margin: 4px 0 8px; }
+  .bedprev span { display: flex; flex-direction: column; margin-left: 8px; }
+  .bedprev .dark { background: #2b2d42; margin-top: 4px; border-radius: 3px; }
+  /* mod tools: shop & badges */
+  .mtsubs { margin-bottom: 8px; }
+  .mtsubs button.on { background: #fff7cc; border-color: #f2a33a; font-weight: bold; }
+  .mtlist { background: #fff; max-height: 200px; overflow-y: auto; margin-bottom: 8px; }
+  .mtitem { display: flex; align-items: center; padding: 4px 6px; border-bottom: 1px solid #eee; }
+  .mtitem > * { margin-right: 6px; }
+  .mtitem .mi-name { flex: 1; min-width: 0; }
+  .mtitem .mi-kind { color: #666; font-size: 12px; width: 120px; }
+  .mtitem .mi-price { color: #8a6200; white-space: nowrap; }
+  .mtitem small { color: #777; font-size: 12px; }
+  .mtitem small.ok { color: #1e6b33; }
+  .mi-where { font-size: 12px; padding: 1px 6px; border-radius: 9px; background: #e6f4ea; color: #1e6b33; white-space: nowrap; }
+  .mi-where.w-rotation { background: #e5efff; color: #1f55c6; }
+  .mi-where.w-hidden { background: #eee; color: #666; }
+  .mtrow { margin: 6px 0; }
+  .mtbadges { display: flex; }
+  .mtb-left { width: 170px; flex-shrink: 0; margin-right: 10px; display: flex; flex-direction: column; }
+  .mtb-left button { margin-top: 4px; }
+  .mtblist { background: #fff; max-height: 330px; overflow-y: auto; }
+  .mtbadge { display: flex; align-items: center; width: 100%; border: 0; border-bottom: 1px solid #eee; background: #fff; padding: 3px 6px; cursor: pointer; font: inherit; text-align: left; }
+  .mtbadge.on { background: #fff7cc; font-weight: bold; }
+  .mtbadge span { flex: 1; margin-left: 6px; font-size: 12px; }
+  .mtbadge small { font-size: 10px; color: #1f55c6; }
+  .mtb-right { flex: 1; min-width: 0; }
+  .mtb-top { display: flex; align-items: center; }
+  .mtb-img { width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; margin-right: 10px; flex-shrink: 0; }
+  .mtb-fields { flex: 1; display: flex; flex-direction: column; }
+  .mtb-fields > * { margin-bottom: 4px; }
+  .mtcond { display: flex; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+  .mtcond > * { margin: 0 4px 2px 0; }
+  .mc-join { width: 36px; color: #555; font-size: 12px; }
   /* red count badges, inbox, invites */
   .rbadge { display: inline-block; min-width: 14px; height: 14px; line-height: 14px; margin-left: 4px; padding: 0 3px; border-radius: 7px; background: #e0201b; color: #fff; font: bold 9px Tahoma, sans-serif; text-align: center; vertical-align: 1px; box-shadow: 0 0 0 1px #fff; box-sizing: border-box; }
   .rbadge[hidden] { display: none; }
@@ -726,18 +856,29 @@
   #profBody .prof-meta { font-size: var(--prof-meta, 13px); }
   #profBody .albums { font-size: var(--prof-alb, 13px); }
   #profBody.hasbg { background-size: cover; background-position: center; background-repeat: no-repeat; }
-  #profBody.bgimg .prof-info, #profBody.bgimg fieldset, #profBody.bgimg .btnrow { background: rgba(255,255,255,var(--pbox-a, .86)); border: var(--pbox-bw, 1px) solid rgba(0,0,0,.35); border-radius: 6px; }
+  #profBody.bgimg { padding: var(--pbox-gap, 10px); }
+  #profBody.bgimg .prof-top { margin-bottom: var(--pbox-gap, 10px); }
+  #profBody.bgimg fieldset { margin: 0 0 var(--pbox-gap, 10px); padding: 4px 8px 6px; }
+  #profBody.bgimg .prof-info, #profBody.bgimg fieldset { background: rgba(255,255,255,var(--pbox-a, .86)); border: 0; border-radius: 6px; }
+  #profBody.bgimg .prof-info { flex: 0 1 auto; }
   .bgsl { display: flex; align-items: center; margin-top: 6px; }
   .bgsl label { width: 120px; }
   .bgsl input[type=range] { flex: 1; }
   .bgsl b { width: 48px; text-align: right; }
   #profBody.bgimg .prof-info { padding: 6px 8px; }
-  #profBody.bgimg .btnrow { padding: 4px; }
+  #profBody.bgimg .btnrow { padding: 0; border: 0; background: none; }
   #profBody.bgdark .prof-status, #profBody.bgdark .prof-meta, #profBody.bgdark fieldset legend, #profBody.bgdark .profsocial { color: #fff; }
   #profBody.bgdark fieldset { border-color: rgba(255,255,255,.5); }
   #profBody.bgdark .prof-name:not([style*="color"]) { color: #fff; }
-  #profBody.bgimg fieldset legend { background: rgba(255,255,255,var(--pbox-a, .86)); border-radius: 4px; padding: 0 4px; }
-  body.dark #profBody.bgimg .prof-info, body.dark #profBody.bgimg fieldset, body.dark #profBody.bgimg .btnrow { background: rgba(30,32,36,var(--pbox-a, .86)); border-color: rgba(255,255,255,.35); }
+  /* see-through boxes on a dark picture: light text with a shadow so it stays readable */
+  #profBody.bgdark.bgimg .prof-status, #profBody.bgdark.bgimg .prof-meta, #profBody.bgdark.bgimg fieldset legend, #profBody.bgdark.bgimg .hint2, #profBody.bgdark.bgimg .bgsl, #profBody.bgdark.bgimg .profsocial, #profBody.bgdark.bgimg .prof-name:not([style*="color"]), #profBody.bgdark.bgimg fieldset > label { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.85); }
+  #profBody.bgdark.bgimg .prof-name[style*="color"] { text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 1px #fff; }
+  #profBody.bgdark.bgimg fieldset legend { background: none; }
+  #profBody.bgimg fieldset legend { background: none; padding: 0 2px; }
+  body.dark #profBody.bgimg .prof-info, body.dark #profBody.bgimg fieldset { background: rgba(30,32,36,var(--pbox-a, .86)); }
+  .bgtxt label { margin-right: 10px; white-space: nowrap; font-weight: normal; }
+  #profBody.bgimg fieldset legend { float: none; }
+  .bgsl input[type=color] { width: 40px; height: 22px; padding: 0; border: 1px solid #888; margin-right: 6px; cursor: pointer; }
   .bgbtns { margin-top: 6px; }
   .bgbtns button { margin-right: 5px; }
   .prof-status > span:first-child { margin-right: 5px; }
@@ -895,6 +1036,7 @@
     <div class="mi" id="radioTab" hidden><span tabindex="0">📻 Radio</span></div>
     <div class="mi" id="eventsTab"><span tabindex="0">📅 Events</span></div>
     <div class="mi" id="dmTab"><span tabindex="0">💬 Messages<b class="rbadge" id="dmBadge" hidden></b></span></div>
+    <div class="mi" id="shopTab"><span tabindex="0">🛒 Shop</span></div>
     <div class="mi" id="modMenu" hidden><span tabindex="0">Mod<b class="rbadge" id="modBadge" hidden></b></span><div class="menu">
       <div data-act="modtools" tabindex="0">🛠️ Mod tools…</div><hr>
       <div data-act="inbox" tabindex="0">📬 Inbox<b class="rbadge" id="inboxBadge" hidden></b></div>
@@ -906,6 +1048,7 @@
     <div class="mi"><span tabindex="0">Help</span><div class="menu">
       <div data-act="cmds" tabindex="0">Chat commands (/help)</div>
       <div data-act="help" tabindex="0">How music links work</div>
+      <div data-act="skrilla" tabindex="0">⛃ How to earn Skrilla</div>
       <div data-act="ads" tabindex="0">Remove ads</div>
       <div data-act="suggest" tabindex="0">💬 Send a suggestion / ask for help…</div></div></div>
   </div>
@@ -968,7 +1111,7 @@
       <div class="findswhen" id="findsWhen"></div>
     </div>
   </div>
-  <div class="statusbar"><span id="statusText">Ready</span><span id="statusMode"></span></div>
+  <div class="statusbar"><span id="statusText">Ready</span><span id="skrStatus" class="skrstat" title="Open the shop" onclick="openShop('shop')"></span><span id="statusMode"></span></div>
 </div>
 
 <!-- ================= PROFILE ================= -->
@@ -1017,6 +1160,10 @@
       <label class="row">"… has signed in"&nbsp;<select class="xp" id="prefJoins"><option value="auto">Like the mods set it</option><option value="on">Show</option><option value="off">Hide</option></select></label>
       <label class="row">"… has signed out"&nbsp;<select class="xp" id="prefLeaves"><option value="auto">Like the mods set it</option><option value="on">Show</option><option value="off">Hide</option></select></label>
     </fieldset>
+    <fieldset id="privacyBox"><legend>Privacy</legend>
+      <label class="row">Who can see my real name&nbsp;<select class="xp" id="prefRealVis"><option value="friends">My friends</option><option value="nobody">Nobody</option></select></label>
+      <div class="hint2" id="prefRealHint">Only friends can ever see it. Add your real name in Edit Profile.</div>
+    </fieldset>
     <fieldset><legend>Private messages</legend>
       <label class="row">Delete my private messages sooner, after&nbsp;<select class="xp" id="prefDmKeep"><option value="off">Never</option><option value="1d">1 day</option><option value="3d">3 days</option><option value="7d">1 week</option><option value="30d">1 month</option></select></label>
       <div class="hint2">Older messages are deleted for both people in the chat when you open it.</div>
@@ -1048,6 +1195,57 @@
 
 <!-- ================= REMOVE ADS (help) ================= -->
 <div id="picZoom" hidden></div>
+<div class="window float" id="shopWin" hidden>
+  <div class="titlebar"><span class="ico">🛒</span><span class="ttl">Shop</span><button class="tbtn close" data-close="shopWin">✕</button></div>
+  <div class="winbody shopbody">
+    <div class="shopside">
+      <div class="shopwallet"><small id="shopBalName">Your Skrilla</small><b id="shopBal"></b></div>
+      <div id="shopNav"><button type="button" data-p="shop">🛒 Shop</button><button type="button" data-p="inv">🎒 Inventory</button><button type="button" data-p="earn">⛃ How to earn</button></div>
+    </div>
+    <div class="shopmainwrap"><div id="shopMain"></div><div class="mtstatus" id="shopMsg"></div></div>
+  </div>
+</div>
+<div id="badgeDim" hidden></div>
+<div class="window float" id="badgeWin" hidden>
+  <div class="titlebar"><span class="ico">🏅</span><span class="ttl">New badge!</span><button class="tbtn close" type="button" id="bwClose">✕</button></div>
+  <div class="winbody">
+    <div class="bw-top"><div class="bw-img" id="bwImg"></div><div><div class="hint2">You earned the badge</div><div class="bw-name" id="bwName"></div><div id="bwDesc"></div><div class="hint2" id="bwFrom"></div></div></div>
+    <fieldset id="bwReward"><legend>Reward</legend><b class="bw-rew" id="bwRewardTxt"></b></fieldset>
+    <div class="btnrow"><button class="xp" type="button" id="bwShow">Show on my profile</button><button class="xp" type="button" id="bwOk">OK</button></div>
+  </div>
+</div>
+<div class="window float" id="badgeEdWin" hidden>
+  <div class="titlebar"><span class="ico">🎨</span><span class="ttl">Draw a badge</span><button class="tbtn close" data-close="badgeEdWin">✕</button></div>
+  <div class="winbody bedbody">
+    <div class="bedtools" id="bedTools">
+      <b>Tools</b>
+      <button class="xp" type="button" data-tool="pencil">✏️ Pencil</button>
+      <button class="xp" type="button" data-tool="eraser">🧽 Eraser</button>
+      <button class="xp" type="button" data-tool="fill">🪣 Fill</button>
+      <button class="xp" type="button" data-tool="pick">💧 Pick color</button>
+      <button class="xp" type="button" id="bedMirror">↔️ Mirror: off</button>
+      <button class="xp" type="button" id="bedUndo">↩️ Undo</button>
+      <button class="xp" type="button" id="bedClear">🗑️ Clear</button>
+    </div>
+    <div class="bedmid">
+      <div class="bedscroll"><canvas id="bedCanvas" width="40" height="40"></canvas></div>
+      <label class="bedzoom">Pixel size <input type="range" id="bedZoom" min="4" max="20" step="1"> <b id="bedZoomV"></b></label>
+      <div class="hint2">40 × 40 pixels, like Habbo. Checkered = see-through: anything you don't draw stays see-through.</div>
+    </div>
+    <div class="bedside">
+      <b>Colors</b>
+      <div class="bedpal" id="bedPal"></div>
+      <label class="hint2">Any color <input type="color" id="bedColor"></label>
+      <div class="hint2">In this badge</div>
+      <div class="bedpal small" id="bedShades"></div>
+      <b>Preview</b>
+      <div class="bedprev"><img id="bedPrev2" class="bimg" alt="" width="80" height="80"><span><img id="bedPrev1" class="bimg" alt="" width="40" height="40"><img id="bedPrev1d" class="bimg dark" alt="" width="40" height="40"></span></div>
+      <div class="err" id="bedMsg"></div>
+      <div class="btnrow"><button class="xp" type="button" data-close="badgeEdWin">Cancel</button><button class="xp" type="button" id="bedSave"><b>Use this badge</b></button></div>
+    </div>
+  </div>
+</div>
+<input type="file" id="badgeFile" accept="image/*" hidden>
 <div class="window float" id="adsWin" hidden>
   <div class="titlebar"><span class="ico">🚫</span><span class="ttl">Remove ads</span><button class="tbtn close" data-close="adsWin">✕</button></div>
   <div class="winbody">
@@ -1197,7 +1395,7 @@
 <div class="window float" id="modToolsWin" hidden>
   <div class="titlebar"><span class="ico">🛠️</span><span class="ttl">Mod tools</span><button class="tbtn close" data-close="modToolsWin">✕</button></div>
   <div class="winbody">
-    <div class="ptype mttabs" id="mtTabs"><button type="button" data-t="people" class="on">👥 People</button><button type="button" data-t="chat">💬 Chat</button><button type="button" data-t="finds">🎧 Finds &amp; hearts</button><button type="button" data-t="invites">🎟️ Invites</button><button type="button" data-t="radio">📻 Radio</button><button type="button" data-t="layout">📐 Layout</button></div>
+    <div class="ptype mttabs" id="mtTabs"><button type="button" data-t="people" class="on">👥 People</button><button type="button" data-t="profiles">👤 Profiles</button><button type="button" data-t="chat">💬 Chat</button><button type="button" data-t="finds">🎧 Finds &amp; hearts</button><button type="button" data-t="invites">🎟️ Invites</button><button type="button" data-t="radio">📻 Radio</button><button type="button" data-t="shop">🛒 Shop</button><button type="button" data-t="badges">🏅 Badges</button><button type="button" data-t="layout">📐 Layout</button></div>
 
     <div class="mtpane" id="mt_people">
       <div class="mtrow"><label for="mtName">Screen name</label><input class="xp" id="mtName" maxlength="20" autocomplete="off" placeholder="e.g. Bob99"></div>
@@ -1227,6 +1425,23 @@
       </fieldset>
     </div>
 
+    <div class="mtpane" id="mt_profiles" hidden>
+      <fieldset><legend>Real names</legend>
+        <label class="row"><input type="checkbox" id="mtRealOn"> People can add their real name (only friends see it)</label>
+        <div class="mtgrid">
+          <label>Where on the profile</label><select class="xp" id="mtRealPos"><option value="after">Next to the screen name</option><option value="before">Before the screen name</option><option value="below">Under the screen name</option></select>
+          <label>Color</label><span><input type="color" id="mtRealColor"> <button class="xp small" type="button" id="mtRealColorReset">Normal grey</button></span>
+          <label>For new real names</label><select class="xp" id="mtRealDefault"><option value="friends">Friends can see it</option><option value="nobody">Hidden until they change it</option></select>
+        </div>
+        <label class="row"><input type="checkbox" id="mtRealMods"> Mods can see everyone's real name</label>
+        <div class="hint2">People choose in ⚙️ Settings → Privacy if their friends can see it. People who aren't friends never see it.</div>
+      </fieldset>
+      <fieldset><legend>Status text</legend>
+        <div class="mtgrid"><label>Longest status (characters)</label><input class="xp mtnum" id="mtBioMax" type="number" min="20" max="300"></div>
+        <label class="row"><input type="checkbox" id="mtBioCounter"> Show how many characters are left while typing</label>
+      </fieldset>
+      <button class="xp small" type="button" id="mtProfSave">💾 Save for everyone</button>
+    </div>
     <div class="mtpane" id="mt_chat" hidden>
       <fieldset><legend>Clear the chat</legend>
         <button class="xp small" type="button" id="mtClearNow">🧹 Clear the chat now (for everyone)</button>
@@ -1292,6 +1507,140 @@
       </fieldset>
     </div>
 
+    <div class="mtpane" id="mt_shop" hidden>
+      <div class="mtsubs" id="mtShopSubs"><button class="xp small" type="button" data-s="items">Items</button><button class="xp small" type="button" data-s="rot">Rotation</button><button class="xp small" type="button" data-s="offers">Today only</button><button class="xp small" type="button" data-s="settings">Settings</button></div>
+      <div id="mts_items">
+        <div class="mtrow"><label for="mtItemFilter">Show</label> <select class="xp" id="mtItemFilter"><option value="all">All items</option><option value="namecolor">Name colors</option><option value="bgcolor">Background colors</option><option value="bg">Picture and GIF</option><option value="picker">Color picker</option><option value="card">Calling cards</option><option value="badge">Badges</option></select></div>
+        <div class="sunken mtlist" id="mtItemList"></div>
+        <fieldset><legend id="mtItemLegend">➕ Add an item</legend>
+          <div class="mtgrid">
+            <label>What is it</label><select class="xp" id="mtItemKindSel"><option value="namecolor">A name color</option><option value="bgcolor">A profile background color</option><option value="picker">Any color (unlocks the color picker)</option><option value="bgimg">Background picture (unlock)</option><option value="bggif">Moving GIF background (unlock)</option><option value="card">A calling card (text under the name)</option><option value="badge">A badge</option><option value="color">A color for name and background</option></select>
+            <label>Name (needed)</label><input class="xp" id="mtItemName" maxlength="40" placeholder="e.g. Hot pink">
+            <label id="mtItemCardRow">Calling card text</label><span id="mtItemCardRowB"><input class="xp" id="mtItemCardText" maxlength="60" placeholder="e.g. &amp;6Radio legend" style="width:100%"></span>
+            <label id="mtItemCardStyleL">Style</label><span id="mtItemCardStyle" class="mtstyles"><label><input type="checkbox" id="mtCardB"> <b>Bold</b></label> <label><input type="checkbox" id="mtCardI"> <i>Italic</i></label> <label><input type="checkbox" id="mtCardU"> <u>Underline</u></label> <label><input type="checkbox" id="mtCardS"> <s>Strike</s></label> <label><input type="checkbox" id="mtCardK"> 🔀 Changing letters</label></span>
+            <label id="mtItemCardPrevL">Preview</label><span class="mtcardprev" id="mtItemCardPrev"></span>
+            <label id="mtItemColorRow">Color</label><span id="mtItemColorRowB"><input type="color" id="mtItemHex"> <input class="xp" id="mtItemHexTxt" maxlength="7" style="width:80px"></span>
+            <label id="mtItemUseRow">Can be used for</label><select class="xp" id="mtItemUse"><option value="both">Name and background</option><option value="name">Only name color</option><option value="bg">Only background</option></select>
+            <label id="mtItemBadgeRow">Badge</label><select class="xp" id="mtItemBadge"></select>
+            <label>Price</label><input class="xp mtnum" id="mtItemPrice" type="number" min="0">
+            <label>Where</label><select class="xp" id="mtItemWhere"><option value="always">Always in the shop</option><option value="rotation">Rotation list (this week/month)</option><option value="hidden">Hidden (not sold, mods give it)</option></select>
+            <label>Place in the list</label><input class="xp mtnum" id="mtItemOrder" type="number" min="0">
+          </div>
+          <div class="hint2" id="mtItemBadgeHint" hidden>Badges can't be bought right now: turn it on in Settings.</div>
+          <div class="hint2" id="mtItemCardHint" hidden>Minecraft codes work in the text: <code>&amp;l</code> bold, <code>&amp;o</code> italic, <code>&amp;n</code> underline, <code>&amp;m</code> strike, <code>&amp;k</code> changing letters, <code>&amp;0</code>–<code>&amp;9</code> and <code>&amp;a</code>–<code>&amp;f</code> colors, <code>&amp;r</code> back to normal. Set Where to Hidden to only give it out yourself.</div>
+          <button class="xp small" type="button" id="mtItemSave">➕ Add to shop</button> <button class="xp small" type="button" id="mtItemCancel" hidden>Cancel</button>
+          <div class="hint2">Shop colors are locked in Edit Profile until someone buys them (the normal colors stay free). The picture, GIF and color picker only work for people who own them.</div>
+        </fieldset>
+        <fieldset><legend>Give or take an item</legend>
+          Name <input class="xp" id="mtGiveWho" maxlength="20" autocomplete="off" placeholder="e.g. Bob99" style="width:110px">
+          <select class="xp" id="mtGiveItem"></select>
+          <button class="xp small" type="button" id="mtGiveBtn">➕ Give</button> <button class="xp small" type="button" id="mtTakeBtn">➖ Take away</button>
+          <div class="hint2">Works for every item, also Hidden ones (like a calling card you only hand out).</div>
+        </fieldset>
+      </div>
+      <div id="mts_rot" hidden>
+        <fieldset><legend>Rotating shop</legend>
+          <div class="mtgrid">
+            <label>Changes</label><span><label><input type="radio" name="mtRot" id="mtRotWeek"> Every week</label> <label><input type="radio" name="mtRot" id="mtRotMonth"> Every month</label></span>
+            <label id="mtRotDayRow">On</label><select class="xp" id="mtRotDay"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select>
+            <label id="mtRotDateRow">On day</label><input class="xp mtnum" id="mtRotDate" type="number" min="1" max="28">
+            <label>At (hour)</label><input class="xp mtnum" id="mtRotHour" type="number" min="0" max="23">
+            <label>Items at once</label><input class="xp mtnum" id="mtRotCount" type="number" min="0" max="24">
+            <label>How to pick</label><select class="xp" id="mtRotPick"><option value="random">Random from the list</option><option value="order">In list order</option><option value="hand">I pick them by hand</option></select>
+          </div>
+          <div class="mtrow"><span id="mtRotNext"></span></div>
+          <button class="xp small" type="button" id="mtRotSave">💾 Save</button> <button class="xp small" type="button" id="mtRotNow">🔀 New items now</button>
+        </fieldset>
+        <fieldset><legend>Rotation list</legend>
+          <div class="sunken mtlist" id="mtRotList"></div>
+          <select class="xp" id="mtRotAdd"></select>
+        </fieldset>
+      </div>
+      <div id="mts_offers" hidden>
+        <div class="sunken mtlist" id="mtOfferList"></div>
+        <fieldset><legend>➕ New offer</legend>
+          <div class="mtgrid">
+            <label>Item</label><select class="xp" id="mtOfferItem"></select>
+            <label>Price</label><span><select class="xp" id="mtOfferHow"><option value="pct">% off</option><option value="price">New price</option><option value="only">Normal price, only today</option></select> <input class="xp mtnum" id="mtOfferVal" type="number" min="0" placeholder="% off" value="40"></span>
+            <label>Starts on</label><input class="xp" id="mtOfferDay" type="date">
+            <label>For how many days</label><input class="xp mtnum" id="mtOfferDays" type="number" min="1" max="14" value="1">
+            <label>Max sold (empty = no limit)</label><input class="xp mtnum" id="mtOfferMax" type="number" min="1">
+          </div>
+          <button class="xp small" type="button" id="mtOfferSave">➕ Add offer</button>
+          <div class="hint2">An offer shows at the top of the shop as "Today only" with a countdown. It works for any item, also hidden ones.</div>
+        </fieldset>
+      </div>
+      <div id="mts_settings" hidden>
+        <fieldset><legend>Shop</legend>
+          <label class="row"><input type="checkbox" id="mtShopOpen"> The shop is open</label>
+          <label class="row"><input type="checkbox" id="mtShopBadges"> Badges can be bought</label>
+          <div class="mtgrid"><label>Money name</label><input class="xp" id="mtShopMoney" maxlength="20"><label>Sign</label><input class="xp mtnum" id="mtShopSign" maxlength="4"></div>
+        </fieldset>
+        <fieldset><legend>How much people earn</legend>
+          <div class="mtgrid"><label>🕒 Every 10 minutes online</label><span><input class="xp mtnum" id="mtEarn_online" type="number" min="0" max="50"> <label><input type="checkbox" id="mtEarnShow_online"> show</label></span><label>💬 A chat message (max 1 a minute)</label><span><input class="xp mtnum" id="mtEarn_message" type="number" min="0" max="50"> <label><input type="checkbox" id="mtEarnShow_message"> show</label></span><label>🎧 Adding a find</label><span><input class="xp mtnum" id="mtEarn_find" type="number" min="0" max="50"> <label><input type="checkbox" id="mtEarnShow_find"> show</label></span><label>❤️ Giving a heart</label><span><input class="xp mtnum" id="mtEarn_heart" type="number" min="0" max="50"> <label><input type="checkbox" id="mtEarnShow_heart"> show</label></span><label>📊 Making a poll</label><span><input class="xp mtnum" id="mtEarn_poll" type="number" min="0" max="50"> <label><input type="checkbox" id="mtEarnShow_poll"> show</label></span><label>🟠 Public event (request)</label><span><input class="xp mtnum" id="mtEarn_eventPublic" type="number" min="0" max="50"> <label><input type="checkbox" id="mtEarnShow_eventPublic"> show</label></span><label>🔵 Friends event</label><span><input class="xp mtnum" id="mtEarn_eventPrivate" type="number" min="0" max="50"> <label><input type="checkbox" id="mtEarnShow_eventPrivate"> show</label></span><label>🟣 Private invite</label><span><input class="xp mtnum" id="mtEarn_eventInvite" type="number" min="0" max="50"> <label><input type="checkbox" id="mtEarnShow_eventInvite"> show</label></span></div>
+          <label class="row"><input type="checkbox" id="mtEarnBadges"> Show "Badges you can earn" (pick per badge in 🏅 Badges)</label>
+          <div class="hint2">"show" = listed in How to earn. Hidden ways still earn money.</div>
+        </fieldset>
+        <fieldset><legend>Parts of the shop menu</legend>
+          <label class="row"><input type="checkbox" id="mtShowShop"> 🛒 Shop</label>
+          <label class="row"><input type="checkbox" id="mtShowInv"> 🎒 Inventory</label>
+          <label class="row"><input type="checkbox" id="mtShowEarn"> ⛃ How to earn</label>
+          <div class="hint2">Mods always see all three.</div>
+        </fieldset>
+        <button class="xp small" type="button" id="mtShopSetSave">💾 Save settings</button>
+        <fieldset><legend>Give or take money</legend>
+          Name <input class="xp" id="mtSkrWho" maxlength="20" autocomplete="off" placeholder="e.g. Bob99" style="width:110px">
+          <input class="xp mtnum" id="mtSkrAmt" type="number" placeholder="100">
+          <button class="xp small" type="button" id="mtSkrGive">➕ Give</button>
+          <button class="xp small" type="button" id="mtSkrTake">➖ Take</button>
+          <button class="xp small" type="button" id="mtSkrSet">✏️ Set to</button>
+        </fieldset>
+      </div>
+    </div>
+    <div class="mtpane" id="mt_badges" hidden>
+      <div class="mtbadges">
+        <div class="mtb-left">
+          <div class="sunken mtblist" id="mtBadgeList"></div>
+          <button class="xp small" type="button" id="mtbNewDraw">🎨 Draw a new badge…</button>
+          <button class="xp small" type="button" id="mtbNewUpload">📷 Upload a picture or GIF…</button>
+          <button class="xp small" type="button" id="mtBadgeExamples" hidden>✨ Add 8 example badges</button>
+        </div>
+        <div class="mtb-right" id="mtBadgeDetail">
+          <fieldset><legend id="mtbLegend">Badge</legend>
+            <div class="mtb-top"><div class="mtb-img" id="mtbImg"></div><div class="mtb-fields">
+              <input class="xp" id="mtbName" maxlength="40" placeholder="Name">
+              <input class="xp" id="mtbDesc" maxlength="120" placeholder="What it's for">
+              <span><button class="xp small" type="button" id="mtbEditDraw">🎨 Edit drawing</button> <button class="xp small" type="button" id="mtbReplace">📷 Replace picture</button></span>
+            </div></div>
+            <label class="row"><input type="checkbox" id="mtbSecret"> Secret: hidden until someone earns it</label>
+            <label class="row"><input type="checkbox" id="mtbUntilOn"> Limited: can only be earned until&nbsp;<input class="xp" type="date" id="mtbUntil"></label>
+          </fieldset>
+          <fieldset><legend>Give it automatically</legend>
+            <label class="row"><input type="checkbox" id="mtbAutoOn"> On, when someone meets&nbsp;<select class="xp" id="mtbMode"><option value="all">all</option><option value="any">any</option></select>&nbsp;of these:</label>
+            <div id="mtbConds"></div>
+            <button class="xp small" type="button" id="mtbAddCond">➕ Add condition</button>
+            <div class="mtgrid">
+              <label>Also give money</label><input class="xp mtnum" id="mtbReward" type="number" min="0" max="500">
+            </div>
+            <label class="row"><input type="checkbox" id="mtbCelebrate"> Show it big on their screen</label>
+            <label class="row"><input type="checkbox" id="mtbSound"> Party sound</label>
+            <label class="row"><input type="checkbox" id="mtbChat"> Say it in the chat</label>
+            <label class="row"><input type="checkbox" id="mtbEarnShow"> Show it in "How to earn"</label>
+            <div class="hint2">People get it automatically the next time they're online and meet the conditions.</div>
+          </fieldset>
+          <fieldset><legend>Shop</legend>
+            <label class="row"><input type="checkbox" id="mtbSell"> Sell it in the shop for&nbsp;<input class="xp mtnum" id="mtbPrice" type="number" min="0"></label>
+            <div class="hint2" id="mtbSellHint">Selling badges is turned off in 🛒 Shop → Settings.</div>
+          </fieldset>
+          <div class="btnrow"><button class="xp small" type="button" id="mtbDelete">🗑️ Delete badge</button><button class="xp small" type="button" id="mtbSave"><b>💾 Save badge</b></button></div>
+          <fieldset><legend id="mtbPeopleLegend">People</legend>
+            Name <input class="xp" id="mtbWho" maxlength="20" autocomplete="off" placeholder="e.g. Bob99" style="width:110px">
+            <button class="xp small" type="button" id="mtbGive">➕ Give</button> <button class="xp small" type="button" id="mtbTake">➖ Take away</button>
+            <div class="sunken mtlist" id="mtbHolders"></div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
     <div class="mtpane" id="mt_layout" hidden>
       <fieldset><legend>Sizes for everyone</legend>
         <div class="hint2" style="margin-bottom:6px">Window sizes and text sizes for events, messages, the chat and the side panel.</div>
@@ -1364,6 +1713,20 @@
 </div>
 
 <script>
+// storage that never throws: falls back to memory where the browser blocks it (private mode, previews)
+var SAFE_LS = (function () {
+  try {
+    var t = "__t";
+    window.localStorage.setItem(t, "1");
+    window.localStorage.removeItem(t);
+    return window.localStorage;
+  } catch (e) {
+    var m = {};
+    return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } };
+  }
+})();
+</script>
+<script>
 /* =========================================================
    1. PASTE YOUR FIREBASE CONFIG HERE
    (Firebase console → Project settings → Your apps → Web app)
@@ -1407,6 +1770,10 @@ var __async = (__this, __arguments, generator) => {
   });
 };
 const CFG = window.FIREBASE_CONFIG || {};
+// profiles, for everyone (set in Mod tools → Profiles): real names and the status text
+var profileCfg = { realOn: true, realPos: "after", realColor: "#6b6b6b", realDefault: "friends", modsSee: false, bioMax: 80, bioCounter: true };
+const bioMax = () => Math.max(20, Math.min(300, +profileCfg.bioMax || 80));
+
 const OWNER = String(window.OWNER_NAME || "Flimhunter66");
 const EMAIL_DOMAIN = "users.example.com";
 const HISTORY = 150;
@@ -1471,17 +1838,21 @@ function jsonp(url) {
     document.head.appendChild(s);
   });
 }
+// saved data stays in memory too, so things keep working where the browser blocks storage (like a preview)
+var memStore = {};
 function load(k, d) {
+  if (Object.prototype.hasOwnProperty.call(memStore, k)) return memStore[k] == null ? d : JSON.parse(memStore[k]);
   try {
-    const v = JSON.parse(localStorage.getItem(k));
+    const v = JSON.parse(SAFE_LS.getItem(k));
     return v == null ? d : v;
   } catch (err) {
     return d;
   }
 }
 function save(k, v) {
+  memStore[k] = JSON.stringify(v);
   try {
-    localStorage.setItem(k, JSON.stringify(v));
+    SAFE_LS.setItem(k, memStore[k]);
   } catch (err) {
   }
 }
@@ -1541,7 +1912,7 @@ const MUSIC_APPS = {
   soundcloud: { label: "SoundCloud", svc: "SoundCloud", search: (q) => "https://soundcloud.com/search?q=".concat(enc(q)) }
 };
 const APP_KEY = "chat-music-app";
-const myApp = () => MUSIC_APPS[localStorage.getItem(APP_KEY)] ? localStorage.getItem(APP_KEY) : "original";
+const myApp = () => MUSIC_APPS[SAFE_LS.getItem(APP_KEY)] ? SAFE_LS.getItem(APP_KEY) : "original";
 function openMusic(item) {
   const app = MUSIC_APPS[myApp()];
   let url = safeUrl(item.url);
@@ -1810,7 +2181,7 @@ function firebaseBackend() {
   function forget() {
     s = null;
     try {
-      localStorage.removeItem(SKEY);
+      SAFE_LS.removeItem(SKEY);
     } catch (err) {
     }
   }
@@ -2280,7 +2651,7 @@ function firebaseBackend() {
           paths.push("radioTracks/".concat(w, "/").concat(uid));
         });
         yield del(paths.filter((x, i) => paths.indexOf(x) === i));
-        const core = ["profiles", "online", "friends", "friendOf", "dmIndex", "dmRead", "seen", "privateEvents", "heartLimits", "findPass", "pollPass", "friendRequests", "prefs", "evInvites", "mutes", "inviteEvents", "profileBg"].map((x) => x + "/" + uid);
+        const core = ["profiles", "online", "friends", "friendOf", "dmIndex", "dmRead", "seen", "privateEvents", "heartLimits", "findPass", "pollPass", "friendRequests", "prefs", "evInvites", "mutes", "inviteEvents", "profileBg", "realNames"].map((x) => x + "/" + uid);
         core.push("names/" + name.toLowerCase());
         if (wasMod) core.push("mods/" + uid);
         yield del(core);
@@ -2314,7 +2685,7 @@ function firebaseBackend() {
     getShared() {
       return __async(this, null, function* () {
         const st = (yield req("GET", "settings", void 0, false).catch(() => null)) || {};
-        return { notices: st.notices, skip: st.skip, dmKeep: st.dmKeep };
+        return { notices: st.notices, skip: st.skip, dmKeep: st.dmKeep, profile: st.profile };
       });
     },
     setNotices: (n) => req("PUT", "settings/notices", n),
@@ -2599,7 +2970,7 @@ function demoBackend() {
             emit({ t: "online" });
           }
         }
-        localStorage.removeItem(K.session);
+        SAFE_LS.removeItem(K.session);
       });
     },
     changePin(oldPin, newPin) {
@@ -2979,7 +3350,7 @@ function demoBackend() {
     getShared() {
       return __async(this, null, function* () {
         const st = load("demo-settings", {});
-        return { notices: st.notices, skip: st.skip, dmKeep: this._get("settings/dmKeep") };
+        return { notices: st.notices, skip: st.skip, dmKeep: this._get("settings/dmKeep"), profile: this._get("settings/profile") };
       });
     },
     setNotices(n) {
@@ -3021,7 +3392,11 @@ function demoBackend() {
     patchRoot(up) {
       return __async(this, null, function* () {
         const v = JSON.parse(JSON.stringify(up).split('{".sv":"timestamp"}').join(String(Date.now())));
-        Object.keys(v).forEach((k) => this._set(k, v[k]));
+        Object.keys(v).forEach((k) => {
+          const x = v[k];
+          if (x && typeof x === "object" && x[".sv"] && x[".sv"].increment) this._set(k, (+this._get(k) || 0) + x[".sv"].increment);
+          else this._set(k, x);
+        });
       });
     },
     setPoints(uid, n) {
@@ -3388,7 +3763,7 @@ const phone = () => window.innerWidth <= 700;
 function front(win) {
   $$(".window").forEach((w) => w.classList.toggle("inactive", w !== win));
   // the main chat stays underneath: other windows are always on top of it
-  win.style.zIndex = win.id === "mainWin" ? 1 : ++zTop;
+  win.style.zIndex = win.id === "mainWin" ? 1 : win.id === "badgeWin" ? 100001 : ++zTop;
 }
 function openWin(id) {
   const w = $(id);
@@ -3518,6 +3893,12 @@ $$(".menubar .mi").forEach((mi) => {
       openFindsWin();
       return;
     }
+    if (mi.id === "shopTab") {
+      $$(".mi.open").forEach((x) => x.classList.remove("open"));
+      if (!$("shopWin").hidden) closeWin("shopWin");
+      else openShop("shop");
+      return;
+    }
     if (mi.id === "dmTab") {
       $$(".mi.open").forEach((x) => x.classList.remove("open"));
       if (!$("msgWin").hidden) closeWin("msgWin");
@@ -3562,6 +3943,7 @@ $("menubar").addEventListener("click", (ev) => {
   if (act === "inbox") openInbox();
   if (act === "invites") openInvites();
   if (act === "ads") openWin("adsWin");
+  if (act === "skrilla") openShop("earn");
   if (act === "help") sysLine("Paste a link from Spotify, Qobuz, Apple Music, Deezer, Tidal, YouTube Music, SoundCloud or Bandcamp and it shows the song, artist and cover. Choose which app opens them in File → Settings. Click a name to see their profile.");
   if (act.indexOf("u:") === 0) showProfile(act.slice(2));
   ev.stopPropagation();
@@ -3579,12 +3961,12 @@ function hhmm(d) {
 // ---------- appearance (language, dark mode, background), saved to the account ----------
 var prefs = (() => {
   try {
-    return Object.assign({ lang: "en", dark: false, bg: "bliss" }, JSON.parse(localStorage.getItem("chat-prefs")) || {});
+    return Object.assign({ lang: "en", dark: false, bg: "bliss" }, JSON.parse(SAFE_LS.getItem("chat-prefs")) || {});
   } catch (err) {
     return { lang: "en", dark: false, bg: "bliss" };
   }
 })();
-var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "by": "door", "Chat notices": "Meldingen in de chat", "Like the mods set it": "Zoals de mods het instellen", "Show": "Tonen", "Hide": "Verbergen", "Private messages": "Privéberichten", "Never": "Nooit", "1 day": "1 dag", "3 days": "3 dagen", "1 week": "1 week", "1 month": "1 maand", "Delete my private messages sooner, after": "Verwijder mijn privéberichten eerder, na", "🗑️ Remove": "🗑️ Verwijderen", "Profile background": "Achtergrond van je profiel", "Box opacity": "Dekking van het vak", "Box outline": "Rand van het vak", "The boxes behind the text: 0% = you see the picture through them, 100% = fully white.": "De vakken achter de tekst: 0% = je ziet de foto erdoorheen, 100% = helemaal wit.", "📷 Picture or GIF…": "📷 Foto of GIF…", "Remove picture": "Foto weghalen", "Pictures are made smaller automatically. A GIF stays moving and can be up to 400 KB.": "Foto's worden automatisch kleiner gemaakt. Een GIF blijft bewegen en mag tot 400 KB zijn.", "🚫 message removed": "🚫 bericht verwijderd", "Delete private messages after": "Verwijder privéberichten na", "Older messages are deleted for both people in the chat when you open it.": "Oudere berichten worden voor beide mensen verwijderd als je de chat opent.", "Public (request)": "Openbaar (verzoek)", "Movie/Theater": "Film/Theater", "Food": "Eten", "Other": "Overig", "All": "Alles", "Layout settings": "Indeling", "Events window width": "Breedte evenementenvenster", "Events window height": "Hoogte evenementenvenster", "Description text size": "Tekstgrootte beschrijving", "Reset to default": "Standaard herstellen", "Save for everyone": "Opslaan voor iedereen", "Full screen": "Volledig scherm", "Back to normal size": "Terug naar normale grootte", "All your friends can see it. It goes in the calendar right away, no mod check.": "Al je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Only the friends you pick below can see it, and they get an invitation. It goes in the calendar right away.": "Alleen de vrienden die je hieronder kiest kunnen het zien, en ze krijgen een uitnodiging. Het komt meteen in de kalender.", "Friends event": "Vriendenevenement", "Private invite": "Privé-uitnodiging", "Edit": "Bewerken", "Save changes": "Wijzigingen opslaan", "Cancel editing": "Bewerken annuleren", "friends event": "vriendenevenement", "private invite": "privé-uitnodiging", "Friends event · all your friends can see it": "Vriendenevenement · al je vrienden kunnen het zien", "Who's invited?": "Wie is uitgenodigd?", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
+var NL_DICT = {"(optional)": "(optioneel)", "(optional, shows tickets left)": "(optioneel, toont hoeveel plekken er nog zijn)", "Add friends on their profile. Start a chat with anyone:": "Voeg vrienden toe via hun profiel. Start een chat met iedereen:", "Albums": "Albums", "Ask everyone listening to skip this song": "Vraag alle luisteraars om dit nummer over te slaan", "Auto-clear chat": "Chat automatisch wissen", "Cancel": "Annuleren", "Cancel reply": "Antwoord annuleren", "Change PIN": "PIN wijzigen", "Chat commands (/help)": "Chatcommando's (/help)", "Chats": "Chats", "Choices (up to 10)": "Keuzes (max. 10)", "Choose a Screen Name": "Kies een schermnaam", "Choose a friend on the left, or type /message name in the chat.": "Kies links een vriend, of typ /message naam in de chat.", "Clear chat for everyone": "Chat wissen voor iedereen", "Clear the chat for everyone": "Wis de chat voor iedereen", "Close": "Sluiten", "Close the radio": "Radio sluiten", "Create": "Aanmaken", "Current PIN": "Huidige PIN", "Date": "Datum", "Description": "Beschrijving", "Each person can vote for": "Iedereen kan stemmen op", "Emoticons": "Emoticons", "Events": "Evenementen", "Events calendar": "Evenementenkalender", "Events people sent in. Approve them to put them in the calendar for everyone.": "Evenementen die mensen hebben ingestuurd. Keur ze goed om ze voor iedereen in de kalender te zetten.", "Every 3 days": "Elke 3 dagen", "Every day (at midnight)": "Elke dag (om middernacht)", "Every month (on the 1st)": "Elke maand (op de 1e)", "Every week (Monday night)": "Elke week (maandagnacht)", "Everyone can see it. A mod checks it first before it shows up in the calendar.": "Iedereen kan het zien. Een mod controleert het eerst voordat het in de kalender komt.", "Everyone's finds from the last 4 weeks, live for everyone.": "Ieders vondsten van de afgelopen 4 weken, live voor iedereen.", "File": "Bestand", "Find an album": "Zoek een album", "Fix radio matches": "Radio-koppelingen herstellen", "Friend requests": "Vriendschapsverzoeken", "Friends": "Vrienden", "Get a Screen Name": "Maak een schermnaam", "Got an idea for the chat? Tell the mods.": "Een idee voor de chat? Vertel het de mods.", "Help": "Help", "How many people can come?": "Hoeveel mensen kunnen er komen?", "How music links work": "Hoe muzieklinks werken", "I already have one": "Ik heb er al een", "I wrote down my PIN": "Ik heb mijn PIN opgeschreven", "Invite code": "Uitnodigingscode", "Invite codes": "Uitnodigingscodes", "Invite friends": "Vrienden uitnodigen", "Live only: no Skip or Go live buttons": "Alleen live: geen Overslaan- of Live-knoppen", "Location": "Locatie", "Make a 6-digit PIN": "Maak een PIN van 6 cijfers", "Make a poll": "Maak een poll", "Make mod": "Maak mod", "Manage mods": "Mods beheren", "Messages": "Berichten", "Mod": "Mod", "Mod inbox": "Mod-inbox", "Mods": "Mods", "Music": "Muziek", "My Profile": "Mijn profiel", "Never (only when a mod clears it)": "Nooit (alleen als een mod het wist)", "New PIN": "Nieuwe PIN", "New PIN again": "Nieuwe PIN nogmaals", "New people need a code to make an account. Each code works once, then it's gone.": "Nieuwe mensen hebben een code nodig om een account te maken. Elke code werkt één keer.", "Next month": "Volgende maand", "OK": "OK", "Only the mods can read this.": "Alleen de mods kunnen dit lezen.", "Open songs and albums with": "Open nummers en albums met", "Or paste a link (Spotify, Qobuz, Apple Music, Deezer…):": "Of plak een link (Spotify, Qobuz, Apple Music, Deezer…):", "Pick a chat": "Kies een chat", "Play a sound for new messages": "Geluid bij nieuwe berichten", "Play a sound when someone signs in": "Geluid als iemand inlogt", "Post poll": "Poll plaatsen", "Previous month": "Vorige maand", "Price": "Prijs", "Profile": "Profiel", "Question": "Vraag", "Radio": "Radio", "Radio settings (for everyone)": "Radio-instellingen (voor iedereen)", "Ready": "Klaar", "Remove ads": "Advertenties verwijderen", "Save": "Opslaan", "Screen Name": "Schermnaam", "Screen name": "Schermnaam", "Search": "Zoeken", "Search albums or artists": "Zoek albums of artiesten", "Search the music database": "Zoek in de muziekdatabase", "Send": "Versturen", "Send a suggestion / ask for help": "Stuur een suggestie / vraag om hulp", "Send invites": "Uitnodigingen versturen", "Send request": "Verzoek versturen", "Settings": "Instellingen", "Share an album": "Deel een album", "Show / hide": "Tonen / verbergen", "Shuffle all songs (album tracks too)": "Alle nummers shuffelen (ook albumnummers)", "Sign Out": "Uitloggen", "Sign In": "Inloggen", "Sign out": "Uitloggen", "Skip just for you; the next song rejoins the live station": "Alleen voor jou overslaan; het volgende nummer is weer live", "Songs": "Nummers", "Sounds": "Geluiden", "Sounds on/off": "Geluid aan/uit", "Suggestions and help questions people sent. Mark them done when they're handled.": "Suggesties en hulpvragen. Markeer ze als klaar als ze zijn afgehandeld.", "This week's finds": "Vondsten van deze week", "Time": "Tijd", "Title": "Titel", "Type": "Soort", "Type a message": "Typ een bericht", "Type the PIN again": "Typ de PIN nogmaals", "Unused codes": "Ongebruikte codes", "Upcoming events": "Komende evenementen", "Use link": "Link gebruiken", "Used codes": "Gebruikte codes", "Volume": "Volume", "Vote skip": "Stem overslaan", "What kind of event?": "Wat voor evenement?", "Who can see it?": "Wie kan het zien?", "Write a private message": "Schrijf een privébericht", "Write down your PIN!": "Schrijf je PIN op!", "Write this PIN down somewhere safe.": "Schrijf deze PIN ergens veilig op.", "You need a code from a mod to join. Each code works once.": "Je hebt een code van een mod nodig. Elke code werkt één keer.", "You need it to sign in from another device or browser.": "Je hebt hem nodig om in te loggen op een ander apparaat of in een andere browser.", "Your account": "Jouw account", "e.g. €15, free": "bv. €15, gratis", "private event (friends)": "privé-evenement (vrienden)", "public event": "openbaar evenement", "show all upcoming": "toon alle komende", "talk · share music": "praten · muziek delen", "type /help for commands · paste a Spotify / Qobuz / Apple Music link": "typ /help voor commando's · plak een Spotify / Qobuz / Apple Music-link", "Skip": "Overslaan", "Pause": "Pauze", "Message sound": "Berichtgeluid", "Play": "Afspelen", "Sign-in sound": "Inloggeluid", "LIVE": "LIVE", "Radio settings": "Radio-instellingen", "Custom": "Anders", "Get the AdGuard browser extension": "Download de AdGuard-browserextensie", "My events": "Mijn evenementen", "Add": "Toevoegen", "Add choice": "Keuze toevoegen", "Add event": "Evenement toevoegen", "Add my album / song": "Mijn album / nummer toevoegen", "Make a new code": "Nieuwe code maken", "Public": "Openbaar", "Concert": "Concert", "Finds": "Vondsten", "Theater": "Theater", "Add a song or album": "Voeg een nummer of album toe", "Change": "Wijzigen", "Music poll": "Muziekpoll", "Suggestion": "Suggestie", "Calendar": "Kalender", "Event requests": "Evenementverzoeken", "Text poll": "Tekstpoll", "Inbox": "Inbox", "Private (my friends)": "Privé (mijn vrienden)", "Votes are final, and results only show after you've voted.": "Stemmen zijn definitief; de uitslag zie je pas na het stemmen.", "New events": "Nieuwe evenementen", "Fix matches": "Koppelingen herstellen", "I need help": "Ik heb hulp nodig", "Requests": "Verzoeken", "Preview without signing in": "Bekijken zonder in te loggen", "Club evening": "Clubavond", "Every choice is a song or album. Everyone picks one.": "Elke keuze is een nummer of album. Iedereen kiest er één.", "End time": "Eindtijd", "Appearance": "Weergave", "Language": "Taal", "Dark mode": "Donkere modus", "Background": "Achtergrond", "Saved to your account, so it's the same on all your devices.": "Opgeslagen in je account, dus hetzelfde op al je apparaten.", "Bliss hills (default)": "Groene heuvels (standaard)", "Classic teal": "Klassiek groenblauw", "Windows blue": "Windows-blauw", "Night sky": "Nachtlucht", "Sunset": "Zonsondergang", "Going to": "Ik ga naar", "Created by me": "Door mij gemaakt", "Nothing yet. Click I'm going on an event to see it here.": "Nog niets. Klik bij een evenement op Ik ga om het hier te zien.", "Past": "Voorbij", "Today": "Vandaag", "I'm going": "Ik ga", "You're going": "Je gaat", "Your event": "Jouw evenement", "Invite": "Uitnodigen", "my calendar": "mijn agenda", "Delete": "Verwijderen", "Approve": "Goedkeuren", "Reject": "Afwijzen", "Public event": "Openbaar evenement", "Private · your friends can see it": "Privé · je vrienden kunnen het zien", "Waiting for a mod": "Wacht op een mod", "Nothing on this day yet.": "Nog niets op deze dag.", "No upcoming events yet. Know of one? Add it!": "Nog geen komende evenementen. Weet je er een? Voeg het toe!", "This event is over.": "Dit evenement is voorbij.", "Full": "Vol", "Edit Profile": "Profiel bewerken", "No status": "Geen status", "Top 10 Albums": "Top 10 albums", "Add friend": "Vriend toevoegen", "Request sent": "Verzoek verstuurd", "Accept friend request": "Vriendschapsverzoek accepteren", "Ignore": "Negeren", "Accept": "Accepteren", "Message": "Bericht", "Delete account": "Account verwijderen", "No chats yet.": "Nog geen chats.", "No friends yet.": "Nog geen vrienden.", "No messages yet. Say hi!": "Nog geen berichten. Zeg hallo!", "Open event": "Open evenement", "Vote": "Stemmen", "Yes, skip": "Ja, overslaan", "No, keep it": "Nee, laten staan", "Vote to skip": "Stem om over te slaan", "Nothing yet this week. Add what you're listening to!": "Nog niets deze week. Voeg toe waar je naar luistert!", "Loading…": "Laden…", "Done": "Klaar", "Copy": "Kopiëren", "The inbox is empty.": "De inbox is leeg.", "No requests right now.": "Nu geen verzoeken.", "No unused codes. Make one!": "Geen ongebruikte codes. Maak er een!", "None used yet.": "Nog geen gebruikt.", "Reply": "Antwoorden", "Online": "Online", "Offline": "Offline", "Starting the radio…": "Radio starten…", "Album": "Album", "Song": "Nummer", "Sign in": "Inloggen", "You've added all your finds this week": "Je hebt al je vondsten voor deze week toegevoegd", "You haven't added any events yet. Use ＋ Add event!": "Je hebt nog geen evenementen toegevoegd. Gebruik ＋ Evenement toevoegen!", "Only people you added as friends can see it. It goes in the calendar right away, no mod check.": "Alleen je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Add to calendar": "Toevoegen aan agenda", "by": "door", "Chat notices": "Meldingen in de chat", "Like the mods set it": "Zoals de mods het instellen", "Show": "Tonen", "Hide": "Verbergen", "Private messages": "Privéberichten", "Never": "Nooit", "1 day": "1 dag", "3 days": "3 dagen", "1 week": "1 week", "1 month": "1 maand", "Delete my private messages sooner, after": "Verwijder mijn privéberichten eerder, na", "🗑️ Remove": "🗑️ Verwijderen", "🛒 Shop": "🛒 Winkel", "🎒 Inventory": "🎒 Inventaris", "⛃ How to earn": "⛃ Zo verdien je", "Everything": "Alles", "Colors": "Kleuren", "Backgrounds": "Achtergronden", "Badges": "Badges", "This week": "Deze week", "This month": "Deze maand", "Always in the shop": "Altijd in de winkel", "🛒 Buy": "🛒 Kopen", "✅ Owned": "✅ Van jou", "Name or background": "Naam of achtergrond", "Name color": "Naamkleur", "Background color": "Achtergrondkleur", "You earned the badge": "Je hebt de badge verdiend", "Show on my profile": "Laat zien op mijn profiel", "Reward": "Beloning", "New badge!": "Nieuwe badge!", "Draw a badge": "Teken een badge", "Use this badge": "Gebruik deze badge", "Badges you can earn": "Badges die je kunt verdienen", "Calling cards": "Visitekaartjes", "Calling card": "Visitekaartje", "Name colors": "Naamkleuren", "Background colors": "Achtergrondkleuren", "Unlocks": "Ontgrendelingen", "None": "Geen", "Nothing for sale here yet.": "Hier is nog niets te koop.", "Open Edit Profile": "Open Profiel bewerken", "Free for everyone": "Gratis voor iedereen", "Yours": "Van jou", "In the shop": "In de winkel", "Profile background": "Achtergrond van je profiel", "Box opacity": "Dekking van het vak", "Box outline": "Rand van het vak", "Text color": "Tekstkleur", "Privacy": "Privacy", "Who can see my real name": "Wie mijn echte naam kan zien", "My friends": "Mijn vrienden", "Nobody": "Niemand", "Automatic": "Automatisch", "Black": "Zwart", "White": "Wit", "Box opacity: 0% = you see your picture right through, 100% = fully white boxes. Automatic picks black or white text so it stays readable.": "Dekking: 0% = je ziet je foto er helemaal doorheen, 100% = helemaal witte vakken. Automatisch kiest zwarte of witte tekst zodat het leesbaar blijft.", "The boxes behind the text: 0% = you see the picture through them, 100% = fully white. More space around the boxes shows more of your picture.": "De vakken achter de tekst: 0% = je ziet de foto erdoorheen, 100% = helemaal wit. Meer ruimte rond de vakken laat meer van je foto zien.", "The boxes behind the text: 0% = you see the picture through them, 100% = fully white.": "De vakken achter de tekst: 0% = je ziet de foto erdoorheen, 100% = helemaal wit.", "📷 Picture or GIF…": "📷 Foto of GIF…", "Remove picture": "Foto weghalen", "Pictures are made smaller automatically. A GIF stays moving and can be up to 400 KB.": "Foto's worden automatisch kleiner gemaakt. Een GIF blijft bewegen en mag tot 400 KB zijn.", "🚫 message removed": "🚫 bericht verwijderd", "Delete private messages after": "Verwijder privéberichten na", "Older messages are deleted for both people in the chat when you open it.": "Oudere berichten worden voor beide mensen verwijderd als je de chat opent.", "Public (request)": "Openbaar (verzoek)", "Movie/Theater": "Film/Theater", "Food": "Eten", "Other": "Overig", "All": "Alles", "Layout settings": "Indeling", "Events window width": "Breedte evenementenvenster", "Events window height": "Hoogte evenementenvenster", "Description text size": "Tekstgrootte beschrijving", "Reset to default": "Standaard herstellen", "Save for everyone": "Opslaan voor iedereen", "Full screen": "Volledig scherm", "Back to normal size": "Terug naar normale grootte", "All your friends can see it. It goes in the calendar right away, no mod check.": "Al je vrienden kunnen het zien. Het komt meteen in de kalender, zonder controle door een mod.", "Only the friends you pick below can see it, and they get an invitation. It goes in the calendar right away.": "Alleen de vrienden die je hieronder kiest kunnen het zien, en ze krijgen een uitnodiging. Het komt meteen in de kalender.", "Friends event": "Vriendenevenement", "Private invite": "Privé-uitnodiging", "Edit": "Bewerken", "Save changes": "Wijzigingen opslaan", "Cancel editing": "Bewerken annuleren", "friends event": "vriendenevenement", "private invite": "privé-uitnodiging", "Friends event · all your friends can see it": "Vriendenevenement · al je vrienden kunnen het zien", "Who's invited?": "Wie is uitgenodigd?", "Top 5 Albums": "Top 5 albums", "Settings…": "Instellingen…", "Sign Off": "Uitloggen"};
 var NL_WORDS = {"Monday": "maandag", "Tuesday": "dinsdag", "Wednesday": "woensdag", "Thursday": "donderdag", "Friday": "vrijdag", "Saturday": "zaterdag", "Sunday": "zondag", "Mon": "ma", "Tue": "di", "Wed": "wo", "Thu": "do", "Fri": "vr", "Sat": "za", "Sun": "zo", "Mo": "Ma", "Tu": "Di", "We": "Wo", "Th": "Do", "Fr": "Vr", "Sa": "Za", "Su": "Zo", "January": "januari", "February": "februari", "March": "maart", "April": "april", "May": "mei", "June": "juni", "July": "juli", "August": "augustus", "September": "september", "October": "oktober", "November": "november", "December": "december", "Jan": "jan", "Feb": "feb", "Mar": "mrt", "Apr": "apr", "Jun": "jun", "Jul": "jul", "Aug": "aug", "Sep": "sep", "Oct": "okt", "Nov": "nov", "Dec": "dec"};
 var NL_PATTERNS = [
   [/^Friends \((\d+)\)$/, "Vrienden ($1)"],
@@ -3601,6 +3983,11 @@ var NL_PATTERNS = [
   [/^Private · from (.*)$/, "Privé · van $1"],
   [/^Private invite · (\d+) invited$/, "Privé-uitnodiging · $1 uitgenodigd"],
   [/^Hearts given (\d+)\/(\d+)$/, "Hartjes gegeven $1/$2"],
+  [/^New items in (.*)$/, "Nieuwe spullen over $1"],
+  [/^(\d+) characters? left$/, "nog $1 tekens"],
+  [/^TODAY ONLY · ends in (.*)$/, "ALLEEN VANDAAG · nog $1"],
+  [/^Badges on your profile \((\d)\/6\)$/, "Badges op je profiel ($1/6)"],
+  [/^(\d+) badges in total$/, "$1 badges in totaal"],
   [/^Gold hearts given (\d+)\/(\d+)$/, "Gouden hartjes gegeven $1/$2"],
   [/^Songs added (\d+)\/(\d+)$/, "Nummers toegevoegd $1/$2"],
   [/^Albums added (\d+)\/(\d+)$/, "Albums toegevoegd $1/$2"],
@@ -3613,7 +4000,7 @@ var NL_PATTERNS = [
   [/^(\d+)s left$/, "nog $1 s"]
 ];
 // never translate what people typed (messages, titles, names...)
-var I18N_SKIP = "#picZoom, #messages .line .text, #messages .nick, .dmmsgs, .evtitle, .evdesc, .evmeta, .find .info, .ibtext, .pq, .popt .pl, .prof-name, .prof-status, .albums, .quote, #pickResults, .buddy, .dmrow, .frq b, .evmusic, #replyBar, .sk-song, textarea, script, style, .music, #radioTitle, #radioSub, #radioWho, .inv code, #dmTo, .ibhead .lnk, #evInvList label, #profName, #statusEdit";
+var I18N_SKIP = "#picZoom, .realname, #realEdit, #messages .line .text, #messages .nick, .dmmsgs, .evtitle, .evdesc, .evmeta, .find .info, .ibtext, .pq, .popt .pl, .prof-name, .prof-status, .albums, .quote, #pickResults, .buddy, .dmrow, .frq b, .evmusic, #replyBar, .sk-song, textarea, script, style, .music, #radioTitle, #radioSub, #radioWho, .inv code, #dmTo, .ibhead .lnk, #evInvList label, #profName, #statusEdit";
 function L(t) {
   return prefs.lang === "nl" && NL_DICT[t] ? NL_DICT[t] : t;
 }
@@ -3684,7 +4071,7 @@ function applyPrefs() {
 }
 function savePrefs(changedLang) {
   try {
-    localStorage.setItem("chat-prefs", JSON.stringify(prefs));
+    SAFE_LS.setItem("chat-prefs", JSON.stringify(prefs));
   } catch (err) {
   }
   const done = me && backend.savePrefs ? backend.savePrefs(me.uid, prefs).catch(() => {
@@ -3703,7 +4090,7 @@ function loadPrefs() {
     const langWas = prefs.lang;
     prefs = Object.assign(prefs, v);
     try {
-      localStorage.setItem("chat-prefs", JSON.stringify(prefs));
+      SAFE_LS.setItem("chat-prefs", JSON.stringify(prefs));
     } catch (err) {
     }
     if (langWas === "nl" && prefs.lang === "en") {
@@ -3722,6 +4109,11 @@ $("prefDark").onchange = () => {
   prefs.dark = $("prefDark").checked;
   applyPrefs();
   savePrefs(false);
+};
+$("prefRealVis").onchange = () => {
+  backend.patchRoot({ ["realNames/" + me.uid + "/vis"]: $("prefRealVis").value }).then(() => {
+    delete realCache[me.uid];
+  }).catch((err) => alert("Couldn't save: " + err.message));
 };
 ["prefJoins", "prefLeaves", "prefDmKeep"].forEach((id) => {
   $(id).onchange = () => {
@@ -3767,7 +4159,7 @@ $("loginForm").addEventListener("submit", (ev) => __async(null, null, function* 
   $("loginBtn").disabled = true;
   try {
     const user = yield backend.signIn(name, pin);
-    localStorage.setItem(LAST_NAME, user.name);
+    SAFE_LS.setItem(LAST_NAME, user.name);
     $("loginPin").value = "";
     enterChat(user);
   } catch (e2) {
@@ -3801,7 +4193,7 @@ $("signupForm").addEventListener("submit", (ev) => __async(null, null, function*
   $("signupBtn").disabled = true;
   try {
     const user = yield backend.signUp(name, pin, code);
-    localStorage.setItem(LAST_NAME, name);
+    SAFE_LS.setItem(LAST_NAME, name);
     $("pinName").textContent = name;
     $("pinShow").textContent = pin;
     $("pinAck").checked = false;
@@ -3832,7 +4224,7 @@ function showSignOn() {
   });
   $("signupForm").hidden = true;
   $("loginForm").hidden = false;
-  $("loginName").value = localStorage.getItem(LAST_NAME) || "";
+  $("loginName").value = SAFE_LS.getItem(LAST_NAME) || "";
   openWin("signonWin");
   if (!KAIOS) ($("loginName").value ? $("loginPin") : $("loginName")).focus();
 }
@@ -3891,6 +4283,9 @@ function enterChat(user) {
     setInterval(loadLayout, 6e4);
     loadShared();
     setInterval(loadShared, 6e4);
+    loadPoints();
+    loadShopData().then(trackStreak);
+    setInterval(loadShopData, 6e4);
     watchDms();
     watchEvents();
     loadPrefs();
@@ -4065,7 +4460,14 @@ function addMsg(key, m) {
   ts.className = "ts";
   ts.textContent = "[".concat(time, "] ");
   line.appendChild(ts);
-  if (m.sys) {
+  if (typeof m.badge === "string") {
+    const t = elx("span", "sys badgeline", "*** ");
+    t.appendChild(nickEl(m.name, m.uid, m.color));
+    t.appendChild(document.createTextNode(" earned the badge "));
+    if (badgeDefs[m.badge]) t.appendChild(badgeImg(badgeDefs[m.badge], 20));
+    t.appendChild(elx("b", "", badgeDefs[m.badge] ? badgeDefs[m.badge].name : m.text.replace(/^earned the badge /, "")));
+    line.appendChild(t);
+  } else if (m.sys) {
     const t = document.createElement("span");
     t.className = "sys";
     t.textContent = "*** " + m.text;
@@ -4332,6 +4734,7 @@ $("sendForm").addEventListener("submit", (ev) => __async(null, null, function* (
     if (music) msg.music = music;
     if (replyTo) msg.re = replyTo;
     yield backend.send(msg);
+    earn("msgs", "message");
     input.value = "";
     cancelReply();
   } catch (err) {
@@ -4702,6 +5105,7 @@ $("pollPost").onclick = () => __async(null, null, function* () {
   $("pollPost").disabled = true;
   try {
     yield backend.createPoll(poll, msg, pollDraft.usePass);
+    earn("polls", "poll");
     pollDraft = null;
     closeWin("pollWin");
   } catch (e2) {
@@ -5048,7 +5452,10 @@ function giveGold(f) {
     e.likes[me.uid] = "gold";
     renderFinds();
   }
-  backend.giveGold(findsWeek, f.uid, f.n, me.uid, count).catch((err) => {
+  backend.giveGold(findsWeek, f.uid, f.n, me.uid, count).then(() => {
+    earn("heartsGiven", "heart");
+    bumpOther(f.uid, "goldGot");
+  }).catch((err) => {
     hearts.used.gold = count - 1;
     if (e && e.likes) delete e.likes[me.uid];
     renderFinds();
@@ -5095,6 +5502,10 @@ function addFind() {
     if (item.service) f.service = clip(item.service, 30);
     return backend.addFind(findsWeek, me.uid, n, f, usePass).then(() => {
       if (usePass) findRule.pass = false;
+      if (!(old && old.title)) {
+        earn("finds", "find");
+        earn(isAlb ? "albums" : "songs");
+      }
     }).catch((err) => __async(null, null, function* () {
       throw new Error(/permission/i.test(err.message) ? old && old.title ? "Finds can't be replaced right now (ask a mod)." : yield explainRefusal("add finds") : "Couldn't add it: " + err.message);
     }));
@@ -6415,6 +6826,7 @@ function sendEventRequest() {
           x.only[u] = true;
         });
         const k = yield backend.addInviteEvent(me.uid, x);
+        earn("events", "eventInvite");
         const eid = "i_" + me.uid + "_" + k;
         yield sendInvites(eid, x, picked);
         clearEventForm();
@@ -6423,6 +6835,7 @@ function sendEventRequest() {
         loadEvents();
       } else if (evVis === "private") {
         yield backend.addPrivateEvent(me.uid, x);
+        earn("events", "eventPrivate");
         clearEventForm();
         closeWin("eventsWin");
         const nf = Object.keys(social.friends).length;
@@ -6430,11 +6843,12 @@ function sendEventRequest() {
         loadEvents();
       } else {
         const rk = yield backend.requestEvent(x);
+        earn("events", "eventPublic");
         if (rk) {
           const mine = myReqIds();
           mine.push(rk);
           try {
-            localStorage.setItem("chat-my-evreq-" + me.uid, JSON.stringify(mine.slice(-30)));
+            SAFE_LS.setItem("chat-my-evreq-" + me.uid, JSON.stringify(mine.slice(-30)));
           } catch (e2) {
           }
         }
@@ -7136,7 +7550,10 @@ function giveHeart(f) {
     e.likes[me.uid] = true;
   }
   renderFinds();
-  backend.heartFind(findsWeek, f.uid, f.n, me.uid, "all", count).catch((err) => {
+  backend.heartFind(findsWeek, f.uid, f.n, me.uid, "all", count).then(() => {
+    earn("heartsGiven", "heart");
+    bumpOther(f.uid, "heartsGot");
+  }).catch((err) => {
     hearts.used.all = count - 1;
     if (e && e.likes) delete e.likes[me.uid];
     renderFinds();
@@ -7233,7 +7650,7 @@ function watchEvents() {
 // ---------- my events ----------
 function myReqIds() {
   try {
-    return JSON.parse(localStorage.getItem("chat-my-evreq-" + (me && me.uid))) || [];
+    return JSON.parse(SAFE_LS.getItem("chat-my-evreq-" + (me && me.uid))) || [];
   } catch (err) {
     return [];
   }
@@ -7287,7 +7704,7 @@ function drawMine() {
       });
       const keep = myReqIds().filter((id) => next[id] || ev.events[id]);
       try {
-        localStorage.setItem("chat-my-evreq-" + me.uid, JSON.stringify(keep));
+        SAFE_LS.setItem("chat-my-evreq-" + me.uid, JSON.stringify(keep));
       } catch (err) {
       }
       if (JSON.stringify(Object.keys(next)) !== JSON.stringify(Object.keys(myPending))) {
@@ -7610,11 +8027,49 @@ function openModTools(tab) {
 }
 function mtTab(t) {
   $$("#mtTabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
-  ["people", "chat", "finds", "invites", "radio", "layout"].forEach((x) => {
+  if (t === "profiles") mtProfDraw();
+  ["people", "profiles", "chat", "finds", "invites", "radio", "shop", "badges", "layout"].forEach((x) => {
     $("mt_" + x).hidden = x !== t;
   });
+  if (t === "shop") {
+    if (!mtItemEdit && !$("mtItemName").value) mtItemFill("");
+    mtShopDraw();
+    loadShopData();
+  }
+  if (t === "badges") {
+    mtBadgesDraw();
+    loadShopData();
+  }
   keepOnScreen($("modToolsWin"));
 }
+function mtProfDraw() {
+  $("mtRealOn").checked = profileCfg.realOn !== false;
+  $("mtRealPos").value = profileCfg.realPos || "after";
+  $("mtRealColor").value = COLOR_RE.test(profileCfg.realColor || "") ? profileCfg.realColor : "#6b6b6b";
+  $("mtRealDefault").value = profileCfg.realDefault || "friends";
+  $("mtRealMods").checked = !!profileCfg.modsSee;
+  $("mtBioMax").value = bioMax();
+  $("mtBioCounter").checked = profileCfg.bioCounter !== false;
+}
+$("mtRealColorReset").onclick = () => {
+  $("mtRealColor").value = "#6b6b6b";
+};
+$("mtProfSave").onclick = () => {
+  const c = {
+    realOn: $("mtRealOn").checked,
+    realPos: $("mtRealPos").value,
+    realColor: $("mtRealColor").value.toLowerCase(),
+    realDefault: $("mtRealDefault").value,
+    modsSee: $("mtRealMods").checked,
+    bioMax: Math.max(20, Math.min(300, Math.round(+$("mtBioMax").value) || 80)),
+    bioCounter: $("mtBioCounter").checked
+  };
+  backend.patchRoot({ "settings/profile": c }).then(() => {
+    Object.assign(profileCfg, c);
+    realCache = {};
+    mtDone("✅ Saved the profile settings for everyone.");
+  }).catch((err) => mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true));
+};
 $("mtTabs").onclick = (e) => {
   const b = e.target.closest && e.target.closest("button[data-t]");
   if (b) mtTab(b.dataset.t);
@@ -7740,6 +8195,7 @@ function loadShared() {
     if (st.notices) Object.assign(notices, st.notices);
     if (st.skip) Object.assign(skipCfg, st.skip);
     dmKeepAll = st.dmKeep || "off";
+    if (st.profile) Object.assign(profileCfg, st.profile);
     SKIP_VOTE_MS = skipCfg.secs * 1e3;
   });
 }
@@ -7779,6 +8235,1658 @@ $("picZoom").onclick = () => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") $("picZoom").hidden = true;
 });
+
+// ================= Skrilla, shop, inventory and badges =================
+var SV_TS = { ".sv": "timestamp" };
+const svInc = (n) => ({ ".sv": { increment: n || 1 } });
+var EARN_KEYS = ["online", "message", "find", "heart", "poll", "eventPublic", "eventPrivate", "eventInvite"];
+var EARN_LABEL = { online: "🕒 Every 10 minutes you're online", message: "💬 Sending a chat message (once a minute)", find: "🎧 Adding a song or album to the finds", heart: "❤️ Giving someone's find a heart", poll: "📊 Making a poll", eventPublic: "🟠 Asking for a public event", eventPrivate: "🔵 Making a friends event", eventInvite: "🟣 Making a private invite" };
+var earnValues = { online: 1, message: 1, find: 5, heart: 1, poll: 3, eventPublic: 10, eventPrivate: 5, eventInvite: 5 };
+var shopData = { items: {}, settings: {}, offers: {} };
+var myInv = {}, myPoints = 0, pointsLoaded = false, lastMsgPoint = 0;
+var badgeDefs = {}, myBadges = {}, myStats = {}, allUserBadges = {};
+const money = () => shopData.settings.sign || "⛃";
+const moneyName = () => shopData.settings.money || "Skrilla";
+const skr = (n) => money() + " " + n + " " + moneyName();
+const priceTxt = (n) => money() + " " + n;
+const statWeek = () => "w" + Math.floor((Date.now() + 3 * 864e5) / 6048e5);
+const statMonth = () => {
+  const d = new Date();
+  return "m" + d.getFullYear() + "-" + pad2(d.getMonth() + 1);
+};
+const itemIds = () => Object.keys(shopData.items).sort((a, b) => (shopData.items[a].order || 0) - (shopData.items[b].order || 0) || (String(shopData.items[a].name) < String(shopData.items[b].name) ? -1 : 1));
+const badgeIds = () => Object.keys(badgeDefs).sort((a, b) => (badgeDefs[a].order || 0) - (badgeDefs[b].order || 0) || (String(badgeDefs[a].name) < String(badgeDefs[b].name) ? -1 : 1));
+var BIMG_RE = /^data:image\/(png|gif);base64,[A-Za-z0-9+/=]+$/;
+function badgeImg(b, size) {
+  const img = document.createElement("img");
+  img.className = "bimg";
+  img.alt = b ? b.name || "" : "";
+  if (b && BIMG_RE.test(b.img || "")) img.src = b.img;
+  img.style.width = img.style.height = (size || 40) + "px";
+  if (b) img.title = b.name + (b.desc ? ": " + b.desc : "");
+  return img;
+}
+
+// ---------- loading ----------
+function loadShopData() {
+  return __async(this, null, function* () {
+    if (!backend.getPath) return;
+    const r = yield Promise.all(["shop", "settings/points", "badges"].map((p) => backend.getPath(p).catch(() => null)));
+    const s = r[0] || {};
+    shopData.items = s.items || {};
+    shopData.settings = s.settings || {};
+    shopData.offers = s.offers || {};
+    if (r[1]) Object.assign(earnValues, r[1]);
+    badgeDefs = r[2] || {};
+    if (me) {
+      const m = yield Promise.all(["inv/" + me.uid, "userBadges/" + me.uid, "stats/" + me.uid].map((p) => backend.getPath(p).catch(() => null)));
+      myInv = m[0] || {};
+      myBadges = m[1] || {};
+      myStats = m[2] || {};
+    }
+    if (!$("shopWin").hidden) drawShop();
+    if (!$("modToolsWin").hidden && !$("mt_shop").hidden) mtShopDraw();
+    if (!$("modToolsWin").hidden && !$("mt_badges").hidden) mtBadgesDraw();
+    celebrateNew();
+    scheduleBadgeCheck();
+  });
+}
+function loadPoints() {
+  return __async(this, null, function* () {
+    if (!me) return;
+    const v = yield backend.getPath("points/" + me.uid).catch(() => null);
+    myPoints = typeof v === "number" ? v : 0;
+    pointsLoaded = true;
+    drawPoints();
+  });
+}
+function drawPoints() {
+  if (!me) return;
+  $("skrStatus").textContent = skr(myPoints);
+  if (!$("shopWin").hidden) $("shopBal").textContent = priceTxt(myPoints);
+}
+
+// ---------- earning ----------
+function statUp(up, uid, key, n) {
+  ["", "/p/" + statWeek(), "/p/" + statMonth()].forEach((p) => {
+    up["stats/" + uid + p + "/" + key] = svInc(n);
+  });
+}
+function localStat(key, n) {
+  myStats[key] = (myStats[key] || 0) + n;
+  myStats.p = myStats.p || {};
+  [statWeek(), statMonth()].forEach((k) => {
+    myStats.p[k] = myStats.p[k] || {};
+    myStats.p[k][key] = (myStats.p[k][key] || 0) + n;
+  });
+}
+// count something you did (and maybe give Skrilla for it)
+function earn(stat, what, n) {
+  if (!me) return;
+  const up = {};
+  if (stat) statUp(up, me.uid, stat, n || 1);
+  let pts = 0;
+  if (what && pointsLoaded) {
+    pts = earnValues[what] || 0;
+    if (what === "message") {
+      if (Date.now() - lastMsgPoint < 6e4) pts = 0;
+      else lastMsgPoint = Date.now();
+    }
+    pts = Math.max(0, Math.min(50, pts));
+    if (pts > 0) {
+      up["points/" + me.uid] = myPoints + pts;
+      statUp(up, me.uid, "skrilla", pts);
+    }
+  }
+  if (!Object.keys(up).length) return;
+  if (pts) {
+    myPoints += pts;
+    drawPoints();
+  }
+  backend.patchRoot(up).then(() => {
+    if (stat) localStat(stat, n || 1);
+    if (pts) localStat("skrilla", pts);
+    scheduleBadgeCheck();
+  }).catch(() => {
+    if (pts) {
+      myPoints -= pts;
+      drawPoints();
+    }
+  });
+}
+// a heart or gold heart for someone else's find counts for them too
+function bumpOther(uid, key) {
+  if (!me || !uid || uid === me.uid) return;
+  const up = {};
+  statUp(up, uid, key, 1);
+  backend.patchRoot(up).catch(() => {
+  });
+}
+setInterval(() => {
+  if (me && !document.hidden) earn("mins", "online", 10);
+}, 6e5);
+// days online in a row
+function trackStreak() {
+  if (!me) return;
+  const d = new Date(), today = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  const y = new Date(Date.now() - 864e5), yest = y.getFullYear() + "-" + pad2(y.getMonth() + 1) + "-" + pad2(y.getDate());
+  if (myStats.lastDay === today) return;
+  const streak = myStats.lastDay === yest ? (myStats.streak || 0) + 1 : 1;
+  const up = {};
+  up["stats/" + me.uid + "/lastDay"] = today;
+  up["stats/" + me.uid + "/streak"] = streak;
+  backend.patchRoot(up).then(() => {
+    myStats.lastDay = today;
+    myStats.streak = streak;
+    scheduleBadgeCheck();
+  }).catch(() => {
+  });
+}
+
+// ---------- automatic badges ----------
+var COND_TYPES = [
+  ["msgs", "Chat messages sent", true], ["finds", "Finds added", true], ["songs", "Songs added", true], ["albums", "Albums added", true],
+  ["heartsGiven", "Hearts given", true], ["heartsGot", "Hearts received", true], ["goldGot", "Gold hearts received", true],
+  ["events", "Events made", true], ["polls", "Polls made", true], ["hours", "Hours online", true], ["skrilla", "Skrilla earned", true],
+  ["streak", "Days online in a row", false], ["friends", "Friends", false], ["days", "Days since joining", false], ["badges", "Badges owned", false], ["hasBadge", "Has the badge…", false]
+];
+const condLabel = (t) => (COND_TYPES.filter((c) => c[0] === t)[0] || [t, t])[1];
+const condPeriodic = (t) => !!(COND_TYPES.filter((c) => c[0] === t)[0] || [])[2];
+var myCreated = 0;
+function statValue(type, period) {
+  if (type === "friends") return Object.keys(social.friends || {}).length;
+  if (type === "days") return myCreated ? Math.floor((backend.now() - myCreated) / 864e5) : 0;
+  if (type === "badges") return Object.keys(myBadges).length;
+  if (type === "streak") return myStats.streak || 0;
+  const src = period === "week" ? (myStats.p || {})[statWeek()] || {} : period === "month" ? (myStats.p || {})[statMonth()] || {} : myStats;
+  if (type === "hours") return Math.floor((src.mins || 0) / 60);
+  return src[type] || 0;
+}
+function condMet(c) {
+  if (!c || !c.type) return false;
+  if (c.type === "hasBadge") return !!myBadges[c.badge];
+  const v = statValue(c.type, c.period), n = +c.n || 0;
+  return c.cmp === "most" ? v <= n : c.cmp === "exactly" ? v === n : v >= n;
+}
+const condList = (b) => {
+  const cs = b && b.auto && b.auto.conds;
+  return cs ? Object.keys(cs).sort().map((k) => cs[k]).filter(Boolean) : [];
+};
+var badgeCheckTimer = 0, badgeChecking = false;
+function scheduleBadgeCheck() {
+  clearTimeout(badgeCheckTimer);
+  badgeCheckTimer = setTimeout(checkBadges, 1500);
+}
+function checkBadges() {
+  return __async(this, null, function* () {
+    if (!me || badgeChecking || !backend.patchRoot) return;
+    badgeChecking = true;
+    try {
+      if (!myCreated) {
+        const p = yield getProfile(me.uid).catch(() => null);
+        myCreated = p && p.created || 0;
+      }
+      for (let id of badgeIds()) {
+        const b = badgeDefs[id];
+        if (myBadges[id] || !b.auto || !b.auto.on) continue;
+        if (b.until && backend.now() > b.until) continue;
+        const cs = condList(b);
+        if (!cs.length) continue;
+        const ok = b.auto.mode === "any" ? cs.some(condMet) : cs.every(condMet);
+        if (!ok) continue;
+        const up = {};
+        up["userBadges/" + me.uid + "/" + id] = { ts: SV_TS, by: "auto" };
+        const reward = Math.max(0, Math.min(500, +b.reward || 0));
+        if (reward && pointsLoaded) {
+          up["lastReward/" + me.uid] = { badge: id, ts: SV_TS };
+          up["points/" + me.uid] = myPoints + reward;
+        }
+        try {
+          yield backend.patchRoot(up);
+        } catch (err) {
+          continue;
+        }
+        myBadges[id] = { ts: backend.now(), by: "auto" };
+        if (reward && pointsLoaded) {
+          myPoints += reward;
+          drawPoints();
+        }
+        if (b.chat) backend.send({ uid: me.uid, name: me.name, text: "earned the badge " + clip(b.name, 60), badge: id }).catch(() => {
+        });
+        celebrateNew();
+      }
+    } finally {
+      badgeChecking = false;
+    }
+  });
+}
+
+// ---------- "you earned a badge" ----------
+var celebrating = false, celebrated = {};
+function celebrateNew() {
+  if (!me || celebrating || !$("badgeWin").hidden) return;
+  const id = Object.keys(myBadges).filter((k) => myBadges[k] && !myBadges[k].seen && !celebrated[k] && badgeDefs[k] && badgeDefs[k].celebrate !== false)[0];
+  if (!id) return;
+  celebrating = true;
+  celebrated[id] = 1;
+  const b = badgeDefs[id];
+  $("bwImg").innerHTML = "";
+  $("bwImg").appendChild(badgeImg(b, 80));
+  $("bwName").textContent = b.name;
+  $("bwDesc").textContent = b.desc || "";
+  const reward = myBadges[id].by === "auto" ? +b.reward || 0 : 0;
+  $("bwReward").hidden = !reward;
+  $("bwRewardTxt").textContent = skr(reward);
+  $("bwFrom").textContent = myBadges[id].by && myBadges[id].by !== "auto" ? "Given to you by a mod." : "";
+  $("badgeDim").hidden = false;
+  openWin("badgeWin");
+  $("badgeWin").style.zIndex = 100001;
+  if (b.sound !== false) playSound("party", true);
+  const done = (show) => {
+    $("badgeDim").hidden = true;
+    closeWin("badgeWin");
+    celebrating = false;
+    const cur = myBadges[id];
+    cur.seen = true;
+    backend.patchRoot({ ["userBadges/" + me.uid + "/" + id]: { ts: cur.ts || backend.now(), by: cur.by || "auto", seen: true } }).catch(() => {
+    });
+    if (show) {
+      showBadgeOnProfile(id).then(() => showProfile(me.uid));
+    }
+    setTimeout(celebrateNew, 400);
+  };
+  $("bwOk").onclick = () => done(false);
+  $("bwShow").onclick = () => done(true);
+  $("bwClose").onclick = () => done(false);
+}
+function showBadgeOnProfile(id) {
+  return __async(this, null, function* () {
+    const cur = String((yield backend.getPath("shownBadges/" + me.uid).catch(() => "")) || "").split(",").filter(Boolean);
+    if (cur.indexOf(id) >= 0) return;
+    if (cur.length >= 6) cur.pop();
+    cur.unshift(id);
+    yield backend.patchRoot({ ["shownBadges/" + me.uid]: cur.join(",") }).catch(() => {
+    });
+    delete badgeShowCache[me.uid];
+  });
+}
+
+// ---------- badges on profiles ----------
+var badgeShowCache = {};
+function profileBadgeData(uid) {
+  return __async(this, null, function* () {
+    const c = badgeShowCache[uid];
+    if (c && Date.now() - c.t < 3e4) return c;
+    const r = yield Promise.all(["userBadges/" + uid, "shownBadges/" + uid, "points/" + uid].map((p) => backend.getPath(p).catch(() => null)));
+    const d = { t: Date.now(), have: r[0] || {}, shown: String(r[1] || "").split(",").filter(Boolean), points: typeof r[2] === "number" ? r[2] : 0 };
+    badgeShowCache[uid] = d;
+    return d;
+  });
+}
+function drawProfileBadges(p, editing) {
+  return __async(this, null, function* () {
+    if (!backend.getPath || !viewing) return;
+    const uid = p.uid, d = yield profileBadgeData(uid);
+    if (!viewing || viewing.uid !== uid || !$("albList")) return;
+    drawProfileCard(uid);
+    const old = $("profBadges");
+    if (old) old.parentNode.removeChild(old);
+    const meta = $("profSkr");
+    if (meta) meta.textContent = skr(d.points);
+    const owned = Object.keys(d.have).filter((k) => badgeDefs[k]);
+    const fs = document.createElement("fieldset");
+    fs.id = "profBadges";
+    if (editing && me && uid === me.uid) {
+      fs.innerHTML = '<legend>Badges on your profile (' + d.shown.filter((k) => d.have[k]).length + "/6)</legend>";
+      const row = elx("div", "pbadges pick");
+      if (!owned.length) row.appendChild(elx("span", "empty-note", "You don't have any badges yet."));
+      owned.forEach((id) => {
+        const on = d.shown.indexOf(id) >= 0;
+        const b = elx("button", "pbadge" + (on ? " on" : ""));
+        b.type = "button";
+        b.appendChild(badgeImg(badgeDefs[id], 40));
+        b.title = (on ? "Shown. Click to hide: " : "Click to show: ") + badgeDefs[id].name;
+        b.onclick = () => {
+          keepStatus();
+          let s = d.shown.filter((k) => k !== id && d.have[k]);
+          if (!on) {
+            if (s.length >= 6) {
+              b.title = "You can show 6 badges. Hide one first.";
+              return;
+            }
+            s.push(id);
+          }
+          d.shown = s;
+          backend.patchRoot({ ["shownBadges/" + uid]: s.join(",") || null }).catch(() => {
+          });
+          drawProfileBadges(p, true);
+        };
+        row.appendChild(b);
+      });
+      fs.appendChild(row);
+      fs.appendChild(elx("div", "hint2", "Click a badge to show or hide it. Bright with a gold line = shown."));
+    } else {
+      let show = d.shown.filter((k) => d.have[k] && badgeDefs[k]);
+      if (!show.length) show = owned.sort((a, b) => (d.have[b].ts || 0) - (d.have[a].ts || 0)).slice(0, 6);
+      if (!show.length) return;
+      fs.innerHTML = "<legend>Badges</legend>";
+      const row = elx("div", "pbadges");
+      show.slice(0, 6).forEach((id) => {
+        const s = elx("span", "pbadge");
+        s.appendChild(badgeImg(badgeDefs[id], 40));
+        row.appendChild(s);
+      });
+      fs.appendChild(row);
+      if (owned.length > show.length) fs.appendChild(elx("div", "hint2", owned.length + " badges in total"));
+    }
+    $("albList").parentNode.parentNode.insertBefore(fs, $("albList").parentNode);
+  });
+}
+
+// ---------- what's for sale now ----------
+function hashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+function rotInfo(now) {
+  const st = shopData.settings, hour = Math.max(0, Math.min(23, st.rotHour || 0));
+  if (st.rot === "month") {
+    const day = Math.max(1, Math.min(28, st.rotDate || 1)), d = new Date(now);
+    let Y = d.getFullYear(), M = d.getMonth();
+    if (now < new Date(Y, M, day, hour).getTime()) M--;
+    return { key: "m" + (Y * 12 + M), next: new Date(Y, M + 1, day, hour).getTime() };
+  }
+  const wd = typeof st.rotDay === "number" ? st.rotDay : 1;
+  const anchor = new Date(2024, 0, 1 + (wd + 6) % 7, hour).getTime();
+  const k = Math.floor((now - anchor) / 6048e5);
+  return { key: "w" + k, next: anchor + (k + 1) * 6048e5 };
+}
+function rotationNow() {
+  const st = shopData.settings, pool = itemIds().filter((id) => shopData.items[id].where === "rotation");
+  const n = Math.max(0, Math.min(24, st.rotCount === void 0 ? 4 : st.rotCount));
+  if (!pool.length || !n) return [];
+  if (st.rotPick === "hand") return pool.filter((id) => st.hand && st.hand[id]);
+  const r = rotInfo(backend.now());
+  if (st.rotPick === "order") {
+    const k = hashStr(r.key) % 1e6, out = [];
+    for (let i = 0; i < Math.min(n, pool.length); i++) out.push(pool[(k * n + i) % pool.length]);
+    return out;
+  }
+  let seed = hashStr(r.key + ":" + (st.salt || 0));
+  const rnd = () => {
+    seed = seed + 1831565813 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  const a = pool.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1)), x = a[i];
+    a[i] = a[j];
+    a[j] = x;
+  }
+  return a.slice(0, n);
+}
+function activeOffers() {
+  const now = backend.now();
+  return Object.keys(shopData.offers).filter((k) => {
+    const o = shopData.offers[k];
+    return o && shopData.items[o.item] && o.start <= now && now <= o.end && !(o.max && (o.n || 0) >= o.max);
+  });
+}
+const sellable = (it) => it && it.where !== "hidden" && (it.kind !== "badge" || shopData.settings.badgesBuyable);
+const ownsItem = (id) => !!myInv[id];
+// is this kind of thing free, or do you need to buy it first?
+function unlocked(kind) {
+  return itemIds().some((id) => shopData.items[id].kind === kind && ownsItem(id));
+}
+function ownedColors(use) {
+  return itemIds().filter((id) => {
+    const it = shopData.items[id];
+    if (!COLOR_RE.test(it.hex || "")) return false;
+    if (it.kind === "namecolor") return use === "name";
+    if (it.kind === "bgcolor") return use === "bg";
+    return it.kind === "color" && (it.use === "both" || !it.use || it.use === use);
+  });
+}
+const timeLeft = (ms) => {
+  const m = Math.max(0, Math.round(ms / 6e4)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+  return d ? d + (d === 1 ? " day " : " days ") + h + (h === 1 ? " hour" : " hours") : h ? h + "h " + m % 60 + "m" : m % 60 + " min";
+};
+const KIND_LABEL = { namecolor: "Name color", bgcolor: "Background color", color: "Color", picker: "Any color (color picker)", bgimg: "Background picture", bggif: "Moving GIF background", card: "Calling card", badge: "Badge" };
+const isColorKind = (k) => k === "namecolor" || k === "bgcolor" || k === "color";
+// ---------- calling cards: text under your name, with Minecraft-style formatting ----------
+var MC_COLORS = { "0": "#000000", "1": "#0000aa", "2": "#00aa00", "3": "#00aaaa", "4": "#aa0000", "5": "#aa00aa", "6": "#ffaa00", "7": "#aaaaaa", "8": "#555555", "9": "#5555ff", a: "#55ff55", b: "#55ffff", c: "#ff5555", d: "#ff55ff", e: "#ffff55", f: "#ffffff" };
+const stripCodes = (t) => String(t || "").replace(/[&§][0-9a-fklmnor]/gi, "");
+function cardEl(it, cls) {
+  const box = elx("span", "pcard" + (cls ? " " + cls : ""));
+  if (!it || !it.text) return box;
+  const base = { c: COLOR_RE.test(it.hex || "") ? it.hex : "", b: !!it.b, i: !!it.i, u: !!it.u, s: !!it.s, k: !!it.k };
+  let cur = Object.assign({}, base), buf = "";
+  const flush = () => {
+    if (!buf) return;
+    const sp = document.createElement("span");
+    sp.textContent = buf;
+    if (cur.c) sp.style.color = cur.c;
+    sp.style.fontWeight = cur.b ? "bold" : "normal";
+    if (cur.i) sp.style.fontStyle = "italic";
+    const dec = [];
+    if (cur.u) dec.push("underline");
+    if (cur.s) dec.push("line-through");
+    if (dec.length) sp.style.textDecoration = dec.join(" ");
+    if (cur.k) {
+      sp.className = "mck";
+      sp.setAttribute("data-t", buf);
+    }
+    box.appendChild(sp);
+    buf = "";
+  };
+  const t = String(it.text);
+  for (let i = 0; i < t.length; i++) {
+    const ch = t.charAt(i), nx = t.charAt(i + 1).toLowerCase();
+    if ((ch === "&" || ch === "§") && /^[0-9a-fklmnor]$/.test(nx)) {
+      flush();
+      i++;
+      if (MC_COLORS[nx]) cur = Object.assign({}, base, { c: MC_COLORS[nx] }); // a color keeps the ticked styles
+      else if (nx === "l") cur.b = true;
+      else if (nx === "o") cur.i = true;
+      else if (nx === "n") cur.u = true;
+      else if (nx === "m") cur.s = true;
+      else if (nx === "k") cur.k = true;
+      else if (nx === "r") cur = Object.assign({}, base);
+    } else buf += ch;
+  }
+  flush();
+  return box;
+}
+// the "changing letters" (Minecraft &k)
+var MCK_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789#$%&?@";
+setInterval(() => {
+  const els = document.querySelectorAll(".mck");
+  for (let i = 0; i < els.length; i++) {
+    const e = els[i];
+    if (!e.offsetParent) continue;
+    const t = e.getAttribute("data-t") || "";
+    let o = "";
+    for (let j = 0; j < t.length; j++) o += t.charAt(j) === " " ? " " : MCK_CHARS.charAt(Math.floor(Math.random() * MCK_CHARS.length));
+    e.textContent = o;
+  }
+}, 70);
+function itemPreview(it) {
+  const p = elx("div", "si-pv");
+  if (it.kind === "card") {
+    p.className += " card";
+    p.appendChild(cardEl(it));
+  } else if (isColorKind(it.kind)) {
+    p.style.background = it.hex;
+    if (it.kind === "namecolor") {
+      p.className += " namec";
+      p.style.background = "#fff";
+      p.style.color = it.hex;
+      p.textContent = "Aa";
+    }
+  }
+  else if (it.kind === "badge") {
+    p.className += " badge";
+    p.appendChild(badgeImg(badgeDefs[it.badge], 40));
+  } else p.textContent = { picker: "🎨", bgimg: "🖼️", bggif: "🎞️" }[it.kind] || "⭐";
+  return p;
+}
+function itemUse(it) {
+  if (it.kind === "color") return it.use === "name" ? "Name color" : it.use === "bg" ? "Background color" : "Name or background";
+  if (it.kind === "card") return "Calling card";
+  return KIND_LABEL[it.kind] || "";
+}
+
+// ---------- the shop window ----------
+var shopPane = "shop", shopTab = "all";
+function openShop(pane) {
+  shopPane = pane || "shop";
+  $("shopMsg").textContent = "";
+  openWin("shopWin");
+  drawShop();
+  loadPoints();
+  loadShopData();
+}
+function shopMsg(t, bad) {
+  $("shopMsg").textContent = t;
+  $("shopMsg").className = "mtstatus" + (bad ? " bad" : "");
+}
+const paneOn = (p) => isMod || shopData.settings[{ shop: "showShop", inv: "showInv", earn: "showEarn" }[p]] !== false;
+function drawShop() {
+  if (!me) return;
+  $("shopBal").textContent = priceTxt(myPoints);
+  $("shopBalName").textContent = "Your " + moneyName();
+  if (!paneOn(shopPane)) shopPane = ["shop", "inv", "earn"].filter(paneOn)[0] || "shop";
+  $$("#shopNav button").forEach((b) => {
+    b.classList.toggle("on", b.dataset.p === shopPane);
+    b.hidden = !paneOn(b.dataset.p);
+  });
+  const box = $("shopMain");
+  box.innerHTML = "";
+  if (shopPane === "inv") return drawInventory(box);
+  if (shopPane === "earn") return drawEarn(box);
+  const tabs = elx("div", "ptype shoptabs");
+  const hasKind = (k) => itemIds().some((id) => shopData.items[id].kind === k && sellable(shopData.items[id]));
+  [["all", "Everything"], ["color", "Colors"], ["bg", "Backgrounds"]].concat(hasKind("card") ? [["card", "Calling cards"]] : []).concat(shopData.settings.badgesBuyable ? [["badge", "Badges"]] : []).forEach((t) => {
+    const b = elx("button", t[0] === shopTab ? "on" : "", t[1]);
+    b.type = "button";
+    b.onclick = () => {
+      shopTab = t[0];
+      drawShop();
+    };
+    tabs.appendChild(b);
+  });
+  box.appendChild(tabs);
+  if (shopData.settings.open === false) {
+    box.appendChild(elx("div", "hint2", "🔒 The shop is closed right now."));
+    return;
+  }
+  const fits = (id) => {
+    const k = shopData.items[id].kind;
+    return shopTab === "all" || (shopTab === "color" ? isColorKind(k) && k !== "bgcolor" || k === "picker" : shopTab === "bg" ? k === "bgimg" || k === "bggif" || k === "bgcolor" : shopTab === "card" ? k === "card" : k === "badge");
+  };
+  // today only
+  activeOffers().filter((k) => fits(shopData.offers[k].item) && sellable(shopData.items[shopData.offers[k].item])).forEach((k) => {
+    const o = shopData.offers[k], it = shopData.items[o.item];
+    const d = elx("div", "offer");
+    d.appendChild(itemPreview(it));
+    const t = elx("div", "of-main");
+    t.appendChild(elx("div", "of-tag", "TODAY ONLY · ends in " + timeLeft(o.end - backend.now())));
+    t.appendChild(elx("div", "of-name", it.name));
+    if (o.max) t.appendChild(elx("div", "of-left", Math.max(0, o.max - (o.n || 0)) + " of " + o.max + " left"));
+    d.appendChild(t);
+    if (o.price < it.price) d.appendChild(elx("s", "of-was", priceTxt(it.price)));
+    d.appendChild(elx("b", "of-now", priceTxt(o.price)));
+    d.appendChild(buyButton(o.item, k, o.price));
+    box.appendChild(d);
+  });
+  const grid = (title, ids, note) => {
+    ids = ids.filter((id) => fits(id) && sellable(shopData.items[id]));
+    if (!ids.length) return;
+    const h = elx("div", "shophead2");
+    h.appendChild(elx("b", "", title));
+    if (note) h.appendChild(elx("span", "", note));
+    box.appendChild(h);
+    const g = elx("div", "shopgrid");
+    ids.forEach((id) => {
+      const it = shopData.items[id], c = elx("div", "shopcard");
+      c.appendChild(itemPreview(it));
+      c.appendChild(elx("b", "", it.name));
+      c.appendChild(elx("small", "", itemUse(it)));
+      c.appendChild(elx("span", "price", priceTxt(it.price || 0)));
+      c.appendChild(buyButton(id, "", it.price || 0));
+      g.appendChild(c);
+    });
+    box.appendChild(g);
+  };
+  const st = shopData.settings, r = rotInfo(backend.now());
+  grid(st.rot === "month" ? "This month" : "This week", rotationNow(), "New items in " + timeLeft(r.next - backend.now()));
+  grid("Always in the shop", itemIds().filter((id) => shopData.items[id].where === "always" || !shopData.items[id].where));
+  if (box.children.length === 1) box.appendChild(elx("div", "empty-note", "Nothing for sale here yet."));
+}
+function buyButton(id, offer, cost) {
+  const b = elx("button", "xp small");
+  b.type = "button";
+  if (ownsItem(id)) {
+    b.textContent = "✅ Owned";
+    b.disabled = true;
+    return b;
+  }
+  b.textContent = "🛒 Buy";
+  if (myPoints < cost) b.title = "You need " + (cost - myPoints) + " more " + moneyName();
+  b.onclick = () => buyItem(id, offer, cost);
+  return b;
+}
+function buyItem(id, offer, cost) {
+  return __async(this, null, function* () {
+    const it = shopData.items[id];
+    if (!it || !me) return;
+    yield loadPoints();
+    if (myPoints < cost) {
+      shopMsg("You need " + (cost - myPoints) + " more " + moneyName() + ".", true);
+      return;
+    }
+    if (!confirm("Buy “" + it.name + "” for " + priceTxt(cost) + "?")) return;
+    const up = {};
+    up["inv/" + me.uid + "/" + id] = SV_TS;
+    up["lastBuy/" + me.uid] = offer ? { item: id, offer, ts: SV_TS } : { item: id, ts: SV_TS };
+    if (cost > 0) up["points/" + me.uid] = myPoints - cost;
+    if (offer) up["shop/offers/" + offer + "/n"] = svInc(1);
+    if (it.kind === "badge" && badgeDefs[it.badge] && !myBadges[it.badge]) up["userBadges/" + me.uid + "/" + it.badge] = { ts: SV_TS, by: "shop" };
+    try {
+      yield backend.patchRoot(up);
+      myPoints -= cost;
+      myInv[id] = backend.now();
+      if (up["userBadges/" + me.uid + "/" + it.badge]) {
+        myBadges[it.badge] = { ts: backend.now(), by: "shop" };
+        celebrateNew();
+      }
+      drawPoints();
+      shopMsg("✅ You bought " + it.name + "!" + (it.kind !== "badge" ? " Use it in Edit Profile." : ""));
+      drawShop();
+      loadShopData();
+    } catch (err) {
+      shopMsg(/permission/i.test(err.message) ? "That didn't work. Maybe the price or the offer just changed. Try again." : err.message, true);
+      loadShopData();
+      loadPoints();
+    }
+  });
+}
+function drawInventory(box) {
+  const head = (t, n) => {
+    const h = elx("div", "shophead2");
+    h.appendChild(elx("b", "", t));
+    if (n) h.appendChild(elx("span", "", n));
+    box.appendChild(h);
+  };
+  const shown = (id) => ownsItem(id) || sellable(shopData.items[id]);
+  head("Unlocks");
+  const bgl = elx("div", "invlist");
+  ["bgimg", "bggif", "picker"].forEach((k) => {
+    const ids = itemIds().filter((id) => shopData.items[id].kind === k);
+    if (!ids.length) return;
+    const row = elx("div", "invrow"), mine = ids.some(ownsItem);
+    row.appendChild(elx("span", "", { bgimg: "🖼️ Background picture", bggif: "🎞️ Moving GIF background", picker: "🎨 Any color (color picker)" }[k]));
+    row.appendChild(elx("small", mine ? "ok" : "", mine ? "Yours" : "In the shop"));
+    bgl.appendChild(row);
+  });
+  if (!bgl.children.length) bgl.appendChild(elx("div", "empty-note", "No unlocks in the shop yet."));
+  box.appendChild(bgl);
+  const swatches = (title, ids) => {
+    ids = ids.filter(shown);
+    if (!ids.length) return;
+    head(title, ids.filter(ownsItem).length + " of " + ids.length);
+    const cw = elx("div", "invcolors");
+    ids.forEach((id) => {
+      const it = shopData.items[id], sw = elx("span", "invsw" + (ownsItem(id) ? "" : " locked"));
+      sw.style.background = it.hex;
+      sw.title = it.name + (ownsItem(id) ? " (yours)" : " (in the shop)");
+      cw.appendChild(sw);
+    });
+    box.appendChild(cw);
+  };
+  swatches("Name colors", ownedColors("name"));
+  swatches("Background colors", ownedColors("bg"));
+  const cards = itemIds().filter((id) => shopData.items[id].kind === "card" && shown(id));
+  if (cards.length) {
+    head("Calling cards", cards.filter(ownsItem).length + " of " + cards.length);
+    cards.forEach((id) => {
+      const r = elx("div", "invrow" + (ownsItem(id) ? "" : " locked"));
+      r.appendChild(cardEl(shopData.items[id]));
+      r.appendChild(elx("small", ownsItem(id) ? "ok" : "", ownsItem(id) ? "Yours" : "In the shop"));
+      box.appendChild(r);
+    });
+  }
+  const own = Object.keys(myBadges).filter((k) => badgeDefs[k]);
+  head("Badges", own.length + " of " + badgeIds().filter((k) => !badgeDefs[k].secret || myBadges[k]).length);
+  const bw = elx("div", "invbadges");
+  badgeIds().forEach((k) => {
+    const b = badgeDefs[k];
+    if (b.secret && !myBadges[k]) return;
+    const sp = elx("span", "invbadge" + (myBadges[k] ? "" : " locked"));
+    sp.appendChild(badgeImg(b, 40));
+    bw.appendChild(sp);
+  });
+  box.appendChild(bw);
+  const btn = elx("button", "xp", "Open Edit Profile");
+  btn.type = "button";
+  btn.onclick = () => {
+    closeWin("shopWin");
+    showProfile(me.uid);
+  };
+  const row = elx("div", "btnrow");
+  row.appendChild(btn);
+  box.appendChild(row);
+}
+function drawEarn(box) {
+  box.appendChild(elx("p", "", moneyName() + " " + money() + " is the money of AntiSocial. You get it for joining in, and you can spend it in the shop."));
+  const t = document.createElement("table");
+  t.className = "earn";
+  const hide = shopData.settings.earnHide || {};
+  EARN_KEYS.filter((k) => !hide[k]).forEach((k) => {
+    const tr = document.createElement("tr");
+    tr.appendChild(elx("td", "", EARN_LABEL[k]));
+    tr.appendChild(elx("td", "", priceTxt(earnValues[k] || 0)));
+    t.appendChild(tr);
+  });
+  box.appendChild(t);
+  const auto = shopData.settings.earnBadges === false ? [] : badgeIds().filter((k) => badgeDefs[k].auto && badgeDefs[k].auto.on && !badgeDefs[k].secret && !badgeDefs[k].hideEarn);
+  if (auto.length) {
+    const h = elx("div", "shophead2");
+    h.appendChild(elx("b", "", "Badges you can earn"));
+    box.appendChild(h);
+    auto.forEach((k) => {
+      const b = badgeDefs[k], row = elx("div", "earnbadge" + (myBadges[k] ? " got" : ""));
+      row.appendChild(badgeImg(b, 40));
+      const tx = elx("div", "");
+      tx.appendChild(elx("b", "", b.name + (myBadges[k] ? " ✅" : "")));
+      tx.appendChild(elx("div", "", b.desc || condList(b).map((c) => condLabel(c.type) + (c.type === "hasBadge" ? " " + (badgeDefs[c.badge] ? badgeDefs[c.badge].name : "") : " " + (c.cmp === "most" ? "at most " : c.cmp === "exactly" ? "exactly " : "") + c.n + (c.period === "week" ? " this week" : c.period === "month" ? " this month" : ""))).join(b.auto.mode === "any" ? " or " : " and ")));
+      if (+b.reward) tx.appendChild(elx("small", "", "+ " + skr(b.reward)));
+      row.appendChild(tx);
+      box.appendChild(row);
+    });
+  }
+}
+$("shopNav").onclick = (e) => {
+  const b = e.target.closest && e.target.closest("button[data-p]");
+  if (!b) return;
+  shopPane = b.dataset.p;
+  drawShop();
+};
+
+// ---------- shop colors and unlocks in Edit Profile ----------
+function profileShopExtras() {
+  if (!draft) return;
+  const lock = (sw, id) => {
+    const it = shopData.items[id], b = elx("button", "sw locked");
+    b.type = "button";
+    b.style.background = it.hex;
+    b.title = it.name + ": in the shop for " + priceTxt(it.price || 0);
+    b.textContent = "🔒";
+    b.onclick = () => {
+      keepStatus();
+      openShop("shop");
+    };
+    return b;
+  };
+  const add = (box, use, cur, set) => {
+    if (!box) return;
+    const pick = box.querySelector('input[type="color"]');
+    ownedColors(use).forEach((id) => {
+      const it = shopData.items[id];
+      if (!ownsItem(id) && !isMod) {
+        if (sellable(it)) box.insertBefore(lock(box, id), pick);
+        return;
+      }
+      const b = elx("button", "sw" + (cur() === it.hex ? " on" : ""));
+      b.type = "button";
+      b.style.background = it.hex;
+      b.title = it.name;
+      b.onclick = () => {
+        keepStatus();
+        set(it.hex);
+        drawProfile();
+      };
+      box.insertBefore(b, pick);
+    });
+    if (pick && !unlocked("picker")) pick.hidden = true;
+  };
+  add($("swatches"), "name", () => draft.color, (c) => {
+    draft.color = c;
+  });
+  add($("bgSwatches"), "bg", () => draft.bgColor, (c) => {
+    draft.bgColor = c;
+  });
+  profileCardPicker();
+  const pb = $("bgPicBtn");
+  if (pb && !unlocked("bgimg") && !unlocked("bggif")) {
+    pb.textContent = "🔒 Picture or GIF (in the shop)";
+    pb.onclick = () => {
+      keepStatus();
+      openShop("shop");
+    };
+  }
+}
+
+var cardCache = {};
+function profileCardPicker() {
+  const cards = itemIds().filter((id) => shopData.items[id].kind === "card" && (ownsItem(id) || sellable(shopData.items[id])));
+  if (!cards.length || !$("albList")) return;
+  const fs = document.createElement("fieldset");
+  fs.id = "profCardPick";
+  fs.innerHTML = "<legend>Calling card (text under your name)</legend>";
+  const cur = cardCache[me.uid] && cardCache[me.uid].id || "";
+  const opt = (id, label) => {
+    const b = elx("button", "cardopt" + (id === cur ? " on" : "") + (id && !ownsItem(id) ? " locked" : ""));
+    b.type = "button";
+    if (id) b.appendChild(cardEl(shopData.items[id]));
+    else b.textContent = label;
+    if (id && !ownsItem(id)) {
+      b.appendChild(elx("small", "", " 🔒 " + priceTxt(shopData.items[id].price || 0)));
+      b.onclick = () => {
+        keepStatus();
+        openShop("shop");
+      };
+    } else b.onclick = () => {
+      keepStatus();
+      backend.patchRoot({ ["profileCard/" + me.uid]: id || null }).then(() => {
+        cardCache[me.uid] = { id, t: Date.now() };
+        drawProfile();
+      }).catch((err) => alert("Couldn't change it: " + err.message));
+    };
+    fs.appendChild(b);
+  };
+  opt("", "None");
+  cards.forEach((id) => opt(id));
+  $("albList").parentNode.parentNode.insertBefore(fs, $("albList").parentNode);
+}
+function drawProfileCard(uid) {
+  return __async(this, null, function* () {
+    let c = cardCache[uid];
+    if (!c || Date.now() - c.t > 3e4) {
+      const id = yield backend.getPath("profileCard/" + uid).catch(() => null);
+      c = cardCache[uid] = { id: typeof id === "string" ? id : "", t: Date.now() };
+    }
+    if (!viewing || viewing.uid !== uid || !$("profName")) return;
+    const old = $("profCard");
+    if (old) old.parentNode.removeChild(old);
+    const it = c.id && shopData.items[c.id];
+    if (!it || it.kind !== "card") return;
+    const d = elx("div", "prof-card");
+    d.id = "profCard";
+    d.appendChild(cardEl(it));
+    $("profName").parentNode.insertBefore(d, $("profName").nextSibling);
+  });
+}
+
+// ---------- mod tools: shop ----------
+var mtShopSub = "items", mtItemEdit = "";
+function mtShopDraw() {
+  const p = $("mt_shop");
+  $$("#mtShopSubs button").forEach((b) => b.classList.toggle("on", b.dataset.s === mtShopSub));
+  ["items", "rot", "offers", "settings"].forEach((s) => {
+    $("mts_" + s).hidden = s !== mtShopSub;
+  });
+  if (mtShopSub === "items") mtItemsDraw();
+  if (mtShopSub === "rot") mtRotDraw();
+  if (mtShopSub === "offers") mtOffersDraw();
+  if (mtShopSub === "settings") mtShopSetDraw();
+  keepOnScreen($("modToolsWin"));
+}
+$("mtShopSubs").onclick = (e) => {
+  const b = e.target.closest && e.target.closest("button[data-s]");
+  if (!b) return;
+  mtShopSub = b.dataset.s;
+  mtShopDraw();
+};
+const WHERE_LABEL = { always: "Always", rotation: "Rotation", hidden: "Hidden" };
+function mtItemsDraw() {
+  const list = $("mtItemList"), f = $("mtItemFilter").value;
+  list.innerHTML = "";
+  const ids = itemIds().filter((id) => f === "all" || shopData.items[id].kind === f || f === "bg" && /^bg(img|gif)$/.test(shopData.items[id].kind));
+  if (!ids.length) list.appendChild(elx("div", "empty-note", "No items yet. Add one below."));
+  const offerItems = activeOffers().map((k) => shopData.offers[k].item);
+  ids.forEach((id) => {
+    const it = shopData.items[id], r = elx("div", "mtitem");
+    const pv = itemPreview(it);
+    pv.className += " small";
+    r.appendChild(pv);
+    r.appendChild(elx("span", "mi-name", it.name));
+    r.appendChild(elx("span", "mi-kind", KIND_LABEL[it.kind] || it.kind));
+    r.appendChild(elx("b", "mi-price", priceTxt(it.price || 0)));
+    r.appendChild(elx("span", "mi-where w-" + (it.where || "always"), offerItems.indexOf(id) >= 0 ? "Today only" : WHERE_LABEL[it.where || "always"]));
+    const e = elx("button", "xp small", "Edit");
+    e.type = "button";
+    e.onclick = () => mtItemFill(id);
+    const x = elx("button", "xp small", "×");
+    x.type = "button";
+    x.title = "Remove from the shop";
+    x.onclick = () => {
+      if (!confirm("Remove " + it.name + " from the shop? People who bought it keep it.")) return;
+      mtSaveRoot({ ["shop/items/" + id]: null }, "Removed " + it.name + ".");
+    };
+    r.appendChild(e);
+    r.appendChild(x);
+    list.appendChild(r);
+  });
+  $("mtGiveItem").innerHTML = itemIds().map((id) => '<option value="' + esc(id) + '">' + esc(shopData.items[id].name) + " (" + esc(KIND_LABEL[shopData.items[id].kind] || "") + ")</option>").join("") || '<option value="">(add items first)</option>';
+  const bsel = $("mtItemBadge");
+  bsel.innerHTML = badgeIds().map((k) => '<option value="' + esc(k) + '">' + esc(badgeDefs[k].name) + "</option>").join("") || '<option value="">(make a badge first)</option>';
+  mtItemKind();
+}
+function mtItemKind() {
+  const k = $("mtItemKindSel").value;
+  $("mtItemColorRow").hidden = $("mtItemColorRowB").hidden = !isColorKind(k) && k !== "card";
+  $("mtItemUseRow").hidden = $("mtItemUse").hidden = k !== "color";
+  $("mtItemCardRow").hidden = $("mtItemCardRowB").hidden = $("mtItemCardStyle").hidden = $("mtItemCardStyleL").hidden = $("mtItemCardHint").hidden = k !== "card";
+  $("mtItemCardPrevL").hidden = $("mtItemCardPrev").hidden = k !== "card";
+  $("mtItemColorRow").textContent = k === "card" ? "Color (normal text)" : "Color";
+  mtCardPrev();
+  $("mtItemBadgeRow").hidden = $("mtItemBadge").hidden = k !== "badge";
+  $("mtItemBadgeHint").hidden = k !== "badge" || !!shopData.settings.badgesBuyable;
+}
+$("mtItemKindSel").onchange = mtItemKind;
+$("mtItemFilter").onchange = mtItemsDraw;
+$("mtItemHex").oninput = () => {
+  $("mtItemHexTxt").value = $("mtItemHex").value;
+};
+$("mtItemHexTxt").oninput = () => {
+  if (COLOR_RE.test($("mtItemHexTxt").value.trim())) $("mtItemHex").value = $("mtItemHexTxt").value.trim();
+};
+function mtCardForm() {
+  return { text: clip($("mtItemCardText").value, 60), hex: $("mtItemHex").value.toLowerCase(), b: $("mtCardB").checked, i: $("mtCardI").checked, u: $("mtCardU").checked, s: $("mtCardS").checked, k: $("mtCardK").checked };
+}
+function mtCardPrev() {
+  const pv = $("mtItemCardPrev");
+  pv.innerHTML = "";
+  const f = mtCardForm();
+  if (!f.text) f.text = "Your text here";
+  pv.appendChild(cardEl(f));
+}
+["mtItemCardText", "mtCardB", "mtCardI", "mtCardU", "mtCardS", "mtCardK", "mtItemHex"].forEach((id) => {
+  $(id).addEventListener("input", mtCardPrev);
+  $(id).addEventListener("change", mtCardPrev);
+});
+function mtItemFill(id) {
+  const it = id ? shopData.items[id] : {};
+  mtItemEdit = id || "";
+  $("mtItemKindSel").value = it.kind || "namecolor";
+  $("mtItemCardText").value = it.text || "";
+  ["b", "i", "u", "s", "k"].forEach((x) => {
+    $("mtCard" + x.toUpperCase()).checked = !!it[x];
+  });
+  $("mtItemName").value = it.name || "";
+  $("mtItemHex").value = $("mtItemHexTxt").value = COLOR_RE.test(it.hex || "") ? it.hex : it.kind === "card" ? "#333333" : "#ff006e";
+  $("mtItemUse").value = it.use || "both";
+  $("mtItemPrice").value = typeof it.price === "number" ? it.price : 100;
+  $("mtItemWhere").value = it.where || "always";
+  $("mtItemOrder").value = typeof it.order === "number" ? it.order : itemIds().length + 1;
+  if (it.badge) $("mtItemBadge").value = it.badge;
+  $("mtItemLegend").textContent = id ? "✏️ Change " + it.name : "➕ Add an item";
+  $("mtItemSave").textContent = id ? "💾 Save changes" : "➕ Add to shop";
+  $("mtItemCancel").hidden = !id;
+  mtItemKind();
+}
+$("mtItemCancel").onclick = () => mtItemFill("");
+$("mtItemSave").onclick = () => {
+  const kind = $("mtItemKindSel").value, it = {
+    kind,
+    name: clip($("mtItemName").value, 40),
+    price: Math.max(0, Math.min(1e6, Math.round(+$("mtItemPrice").value) || 0)),
+    where: $("mtItemWhere").value,
+    order: Math.max(0, Math.min(9999, Math.round(+$("mtItemOrder").value) || 0))
+  };
+  if (!it.name) return mtDone("Give the item a name first.", true);
+  if (isColorKind(kind)) {
+    it.hex = $("mtItemHex").value.toLowerCase();
+    if (kind === "color") it.use = $("mtItemUse").value;
+  }
+  if (kind === "card") {
+    const f = mtCardForm();
+    if (!stripCodes(f.text).trim()) return mtDone("Type the text of the calling card.", true);
+    Object.assign(it, f);
+  }
+  if (kind === "badge") {
+    it.badge = $("mtItemBadge").value;
+    if (!badgeDefs[it.badge]) return mtDone("Make a badge first (🏅 Badges tab).", true);
+  }
+  const id = mtItemEdit || "i" + Date.now().toString(36);
+  mtSaveRoot({ ["shop/items/" + id]: it }, (mtItemEdit ? "Saved " : "Added ") + it.name + ".").then(() => mtItemFill(""));
+};
+function mtGiveItem(take) {
+  const n = $("mtGiveWho").value.trim(), id = $("mtGiveItem").value, it = shopData.items[id];
+  if (!n) return mtDone("Type a screen name first.", true);
+  if (!it) return mtDone("Pick an item first.", true);
+  targetFor(n, "").then((t) => {
+    const up = {};
+    up["inv/" + t.uid + "/" + id] = take ? null : SV_TS;
+    if (it.kind === "badge" && badgeDefs[it.badge]) up["userBadges/" + t.uid + "/" + it.badge] = take ? null : { ts: SV_TS, by: me.uid };
+    return mtSaveRoot(up, take ? "Took " + it.name + " away from " + t.name + "." : t.name + " now has " + it.name + ".").then(() => {
+      if (t.uid === me.uid) {
+        if (take) delete myInv[id];
+        else myInv[id] = backend.now();
+      }
+    });
+  }).catch((err) => mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true));
+}
+$("mtGiveBtn").onclick = () => mtGiveItem(false);
+$("mtTakeBtn").onclick = () => mtGiveItem(true);
+function mtSaveRoot(up, ok) {
+  return backend.patchRoot(up).then(() => {
+    mtDone("✅ " + ok);
+    return loadShopData();
+  }).catch((err) => mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true));
+}
+function mtRotDraw() {
+  const st = shopData.settings;
+  $("mtRotWeek").checked = st.rot !== "month";
+  $("mtRotMonth").checked = st.rot === "month";
+  $("mtRotDay").value = typeof st.rotDay === "number" ? st.rotDay : 1;
+  $("mtRotDate").value = st.rotDate || 1;
+  $("mtRotHour").value = st.rotHour || 0;
+  $("mtRotCount").value = st.rotCount === void 0 ? 4 : st.rotCount;
+  $("mtRotPick").value = st.rotPick || "random";
+  mtRotShow();
+}
+function mtRotShow() {
+  const month = $("mtRotMonth").checked;
+  $("mtRotDayRow").hidden = month;
+  $("mtRotDateRow").hidden = !month;
+  const now = rotationNow(), pool = itemIds().filter((id) => shopData.items[id].where === "rotation"), hand = $("mtRotPick").value === "hand";
+  $("mtRotNext").textContent = "Next change: " + new Date(rotInfo(backend.now()).next).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const list = $("mtRotList");
+  list.innerHTML = "";
+  if (!pool.length) list.appendChild(elx("div", "empty-note", "No items in the rotation list. Add some below, or set an item's “Where” to Rotation."));
+  pool.forEach((id) => {
+    const it = shopData.items[id], r = elx("div", "mtitem");
+    const pv = itemPreview(it);
+    pv.className += " small";
+    r.appendChild(pv);
+    r.appendChild(elx("span", "mi-name", it.name));
+    if (hand) {
+      const l = document.createElement("label");
+      const c = document.createElement("input");
+      c.type = "checkbox";
+      c.checked = !!(shopData.settings.hand && shopData.settings.hand[id]);
+      c.onchange = () => mtSaveRoot({ ["shop/settings/hand/" + id]: c.checked || null }, c.checked ? it.name + " is in the shop now." : it.name + " is out of the shop.");
+      l.appendChild(c);
+      l.appendChild(document.createTextNode(" in the shop"));
+      r.appendChild(l);
+    } else r.appendChild(elx("small", now.indexOf(id) >= 0 ? "ok" : "", now.indexOf(id) >= 0 ? "In the shop now" : "Waiting"));
+    r.appendChild(elx("b", "mi-price", priceTxt(it.price || 0)));
+    const x = elx("button", "xp small", "×");
+    x.type = "button";
+    x.title = "Take it off the rotation list";
+    x.onclick = () => mtSaveRoot({ ["shop/items/" + id + "/where"]: "always" }, it.name + " is now always in the shop. (Use Items to hide it.)");
+    r.appendChild(x);
+    list.appendChild(r);
+  });
+  const add = $("mtRotAdd");
+  add.innerHTML = '<option value="">Add an item to the list…</option>' + itemIds().filter((id) => shopData.items[id].where !== "rotation").map((id) => '<option value="' + esc(id) + '">' + esc(shopData.items[id].name) + "</option>").join("");
+}
+["mtRotWeek", "mtRotMonth", "mtRotPick"].forEach((id) => {
+  $(id).onchange = mtRotShow;
+});
+$("mtRotAdd").onchange = () => {
+  const id = $("mtRotAdd").value;
+  if (id) mtSaveRoot({ ["shop/items/" + id + "/where"]: "rotation" }, shopData.items[id].name + " is on the rotation list.");
+};
+$("mtRotSave").onclick = () => {
+  const st = {};
+  st["shop/settings/rot"] = $("mtRotMonth").checked ? "month" : "week";
+  st["shop/settings/rotDay"] = Math.max(0, Math.min(6, +$("mtRotDay").value || 0));
+  st["shop/settings/rotDate"] = Math.max(1, Math.min(28, +$("mtRotDate").value || 1));
+  st["shop/settings/rotHour"] = Math.max(0, Math.min(23, +$("mtRotHour").value || 0));
+  st["shop/settings/rotCount"] = Math.max(0, Math.min(24, Math.round(+$("mtRotCount").value) || 0));
+  st["shop/settings/rotPick"] = $("mtRotPick").value;
+  mtSaveRoot(st, "Saved the rotation.");
+};
+$("mtRotNow").onclick = () => {
+  if (!confirm("Pick new items for the rotating shop right now?")) return;
+  mtSaveRoot({ "shop/settings/salt": (shopData.settings.salt || 0) + 1 }, "New items are in the shop.");
+};
+function mtOffersDraw() {
+  const list = $("mtOfferList"), now = backend.now();
+  list.innerHTML = "";
+  const ks = Object.keys(shopData.offers).filter((k) => shopData.offers[k] && shopData.offers[k].end > now - 864e5).sort((a, b) => shopData.offers[a].start - shopData.offers[b].start);
+  if (!ks.length) list.appendChild(elx("div", "empty-note", "No offers. Add one below."));
+  ks.forEach((k) => {
+    const o = shopData.offers[k], it = shopData.items[o.item] || { name: "(removed item)", kind: "color", hex: "#ccc" };
+    const r = elx("div", "mtitem");
+    const pv = itemPreview(it);
+    pv.className += " small";
+    r.appendChild(pv);
+    r.appendChild(elx("span", "mi-name", it.name));
+    const when = o.start > now ? "From " + new Date(o.start).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : o.end < now ? "Ended" : "Now, ends in " + timeLeft(o.end - now);
+    r.appendChild(elx("small", o.start <= now && now <= o.end ? "ok" : "", when));
+    r.appendChild(elx("small", "", o.max ? (o.n || 0) + " of " + o.max + " sold" : (o.n || 0) + " sold"));
+    if (it.price && o.price < it.price) r.appendChild(elx("s", "", priceTxt(it.price)));
+    r.appendChild(elx("b", "mi-price", priceTxt(o.price)));
+    const x = elx("button", "xp small", "×");
+    x.type = "button";
+    x.onclick = () => mtSaveRoot({ ["shop/offers/" + k]: null }, "Removed the offer.");
+    r.appendChild(x);
+    list.appendChild(r);
+  });
+  $("mtOfferItem").innerHTML = itemIds().map((id) => '<option value="' + esc(id) + '">' + esc(shopData.items[id].name) + " (" + esc(priceTxt(shopData.items[id].price || 0)) + ")</option>").join("") || '<option value="">(add items first)</option>';
+  if (!$("mtOfferDay").value) {
+    const d = new Date();
+    $("mtOfferDay").value = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+}
+$("mtOfferSave").onclick = () => {
+  const id = $("mtOfferItem").value, it = shopData.items[id];
+  if (!it) return mtDone("Pick an item first.", true);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($("mtOfferDay").value);
+  if (!m) return mtDone("Pick a day.", true);
+  const start = new Date(+m[1], +m[2] - 1, +m[3]).getTime(), days = Math.max(1, Math.min(14, Math.round(+$("mtOfferDays").value) || 1));
+  const how = $("mtOfferHow").value, v = Math.max(0, +$("mtOfferVal").value || 0);
+  const priceNow = how === "pct" ? Math.round((it.price || 0) * (100 - Math.min(100, v)) / 100) : how === "price" ? Math.round(v) : it.price || 0;
+  const o = { item: id, price: priceNow, start, end: start + days * 864e5 - 1, n: 0 };
+  const max = Math.round(+$("mtOfferMax").value);
+  if (max > 0) o.max = max;
+  mtSaveRoot({ ["shop/offers/o" + Date.now().toString(36)]: o }, "Added the offer: " + it.name + " for " + priceTxt(priceNow) + ".");
+};
+$("mtOfferHow").onchange = () => {
+  $("mtOfferVal").hidden = $("mtOfferHow").value === "only";
+  $("mtOfferVal").placeholder = $("mtOfferHow").value === "pct" ? "% off" : "Price";
+};
+function mtShopSetDraw() {
+  const st = shopData.settings;
+  $("mtShopOpen").checked = st.open !== false;
+  $("mtShopBadges").checked = !!st.badgesBuyable;
+  $("mtShopMoney").value = st.money || "Skrilla";
+  $("mtShopSign").value = st.sign || "⛃";
+  EARN_KEYS.forEach((k) => {
+    $("mtEarn_" + k).value = earnValues[k] || 0;
+    $("mtEarnShow_" + k).checked = !(st.earnHide && st.earnHide[k]);
+  });
+  $("mtShowShop").checked = st.showShop !== false;
+  $("mtShowInv").checked = st.showInv !== false;
+  $("mtShowEarn").checked = st.showEarn !== false;
+  $("mtEarnBadges").checked = st.earnBadges !== false;
+}
+$("mtShopSetSave").onclick = () => {
+  const up = {
+    "shop/settings/open": $("mtShopOpen").checked,
+    "shop/settings/badgesBuyable": $("mtShopBadges").checked,
+    "shop/settings/money": clip($("mtShopMoney").value, 20) || "Skrilla",
+    "shop/settings/sign": clip($("mtShopSign").value, 4) || "⛃"
+  };
+  const ev = {}, hide = {};
+  EARN_KEYS.forEach((k) => {
+    ev[k] = Math.max(0, Math.min(50, Math.round(+$("mtEarn_" + k).value) || 0));
+    if (!$("mtEarnShow_" + k).checked) hide[k] = true;
+  });
+  up["shop/settings/earnHide"] = Object.keys(hide).length ? hide : null;
+  up["shop/settings/showShop"] = $("mtShowShop").checked;
+  up["shop/settings/showInv"] = $("mtShowInv").checked;
+  up["shop/settings/showEarn"] = $("mtShowEarn").checked;
+  up["shop/settings/earnBadges"] = $("mtEarnBadges").checked;
+  up["settings/points"] = ev;
+  mtSaveRoot(up, "Saved the shop settings.").then(() => Object.assign(earnValues, ev));
+};
+function mtSkr(mode) {
+  const n = $("mtSkrWho").value.trim(), amt = Math.round(+$("mtSkrAmt").value);
+  if (!n) return mtDone("Type a screen name first.", true);
+  if (isNaN(amt) || $("mtSkrAmt").value === "") return mtDone("Type an amount first.", true);
+  targetFor(n, "").then((t) => __async(null, null, function* () {
+    const cur = (yield backend.getPath("points/" + t.uid).catch(() => 0)) || 0;
+    const nv = Math.max(0, mode === "set" ? amt : mode === "take" ? cur - Math.abs(amt) : cur + Math.abs(amt));
+    yield backend.patchRoot({ ["points/" + t.uid]: nv });
+    if (t.uid === me.uid) {
+      myPoints = nv;
+      drawPoints();
+    }
+    delete badgeShowCache[t.uid];
+    mtDone("✅ " + t.name + " now has " + skr(nv) + ".");
+  })).catch((err) => mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true));
+}
+$("mtSkrGive").onclick = () => mtSkr("give");
+$("mtSkrTake").onclick = () => mtSkr("take");
+$("mtSkrSet").onclick = () => mtSkr("set");
+
+// ---------- mod tools: badges ----------
+var mtBadgeSel = "", mtBadgeDraft = null;
+function mtBadgesDraw() {
+  const list = $("mtBadgeList");
+  list.innerHTML = "";
+  const ids = badgeIds();
+  $("mtBadgeExamples").hidden = ids.length > 0;
+  if (!ids.length) list.appendChild(elx("div", "empty-note", "No badges yet."));
+  if (!mtBadgeSel || !badgeDefs[mtBadgeSel]) mtBadgeSel = ids[0] || "";
+  ids.forEach((id) => {
+    const b = badgeDefs[id], r = elx("button", "mtbadge" + (id === mtBadgeSel ? " on" : ""));
+    r.type = "button";
+    r.appendChild(badgeImg(b, 40));
+    r.appendChild(elx("span", "", b.name));
+    if (b.auto && b.auto.on) r.appendChild(elx("small", "", "AUTO"));
+    r.onclick = () => {
+      mtBadgeSel = id;
+      mtBadgeDraft = null;
+      mtBadgesDraw();
+    };
+    list.appendChild(r);
+  });
+  $("mtBadgeDetail").hidden = !mtBadgeSel;
+  if (!mtBadgeSel) return;
+  if (!mtBadgeDraft || mtBadgeDraft.id !== mtBadgeSel) mtBadgeDraft = JSON.parse(JSON.stringify(Object.assign({ id: mtBadgeSel }, badgeDefs[mtBadgeSel])));
+  const d = mtBadgeDraft;
+  d.auto = d.auto || { on: false, mode: "all", conds: {} };
+  $("mtbImg").innerHTML = "";
+  $("mtbImg").appendChild(badgeImg(d, 80));
+  $("mtbLegend").textContent = d.name || "Badge";
+  $("mtbName").value = d.name || "";
+  $("mtbDesc").value = d.desc || "";
+  $("mtbSecret").checked = !!d.secret;
+  $("mtbUntilOn").checked = !!d.until;
+  $("mtbUntil").value = d.until ? (() => {
+    const t = new Date(d.until);
+    return t.getFullYear() + "-" + pad2(t.getMonth() + 1) + "-" + pad2(t.getDate());
+  })() : "";
+  $("mtbAutoOn").checked = !!d.auto.on;
+  $("mtbMode").value = d.auto.mode === "any" ? "any" : "all";
+  $("mtbReward").value = +d.reward || 0;
+  $("mtbCelebrate").checked = d.celebrate !== false;
+  $("mtbSound").checked = d.sound !== false;
+  $("mtbChat").checked = !!d.chat;
+  $("mtbEarnShow").checked = !d.hideEarn;
+  mtCondsDraw();
+  const sell = itemIds().filter((k) => shopData.items[k].kind === "badge" && shopData.items[k].badge === mtBadgeSel)[0];
+  $("mtbSell").checked = !!sell && shopData.items[sell].where !== "hidden";
+  $("mtbPrice").value = sell ? shopData.items[sell].price || 0 : 500;
+  $("mtbSell").disabled = $("mtbPrice").disabled = !shopData.settings.badgesBuyable;
+  $("mtbSellHint").hidden = !!shopData.settings.badgesBuyable;
+  mtHoldersDraw();
+}
+function mtCondsDraw() {
+  const d = mtBadgeDraft, box = $("mtbConds");
+  box.innerHTML = "";
+  const cs = condList(d);
+  if (!cs.length) box.appendChild(elx("div", "empty-note", "No conditions yet: add one."));
+  cs.forEach((c, i) => {
+    const r = elx("div", "mtcond");
+    r.appendChild(elx("span", "mc-join", i === 0 ? "When" : d.auto.mode === "any" ? "or" : "and"));
+    const t = document.createElement("select");
+    t.className = "xp";
+    t.innerHTML = COND_TYPES.map((x) => '<option value="' + x[0] + '"' + (x[0] === c.type ? " selected" : "") + ">" + x[1] + "</option>").join("");
+    t.onchange = () => {
+      c.type = t.value;
+      mtCondsSave();
+    };
+    r.appendChild(t);
+    if (c.type === "hasBadge") {
+      const b = document.createElement("select");
+      b.className = "xp";
+      b.innerHTML = badgeIds().filter((k) => k !== d.id).map((k) => '<option value="' + esc(k) + '"' + (k === c.badge ? " selected" : "") + ">" + esc(badgeDefs[k].name) + "</option>").join("");
+      if (!c.badge) c.badge = b.value;
+      b.onchange = () => {
+        c.badge = b.value;
+        mtCondsSave();
+      };
+      r.appendChild(b);
+    } else {
+      const cmp = document.createElement("select");
+      cmp.className = "xp";
+      cmp.innerHTML = [["least", "at least"], ["most", "at most"], ["exactly", "exactly"]].map((x) => '<option value="' + x[0] + '"' + (x[0] === (c.cmp || "least") ? " selected" : "") + ">" + x[1] + "</option>").join("");
+      cmp.onchange = () => {
+        c.cmp = cmp.value;
+        mtCondsSave();
+      };
+      r.appendChild(cmp);
+      const n = document.createElement("input");
+      n.className = "xp mtnum";
+      n.type = "number";
+      n.min = 0;
+      n.value = c.n || 0;
+      n.onchange = () => {
+        c.n = Math.max(0, Math.round(+n.value) || 0);
+        mtCondsSave();
+      };
+      r.appendChild(n);
+      if (condPeriodic(c.type)) {
+        const per = document.createElement("select");
+        per.className = "xp";
+        per.innerHTML = [["ever", "ever"], ["week", "this week"], ["month", "this month"]].map((x) => '<option value="' + x[0] + '"' + (x[0] === (c.period || "ever") ? " selected" : "") + ">" + x[1] + "</option>").join("");
+        per.onchange = () => {
+          c.period = per.value;
+          mtCondsSave();
+        };
+        r.appendChild(per);
+      }
+    }
+    const x = elx("button", "xp small", "×");
+    x.type = "button";
+    x.title = "Remove this condition";
+    x.onclick = () => {
+      cs.splice(i, 1);
+      mtCondsSave(cs);
+    };
+    r.appendChild(x);
+    box.appendChild(r);
+  });
+}
+function mtCondsSave(list) {
+  const cs = list || condList(mtBadgeDraft), o = {};
+  cs.forEach((c, i) => {
+    o["c" + i] = c;
+  });
+  mtBadgeDraft.auto.conds = o;
+  mtCondsDraw();
+}
+$("mtbAddCond").onclick = () => {
+  const cs = condList(mtBadgeDraft);
+  cs.push({ type: "msgs", cmp: "least", n: 10, period: "ever" });
+  mtCondsSave(cs);
+};
+$("mtbMode").onchange = () => {
+  mtBadgeDraft.auto.mode = $("mtbMode").value;
+  mtCondsDraw();
+};
+function mtBadgeCollect() {
+  const d = mtBadgeDraft;
+  d.name = clip($("mtbName").value, 40) || "Badge";
+  d.desc = clip($("mtbDesc").value, 120);
+  d.secret = $("mtbSecret").checked;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($("mtbUntil").value);
+  d.until = $("mtbUntilOn").checked && m ? new Date(+m[1], +m[2] - 1, +m[3], 23, 59).getTime() : 0;
+  d.auto.on = $("mtbAutoOn").checked;
+  d.auto.mode = $("mtbMode").value;
+  d.reward = Math.max(0, Math.min(500, Math.round(+$("mtbReward").value) || 0));
+  d.celebrate = $("mtbCelebrate").checked;
+  d.sound = $("mtbSound").checked;
+  d.chat = $("mtbChat").checked;
+  d.hideEarn = !$("mtbEarnShow").checked;
+  const b = { hideEarn: d.hideEarn, name: d.name, desc: d.desc, img: d.img, order: d.order || 0, secret: d.secret, reward: d.reward, celebrate: d.celebrate, sound: d.sound, chat: d.chat, auto: { on: d.auto.on, mode: d.auto.mode, conds: d.auto.conds || {} } };
+  if (d.until) b.until = d.until;
+  return b;
+}
+$("mtbSave").onclick = () => {
+  const b = mtBadgeCollect(), id = mtBadgeSel, up = {};
+  up["badges/" + id] = b;
+  if (shopData.settings.badgesBuyable) {
+    const sell = itemIds().filter((k) => shopData.items[k].kind === "badge" && shopData.items[k].badge === id)[0];
+    const price = Math.max(0, Math.round(+$("mtbPrice").value) || 0);
+    if ($("mtbSell").checked) up["shop/items/" + (sell || "i" + Date.now().toString(36))] = { kind: "badge", badge: id, name: b.name, price, where: sell ? shopData.items[sell].where === "hidden" ? "always" : shopData.items[sell].where : "always", order: sell ? shopData.items[sell].order || 0 : itemIds().length + 1 };
+    else if (sell) up["shop/items/" + sell + "/where"] = "hidden";
+  }
+  mtBadgeDraft = null;
+  mtSaveRoot(up, "Saved the badge " + b.name + ". People who meet the conditions get it the next time they're online.");
+};
+$("mtbDelete").onclick = () => {
+  const id = mtBadgeSel, b = badgeDefs[id];
+  if (!b || !confirm("Delete the badge " + b.name + "? Everyone who has it loses it.")) return;
+  backend.getPath("userBadges").then((all) => {
+    const up = {};
+    up["badges/" + id] = null;
+    Object.keys(all || {}).forEach((u) => {
+      if (all[u] && all[u][id]) up["userBadges/" + u + "/" + id] = null;
+    });
+    itemIds().forEach((k) => {
+      if (shopData.items[k].badge === id) up["shop/items/" + k] = null;
+    });
+    mtBadgeSel = "";
+    return mtSaveRoot(up, "Deleted the badge " + b.name + ".");
+  }).catch((err) => mtDone(err.message, true));
+};
+function mtHoldersDraw() {
+  const box = $("mtbHolders");
+  box.textContent = "…";
+  backend.getPath("userBadges").then((all) => __async(null, null, function* () {
+    allUserBadges = all || {};
+    const us = Object.keys(allUserBadges).filter((u) => allUserBadges[u] && allUserBadges[u][mtBadgeSel]);
+    $("mtbPeopleLegend").textContent = "People (" + us.length + " " + (us.length === 1 ? "has" : "have") + " it)";
+    box.innerHTML = "";
+    if (!us.length) box.appendChild(elx("div", "empty-note", "Nobody has it yet."));
+    for (let u of us) {
+      const p = yield getProfile(u).catch(() => null), e = allUserBadges[u][mtBadgeSel];
+      const r = elx("div", "mtitem");
+      r.appendChild(elx("span", "mi-name", p ? p.name : u));
+      r.appendChild(elx("small", "", (e.ts ? new Date(e.ts).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "") + (e.by === "auto" ? " · automatic" : e.by === "shop" ? " · bought" : " · given by a mod")));
+      const x = elx("button", "xp small", "Take away");
+      x.type = "button";
+      x.onclick = () => mtSaveRoot({ ["userBadges/" + u + "/" + mtBadgeSel]: null }, "Took " + badgeDefs[mtBadgeSel].name + " away from " + (p ? p.name : u) + ".").then(mtHoldersDraw);
+      r.appendChild(x);
+      box.appendChild(r);
+    }
+  })).catch(() => {
+    box.textContent = "";
+  });
+}
+$("mtbGive").onclick = () => {
+  const n = $("mtbWho").value.trim(), id = mtBadgeSel, b = badgeDefs[id];
+  if (!n || !b) return mtDone("Type a screen name first.", true);
+  targetFor(n, "").then((t) => {
+    const up = {};
+    up["userBadges/" + t.uid + "/" + id] = { ts: SV_TS, by: me.uid };
+    return backend.patchRoot(up).then(() => {
+      if (b.chat) backend.send({ uid: me.uid, name: me.name, sys: true, text: t.name + " got the badge " + clip(b.name, 60) + "!" }).catch(() => {
+      });
+      mtDone("✅ " + t.name + " now has " + b.name + ". They'll see it the next time they're online.");
+      delete badgeShowCache[t.uid];
+      if (t.uid === me.uid) {
+        myBadges[id] = { ts: backend.now(), by: me.uid };
+        celebrateNew();
+      }
+      mtHoldersDraw();
+    });
+  }).catch((err) => mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true));
+};
+$("mtbTake").onclick = () => {
+  const n = $("mtbWho").value.trim(), id = mtBadgeSel;
+  if (!n) return mtDone("Type a screen name first.", true);
+  targetFor(n, "").then((t) => mtSaveRoot({ ["userBadges/" + t.uid + "/" + id]: null }, "Took " + badgeDefs[id].name + " away from " + t.name + ".").then(mtHoldersDraw)).catch((err) => mtDone(err.message, true));
+};
+function newBadgeFromImage(img) {
+  const id = "b" + Date.now().toString(36);
+  mtBadgeSel = id;
+  mtBadgeDraft = { id, name: "New badge", desc: "", img, order: badgeIds().length + 1, auto: { on: false, mode: "all", conds: {} }, celebrate: true, sound: true };
+  badgeDefs[id] = { name: "New badge", img };
+  mtBadgesDraw();
+  mtDone("Give the badge a name, then press 💾 Save badge.");
+}
+$("mtbNewDraw").onclick = () => openBadgeEditor("", (img) => newBadgeFromImage(img));
+$("mtbEditDraw").onclick = () => openBadgeEditor(mtBadgeDraft && mtBadgeDraft.img, (img) => {
+  mtBadgeDraft.img = img;
+  $("mtbImg").innerHTML = "";
+  $("mtbImg").appendChild(badgeImg(mtBadgeDraft, 80));
+  mtDone("Press 💾 Save badge to keep the new drawing.");
+});
+$("mtbNewUpload").onclick = () => {
+  badgeUploadTo = "new";
+  $("badgeFile").value = "";
+  $("badgeFile").click();
+};
+$("mtbReplace").onclick = () => {
+  badgeUploadTo = "replace";
+  $("badgeFile").value = "";
+  $("badgeFile").click();
+};
+var badgeUploadTo = "new";
+$("badgeFile").addEventListener("change", () => {
+  const f = $("badgeFile").files && $("badgeFile").files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const done = (img) => {
+      if (badgeUploadTo === "replace" && mtBadgeDraft) {
+        mtBadgeDraft.img = img;
+        mtBadgesDrawKeep();
+        mtDone("Press 💾 Save badge to keep the new picture.");
+      } else newBadgeFromImage(img);
+    };
+    if (f.type === "image/gif") {
+      if (f.size > 1e5) return mtDone("That GIF is too big (" + Math.round(f.size / 1024) + " KB). Badges can be up to 100 KB.", true);
+      return done(r.result);
+    }
+    const im = new Image();
+    im.onload = () => {
+      // shrink to 40×40 and keep it sharp, then open it in the drawing program to touch it up
+      const c = document.createElement("canvas");
+      c.width = c.height = 40;
+      const x = c.getContext("2d"), s = Math.min(40 / im.width, 40 / im.height), w = Math.max(1, Math.round(im.width * s)), h = Math.max(1, Math.round(im.height * s));
+      x.drawImage(im, Math.floor((40 - w) / 2), Math.floor((40 - h) / 2), w, h);
+      openBadgeEditor(c.toDataURL("image/png"), done);
+    };
+    im.onerror = () => mtDone("That picture couldn't be opened.", true);
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+});
+function mtBadgesDrawKeep() {
+  $("mtbImg").innerHTML = "";
+  $("mtbImg").appendChild(badgeImg(mtBadgeDraft, 80));
+}
+$("mtBadgeExamples").onclick = () => {
+  const up = {};
+  EXAMPLE_BADGES.forEach((b, i) => {
+    up["badges/x" + b.id] = { name: b.name, desc: b.desc, img: exampleBadgePng(b), order: i + 1, reward: 0, celebrate: true, sound: true, chat: true, secret: false, auto: { on: false, mode: "all", conds: {} } };
+  });
+  mtSaveRoot(up, "Added 8 example badges. Click one to set it up.");
+};
+function exampleBadgePng(b) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 40;
+  const x = c.getContext("2d");
+  for (let y = 0; y < 40; y++) for (let i = 0; i < 40; i++) {
+    const ch = b.map[y].charAt(i);
+    if (ch === ".") continue;
+    x.fillStyle = b.pal[EX_CH.indexOf(ch)];
+    x.fillRect(i, y, 1, 1);
+  }
+  return c.toDataURL("image/png");
+}
+
+// ---------- the badge drawing program ----------
+var BASIC_COLORS = ["#1b1b1b", "#ffffff", "#c9d2dc", "#7a7a7a", "#e0302d", "#9e1b1b", "#ff8a2a", "#f7c600", "#c98d00", "#5cc24a", "#2a7d22", "#8fdcf2", "#3a8ee6", "#1d4b9e", "#9b59d0", "#5e2d87", "#ff9ec7", "#8b5a2b"];
+var bed = { px: [], color: "#e0302d", tool: "pencil", mirror: false, zoom: 9, cb: null, undo: [] };
+function openBadgeEditor(src, cb) {
+  bed.cb = cb;
+  bed.px = [];
+  bed.undo = [];
+  for (let i = 0; i < 1600; i++) bed.px.push(null);
+  openWin("badgeEdWin");
+  bedDrawUI();
+  if (src) {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 40;
+      const x = c.getContext("2d");
+      x.drawImage(im, 0, 0, 40, 40);
+      const d = x.getImageData(0, 0, 40, 40).data;
+      for (let i = 0; i < 1600; i++) bed.px[i] = d[i * 4 + 3] < 128 ? null : "#" + [0, 1, 2].map((k) => pad2(d[i * 4 + k].toString(16))).join("");
+      bedRender();
+    };
+    im.src = src;
+  }
+  bedRender();
+}
+function bedDrawUI() {
+  $$("#bedTools button[data-tool]").forEach((b) => b.classList.toggle("on", b.dataset.tool === bed.tool));
+  $("bedMirror").classList.toggle("on", bed.mirror);
+  $("bedMirror").textContent = bed.mirror ? "↔️ Mirror: on" : "↔️ Mirror: off";
+  $("bedZoomV").textContent = bed.zoom + " px";
+  $("bedZoom").value = bed.zoom;
+  const cv = $("bedCanvas");
+  cv.style.width = cv.style.height = 40 * bed.zoom + "px";
+  const pal = $("bedPal");
+  pal.innerHTML = "";
+  BASIC_COLORS.forEach((c) => pal.appendChild(bedSwatch(c)));
+  $("bedColor").value = bed.color;
+}
+function bedSwatch(c) {
+  const b = elx("button", "bsw" + (c === bed.color ? " on" : ""));
+  b.type = "button";
+  b.style.background = c;
+  b.title = c;
+  b.onclick = () => {
+    bed.color = c;
+    if (bed.tool === "eraser") bed.tool = "pencil";
+    bedDrawUI();
+    bedRender();
+  };
+  return b;
+}
+function bedRender() {
+  const x = $("bedCanvas").getContext("2d");
+  x.clearRect(0, 0, 40, 40);
+  const used = [];
+  for (let i = 0; i < 1600; i++) {
+    const c = bed.px[i];
+    if (!c) continue;
+    x.fillStyle = c;
+    x.fillRect(i % 40, Math.floor(i / 40), 1, 1);
+    if (used.indexOf(c) < 0 && used.length < 32) used.push(c);
+  }
+  const url = $("bedCanvas").toDataURL("image/png");
+  $("bedPrev2").src = $("bedPrev1").src = $("bedPrev1d").src = url;
+  const sh = $("bedShades");
+  sh.innerHTML = "";
+  used.forEach((c) => sh.appendChild(bedSwatch(c)));
+}
+function bedAt(e) {
+  const r = $("bedCanvas").getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+  const x = Math.floor((t.clientX - r.left) / r.width * 40), y = Math.floor((t.clientY - r.top) / r.height * 40);
+  return x < 0 || y < 0 || x > 39 || y > 39 ? -1 : y * 40 + x;
+}
+function bedPaint(i) {
+  if (i < 0) return;
+  const c = bed.tool === "eraser" ? null : bed.color;
+  if (bed.tool === "pick") {
+    if (bed.px[i]) {
+      bed.color = bed.px[i];
+      bed.tool = "pencil";
+      bedDrawUI();
+    }
+    return;
+  }
+  if (bed.tool === "fill") {
+    const from = bed.px[i];
+    if (from === c) return;
+    const st = [i];
+    while (st.length) {
+      const j = st.pop();
+      if (bed.px[j] !== from) continue;
+      bed.px[j] = c;
+      const x = j % 40, y = Math.floor(j / 40);
+      if (x > 0) st.push(j - 1);
+      if (x < 39) st.push(j + 1);
+      if (y > 0) st.push(j - 40);
+      if (y < 39) st.push(j + 40);
+    }
+  } else {
+    bed.px[i] = c;
+    if (bed.mirror) bed.px[Math.floor(i / 40) * 40 + 39 - i % 40] = c;
+  }
+  bedRender();
+}
+var bedDown = false;
+$("bedCanvas").addEventListener("mousedown", (e) => {
+  e.preventDefault();
+  bed.undo.push(bed.px.slice());
+  if (bed.undo.length > 30) bed.undo.shift();
+  bedDown = true;
+  bedPaint(bedAt(e));
+});
+$("bedCanvas").addEventListener("mousemove", (e) => {
+  if (bedDown && (bed.tool === "pencil" || bed.tool === "eraser")) bedPaint(bedAt(e));
+});
+window.addEventListener("mouseup", () => {
+  bedDown = false;
+});
+$("bedCanvas").addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  bed.undo.push(bed.px.slice());
+  bedPaint(bedAt(e));
+});
+$("bedCanvas").addEventListener("touchmove", (e) => {
+  e.preventDefault();
+  if (bed.tool === "pencil" || bed.tool === "eraser") bedPaint(bedAt(e));
+});
+$("bedTools").onclick = (e) => {
+  const b = e.target.closest && e.target.closest("button[data-tool]");
+  if (!b) return;
+  bed.tool = b.dataset.tool;
+  bedDrawUI();
+};
+$("bedMirror").onclick = () => {
+  bed.mirror = !bed.mirror;
+  bedDrawUI();
+};
+$("bedUndo").onclick = () => {
+  if (!bed.undo.length) return;
+  bed.px = bed.undo.pop();
+  bedRender();
+};
+$("bedClear").onclick = () => {
+  bed.undo.push(bed.px.slice());
+  bed.px = bed.px.map(() => null);
+  bedRender();
+};
+$("bedZoom").oninput = $("bedZoom").onchange = () => {
+  bed.zoom = +$("bedZoom").value;
+  bedDrawUI();
+};
+$("bedColor").onchange = () => {
+  bed.color = $("bedColor").value.toLowerCase();
+  if (bed.tool === "eraser") bed.tool = "pencil";
+  bedDrawUI();
+};
+$("bedSave").onclick = () => {
+  if (!bed.px.some(Boolean)) {
+    $("bedMsg").textContent = "Draw something first.";
+    return;
+  }
+  const url = $("bedCanvas").toDataURL("image/png");
+  closeWin("badgeEdWin");
+  if (bed.cb) bed.cb(url);
+};
+
+var EX_CH = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+var EXAMPLE_BADGES = [{"id":"globe","name":"World traveler","desc":"Chatted from 3 different countries","pal":["#51505d","#f8fbff","#f3f8ff","#eef6ff","#28412a","#c1e7ba","#b4d4f5","#75afed","#3a8ee6","#5cc24a","#4c9a40","#1e3356","#3172ba","#2a5992","#8cd480","#3d7737","#9295a0"],"map":["........................................","........................................","...............aaaaaaaaaa...............",".............aabbbbbccccdaa.............","...........aabbbbbbbbccccddaa...........",".........eabbbbbbbbbbbccccdddae.........","........efffffggggggggghhhhiiije........",".......efffffffggggggghhhhhhijjke.......","......effffffffgggggghghhhhiijjkke......",".....effffffffffgggggghhhhhhijjjkke.....",".....lgfffffffffggggghhhhhhiijjjkke.....","....lggggfffffffgggghghhhhiiijjjkkke....","....lggggffffffgggggghhhhhhijjjkkmml....","...lggggggfffffggggghhhhhhiijjjimmmnl...","...lggggggggfgggggghhhhhhiijjiimmmmnl...","..lggggggggggggggghhhhhhjjjjiimmmmmnnl..","..lhggggggggggggghhhhhooojjjiiimmmmnnl..","..lggggggggggggghhhhoooojjjjiimmmmnnnl..","..lhggggggggghghhhhoooojjjjjimmmmmnnnl..","..lhhggggggghghhhhoooojjjjjimmmmmmnnnl..","..lhhhghghghhhhhhhooojjjjjjmmmmmmnnnnl..","..lhhhhhhhhhhhhhhhjojjjjjjjimmmmnnnnnl..","..lhhhhhhhhhhhhhhjojjjjjjjjmmmmmnnnnnl..","..lhhhhhhhhhhhhhijjjjjjjjjmmmmmmnnnnnl..","..lihhhhhhhhhihiijjjjjjjjkmmmmmnnnnnnl..","...lihihihihiiiiijjjjjkjkmmmmmnnnnnnl...","...liiiiiiiiiiiiijjjjkkkmmmmmnnnnnnnl...","....liiiiiiiiiiijjjjkkkmmmmmnnnnnnnl....","....liiiiiiiiiiijjjkkmmmmmmnnnnnnnnl....",".....lmiiiiiiiiikkmmmmmmmmnnnnnpppe.....",".....lmmimimimikmmmmmmmnnnnnnnppppe.....","......lmmmmmkkkkmmmmmmnnnnnnnppppe......",".......lmkkkkkkkmmmnmnnnnnnnnpppe.......","........ekkkkkkmmmnnnnnnnnnnpppe........",".........eeppppnnnnnnnnnnnnnpee.........","...........eaqqqqqqqqqqqqqqae...........",".............aaqqqqqqqqqqaa.............","...............aaaaaaaaaa...............","........................................","........................................"]},{"id":"heart","name":"Heart giver","desc":"Gave 50 hearts to finds","pal":["#4f1a2f","#553347","#f6b2c1","#ffd4e1","#ee728d","#ffb0c8","#e8365d","#ff8fb1","#b92d4f","#cb7390","#9c5973","#8e2642"],"map":["........................................","........aaaaabaa........abaaaaaa........",".......acccccdccaa....aaefeeeggga.......",".....aaccdcccccccca..aeeeeeeeegggaa.....","....accccccdcccccccaaeefeeeeeeegggga....","...accccccdccccccceeeefeeeeeeeeegghga...","...accdcccccccccccdeeeeeeeeeeefeeggia...","..acccccdcccccccccccfeeeeeeeeeeehgggia..","..accccdcccccccccccfeeeeeeeeeeeheggiia..","..bdcccccccccccdcceceeeeeeefeegeggggia..",".acccdcccccccccccfceeeeeeeeeehegggggiia.",".accdcccccccccccfceeeeeeeeeeheggggggiia.",".accccccccccdcceceeeeeeefeegeggggggijia.",".bdcccccccccccfceeeeeeeeeeheggggggggiia.",".acccccccccccfceeeeeeeeeeheggggggggiikb.","..accccccdcceceeeeeeefeegeggggggghiila..","..accccccccfceeeeeeeeeehegggggggggijla..","..acccccccfceeeeeeeeeeheggggggggggjila..","..acccdcceceeeeeeefeegeggggggghggiiila..","...aececfceeeeeeeeeeheggggggggggjiila...","...aeecfceeeeeeeeeehegggggggggghgiila...","....aeeeeeeeeeefeegeggggggghggggiila....","....bfeeeeeeeeeeehegggggggggghgiilla....",".....aeeeeeeeeeehegggggggggghgiilla.....","......ageeeefeegeggggggghggggiilla......","......aggeeeeehegggggggggghggiilla......",".......aggggehegggggggggghggiilla.......","........bhggggggggggghggggiiilla........",".........aghggggggggggghgiiilla.........","..........aggggggggggghgiillla..........","...........aiigggghggggiillla...........","............aaiiiggghgiillaa............","..............aiiiijgiilla..............","...............aaiiiiilaa...............",".................aliila.................","..................alla..................","...................aa...................","........................................","........................................","........................................"]},{"id":"medal","name":"Gold star","desc":"Top of the finds 3 weeks in a row","pal":["#4b361b","#f0d9a6","#e4b95b","#fae8af","#d99b16","#f6d66c","#f3c52e","#554e42","#ad7c17","#fff4bc","#fff9da","#c19d2a","#fff0a0","#866019","#957827","#cbbe83","#4a1825","#e26e75","#295aad","#1b2a51","#d6303a","#2f6fd6","#234788","#ab2833"],"map":["........................................","........................................","...............aaaaaaaaaa...............",".............aabbbbbcbcccaa.............","...........aabbbbbbbbccccccaa...........","..........abbbbbbbddddcccceeea..........",".........abbbbbddddddffffcceeea.........","........abbbbdddddddfdffffgeeeea........",".......abbbbdddddddhhffffffgeeeia.......",".......abbbddddddddhhfffffgggeeea.......","......abbbddddddddhjjhfffgggggeiia......","......abbbddddddddhkjhffffggggeiia......",".....abbbddddddddfhjjhfffggggggiiia.....",".....abbbdddhhhhhhjjjjhhhhhhggliiia.....",".....abbbddhkkkjkjjjjjjmmmmmhgliiia.....",".....abbddddhkjjjjjjjjmmmmmhgglliia.....",".....abcdddfdhjjjjjjjmmmmmhgglllina.....",".....acbfdfdffhhjjjjmmmmhhggllllina.....",".....accffffffffhjjmmmmhggglllllina.....",".....acccffffffhjjmmmmmmhglllllinna.....",".....acccffffffhjmmmmmmmhllllllnnna.....",".....aeccfffffghmmmhhmmmhlllllonnna.....","......aecefgfghmmhhgghhpphllllnnna......","......aeeegggghmhggggglhphllllnnna......",".......aeeeggghhggggglllhhlllnnna.......",".......aeeeegggggglgllllllllnnnna.......","........aeeeegggglllllllloonnnna........",".........aieieilllllllllonnnnna.........","..........aiiiiiiillllinnnnnna..........","...........qriiiiiiininnnnnst...........","............qurnininnnnnnsst............","............quurrruuvvvvvswt............","............quurruuuvvvvvsst............",".............quuuuuuvvsssst.............",".............quuuqxuvstwswt.............",".............quuxqqxsttsswt.............","..............qxq..qt..twt..............","...............q........t...............","........................................","........................................"]},{"id":"crown","name":"Head mod","desc":"The boss of AntiSocial","pal":["#4d1822","#e96e6c","#523e1e","#fae2a9","#f5cb62","#f2b51f","#c1901e","#946f1e","#46301b","#c98415","#d9a85b","#1f2e54","#7c5318","#e0302d","#3c7ee0","#a16a16","#b32829","#3365b5","#8a2226","#2b4f8e"],"map":["........................................","........................................","........................................","........a...........a...........a.......",".......aba.........aba.........aba......","......abbba.......abbba.......abbba.....","......cccc........cccc........cccc......",".....cddddc......ceeeec......cffffc.....",".....cdddddc....cedeeeec....cffffgc.....",".....cdddddc....ceedeeec....cfffffc.....",".....cddddddc..ceededeefc..cfffffgc.....",".....cdddddddcceededeeeefccffffffgc.....",".....cdddddddcceeedeeeeffccffffffgc.....",".....cdddddddeeeedeeeeeeffffffffggc.....",".....cdddddddeeedeeeeeeeeffffffffgc.....",".....cddddddddedeeeeeeeeffffffffggc.....",".....cdddddddedeeeeeeeefefffffffggc.....",".....cddddddedeeeeeeeefeffffffffggc.....",".....cdddddedeeeeeeeefefffffffffghc.....",".....cedddedeeeeeeeefeffffffffffghc.....",".....ceededeeeeeeeefeffffffffffgghc.....",".....ceeedeeeeeeeefefffffffffffgghc.....",".....ceeeeeeeeeeefeffffffffffffgghc.....",".....ceeeeeeeeeefefffffffffffffgghc.....",".....ceeeeeeeeefeffffffffffffffgghc.....",".....ceeeeeeeefeffffffffffffffgghhc.....",".....ceeeeeeefeffffffffffffffggghhc.....",".....ijkkaaaakjjjjllllljjjjjaaaammi.....",".....ijjkabnajjjjjloooljjjjpaqqammi.....",".....ijjjannajjjjjlooolpppppaqqammi.....",".....ijjjannajjpjplrrrlppppmassammi.....",".....ijjjaqnappppplrttlmmmmmassammi.....","......iiiaaaaiiiiillllliiiiiaaaaii......","........................................","........................................","........................................","........................................","........................................","........................................","........................................"]},{"id":"shield","name":"Mod","desc":"Keeps the chat nice","pal":["#464653","#eaedf1","#d9dfe6","#c9d2dc","#1b2a51","#a1a7b2","#afc8ef","#6d9ae2","#2f6fd6","#ffffff","#7c808c","#295aad"],"map":["........................................","........................................","........................................",".....aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.....","....abbbbbbbbbbbbcbccccccccdddddddda....","....abbbbbbbbbbbbbcbccccccccddddddda....","....abbbbbbbbbbbbbbcbccccccccdcdddda....","....abbbeeeeeeeeeeeeeeeeeeeeeeeeedfa....","....abbbegggggggggghghhhhhhhhhhiedfa....","....abbbeggggggggghgehhhhhhhhhihedfa....","....abbbegggggggghgejehhhhhhhihiedfa....","....abbbeggggggghghejehhhhhhihiiedfa....","....abbbegggggghghejjjehhhhihiiieffa....","....abbbeggggghghhejjjehhhihiiiieffa....","....abbbegggghghhhejjjehhihiiiiieffa....","....abbbegggheeeeeejjjeeeeeeiiiieffa....","....acbbegghejjjjjjjjjjjjjjjeiiieffa....","....abcbeghghejjjjjjjjjjjjjeiiiiefka....","....acbcehghhheejjjjjjjjjeeiiiiieffa....","....accbeghhhhhhejjjjjjjeiiiiiiiefka....","....acccehhhhhhhejjjjjjjeiiiiiiiefka....","....acccehhhhhhejjjjjjjjjeiiiiiiefka....","....acccehhhhhhejjjjejjjjeiiiiiiefka....","....acccehhhhhhejjjeiejjjeiiiiiiefka....","....accccehhhhhejeeiiieejeiiiiiefkka....",".....adccehhhhiheiiiiiiieiiiiilekka.....",".....addccehhihiiiiiiiiiiiiiilefkka.....","......addcceihiiiiiiiiiiiiiilefkka......",".......addddeiiiiiiiiiiiiiilefkka.......","........addddeeiiiiiiiiiiieekkka........",".........adfdddeiiiiiiiiiefkkka.........","..........aafdddeiiiiiiiefkkaa..........","............afffdeeiiieefkka............",".............afffdfeieffkka.............","..............aaffffeffkaa..............","................afkffkka................",".................aakkaa.................","...................aa...................","........................................","........................................"]},{"id":"vinyl","name":"Radio DJ","desc":"Added 25 songs to the radio","pal":["#231f32","#1e1a2c","#bbb9c5","#b4b2bc","#757184","#827e95","#3a3550","#4d4768","#c8bef0","#4f1f26","#ef7e77","#403a57","#312c45","#e9473d"],"map":["........................................","........................................","..............aaabbbbbbaaa..............","............aacccdddedefffaa............","..........aaccdddddddedeeeffaa..........",".........accddddccccfcffeeeeffa.........","........acdddccddddedeeeeffeegfa........",".......acdddcdddddccffeeeeefeegha.......","......acddcddddccddedeeffeeeehegha......",".....acddcdddiddddedeeeeeefegehggha.....","....acddcdddidddcfceefffeeefegghggha....","....acdddddiddccedeeeeeeffeehgggggha....","...acddcddiddcdedffffffeeefgehgghggha...","...acdcddcddcdecfeeeeeeffegfgghgghgha...","..acddcddddcdeceeejjjjeeeheghgggghggha..","..acddddcddceceejjkkkkjjgehghgghggggla..","..acdcddcdcedfejkkkkkkkkjghgghghgghgha..","..bddcddedfdfeejkkkkkkkkjgghghgggghgmb..","..bddcdfdecefejkkkkkkkknnjghghgghghmmb..","..bdececeeeefejkkkk..knnnjghgggghglmmb..","..bedfdfeeeefejkkkk..nnnnjghgggghmhmmb..","..bdefefeefefejkkknknnnnnjghghgglglmmb..","..beefeeeefefeejknknnnnnjgghghgggmlmmb..","..afefeefefeefejnknnnnnnjghgghghmmlmla..","..afeeeefeefefegjjnnnnjjgghghgglmmmmla..","..afeefeeeefeeheggjjjjggghgghgmmmlmmla..","...afefeefeefgehhgggggghhgghgmlmmlmla...","...afeefeehegfggghhhhhhggghgmimmlmmla...","....afegegehgghhgggggggghhgmimmmmmla....","....afgehegghggghhhgghhhggmimmmlmmla....",".....ahgghggghgggggggggggmlmmmlmmla.....","......ahgghgggghhgggggmhlmmmmlmmla......",".......ahggghggggghhhlgmmmmlmmmla.......","........ahggghhgggggmgmmmllmmmla........",".........ahhgggghhhlllllmmmmlla.........","..........aahhggmgmmmmmmmmllaa..........","............aahllmmmmmmlllaa............","..............aaabbbbbbaaa..............","........................................","........................................"]},{"id":"moon","name":"Night owl","desc":"Online after 3 at night","pal":["#bed7ff","#524a3c","#ffffff","#faf3d2","#4a4130","#f7eaad","#f0e7c2","#e3d28f","#f4e28a","#d8c060","#95895c","#c2b372","#ac9951"],"map":["........................................","........................................","........................................","..........................a.............","...............bb........aca............","............bbbddb........a.............","..........bbddddb.......................",".........bddddddb.......................","........bddddddb...............a........",".......bdddddddb..............aca.......","......bdddddddb................a........",".....bddddddddb.........................","....bdddddddddb.........................","....bdddddddddb.........................","...bddddddddddb.........................","...bddddddddddb.........................","...bddddddddddb.........................","..bdddddddeeddb.........................","..bfdddddeggefdb........................","..bdddddddeefdfb..................a.....","..bfdfdddfdfdfffb................aca....","..bffdfdfdffffffb.................a.....","..bfffffffffffeefb......................","..bffffffffffehhefb.....................","..biffffffffehhjheibb............b......","...bffffffffehjjjeiiibb........bbkb.....","...biifffififejjeiiiiiibbbbbbbbkkkb.....","...biiifiiiiiieeiiiiiillllllkkkkkkb.....","....biiiiiiiiiiiiiilillllllkkkkkkb......","....biiiiiiiiiiiiieeelllllkkkkkkkb......",".....biiiiiiiiiiilemmelllkkkkkkkb.......","......biiiiiiilllleeelllkkkkkkkb........",".......blllllllllllllllkkkkkkkb.........","........blllllllllllklkkkkkkkb..........",".........blllllllllkkkkkkkkkb...........","..........bbklklkkkkkkkkkkbb............","............bbbkkkkkkkkbbb..............","...............bbbbbbbb.................","........................................","........................................"]},{"id":"ticket","name":"Event host","desc":"Made 10 events","pal":["#553221","#554f4d","#ffd2ae","#ffad69","#ff8a2a","#cb6f27","#fff5d9","#fff1c9","#9c5624"],"map":["........................................","........................................","........................................","........................................","........................................","........................................","........................................","........................................","........................................",".....aaaaaabaaaaaaaaaaaaaaaaabaaaaa.....","....accccccbcccddddddddeeeeeebefeffa....","....acccccccccccddddddddeeeeeeeeeefa....","....accccccbcccccddddddddedeebeeeffa....","....acccccccccccdcddbdddddedeeeeeefa....","....accccccbcccdcdddbddddedeebeeeffa....","....acccccccccdcdddbgbddedeeeeeefffa....",".....aaccccbcdcddddbgbdedeeeebeffaa.....",".......adcccdcdddddbgbedeeeeeeffa.......","........addbcdbbbbbgghbbbbbeebfa........","........addddddbgggghghhhbeeeffa........","........addbddddbbghghhbbeeeebfa........","........adddddddddbghhbeeeeeefia........",".......adddbdddddbghhhhbeeeeebfia.......",".....aadddddddddebhbbbhbeeeeeeffiaa.....","....addddddbdddedbbeeebbeeeeebeffiia....","....adddddddddedbbeeeeebbeeeeefffiia....","....addddddbdedeeeeeeeeeeeeeebfffiia....","....adddddedeeeeeeeeeeeefffffffffiia....","....aedeeeebeeeeefeffffffffffbiiiiia....","....aeeeeeeefeffffffffiiiiiiiiiiiiia....",".....aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.....","........................................","........................................","........................................","........................................","........................................","........................................","........................................","........................................","........................................"]}];
 
 // ---------- radio: vote to skip ----------
 // Anyone listening can start a vote. Listeners have 30 seconds: Yes = skip, No = keep.
@@ -8458,12 +10566,12 @@ function showProfile(uid) {
     }
     viewing = Object.assign({ uid }, p);
     draft = null;
-    profBg = { uid, color: "", img: "", op: 86, bw: 1 };
+    profBg = { uid, color: "", img: "", op: 86, txt: "auto" };
     drawProfile();
     openWin("profileWin");
     const pb = backend.getPath ? yield backend.getPath("profileBg/" + uid).catch(() => null) : null;
     if (viewing && viewing.uid === uid) {
-      profBg = { uid, color: pb && goodBg(pb.color) ? pb.color : "", img: pb && BG_RE.test(pb.img || "") ? pb.img : "", op: numIn(pb && pb.boxOp, 0, 100, 86), bw: numIn(pb && pb.boxBw, 0, 10, 1) };
+      profBg = { uid, color: pb && goodBg(pb.color) ? pb.color : "", img: pb && BG_RE.test(pb.img || "") ? pb.img : "", op: numIn(pb && pb.boxOp, 0, 100, 86), txt: pb && TXT_RE.test(pb.boxTxt || "") ? pb.boxTxt : "auto" };
       if (!draft) drawProfile();
     }
   });
@@ -8491,7 +10599,8 @@ function avatarEl(name, photo) {
   return box;
 }
 // profile background: a color, or a picture / GIF (kept apart from the profile so it only loads when you open it)
-var profBg = { uid: "", color: "", img: "", op: 86, bw: 1 };
+var profBg = { uid: "", color: "", img: "", op: 86, txt: "auto" };
+var TXT_RE = /^(auto|dark|light)$/;
 function numIn(v, a, b, d) {
   return typeof v === "number" && v >= a && v <= b ? Math.round(v) : d;
 }
@@ -8503,16 +10612,58 @@ function isDarkColor(c) {
   const n = parseInt(c.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
   return 0.299 * r + 0.587 * g + 0.114 * b < 140;
 }
-function applyProfBox(op, bw) {
+// how bright a background picture is (0 dark – 255 light), measured once per picture
+var bgLumCache = {}, curBg = { img: "", op: 86, txt: "auto" };
+function bgLum(src) {
+  if (bgLumCache[src] !== void 0) return bgLumCache[src];
+  bgLumCache[src] = null;
+  const im = new Image();
+  im.onload = () => {
+    try {
+      const c = document.createElement("canvas");
+      c.width = c.height = 24;
+      const x = c.getContext("2d");
+      x.drawImage(im, 0, 0, 24, 24);
+      const d = x.getImageData(0, 0, 24, 24).data;
+      let t = 0;
+      for (let i = 0; i < d.length; i += 4) t += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      bgLumCache[src] = t / (d.length / 4);
+    } catch (e) {
+      bgLumCache[src] = 200;
+    }
+    if (curBg.img === src) profTextColor();
+  };
+  im.src = src;
+  return null;
+}
+function profTextColor() {
   const body = $("profBody");
+  if (!body.classList.contains("bgimg")) return;
+  // the person chose black or white text themselves
+  if (curBg.txt === "light" || curBg.txt === "dark") {
+    body.classList.toggle("bgdark", curBg.txt === "light");
+    return;
+  }
+  const L = bgLum(curBg.img);
+  if (L === null) return;
+  // what the box behind the text looks like: the picture mixed with the (white or dark) box
+  const a = curBg.op / 100, box = document.body.classList.contains("dark") ? 31 : 255;
+  const eff = a * box + (1 - a) * L;
+  body.classList.toggle("bgdark", eff < 135);
+}
+function applyProfBox(op, txt) {
+  const body = $("profBody");
+  curBg.op = op;
+  curBg.txt = txt || "auto";
   body.style.setProperty("--pbox-a", String(op / 100));
-  body.style.setProperty("--pbox-bw", bw + "px");
+  profTextColor();
 }
 function applyProfBg(color, img) {
   const body = $("profBody");
   body.classList.remove("hasbg", "bgimg", "bgdark");
   body.style.backgroundImage = "";
   body.style.backgroundColor = "";
+  curBg.img = BG_RE.test(img || "") ? img : "";
   if (BG_RE.test(img || "")) {
     body.classList.add("hasbg", "bgimg");
     body.style.backgroundImage = 'url("' + img + '")';
@@ -8536,14 +10687,14 @@ function drawProfile() {
   const own = profBg.uid === p.uid;
   if (editing) {
     applyProfBg(draft.bgColor, draft.bgImg);
-    applyProfBox(draft.bgOp, draft.bgBw);
+    applyProfBox(draft.bgOp, draft.bgTxt);
   } else {
     applyProfBg(own ? profBg.color : "", own ? profBg.img : "");
-    applyProfBox(own ? profBg.op : 86, own ? profBg.bw : 1);
+    applyProfBox(own ? profBg.op : 86, own ? profBg.txt : "auto");
   }
   if (editing) {
     const fs = document.createElement("fieldset");
-    fs.innerHTML = '<legend>Profile background</legend><div class="swatches" id="bgSwatches"></div><div class="bgbtns"><button class="xp small" type="button" id="bgPicBtn">📷 Picture or GIF…</button>' + (draft.bgImg ? '<button class="xp small" type="button" id="bgPicRm">Remove picture</button>' : "") + '</div><div class="hint2">Pictures are made smaller automatically. A GIF stays moving and can be up to 400 KB.</div>' + (draft.bgImg ? '<div class="bgsl"><label for="bgOp">Box opacity</label><input type="range" id="bgOp" min="0" max="100" step="1"><b id="bgOpV"></b></div><div class="bgsl"><label for="bgBw">Box outline</label><input type="range" id="bgBw" min="0" max="10" step="1"><b id="bgBwV"></b></div><div class="hint2">The boxes behind the text: 0% = you see the picture through them, 100% = fully white.</div>' : "") + '<div class="err" id="bgErr"></div>';
+    fs.innerHTML = '<legend>Profile background</legend><div class="swatches" id="bgSwatches"></div><div class="bgbtns"><button class="xp small" type="button" id="bgPicBtn">📷 Picture or GIF…</button>' + (draft.bgImg ? '<button class="xp small" type="button" id="bgPicRm">Remove picture</button>' : "") + '</div><div class="hint2">Pictures are made smaller automatically. A GIF stays moving and can be up to 400 KB.</div>' + (draft.bgImg ? '<div class="bgsl"><label for="bgOp">Box opacity</label><input type="range" id="bgOp" min="0" max="100" step="1"><b id="bgOpV"></b></div><div class="bgsl"><label>Text color</label><span class="bgtxt"><label><input type="radio" name="bgTxt" value="auto"> Automatic</label><label><input type="radio" name="bgTxt" value="dark"> Black</label><label><input type="radio" name="bgTxt" value="light"> White</label></span></div><div class="hint2">Box opacity: 0% = you see your picture right through, 100% = fully white boxes. Automatic picks black or white text so it stays readable.</div>' : "") + '<div class="err" id="bgErr"></div>';
     body.insertBefore(fs, $("albList").parentNode);
     const sw = $("bgSwatches");
     const none = elx("button", "sw none" + (!draft.bgColor ? " on" : ""), "–");
@@ -8581,19 +10732,20 @@ function drawProfile() {
     if ($("bgOp")) {
       const show = () => {
         $("bgOpV").textContent = draft.bgOp + "%";
-        $("bgBwV").textContent = draft.bgBw + " px";
-        applyProfBox(draft.bgOp, draft.bgBw);
+        applyProfBox(draft.bgOp, draft.bgTxt);
       };
       $("bgOp").value = draft.bgOp;
-      $("bgBw").value = draft.bgBw;
       $("bgOp").oninput = $("bgOp").onchange = () => {
         draft.bgOp = +$("bgOp").value;
         show();
       };
-      $("bgBw").oninput = $("bgBw").onchange = () => {
-        draft.bgBw = +$("bgBw").value;
-        show();
-      };
+      $$('input[name="bgTxt"]').forEach((r) => {
+        r.checked = r.value === (draft.bgTxt || "auto");
+        r.onchange = () => {
+          draft.bgTxt = r.value;
+          show();
+        };
+      });
       show();
     }
     $("bgPicBtn").onclick = () => {
@@ -8607,15 +10759,36 @@ function drawProfile() {
       drawProfile();
     };
   }
+  drawProfileBadges(p, editing);
   if (!editing) {
     av.classList.add("zoomable");
     av.title = "Click to make the picture bigger";
     av.onclick = () => zoomPic(p.name, photo);
   }
   $("profName").textContent = p.name;
+  if (!editing && $("profName").parentNode) {
+    const sk = elx("div", "prof-meta", "");
+    sk.id = "profSkr";
+    const metas = $("profName").parentNode.querySelectorAll(".prof-meta");
+    const after = metas.length ? metas[metas.length - 1] : $("profName");
+    after.parentNode.insertBefore(sk, after.nextSibling);
+  }
   if (goodColor(color)) $("profName").style.color = color;
+  drawRealName(p, editing);
   if (editing) {
     $("statusEdit").value = draft.status;
+    $("statusEdit").maxLength = bioMax();
+    if (profileCfg.bioCounter !== false) {
+      const cnt = elx("span", "biocount");
+      const upd = () => {
+        const n = bioMax() - $("statusEdit").value.length;
+        cnt.textContent = n + (n === 1 ? " character left" : " characters left");
+        cnt.classList.toggle("low", n <= 10);
+      };
+      $("statusEdit").addEventListener("input", upd);
+      $("statusEdit").parentNode.parentNode.insertBefore(cnt, $("statusEdit").parentNode.nextSibling);
+      upd();
+    }
     $("picBtn").onclick = () => {
       keepStatus();
       $("photoInput").value = "";
@@ -8668,6 +10841,7 @@ function drawProfile() {
     sw.appendChild(custom);
     $("colorPreview").textContent = p.name;
     $("colorPreview").style.color = draft.color || "#1f22c9";
+    profileShopExtras();
   }
   const list = $("albList");
   const albums = editing ? draft.albums : albumsArray(p);
@@ -8727,7 +10901,7 @@ function drawProfile() {
   } else if (mine) {
     btns.innerHTML = '<button class="xp" type="button" id="profEdit">Edit Profile</button><button class="xp" type="button" data-close="profileWin">Close</button>';
     $("profEdit").onclick = () => {
-      draft = { status: p.status || "", albums: albumsArray(p), color: goodColor(p.color) ? p.color : "", photo: PHOTO_RE.test(p.photo || "") ? p.photo : "", bgColor: profBg.uid === p.uid ? profBg.color : "", bgImg: profBg.uid === p.uid ? profBg.img : "", bgOp: profBg.uid === p.uid ? profBg.op : 86, bgBw: profBg.uid === p.uid ? profBg.bw : 1 };
+      draft = { status: p.status || "", albums: albumsArray(p), color: goodColor(p.color) ? p.color : "", photo: PHOTO_RE.test(p.photo || "") ? p.photo : "", bgColor: profBg.uid === p.uid ? profBg.color : "", bgImg: profBg.uid === p.uid ? profBg.img : "", bgOp: profBg.uid === p.uid ? profBg.op : 86, bgTxt: profBg.uid === p.uid ? profBg.txt : "auto" };
       drawProfile();
     };
   } else {
@@ -8740,6 +10914,58 @@ function drawProfile() {
 function keepStatus() {
   const s = $("statusEdit");
   if (s && draft) draft.status = s.value;
+  const r = $("realEdit");
+  if (r && draft) draft.realName = r.value;
+}
+// ---------- real names: only friends see them ----------
+var realCache = {};
+function getRealName(uid, fresh) {
+  return __async(this, null, function* () {
+    const c = realCache[uid];
+    if (!fresh && c && Date.now() - c.t < 3e4) return c.v;
+    const v = backend.getPath ? yield backend.getPath("realNames/" + uid).catch(() => null) : null;
+    realCache[uid] = { v: v && typeof v.name === "string" ? v : null, t: Date.now() };
+    return realCache[uid].v;
+  });
+}
+function drawRealName(p, editing) {
+  return __async(this, null, function* () {
+    if (profileCfg.realOn === false || !$("profName")) return;
+    const mine = me && p.uid === me.uid;
+    if (editing && mine) {
+      const v = yield getRealName(me.uid);
+      if (!draft || !$("statusEdit")) return;
+      if (draft.realName === void 0) draft.realName = v ? v.name : "";
+      if ($("realEdit")) return;
+      const row = elx("div", "prof-status realrow");
+      row.appendChild(elx("span", "", "🪪"));
+      const inp = document.createElement("input");
+      inp.className = "xp";
+      inp.id = "realEdit";
+      inp.maxLength = 40;
+      inp.placeholder = "Your real name (only friends see it)";
+      inp.value = draft.realName || "";
+      row.appendChild(inp);
+      const anchor = document.querySelector("#profBody .biocount") || $("statusEdit").parentNode;
+      anchor.parentNode.insertBefore(row, anchor.nextSibling);
+      return;
+    }
+    const v = yield getRealName(p.uid);
+    if (!v || !v.name || !viewing || viewing.uid !== p.uid || !$("profName")) return;
+    const isFriend = !!(me && social.friends && social.friends[p.uid]);
+    if (!mine && !(isFriend && v.vis === "friends") && !(isMod && profileCfg.modsSee)) return;
+    const old = $("profReal");
+    if (old) old.parentNode.removeChild(old);
+    const pos = profileCfg.realPos || "after";
+    const el = elx(pos === "below" ? "div" : "span", "realname " + pos, v.name);
+    el.id = "profReal";
+    if (COLOR_RE.test(profileCfg.realColor || "")) el.style.color = profileCfg.realColor;
+    const friend = me && social.friends && social.friends[p.uid];
+    el.title = mine ? v.vis === "nobody" ? "Your real name (hidden for everyone)" : "Your real name (your friends see this)" : friend ? "Real name (you're friends)" : "Real name (you see this because you're a mod)";
+    if (pos === "below") $("profName").parentNode.insertBefore(el, $("profName").nextSibling);
+    else if (pos === "before") $("profName").insertBefore(el, $("profName").firstChild);
+    else $("profName").appendChild(el);
+  });
 }
 function swap(i, j) {
   keepStatus();
@@ -8783,6 +11009,14 @@ $("bgInput").addEventListener("change", () => {
     if ($("bgErr")) $("bgErr").textContent = t;
   };
   const reader = new FileReader();
+  if (f.type === "image/gif" && !unlocked("bggif")) {
+    err("Moving GIF backgrounds are in the 🛒 Shop.");
+    return;
+  }
+  if (f.type !== "image/gif" && !unlocked("bgimg")) {
+    err("Picture backgrounds are in the 🛒 Shop.");
+    return;
+  }
   if (f.type === "image/gif") {
     // GIFs are kept as they are, so they keep moving
     if (f.size > 4e5) {
@@ -8832,7 +11066,7 @@ function saveMyProfile() {
       albums[i] = { title: clip(a.title, 120), artist: clip(a.artist, 120), cover: safeUrl(a.cover), url: safeUrl(a.url), service: clip(a.service, 30) };
     });
     const data = {
-      status: clip(draft.status, 80),
+      status: clip(draft.status, bioMax()),
       albums: draft.albums.length ? albums : null,
       color: goodColor(draft.color) ? draft.color : null,
       photo: PHOTO_RE.test(draft.photo || "") ? draft.photo : null
@@ -8845,13 +11079,22 @@ function saveMyProfile() {
     if (BG_RE.test(draft.bgImg || "")) {
       bg.img = draft.bgImg;
       bg.boxOp = numIn(draft.bgOp, 0, 100, 86);
-      bg.boxBw = numIn(draft.bgBw, 0, 10, 1);
+      if (draft.bgTxt === "dark" || draft.bgTxt === "light") bg.boxTxt = draft.bgTxt;
     }
+    keepStatus();
     try {
       yield backend.saveProfile(me.uid, data);
-      if (draft.bgColor !== profBg.color || draft.bgImg !== profBg.img || draft.bgOp !== profBg.op || draft.bgBw !== profBg.bw) {
+      if (draft.realName !== void 0 && profileCfg.realOn !== false) {
+        const was = yield getRealName(me.uid);
+        const nm = clip(draft.realName, 40);
+        if (nm !== (was ? was.name : "")) {
+          yield backend.patchRoot({ ["realNames/" + me.uid]: nm ? { name: nm, vis: was && was.vis || profileCfg.realDefault || "friends" } : null });
+          delete realCache[me.uid];
+        }
+      }
+      if (draft.bgColor !== profBg.color || draft.bgImg !== profBg.img || draft.bgOp !== profBg.op || (draft.bgTxt || "auto") !== profBg.txt) {
         yield backend.patchRoot({ ["profileBg/" + me.uid]: bg.color || bg.img ? bg : null });
-        profBg = { uid: me.uid, color: bg.color || "", img: bg.img || "", op: numIn(draft.bgOp, 0, 100, 86), bw: numIn(draft.bgBw, 0, 10, 1) };
+        profBg = { uid: me.uid, color: bg.color || "", img: bg.img || "", op: numIn(draft.bgOp, 0, 100, 86), txt: draft.bgTxt === "dark" || draft.bgTxt === "light" ? draft.bgTxt : "auto" };
       }
       Object.keys(data).forEach((k) => {
         if (data[k] === null) delete viewing[k];
@@ -8876,9 +11119,15 @@ function openSettings() {
   $("sndMsg").checked = !!sndPrefs.msg;
   $("sndOn").checked = !!sndPrefs.on;
   openWin("settingsWin");
+  $("privacyBox").hidden = profileCfg.realOn === false;
+  if (me) getRealName(me.uid, true).then((v) => {
+    $("prefRealVis").value = v && v.vis || profileCfg.realDefault || "friends";
+    $("prefRealVis").disabled = !v;
+    $("prefRealHint").textContent = v ? "Only friends can ever see it" + (profileCfg.modsSee ? " (and the mods)." : ".") : "Add your real name in Edit Profile first. Only friends can ever see it.";
+  });
 }
 $("appChoices").addEventListener("change", (ev) => {
-  localStorage.setItem(APP_KEY, ev.target.value);
+  SAFE_LS.setItem(APP_KEY, ev.target.value);
 });
 $("pinForm").addEventListener("submit", (ev) => __async(null, null, function* () {
   ev.preventDefault();
@@ -8941,6 +11190,11 @@ const SOUNDS = {
   on: (c, t) => {
     [587.33, 739.99, 880, 1174.66].forEach((f, i) => tone(c, f, t + i * 0.075, 0.4, 0.1, "sine"));
   },
+  // a badge: a little 8-bit fanfare
+  party: (c, t) => {
+    [[523.25, 0], [659.25, 0.12], [783.99, 0.24], [1046.5, 0.36], [783.99, 0.56], [1046.5, 0.68]].forEach((n, i) => tone(c, n[0], t + n[1], i === 5 ? 0.5 : 0.14, 0.18, "square"));
+    [1318.5, 1567.98, 2093].forEach((f, i) => tone(c, f, t + 0.7 + i * 0.05, 0.35, 0.06, "triangle"));
+  },
   // a vote to skip started: a loud "beep-beep-beep" so you hear it over the music
   skip: (c, t) => {
     [0, 0.22, 0.44].forEach((d) => {
@@ -8950,14 +11204,14 @@ const SOUNDS = {
   }
 };
 function playSound(kind, force) {
-  if (!force && (sndPrefs.muted || kind !== "skip" && !sndPrefs[kind])) return;
+  if (!force && (sndPrefs.muted || kind !== "skip" && kind !== "party" && !sndPrefs[kind])) return;
   if (!force && kind === "msg") {
     if (Date.now() - lastDing < 1200) return; // don't ding ten times when a lot arrives at once
     lastDing = Date.now();
   }
   const c = audioCtx();
   if (!c) return;
-  duckRadio(kind === "on" ? 1500 : kind === "skip" ? 1800 : 1100);
+  duckRadio(kind === "on" ? 1500 : kind === "skip" || kind === "party" ? 1800 : 1100);
   try { SOUNDS[kind](c, c.currentTime + 0.02); } catch (err) {}
 }
 // turn the radio down for a moment so the notification can be heard
