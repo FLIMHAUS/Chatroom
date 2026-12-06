@@ -636,6 +636,12 @@
   .dmto { display: flex; align-items: center; }
   /* shop */
   #shopWin { width: 640px; }
+  #shopWin.maxed { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; display: flex; flex-direction: column; }
+  #shopWin.maxed .shopbody { flex: 1; min-height: 0; }
+  #shopWin.maxed .shopmainwrap, #shopWin.maxed #shopMain { max-height: none; }
+  #shopWin.maxed .shopbody > * { overflow-y: auto; }
+  .shophead2.fold { cursor: pointer; }
+  .shophead2.fold:hover b { text-decoration: underline; }
   .shopbody { display: flex; padding: 0 !important; min-height: 420px; }
   .shopside { width: 150px; flex-shrink: 0; background: linear-gradient(#7aa1e6, #6375d6); padding: 10px; }
   .shopwallet { background: rgba(255,255,255,.95); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; }
@@ -705,7 +711,7 @@
   .mp-leg { color: #0046d5; font-size: 11px; }
   .mp-list { background: #fff; border: 1px solid #7f9db9; font-size: 11px; padding: 2px 6px; margin-top: 2px; }
   .mp-body.dark .mp-name, .mp-body.dark .mp-status, .mp-body.dark .mp-meta, .mp-body.dark .mp-leg { color: #fff; }
-  #profBody .pcard, .prof-card .pcard { font-size: var(--card-size, 13px); }
+  #profBody .pcard, .prof-card .pcard, .copybody.copybody .pcard { font-size: var(--card-size, 13px); }
   .ccard { font-size: var(--card-size-s, 11px); margin-left: 5px; font-weight: normal; }
   .ccard:empty { display: none; }
   .buddy .ccard { display: block; margin: 0 0 0 18px; }
@@ -783,6 +789,8 @@
   .bw-top { display: flex; align-items: center; margin-bottom: 10px; }
   .bw-img { width: 96px; height: 96px; background: #fff; border: 1px solid #7f9db9; display: flex; align-items: center; justify-content: center; margin-right: 14px; flex-shrink: 0; }
   .bw-name { font: bold 18px "Trebuchet MS", sans-serif; color: #0046d5; }
+  .bw-img.gift > * { transform: scale(1.6); }
+  .bw-why.gmsg { font-size: 13px; color: #333; margin-top: 6px; }
   .bw-rew { color: #8a6200; }
   /* drawing program */
   #badgeEdWin { width: 760px; max-width: 98vw; }
@@ -808,6 +816,7 @@
   .mtsubs button.on { background: #fff7cc; border-color: #f2a33a; font-weight: bold; }
   .mtlist { background: #fff; max-height: 200px; overflow-y: auto; margin-bottom: 8px; }
   .mtlist.big { max-height: 420px; }
+  .mtitem.picked { background: #e6f6e0; }
   #mtGiveItem { width: 100%; }
   .mtsubs button { margin-bottom: 3px; }
   .mtitem { display: flex; align-items: center; padding: 4px 6px; border-bottom: 1px solid #eee; }
@@ -928,31 +937,45 @@
   .prof-info { min-width: 0; flex: 1; }
   .prof-name { font: bold var(--prof-name, 18px) "Trebuchet MS", sans-serif; word-wrap: break-word; }
   .prof-status { display: flex; align-items: center; margin-top: 4px; font-size: var(--prof-status, 13px); }
-  #profBody .prof-meta { font-size: var(--prof-meta, 13px); }
-  #profBody .albums { font-size: var(--prof-alb, 13px); }
-  #profBody.hasbg { background-size: cover; background-position: center; background-repeat: no-repeat; }
-  #profBody.bgimg { padding: var(--pbox-gap, 10px); }
-  #profBody.bgimg .prof-top { margin-bottom: var(--pbox-gap, 10px); }
-  #profBody.bgimg fieldset { margin: 0 0 var(--pbox-gap, 10px); padding: 4px 8px 6px; }
-  #profBody.bgimg .prof-info, #profBody.bgimg fieldset { background: rgba(255,255,255,var(--pbox-a, .86)); border: 0; border-radius: 6px; }
-  #profBody.bgimg .prof-info { flex: 0 1 auto; }
+  #profBody .prof-meta, .copybody.copybody .prof-meta { font-size: var(--prof-meta, 13px); }
+  #profBody .albums, .copybody.copybody .albums { font-size: var(--prof-alb, 13px); }
+  #profBody.hasbg, .copybody.copybody.hasbg { background-size: cover; background-position: center; background-repeat: no-repeat; }
+  #profBody.bgimg, .copybody.copybody.bgimg { padding: var(--pbox-gap, 10px); }
+  #profBody.bgimg .prof-top, .copybody.copybody.bgimg .prof-top { margin-bottom: var(--pbox-gap, 10px); }
+  #profBody.bgimg fieldset, .copybody.copybody.bgimg fieldset { margin: 0 0 var(--pbox-gap, 10px); padding: 4px 8px 6px; }
+  #profBody.bgimg .prof-info, #profBody.bgimg fieldset, .copybody.copybody.bgimg .prof-info, .copybody.copybody.bgimg fieldset { background: rgba(255,255,255,var(--pbox-a, .86)); border: 0; border-radius: 6px; }
+  #profBody.bgimg .prof-info, .copybody.copybody.bgimg .prof-info { flex: 0 1 auto; }
+  /* small boxes: only behind the words */
+  #profBody.bgimg.tight .prof-info, #profBody.bgimg.tight fieldset, #profBody.bgimg.tight .albums.sunken, /* small boxes: only behind the words */
+  .copybody.copybody.bgimg.tight .prof-info, .copybody.copybody.bgimg.tight fieldset, .copybody.copybody.bgimg.tight .albums.sunken { background: none; border: 0; box-shadow: none; }
+  #profBody.bgimg.tight .prof-info, .copybody.copybody.bgimg.tight .prof-info { padding: 0; }
+  #profBody.bgimg.tight fieldset, .copybody.copybody.bgimg.tight fieldset { padding: 0 0 2px; }
+  #profBody.bgimg.tight .albums, .copybody.copybody.bgimg.tight .albums { padding: 0; }
+  #profBody.bgimg.tight .alb, .copybody.copybody.bgimg.tight .alb { border-bottom: 0; padding: 2px 0; }
+  #profBody.bgimg.tight .prof-name, #profBody.bgimg.tight .prof-status, #profBody.bgimg.tight .prof-meta, #profBody.bgimg.tight fieldset legend, #profBody.bgimg.tight .alb .n, #profBody.bgimg.tight .alb .info b, #profBody.bgimg.tight .alb .info span, #profBody.bgimg.tight .hint2, #profBody.bgimg.tight .empty-note, #profBody.bgimg.tight .profsocial, .copybody.copybody.bgimg.tight .prof-name, .copybody.copybody.bgimg.tight .prof-status, .copybody.copybody.bgimg.tight .prof-meta, .copybody.copybody.bgimg.tight fieldset legend, .copybody.copybody.bgimg.tight .alb .n, .copybody.copybody.bgimg.tight .alb .info b, .copybody.copybody.bgimg.tight .alb .info span, .copybody.copybody.bgimg.tight .hint2, .copybody.copybody.bgimg.tight .empty-note, .copybody.copybody.bgimg.tight .profsocial {
+    display: table; background: rgba(255,255,255,var(--pbox-a, .86)); border-radius: 3px; padding: 0 4px; margin-top: 2px; max-width: 100%; box-sizing: border-box; }
+  #profBody.bgimg.tight .alb .n, .copybody.copybody.bgimg.tight .alb .n { display: block; width: auto; margin-top: 0; }
+  #profBody.bgimg.tight fieldset legend, .copybody.copybody.bgimg.tight fieldset legend { margin-bottom: 2px; }
+  #profBody.bgimg.tight .prof-name, .copybody.copybody.bgimg.tight .prof-name { padding: 0 5px; }
+  body.dark #profBody.bgimg.tight .prof-name, body.dark #profBody.bgimg.tight .prof-status, body.dark #profBody.bgimg.tight .prof-meta, body.dark #profBody.bgimg.tight fieldset legend, body.dark #profBody.bgimg.tight .alb .n, body.dark #profBody.bgimg.tight .alb .info b, body.dark #profBody.bgimg.tight .alb .info span, body.dark #profBody.bgimg.tight .hint2, body.dark #profBody.bgimg.tight .empty-note, body.dark .copybody.copybody.bgimg.tight .prof-name, body.dark .copybody.copybody.bgimg.tight .prof-status, body.dark .copybody.copybody.bgimg.tight .prof-meta, body.dark .copybody.copybody.bgimg.tight fieldset legend, body.dark .copybody.copybody.bgimg.tight .alb .n, body.dark .copybody.copybody.bgimg.tight .alb .info b, body.dark .copybody.copybody.bgimg.tight .alb .info span, body.dark .copybody.copybody.bgimg.tight .hint2, body.dark .copybody.copybody.bgimg.tight .empty-note { background: rgba(30,32,36,var(--pbox-a, .86)); }
   .bgsl { display: flex; align-items: center; margin-top: 6px; }
   .bgsl label { width: 120px; }
   .bgsl input[type=range] { flex: 1; }
   .bgsl b { width: 48px; text-align: right; }
-  #profBody.bgimg .prof-info { padding: 6px 8px; }
-  #profBody.bgimg .btnrow { padding: 0; border: 0; background: none; }
-  #profBody.bgdark .prof-status, #profBody.bgdark .prof-meta, #profBody.bgdark fieldset legend, #profBody.bgdark .profsocial { color: #fff; }
-  #profBody.bgdark fieldset { border-color: rgba(255,255,255,.5); }
-  #profBody.bgdark .prof-name:not([style*="color"]) { color: #fff; }
+  #profBody.bgimg .prof-info, .copybody.copybody.bgimg .prof-info { padding: 6px 8px; }
+  #profBody.bgimg .btnrow, .copybody.copybody.bgimg .btnrow { padding: 0; border: 0; background: none; }
+  #profBody.bgdark .prof-status, #profBody.bgdark .prof-meta, #profBody.bgdark fieldset legend, #profBody.bgdark .profsocial, .copybody.copybody.bgdark .prof-status, .copybody.copybody.bgdark .prof-meta, .copybody.copybody.bgdark fieldset legend, .copybody.copybody.bgdark .profsocial { color: #fff; }
+  #profBody.bgdark fieldset, .copybody.copybody.bgdark fieldset { border-color: rgba(255,255,255,.5); }
+  #profBody.bgdark .prof-name:not([style*="color"]), .copybody.copybody.bgdark .prof-name:not([style*="color"]) { color: #fff; }
   /* see-through boxes on a dark picture: light text with a shadow so it stays readable */
-  #profBody.bgdark.bgimg .prof-status, #profBody.bgdark.bgimg .prof-meta, #profBody.bgdark.bgimg fieldset legend, #profBody.bgdark.bgimg .hint2, #profBody.bgdark.bgimg .bgsl, #profBody.bgdark.bgimg .profsocial, #profBody.bgdark.bgimg .prof-name:not([style*="color"]), #profBody.bgdark.bgimg fieldset > label { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.85); }
-  #profBody.bgdark.bgimg .prof-name[style*="color"] { text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 1px #fff; }
-  #profBody.bgdark.bgimg fieldset legend { background: none; }
-  #profBody.bgimg fieldset legend { background: none; padding: 0 2px; }
-  body.dark #profBody.bgimg .prof-info, body.dark #profBody.bgimg fieldset { background: rgba(30,32,36,var(--pbox-a, .86)); }
+  #profBody.bgdark.bgimg .prof-status, #profBody.bgdark.bgimg .prof-meta, #profBody.bgdark.bgimg fieldset legend, #profBody.bgdark.bgimg .hint2, #profBody.bgdark.bgimg .bgsl, #profBody.bgdark.bgimg .profsocial, #profBody.bgdark.bgimg .prof-name:not([style*="color"]), #profBody.bgdark.bgimg fieldset > label, /* see-through boxes on a dark picture: light text with a shadow so it stays readable */
+  .copybody.copybody.bgdark.bgimg .prof-status, .copybody.copybody.bgdark.bgimg .prof-meta, .copybody.copybody.bgdark.bgimg fieldset legend, .copybody.copybody.bgdark.bgimg .hint2, .copybody.copybody.bgdark.bgimg .bgsl, .copybody.copybody.bgdark.bgimg .profsocial, .copybody.copybody.bgdark.bgimg .prof-name:not([style*="color"]), .copybody.copybody.bgdark.bgimg fieldset > label { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.85); }
+  #profBody.bgdark.bgimg .prof-name[style*="color"], .copybody.copybody.bgdark.bgimg .prof-name[style*="color"] { text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 1px #fff; }
+  #profBody.bgdark.bgimg fieldset legend, .copybody.copybody.bgdark.bgimg fieldset legend { background: none; }
+  #profBody.bgimg fieldset legend, .copybody.copybody.bgimg fieldset legend { background: none; padding: 0 2px; }
+  body.dark #profBody.bgimg .prof-info, body.dark #profBody.bgimg fieldset, body.dark .copybody.copybody.bgimg .prof-info, body.dark .copybody.copybody.bgimg fieldset { background: rgba(30,32,36,var(--pbox-a, .86)); }
   .bgtxt label { margin-right: 10px; white-space: nowrap; font-weight: normal; }
-  #profBody.bgimg fieldset legend { float: none; }
+  #profBody.bgimg fieldset legend, .copybody.copybody.bgimg fieldset legend { float: none; }
   .bgsl input[type=color] { width: 40px; height: 22px; padding: 0; border: 1px solid #888; margin-right: 6px; cursor: pointer; }
   .bgbtns { margin-top: 6px; }
   .bgbtns button { margin-right: 5px; }
@@ -1271,7 +1294,7 @@
 <!-- ================= REMOVE ADS (help) ================= -->
 <div id="picZoom" hidden></div>
 <div class="window float" id="shopWin" hidden>
-  <div class="titlebar"><span class="ico">🛒</span><span class="ttl">Shop</span><button class="tbtn close" data-close="shopWin">✕</button></div>
+  <div class="titlebar"><span class="ico">🛒</span><span class="ttl">Shop</span><button class="tbtn" type="button" id="shopMax" title="Full screen">🗖</button><button class="tbtn close" data-close="shopWin">✕</button></div>
   <div class="winbody shopbody">
     <div class="shopside">
       <div class="shopwallet"><small id="shopBalName">Your Skrilla</small><b id="shopBal"></b></div>
@@ -1295,6 +1318,14 @@
   </div>
 </div>
 <div id="badgeTip" hidden></div>
+<div class="window float" id="giftWin" hidden>
+  <div class="titlebar"><span class="ico">🎁</span><span class="ttl">You got a present!</span></div>
+  <div class="winbody">
+    <div class="bw-top"><div class="bw-img gift" id="giftImg"></div><div><div class="hint2">The mods gave you</div><div class="bw-name" id="giftName"></div><div class="bw-desc" id="giftKind"></div><div class="bw-why gmsg" id="giftMsg"></div></div></div>
+    <div class="hint2">It's in your inventory. Use it in Edit Profile.</div>
+    <div class="btnrow"><button class="xp" type="button" id="giftOk">OK</button></div>
+  </div>
+</div>
 <div class="window float" id="badgeInfoWin" hidden>
   <div class="titlebar"><span class="ico">🏅</span><span class="ttl" id="biTtl">Badge</span><button class="tbtn close" data-close="badgeInfoWin">✕</button></div>
   <div class="winbody">
@@ -1549,6 +1580,10 @@
         <div class="mtgrid"><label>Longest status (characters)</label><input class="xp mtnum" id="mtBioMax" type="number" min="20" max="300"></div>
         <label class="row"><input type="checkbox" id="mtBioCounter"> Show how many characters are left while typing</label>
       </fieldset>
+      <fieldset><legend>Profiles with a picture or GIF background</legend>
+        <label class="row"><input type="radio" name="mtBoxStyle" id="mtBoxBig"> Big boxes behind each part</label>
+        <label class="row"><input type="radio" name="mtBoxStyle" id="mtBoxTight"> Small boxes just around each piece of text (more of the picture shows)</label>
+      </fieldset>
       <button class="xp small" type="button" id="mtProfSave">💾 Save for everyone</button>
     </div>
     <div class="mtpane" id="mt_chat" hidden>
@@ -1662,7 +1697,9 @@
             <label>Screen name</label><input class="xp" id="mtGiveWho" maxlength="20" autocomplete="off" placeholder="e.g. Bob99">
             <label>Search items</label><input class="xp" id="mtGiveSearch" autocomplete="off" placeholder="🔍 name, kind or rarity">
             <label>Item</label><select class="xp" id="mtGiveItem" size="8"></select>
+            <label>Message (optional)</label><input class="xp" id="mtGiveMsg" maxlength="200" autocomplete="off" placeholder="e.g. Thanks for helping out!">
           </div>
+          <div class="hint2">They get a window with the item and your message. For badges, the message also shows under “how you got it”.</div>
           <button class="xp small" type="button" id="mtGiveBtn">➕ Give</button> <button class="xp small" type="button" id="mtTakeBtn">➖ Take away</button>
           <div class="hint2">Works for every item, also Hidden ones (like a calling card you only hand out).</div>
         </fieldset>
@@ -1693,10 +1730,12 @@
             <label id="mtRotDayRow">On</label><select class="xp" id="mtRotDay"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select>
             <label id="mtRotDateRow">On day</label><input class="xp mtnum" id="mtRotDate" type="number" min="1" max="28">
             <label>At (hour)</label><input class="xp mtnum" id="mtRotHour" type="number" min="0" max="23">
-            <label>Items at once</label><input class="xp mtnum" id="mtRotCount" type="number" min="0" max="24">
+            <label id="mtRotCountL">Items in the rotating shop</label><span id="mtRotCountR"><input class="xp mtnum" id="mtRotCount" type="number" min="0" max="60"> <small id="mtRotCountHint"></small></span>
             <label>How to pick</label><select class="xp" id="mtRotPick"><option value="random">Random from the list</option><option value="order">In list order</option><option value="hand">I pick them by hand</option></select>
+            <label></label><label class="row"><input type="checkbox" id="mtRotNoRepeat" checked disabled> Items that were just in the shop don't come back the next time (when the list has enough other items)</label>
           </div>
           <div class="mtrow"><span id="mtRotNext"></span></div>
+          <div class="mtrow" id="mtHandBar" hidden><b id="mtHandCount"></b> <button class="xp small" type="button" id="mtHandAll">Pick all</button> <button class="xp small" type="button" id="mtHandNone">Pick none</button> <span class="hint2">Tick items in the rotation list below. They stay in the shop until you change them.</span></div>
           <button class="xp small" type="button" id="mtRotSave">💾 Save</button> <button class="xp small" type="button" id="mtRotNow">🔀 New items now</button>
         </fieldset>
         <fieldset><legend>How the shop looks</legend>
@@ -1800,6 +1839,8 @@
             <label class="row"><input type="checkbox" id="mtbSound"> Party sound</label>
             <label class="row"><input type="checkbox" id="mtbChat"> Say it in the chat</label>
             <label class="row"><input type="checkbox" id="mtbEarnShow"> Show it in "How to earn"</label>
+            <div class="mtgrid"><label>Text in "How to earn"</label><input class="xp" id="mtbEarnText" maxlength="120" placeholder="(empty = the description or the conditions)"></div>
+            <div class="hint2">With a text, badges the mods give out by hand can show in "How to earn" too.</div>
             <div class="hint2">People get it automatically the next time they're online and meet the conditions.</div>
           </fieldset>
           <fieldset><legend>Shop</legend>
@@ -8253,6 +8294,8 @@ function mtProfDraw() {
   $("mtRealMods").checked = !!profileCfg.modsSee;
   $("mtBioMax").value = bioMax();
   $("mtBioCounter").checked = profileCfg.bioCounter !== false;
+  $("mtBoxTight").checked = profileCfg.boxStyle === "tight";
+  $("mtBoxBig").checked = profileCfg.boxStyle !== "tight";
 }
 function mtCardSizeShow() {
   $("mtCardSizeV").textContent = $("mtCardSize").value + " px";
@@ -8322,7 +8365,8 @@ $("mtProfSave").onclick = () => {
     realDefault: $("mtRealDefault").value,
     modsSee: $("mtRealMods").checked,
     bioMax: Math.max(20, Math.min(300, Math.round(+$("mtBioMax").value) || 80)),
-    bioCounter: $("mtBioCounter").checked
+    bioCounter: $("mtBioCounter").checked,
+    boxStyle: $("mtBoxTight").checked ? "tight" : "boxes"
   };
   const up = {};
   Object.keys(c).forEach((k) => {
@@ -8538,6 +8582,10 @@ function badgeImg(b, size) {
 }
 
 // ---------- loading ----------
+function mtTyping() {
+  const a = document.activeElement;
+  return !!(a && $("modToolsWin").contains(a) && (a.tagName === "TEXTAREA" || a.tagName === "INPUT" && a.type !== "checkbox" && a.type !== "radio" && a.type !== "button"));
+}
 function loadShopData() {
   return __async(this, null, function* () {
     if (!backend.getPath) return;
@@ -8559,13 +8607,50 @@ function loadShopData() {
     fillCards();
     refilterChat();
     if (!$("shopWin").hidden) drawShop();
-    if (!$("modToolsWin").hidden && !$("mt_shop").hidden) mtShopDraw();
+    // don't redraw a mod form while someone is typing in it
+    if (!$("modToolsWin").hidden && !$("mt_shop").hidden && !mtTyping()) mtShopDraw();
     if (!$("modToolsWin").hidden && !$("mt_chat").hidden) mtFiltersDraw();
     if (!$("modToolsWin").hidden && !$("mt_badges").hidden) mtBadgesDraw();
     celebrateNew();
     scheduleBadgeCheck();
+    if (me) showGifts();
   });
 }
+// presents from the mods, shown once
+var giftQueue = [], giftShowing = "";
+function showGifts() {
+  return __async(this, null, function* () {
+    if (giftShowing) return;
+    const g = yield backend.getPath("gifts/" + me.uid).catch(() => null);
+    if (!g) return;
+    giftQueue = Object.keys(g).filter((k) => g[k] && shopData.items[g[k].item]).sort((a, b) => (g[a].ts || 0) - (g[b].ts || 0)).map((k) => Object.assign({ key: k }, g[k]));
+    Object.keys(g).filter((k) => !g[k] || !shopData.items[g[k].item]).forEach((k) => backend.patchRoot({ ["gifts/" + me.uid + "/" + k]: null }).catch(() => {
+    }));
+    nextGift();
+  });
+}
+function nextGift() {
+  const x = giftQueue.shift();
+  if (!x) {
+    giftShowing = "";
+    return;
+  }
+  giftShowing = x.key;
+  const it = shopData.items[x.item];
+  $("giftImg").innerHTML = "";
+  $("giftImg").appendChild(itemPreview(it));
+  $("giftName").textContent = it.name;
+  $("giftKind").textContent = (KIND_LABEL[it.kind] || "") + " · " + (it.rarity || "Common");
+  $("giftMsg").textContent = x.msg ? "“" + x.msg + "”" : "";
+  $("giftMsg").hidden = !x.msg;
+  openWin("giftWin");
+}
+$("giftOk").onclick = () => {
+  if (giftShowing) backend.patchRoot({ ["gifts/" + me.uid + "/" + giftShowing]: null }).catch(() => {
+  });
+  closeWin("giftWin");
+  nextGift();
+};
 function loadPoints() {
   return __async(this, null, function* () {
     if (!me) return;
@@ -8889,7 +8974,7 @@ function badgeWhy(b, have) {
   if (!have) return "";
   const when = have.ts ? new Date(have.ts).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
   const how = have.by === "auto" ? "Earned" : have.by === "shop" ? "Bought" : "Given by a mod";
-  return how + (when ? " on " + when : "");
+  return how + (when ? " on " + when : "") + (have.msg ? ": “" + have.msg + "”" : "");
 }
 function showBadgeTip(el, b, have) {
   const t = $("badgeTip");
@@ -8954,25 +9039,21 @@ function rotInfo(now) {
     const day = Math.max(1, Math.min(28, st.rotDate || 1)), d = new Date(now);
     let Y = d.getFullYear(), M = d.getMonth();
     if (now < new Date(Y, M, day, hour).getTime()) M--;
-    return { key: "m" + (Y * 12 + M), next: new Date(Y, M + 1, day, hour).getTime() };
+    return { key: "m" + (Y * 12 + M), num: Y * 12 + M, next: new Date(Y, M + 1, day, hour).getTime() };
   }
   const wd = typeof st.rotDay === "number" ? st.rotDay : 1;
   const anchor = new Date(2024, 0, 1 + (wd + 6) % 7, hour).getTime();
   const k = Math.floor((now - anchor) / 6048e5);
-  return { key: "w" + k, next: anchor + (k + 1) * 6048e5 };
+  return { key: "w" + k, num: k, next: anchor + (k + 1) * 6048e5 };
 }
-function rotationNow() {
-  const st = shopData.settings, pool = itemIds().filter((id) => shopData.items[id].where === "rotation");
-  const n = Math.max(0, Math.min(24, st.rotCount === void 0 ? 4 : st.rotCount));
-  if (!pool.length || !n) return [];
-  if (st.rotPick === "hand") return pool.filter((id) => st.hand && st.hand[id]);
-  const r = rotInfo(backend.now());
-  if (st.rotPick === "order") {
-    const k = hashStr(r.key) % 1e6, out = [];
-    for (let i = 0; i < Math.min(n, pool.length); i++) out.push(pool[(k * n + i) % pool.length]);
-    return out;
-  }
-  let seed = hashStr(r.key + ":" + (st.salt || 0));
+var ROT_MAX = 60;
+function rotCountNow() {
+  const st = shopData.settings;
+  return Math.max(0, Math.min(ROT_MAX, st.rotCount === void 0 ? 4 : st.rotCount));
+}
+// the items picked for one week/month. Items from the time before are skipped when there are enough others.
+function rotPickRandom(pool, n, key, skip, skip2) {
+  let seed = hashStr(key + ":" + (shopData.settings.salt || 0));
   const rnd = () => {
     seed = seed + 1831565813 | 0;
     let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
@@ -8985,7 +9066,39 @@ function rotationNow() {
     a[i] = a[j];
     a[j] = x;
   }
-  return a.slice(0, n);
+  // new items first, then last time's, and the ones just replaced by "New items now" last of all
+  const s2 = skip2 || [], last = (id) => s2.indexOf(id) >= 0;
+  const fresh = a.filter((id) => skip.indexOf(id) < 0 && !last(id)), old = a.filter((id) => skip.indexOf(id) >= 0 && !last(id));
+  return fresh.concat(old, a.filter(last)).slice(0, n);
+}
+function rotationFor(t) {
+  const st = shopData.settings, pool = itemIds().filter((id) => shopData.items[id].where === "rotation");
+  const n = rotCountNow();
+  if (!pool.length) return [];
+  if (st.rotPick === "hand") return pool.filter((id) => st.hand && st.hand[id]);
+  if (!n) return [];
+  const r = rotInfo(t), pre = r.key.charAt(0);
+  if (st.rotPick === "order") {
+    // the next items in the list each time, so nothing comes back until the list has gone round
+    const out = [], start = (r.num % pool.length + pool.length) % pool.length * n;
+    for (let i = 0; i < Math.min(n, pool.length); i++) out.push(pool[(start + i) % pool.length]);
+    return out;
+  }
+  // walk from a fixed start, so every week (month) knows what the one before had
+  const ck = r.key + "|" + (st.salt || 0) + "|" + n + "|" + pool.join(",") + "|" + (st.avoidKey === r.key ? st.avoid : "");
+  if (rotMemo[ck]) return rotMemo[ck].slice();
+  const start = Math.max(pre === "w" ? 0 : 2024 * 12, r.num - 400);
+  let prev = [];
+  for (let q = start; q <= r.num; q++) {
+    const now = q === r.num && st.avoidKey === r.key && st.avoid ? String(st.avoid).split(",") : [];
+    prev = rotPickRandom(pool, n, pre + q, prev, now);
+  }
+  rotMemo[ck] = prev;
+  return prev.slice();
+}
+var rotMemo = {};
+function rotationNow() {
+  return rotationFor(backend.now());
 }
 // one item a day (or on a few random days a week), from the mods' daily list
 function dayIndex(t) {
@@ -9180,7 +9293,7 @@ function shopMsg(t, bad) {
 const paneOn = (p) => isMod || shopData.settings[{ shop: "showShop", inv: "showInv", earn: "showEarn" }[p]] !== false;
 var RARITY = ["Common", "Uncommon", "Rare", "Epic", "Legendary"];
 var RARITY_COLOR = { Common: "#8c8c8c", Uncommon: "#2e9e3e", Rare: "#2f6fd6", Epic: "#8e3fd6", Legendary: "#e08a00" };
-var shopFilter = { q: "", sort: "order", rar: "" };
+var shopFilter = { q: "", sort: "order", rar: "" }, shopFold = {};
 const isNewItem = (it) => !!it.newTag || !!(it.added && backend.now() - it.added < (shopData.settings.newDays === void 0 ? 7 : shopData.settings.newDays) * 864e5);
 var SHOP_TABS = [["all", "Everything"], ["name", "Name colors"], ["bg", "Backgrounds"], ["card", "Calling cards"], ["unlock", "Unlocks"], ["badge", "Badges"]];
 function tabFits(tab, k) {
@@ -9248,7 +9361,7 @@ function drawShop() {
   bar.appendChild(q);
   const so = document.createElement("select");
   so.className = "xp";
-  so.innerHTML = [["order", "Shop order"], ["low", "Price: low to high"], ["high", "Price: high to low"], ["rarity", "Rarity"], ["new", "Newest"]].map((x) => '<option value="' + x[0] + '"' + (x[0] === shopFilter.sort ? " selected" : "") + ">" + x[1] + "</option>").join("");
+  so.innerHTML = [["order", "Shop order"], ["low", "Price: low to high"], ["high", "Price: high to low"], ["rarity", "Rarity"]].map((x) => '<option value="' + x[0] + '"' + (x[0] === shopFilter.sort ? " selected" : "") + ">" + x[1] + "</option>").join("");
   so.onchange = () => {
     shopFilter.sort = so.value;
     drawShop();
@@ -9340,7 +9453,7 @@ function drawShop() {
     rotation: () => {
       if (st.showRotation === false) return;
       const r = rotInfo(backend.now());
-      grid(st.rotTitle || (st.rot === "month" ? "This month" : "This week"), rotationNow(), st.rotTimer === false ? "" : "New items in " + timeLeft(r.next - backend.now()), "rotation");
+      grid(st.rotTitle || (st.rotPick === "hand" ? "Featured" : st.rot === "month" ? "This month" : "This week"), rotationNow(), st.rotTimer === false || st.rotPick === "hand" ? "" : "New items in " + timeLeft(r.next - backend.now()), "rotation");
     },
     always: () => {
       if (st.showAlways === false) return;
@@ -9361,7 +9474,15 @@ function drawShop() {
     ids = sortIds(ids.filter((id) => fits(id) && sellable(shopData.items[id])), where === "always");
     if (!ids.length) return;
     const rot = where === "rotation";
-    box.appendChild(sectionHead(title, note, rot && COLOR_RE.test(st.rotColor || "") ? st.rotColor : "", rot ? st.rotNote : ""));
+    const h = sectionHead((shopFold[where] ? "▸ " : "▾ ") + title, note, rot && COLOR_RE.test(st.rotColor || "") ? st.rotColor : "", rot ? st.rotNote : "");
+    h.className += " fold";
+    h.title = shopFold[where] ? "Show" : "Hide";
+    h.onclick = () => {
+      shopFold[where] = !shopFold[where];
+      drawShop();
+    };
+    box.appendChild(h);
+    if (shopFold[where]) return;
     const g = elx("div", "shopgrid");
     ids.forEach((id) => g.appendChild(shopCard(id, where)));
     box.appendChild(g);
@@ -9372,6 +9493,16 @@ function drawShop() {
   if (box.querySelectorAll(".shopcard, .offer").length === 0) box.appendChild(elx("div", "empty-note", shopFilter.q || shopFilter.rar ? "Nothing matches." : "Nothing for sale here yet."));
 }
 var dragItem = "";
+function shopMaxToggle() {
+  const w = $("shopWin"), on = !w.classList.contains("maxed");
+  w.classList.toggle("maxed", on);
+  $("shopMax").textContent = on ? "🗗" : "🗖";
+  $("shopMax").title = on ? "Normal size" : "Full screen";
+}
+$("shopMax").onclick = shopMaxToggle;
+$("shopWin").querySelector(".titlebar").addEventListener("dblclick", (e) => {
+  if (!e.target.closest("button")) shopMaxToggle();
+});
 function shopCard(id, where) {
   const it = shopData.items[id], rar = it.rarity || "Common", own = ownsItem(id), inUse = own && itemInUse(it, id);
   const c = elx("div", "shopcard" + (own ? " owned" : "") + (!own && myPoints < (it.price || 0) ? " cant" : ""));
@@ -9731,7 +9862,7 @@ function drawEarn(box) {
     t.appendChild(tr);
   });
   box.appendChild(t);
-  const auto = shopData.settings.earnBadges === false ? [] : badgeIds().filter((k) => badgeDefs[k].auto && badgeDefs[k].auto.on && !badgeDefs[k].secret && !badgeDefs[k].hideEarn);
+  const auto = shopData.settings.earnBadges === false ? [] : badgeIds().filter((k) => (badgeDefs[k].auto && badgeDefs[k].auto.on || badgeDefs[k].earnText) && !badgeDefs[k].secret && !badgeDefs[k].hideEarn);
   if (auto.length) {
     const h = elx("div", "shophead2");
     h.appendChild(elx("b", "", "Badges you can earn"));
@@ -9741,7 +9872,7 @@ function drawEarn(box) {
       row.appendChild(badgeImg(b, 40));
       const tx = elx("div", "");
       tx.appendChild(elx("b", "", b.name + (myBadges[k] ? " ✅" : "")));
-      tx.appendChild(elx("div", "", b.desc || condList(b).map((c) => condLabel(c.type) + (c.type === "hasBadge" ? " " + (badgeDefs[c.badge] ? badgeDefs[c.badge].name : "") : " " + (c.cmp === "most" ? "at most " : c.cmp === "exactly" ? "exactly " : "") + c.n + (c.period === "week" ? " this week" : c.period === "month" ? " this month" : ""))).join(b.auto.mode === "any" ? " or " : " and ")));
+      tx.appendChild(elx("div", "", b.earnText || b.desc || condList(b).map((c) => condLabel(c.type) + (c.type === "hasBadge" ? " " + (badgeDefs[c.badge] ? badgeDefs[c.badge].name : "") : " " + (c.cmp === "most" ? "at most " : c.cmp === "exactly" ? "exactly " : "") + c.n + (c.period === "week" ? " this week" : c.period === "month" ? " this month" : ""))).join(b.auto.mode === "any" ? " or " : " and ")));
       if (+b.reward) tx.appendChild(elx("small", "", "+ " + skr(b.reward)));
       row.appendChild(tx);
       box.appendChild(row);
@@ -10200,8 +10331,13 @@ function mtGiveItem(take) {
   if (!it) return mtDone("Pick an item first.", true);
   targetFor(n, "").then((t) => {
     const up = {};
+    const msg = clip($("mtGiveMsg").value, 200);
     up["inv/" + t.uid + "/" + id] = take ? null : SV_TS;
-    if (it.kind === "badge" && badgeDefs[it.badge]) up["userBadges/" + t.uid + "/" + it.badge] = take ? null : { ts: SV_TS, by: me.uid };
+    const isBadge = it.kind === "badge" && badgeDefs[it.badge];
+    if (isBadge) up["userBadges/" + t.uid + "/" + it.badge] = take ? null : msg ? { ts: SV_TS, by: me.uid, msg } : { ts: SV_TS, by: me.uid };
+    // a present window for them (badges get their own "you earned" window)
+    if (!take && !isBadge) up["gifts/" + t.uid + "/g" + Date.now().toString(36)] = msg ? { item: id, ts: SV_TS, msg } : { item: id, ts: SV_TS };
+    if (!take) $("mtGiveMsg").value = "";
     return mtSaveRoot(up, take ? "Took " + it.name + " away from " + t.name + "." : t.name + " now has " + it.name + ".").then(() => {
       if (t.uid === me.uid) {
         if (take) delete myInv[id];
@@ -10248,7 +10384,14 @@ function mtRotShow() {
   $("mtRotDayRow").hidden = month;
   $("mtRotDateRow").hidden = !month;
   const now = rotationNow(), pool = itemIds().filter((id) => shopData.items[id].where === "rotation"), hand = $("mtRotPick").value === "hand";
-  $("mtRotNext").textContent = "Next change: " + new Date(rotInfo(backend.now()).next).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const handMap = shopData.settings.hand || {}, picked = pool.filter((id) => handMap[id]);
+  $("mtRotNext").textContent = hand ? "You choose: the items you tick stay in the shop until you untick them." : "Next change: " + new Date(rotInfo(backend.now()).next).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  $("mtRotCountL").hidden = $("mtRotCountR").hidden = hand;
+  $("mtRotNow").hidden = hand;
+  $("mtHandBar").hidden = !hand;
+  $("mtHandCount").textContent = picked.length + " of " + pool.length + " picked";
+  const cnt = Math.round(+$("mtRotCount").value) || 0;
+  $("mtRotCountHint").textContent = "(the list has " + pool.length + (cnt > pool.length ? ", so only " + pool.length + " can show" : cnt * 2 > pool.length && pool.length ? "; add more for no repeats" : "") + ")";
   const list = $("mtRotList");
   list.innerHTML = "";
   if (!pool.length) list.appendChild(elx("div", "empty-note", "No items in the rotation list. Add some below, or set an item's “Where” to Rotation."));
@@ -10262,11 +10405,12 @@ function mtRotShow() {
       const l = document.createElement("label");
       const c = document.createElement("input");
       c.type = "checkbox";
-      c.checked = !!(shopData.settings.hand && shopData.settings.hand[id]);
+      c.checked = !!handMap[id];
       c.onchange = () => mtSaveRoot({ ["shop/settings/hand/" + id]: c.checked || null }, c.checked ? it.name + " is in the shop now." : it.name + " is out of the shop.");
       l.appendChild(c);
       l.appendChild(document.createTextNode(" in the shop"));
       r.appendChild(l);
+      if (c.checked) r.className += " picked";
     } else r.appendChild(elx("small", now.indexOf(id) >= 0 ? "ok" : "", now.indexOf(id) >= 0 ? "In the shop now" : "Waiting"));
     r.appendChild(elx("b", "mi-price", priceTxt(it.price || 0)));
     const x = elx("button", "xp small", "×");
@@ -10279,9 +10423,29 @@ function mtRotShow() {
   const add = $("mtRotAdd");
   add.innerHTML = '<option value="">Add an item to the list…</option>' + itemIds().filter((id) => shopData.items[id].where !== "rotation").map((id) => '<option value="' + esc(id) + '">' + esc(shopData.items[id].name) + "</option>").join("");
 }
-["mtRotWeek", "mtRotMonth", "mtRotPick"].forEach((id) => {
+["mtRotWeek", "mtRotMonth"].forEach((id) => {
   $(id).onchange = mtRotShow;
 });
+$("mtRotCount").oninput = mtRotShow;
+// how to pick is saved straight away, so ticking items by hand works at once
+$("mtRotPick").onchange = () => {
+  mtRotShow();
+  mtSaveRoot({ "shop/settings/rotPick": $("mtRotPick").value }, $("mtRotPick").value === "hand" ? "You pick the items by hand now. Tick them in the list." : "Saved how items are picked.");
+};
+function mtHandSet(all) {
+  const up = {}, pool = itemIds().filter((id) => shopData.items[id].where === "rotation");
+  up["shop/settings/hand"] = null;
+  if (all && pool.length) {
+    const h = {};
+    pool.forEach((id) => {
+      h[id] = true;
+    });
+    up["shop/settings/hand"] = h;
+  }
+  mtSaveRoot(up, all ? "All rotation items are in the shop." : "No rotation items in the shop.");
+}
+$("mtHandAll").onclick = () => mtHandSet(true);
+$("mtHandNone").onclick = () => mtHandSet(false);
 $("mtRotAdd").onchange = () => {
   const id = $("mtRotAdd").value;
   if (id) mtSaveRoot({ ["shop/items/" + id + "/where"]: "rotation" }, shopData.items[id].name + " is on the rotation list.");
@@ -10292,7 +10456,7 @@ $("mtRotSave").onclick = () => {
   st["shop/settings/rotDay"] = Math.max(0, Math.min(6, +$("mtRotDay").value || 0));
   st["shop/settings/rotDate"] = Math.max(1, Math.min(28, +$("mtRotDate").value || 1));
   st["shop/settings/rotHour"] = Math.max(0, Math.min(23, +$("mtRotHour").value || 0));
-  st["shop/settings/rotCount"] = Math.max(0, Math.min(24, Math.round(+$("mtRotCount").value) || 0));
+  st["shop/settings/rotCount"] = Math.max(0, Math.min(ROT_MAX, Math.round(+$("mtRotCount").value) || 0));
   st["shop/settings/rotPick"] = $("mtRotPick").value;
   st["shop/settings/rotTitle"] = clip($("mtRotTitle").value, 40) || null;
   st["shop/settings/rotNote"] = clip($("mtRotNote").value, 120) || null;
@@ -10311,7 +10475,8 @@ $("mtRotSave").onclick = () => {
 $("mtRotSave2").onclick = () => $("mtRotSave").onclick();
 $("mtRotNow").onclick = () => {
   if (!confirm("Pick new items for the rotating shop right now?")) return;
-  mtSaveRoot({ "shop/settings/salt": (shopData.settings.salt || 0) + 1 }, "New items are in the shop.");
+  // the items in the shop now are not picked again
+  mtSaveRoot({ "shop/settings/salt": (shopData.settings.salt || 0) + 1, "shop/settings/avoid": rotationNow().join(",") || null, "shop/settings/avoidKey": rotInfo(backend.now()).key }, "New items are in the shop.");
 };
 function mtOffersDraw() {
   const list = $("mtOfferList"), now = backend.now();
@@ -10487,7 +10652,15 @@ $("mtFilterAdd").onclick = () => {
 
 // ---------- mod tools: badges ----------
 var mtBadgeSel = "", mtBadgeDraft = null;
+// keep what was typed in the badge form when the list is drawn again
+function mtBadgeSync() {
+  if (!mtBadgeDraft || mtBadgeDraft.id !== mtBadgeSel || $("mtBadgeDetail").hidden || $("mtbName").value === void 0) return;
+  const nm = $("mtbName").value;
+  mtBadgeCollect();
+  if (!nm.trim()) mtBadgeDraft.name = "";
+}
 function mtBadgesDraw() {
+  mtBadgeSync();
   const list = $("mtBadgeList");
   list.innerHTML = "";
   const all = badgeIds(), q = $("mtBadgeSearch").value.trim().toLowerCase();
@@ -10495,7 +10668,8 @@ function mtBadgesDraw() {
   $("mtBadgeExamples").hidden = all.length > 0;
   if (!all.length) list.appendChild(elx("div", "empty-note", "No badges yet."));
   else if (!ids.length) list.appendChild(elx("div", "empty-note", "No badge matches \u201C" + q + "\u201D."));
-  if (!mtBadgeSel || !badgeDefs[mtBadgeSel]) mtBadgeSel = all[0] || "";
+  // a new badge that isn't saved yet stays open
+  if (!mtBadgeSel || !badgeDefs[mtBadgeSel] && !(mtBadgeDraft && mtBadgeDraft.id === mtBadgeSel)) mtBadgeSel = all[0] || "";
   ids.forEach((id) => {
     const b = badgeDefs[id], r = elx("button", "mtbadge" + (id === mtBadgeSel ? " on" : ""));
     r.type = "button";
@@ -10503,8 +10677,8 @@ function mtBadgesDraw() {
     r.appendChild(elx("span", "", b.name));
     if (b.auto && b.auto.on) r.appendChild(elx("small", "", "AUTO"));
     r.onclick = () => {
-      mtBadgeSel = id;
       mtBadgeDraft = null;
+      mtBadgeSel = id;
       mtBadgesDraw();
     };
     list.appendChild(r);
@@ -10532,6 +10706,7 @@ function mtBadgesDraw() {
   $("mtbSound").checked = d.sound !== false;
   $("mtbChat").checked = !!d.chat;
   $("mtbEarnShow").checked = !d.hideEarn;
+  $("mtbEarnText").value = d.earnText || "";
   mtCondsDraw();
   const sell = itemIds().filter((k) => shopData.items[k].kind === "badge" && shopData.items[k].badge === mtBadgeSel)[0];
   $("mtbSell").checked = !!sell && shopData.items[sell].where !== "hidden";
@@ -10643,8 +10818,10 @@ function mtBadgeCollect() {
   d.sound = $("mtbSound").checked;
   d.chat = $("mtbChat").checked;
   d.hideEarn = !$("mtbEarnShow").checked;
+  d.earnText = clip($("mtbEarnText").value, 120);
   const b = { hideEarn: d.hideEarn, name: d.name, desc: d.desc, img: d.img, order: d.order || 0, secret: d.secret, reward: d.reward, celebrate: d.celebrate, sound: d.sound, chat: d.chat, auto: { on: d.auto.on, mode: d.auto.mode, conds: d.auto.conds || {} } };
   if (d.until) b.until = d.until;
+  if (d.earnText) b.earnText = d.earnText;
   return b;
 }
 $("mtbSave").onclick = () => {
@@ -11648,6 +11825,16 @@ function showProfile(uid) {
       sysLine("That profile doesn't exist anymore.");
       return;
     }
+    // each person's profile is open only once
+    const twin = Array.prototype.slice.call(document.querySelectorAll(".profcopy")).filter((w) => w.dataset.uid === uid)[0];
+    if (twin) {
+      front(twin);
+      return;
+    }
+    if (!$("profileWin").hidden && viewing && viewing.uid === uid) {
+      front($("profileWin"));
+      return;
+    }
     // a different profile while one is open: keep the old one open as a copy
     if (!$("profileWin").hidden && viewing && viewing.uid !== uid && !draft) copyProfileWin();
     viewing = Object.assign({ uid }, p);
@@ -11668,6 +11855,7 @@ function copyProfileWin() {
   const src = $("profileWin"), c = src.cloneNode(true);
   profCopies++;
   c.id = "profCopy" + profCopies;
+  c.dataset.uid = viewing.uid;
   c.style.width = src.offsetWidth + "px";
   // keep the inner ids for the look (the real window comes first in the page, so it still wins)
   Array.prototype.slice.call(c.querySelectorAll("[id]")).forEach((e) => {
@@ -11807,6 +11995,7 @@ function applyProfBox(op, txt) {
 function applyProfBg(color, img) {
   const body = $("profBody");
   body.classList.remove("hasbg", "bgimg", "bgdark");
+  body.classList.toggle("tight", profileCfg.boxStyle === "tight" && !draft);
   body.style.backgroundImage = "";
   body.style.backgroundColor = "";
   curBg.img = BG_RE.test(img || "") ? img : "";
