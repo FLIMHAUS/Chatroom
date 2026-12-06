@@ -681,6 +681,30 @@
   .bimg { image-rendering: -moz-crisp-edges; image-rendering: crisp-edges; image-rendering: pixelated; vertical-align: middle; }
   /* badges on profiles */
   .pbadges { display: flex; flex-wrap: wrap; justify-content: center; }
+  .pbadges:not(.pick) .pbadge { cursor: pointer; }
+  #badgeTip { position: fixed; z-index: 100002; max-width: 240px; background: #fffbe0; border: 1px solid #b0a46a; border-radius: 4px; padding: 6px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.25); font: 12px Tahoma, sans-serif; color: #222; pointer-events: none; }
+  #badgeTip[hidden] { display: none; }
+  .bt-why { color: #777; font-size: .9em; margin-top: 3px; }
+  .tipdemo { display: inline-block; background: #fffbe0; border: 1px solid #b0a46a; border-radius: 4px; padding: 4px 8px; }
+  .bw-desc { margin-top: 2px; }
+  .bw-why { color: #555; font-size: 12px; margin-top: 4px; font-style: italic; }
+  #mtBadgeSearch { margin-bottom: 4px; width: 100%; box-sizing: border-box; }
+  #mockWin { width: 400px; }
+  #buyWin.wide { width: 640px; max-width: 98vw; }
+  #buyWin.wide .bp-box { padding: 6px; }
+  .mockprof { border: 1px solid #0831d9; border-radius: 6px; overflow: hidden; text-align: left; }
+  .mp-body { padding: 8px; background: #ece9d8 center / cover no-repeat; }
+  .mp-top { display: flex; align-items: flex-start; margin-bottom: 8px; }
+  .mp-av { width: 54px; height: 54px; border-radius: 4px; flex-shrink: 0; margin-right: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font: bold 24px "Trebuchet MS", sans-serif; overflow: hidden; }
+  .mp-av img { width: 100%; height: 100%; object-fit: cover; }
+  .mp-info { flex: 1; min-width: 0; border-radius: 6px; padding: 4px 6px; }
+  .mp-name { font: bold 15px "Trebuchet MS", sans-serif; }
+  .mp-status, .mp-meta { font-size: 11px; color: #444; margin-top: 2px; }
+  .mp-box { border-radius: 6px; padding: 4px 6px; border: 1px solid #d0d0bf; }
+  .mp-body.img .mp-box { border: 0; }
+  .mp-leg { color: #0046d5; font-size: 11px; }
+  .mp-list { background: #fff; border: 1px solid #7f9db9; font-size: 11px; padding: 2px 6px; margin-top: 2px; }
+  .mp-body.dark .mp-name, .mp-body.dark .mp-status, .mp-body.dark .mp-meta, .mp-body.dark .mp-leg { color: #fff; }
   #profBody .pcard, .prof-card .pcard { font-size: var(--card-size, 13px); }
   .ccard { font-size: var(--card-size-s, 11px); margin-left: 5px; font-weight: normal; }
   .ccard:empty { display: none; }
@@ -1265,11 +1289,16 @@
     <div class="btnrow"><button class="xp" type="button" data-close="buyWin">Cancel</button><button class="xp" type="button" id="buyGo"><b>🛒 Buy</b></button></div>
   </div>
 </div>
+<div id="badgeTip" hidden></div>
+<div class="window float" id="mockWin" hidden>
+  <div class="titlebar"><span class="ico">👁️</span><span class="ttl" id="mockTtl">How it looks</span><button class="tbtn close" data-close="mockWin">✕</button></div>
+  <div class="winbody"><div id="mockBox"></div><div class="hint2" id="mockHint"></div><div class="btnrow"><button class="xp" type="button" data-close="mockWin">OK</button></div></div>
+</div>
 <div id="badgeDim" hidden></div>
 <div class="window float" id="badgeWin" hidden>
   <div class="titlebar"><span class="ico">🏅</span><span class="ttl">New badge!</span><button class="tbtn close" type="button" id="bwClose">✕</button></div>
   <div class="winbody">
-    <div class="bw-top"><div class="bw-img" id="bwImg"></div><div><div class="hint2">You earned the badge</div><div class="bw-name" id="bwName"></div><div id="bwDesc"></div><div class="hint2" id="bwFrom"></div></div></div>
+    <div class="bw-top"><div class="bw-img" id="bwImg"></div><div><div class="hint2">You earned the badge</div><div class="bw-name" id="bwName"></div><div class="bw-desc" id="bwDesc"></div><div class="bw-why" id="bwFrom"></div></div></div>
     <fieldset id="bwReward"><legend>Reward</legend><b class="bw-rew" id="bwRewardTxt"></b></fieldset>
     <div class="btnrow"><button class="xp" type="button" id="bwShow">Show on my profile</button><button class="xp" type="button" id="bwOk">OK</button></div>
   </div>
@@ -1497,13 +1526,6 @@
         <label class="row"><input type="checkbox" id="mtRealMods"> Mods can see everyone's real name</label>
         <div class="hint2">People choose in ⚙️ Settings → Privacy if their friends can see it. People who aren't friends never see it.</div>
       </fieldset>
-      <fieldset><legend>Calling cards</legend>
-        <span class="mtstyles">Show them in: <label><input type="checkbox" id="mtCardProfile"> Profiles</label> <label><input type="checkbox" id="mtCardChat"> Chat (next to the name)</label> <label><input type="checkbox" id="mtCardSide"> Online list</label></span>
-        <div class="mtgrid">
-          <label>Size on profiles</label><span><input type="range" id="mtCardSize" min="9" max="30"> <b id="mtCardSizeV"></b></span>
-          <label>Size in chat and list</label><span><input type="range" id="mtCardSizeSmall" min="8" max="18"> <b id="mtCardSizeSmallV"></b></span>
-        </div>
-      </fieldset>
       <fieldset><legend>Status text</legend>
         <div class="mtgrid"><label>Longest status (characters)</label><input class="xp mtnum" id="mtBioMax" type="number" min="20" max="300"></div>
         <label class="row"><input type="checkbox" id="mtBioCounter"> Show how many characters are left while typing</label>
@@ -1600,7 +1622,7 @@
             <label id="mtItemColorRow">Color</label><span id="mtItemColorRowB"><input type="color" id="mtItemHex"> <input class="xp" id="mtItemHexTxt" maxlength="7" style="width:80px"></span>
             <label id="mtItemUseRow">Can be used for</label><select class="xp" id="mtItemUse"><option value="both">Name and background</option><option value="name">Only name color</option><option value="bg">Only background</option></select>
             <label id="mtItemBadgeRow">Badge</label><select class="xp" id="mtItemBadge"></select>
-            <label id="mtItemPicRow">Picture or GIF</label><span id="mtItemPicRowB" class="picmaker"><span class="picprev" id="mtItemPicPrev"></span><span><button class="xp small" type="button" id="mtItemPicBtn">📷 Pick a picture or GIF…</button><br><small id="mtItemPicInfo"></small></span></span>
+            <label id="mtItemPicRow">Picture or GIF</label><span id="mtItemPicRowB" class="picmaker"><span class="picprev" id="mtItemPicPrev"></span><span><button class="xp small" type="button" id="mtItemPicBtn">📷 Pick a picture or GIF…</button> <button class="xp small" type="button" id="mtItemPicLook">👁️ Preview</button><br><small id="mtItemPicInfo"></small></span></span>
             <label>Rarity</label><select class="xp" id="mtItemRarity"><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option></select>
             <label>NEW tag</label><label><input type="checkbox" id="mtItemNew"> Always show NEW (otherwise only the first days)</label>
             <label>Price</label><input class="xp mtnum" id="mtItemPrice" type="number" min="0">
@@ -1706,6 +1728,7 @@
     <div class="mtpane" id="mt_badges" hidden>
       <div class="mtbadges">
         <div class="mtb-left">
+          <input class="xp" id="mtBadgeSearch" placeholder="🔍 Search name or text…" autocomplete="off">
           <div class="sunken mtblist" id="mtBadgeList"></div>
           <button class="xp small" type="button" id="mtbNewDraw">🎨 Draw a new badge…</button>
           <button class="xp small" type="button" id="mtbNewUpload">📷 Upload a picture or GIF…</button>
@@ -1752,6 +1775,23 @@
         <div class="hint2" style="margin-bottom:6px">Window sizes and text sizes for events, messages, the chat and the side panel.</div>
         <button class="xp small" type="button" id="mtLayout">📐 Open layout settings…</button>
       </fieldset>
+      <fieldset><legend>Calling cards</legend>
+        <span class="mtstyles">Show them in: <label><input type="checkbox" id="mtCardProfile"> Profiles</label> <label><input type="checkbox" id="mtCardChat"> Chat (next to the name)</label> <label><input type="checkbox" id="mtCardSide"> Online list</label></span>
+        <div class="mtgrid">
+          <label>Size on profiles</label><span><input type="range" id="mtCardSize" min="9" max="30"> <b id="mtCardSizeV"></b></span>
+          <label>Size in chat and list</label><span><input type="range" id="mtCardSizeSmall" min="8" max="18"> <b id="mtCardSizeSmallV"></b></span>
+        </div>
+      </fieldset>
+      <fieldset><legend>Badges on profiles</legend>
+        <div class="mtgrid">
+          <label>Badge size</label><span><input type="range" id="mtBadgeSize" min="20" max="120" step="4"> <b id="mtBadgeSizeV"></b></span>
+          <label>Show the text after</label><span><input type="range" id="mtTipDelay" min="0" max="1500" step="50"> <b id="mtTipDelayV"></b></span>
+          <label>Text size</label><span><input type="range" id="mtTipScale" min="70" max="200" step="5"> <b id="mtTipScaleV"></b></span>
+        </div>
+        <label class="row"><input type="checkbox" id="mtTipClick"> Clicking a badge also shows its text (handy on phones)</label>
+        <div class="mtrow">Preview: <span class="tipdemo" id="mtTipDemo"></span></div>
+      </fieldset>
+      <button class="xp small" type="button" id="mtLookSave">💾 Save for everyone</button>
     </div>
     <div class="mtstatus" id="mtStatus"></div>
   </div>
@@ -8140,6 +8180,7 @@ function openModTools(tab) {
 function mtTab(t) {
   $$("#mtTabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
   if (t === "profiles") mtProfDraw();
+  if (t === "layout") mtLookDraw();
   if (t === "chat") {
     $("mtFilterWhole").checked = true;
     mtFiltersDraw();
@@ -8166,12 +8207,6 @@ function mtProfDraw() {
   $("mtRealMods").checked = !!profileCfg.modsSee;
   $("mtBioMax").value = bioMax();
   $("mtBioCounter").checked = profileCfg.bioCounter !== false;
-  $("mtCardProfile").checked = cardWhere("profile");
-  $("mtCardChat").checked = cardWhere("chat");
-  $("mtCardSide").checked = cardWhere("side");
-  $("mtCardSize").value = profileCfg.cardSize || 13;
-  $("mtCardSizeSmall").value = profileCfg.cardSizeSmall || 11;
-  mtCardSizeShow();
 }
 function mtCardSizeShow() {
   $("mtCardSizeV").textContent = $("mtCardSize").value + " px";
@@ -8180,6 +8215,50 @@ function mtCardSizeShow() {
   document.documentElement.style.setProperty("--card-size-s", $("mtCardSizeSmall").value + "px");
 }
 $("mtCardSize").oninput = $("mtCardSizeSmall").oninput = mtCardSizeShow;
+function mtLookDraw() {
+  $("mtCardProfile").checked = cardWhere("profile");
+  $("mtCardChat").checked = cardWhere("chat");
+  $("mtCardSide").checked = cardWhere("side");
+  $("mtCardSize").value = profileCfg.cardSize || 13;
+  $("mtCardSizeSmall").value = profileCfg.cardSizeSmall || 11;
+  $("mtBadgeSize").value = profileCfg.badgeSize || 40;
+  $("mtTipDelay").value = profileCfg.tipDelay === void 0 ? 150 : profileCfg.tipDelay;
+  $("mtTipScale").value = profileCfg.tipScale || 100;
+  $("mtTipClick").checked = profileCfg.tipClick !== false;
+  mtCardSizeShow();
+  mtLookShow();
+}
+function mtLookShow() {
+  $("mtBadgeSizeV").textContent = $("mtBadgeSize").value + " px";
+  $("mtTipDelayV").textContent = +$("mtTipDelay").value === 0 ? "right away" : (+$("mtTipDelay").value / 1000).toFixed(2).replace(/0$/, "") + " sec";
+  $("mtTipScaleV").textContent = $("mtTipScale").value + "%";
+  const d = $("mtTipDemo");
+  d.style.fontSize = 12 * +$("mtTipScale").value / 100 + "px";
+  d.textContent = "Added 25 songs to the radio";
+}
+["mtBadgeSize", "mtTipDelay", "mtTipScale"].forEach((id) => {
+  $(id).oninput = mtLookShow;
+});
+$("mtLookSave").onclick = () => {
+  const up = {
+    "settings/profile/cardWhere": { profile: $("mtCardProfile").checked, chat: $("mtCardChat").checked, side: $("mtCardSide").checked },
+    "settings/profile/cardSize": +$("mtCardSize").value,
+    "settings/profile/cardSizeSmall": +$("mtCardSizeSmall").value,
+    "settings/profile/badgeSize": +$("mtBadgeSize").value,
+    "settings/profile/tipDelay": +$("mtTipDelay").value,
+    "settings/profile/tipScale": +$("mtTipScale").value,
+    "settings/profile/tipClick": $("mtTipClick").checked
+  };
+  backend.patchRoot(up).then(() => {
+    Object.keys(up).forEach((k) => {
+      profileCfg[k.split("/").pop()] = up[k];
+    });
+    applyCardSizes();
+    fillCards();
+    badgeShowCache = {};
+    mtDone("✅ Saved the look for everyone.");
+  }).catch((err) => mtDone(/permission/i.test(err.message) ? "The database rules need updating." : err.message, true));
+};
 function applyCardSizes() {
   document.documentElement.style.setProperty("--card-size", (profileCfg.cardSize || 13) + "px");
   document.documentElement.style.setProperty("--card-size-s", (profileCfg.cardSizeSmall || 11) + "px");
@@ -8195,12 +8274,13 @@ $("mtProfSave").onclick = () => {
     realDefault: $("mtRealDefault").value,
     modsSee: $("mtRealMods").checked,
     bioMax: Math.max(20, Math.min(300, Math.round(+$("mtBioMax").value) || 80)),
-    bioCounter: $("mtBioCounter").checked,
-    cardWhere: { profile: $("mtCardProfile").checked, chat: $("mtCardChat").checked, side: $("mtCardSide").checked },
-    cardSize: +$("mtCardSize").value,
-    cardSizeSmall: +$("mtCardSizeSmall").value
+    bioCounter: $("mtBioCounter").checked
   };
-  backend.patchRoot({ "settings/profile": c }).then(() => {
+  const up = {};
+  Object.keys(c).forEach((k) => {
+    up["settings/profile/" + k] = c[k];
+  });
+  backend.patchRoot(up).then(() => {
     Object.assign(profileCfg, c);
     realCache = {};
     applyCardSizes();
@@ -8550,6 +8630,16 @@ function statValue(type, period) {
   if (type === "hours") return Math.floor((src.mins || 0) / 60);
   return src[type] || 0;
 }
+// "you sent 25 chat messages" — the reason, in words
+function condText(c, you) {
+  if (c.type === "hasBadge") return (you ? "you have " : "has ") + "the badge " + (badgeDefs[c.badge] ? badgeDefs[c.badge].name : "");
+  const per = c.period === "week" ? " this week" : c.period === "month" ? " this month" : "";
+  const n = (c.cmp === "most" ? "at most " : c.cmp === "exactly" ? "exactly " : "") + (c.n || 0);
+  const W = { msgs: "chat messages sent", finds: "finds added", songs: "songs added", albums: "albums added", heartsGiven: "hearts given", heartsGot: "hearts received", goldGot: "gold hearts received", events: "events made", polls: "polls made", hours: "hours online", skrilla: moneyName() + " earned", streak: "days online in a row", friends: "friends", days: "days since you joined", badges: "badges" };
+  let w = W[c.type] || c.type;
+  if (+c.n === 1) w = w.replace(/\b(messages|finds|songs|albums|hearts|events|polls|hours|days|friends|badges)\b/, (x) => x.slice(0, -1));
+  return n + " " + w + per;
+}
 function condMet(c) {
   if (!c || !c.type) return false;
   if (c.type === "hasBadge") return !!myBadges[c.badge];
@@ -8625,7 +8715,18 @@ function celebrateNew() {
   const reward = myBadges[id].by === "auto" ? +b.reward || 0 : 0;
   $("bwReward").hidden = !reward;
   $("bwRewardTxt").textContent = skr(reward);
-  $("bwFrom").textContent = myBadges[id].by && myBadges[id].by !== "auto" ? "Given to you by a mod." : "";
+  const by = myBadges[id].by;
+  let why = "";
+  if (by === "auto") {
+    const cs = condList(b).filter(condMet);
+    why = cs.length ? "Because: " + cs.map((c) => condText(c, true)).join(b.auto && b.auto.mode === "any" ? " or " : " and ") + "." : "";
+  } else if (by === "shop") why = "You bought it in the shop.";
+  else if (by) why = "Given to you by a mod.";
+  $("bwFrom").textContent = why;
+  if (by && by !== "auto" && by !== "shop") getProfile(by).then((mp) => {
+    if (mp && mp.name && $("bwName").textContent === b.name) $("bwFrom").textContent = "Given to you by " + mp.name + ".";
+  }).catch(() => {
+  });
   $("badgeDim").hidden = false;
   openWin("badgeWin");
   $("badgeWin").style.zIndex = 100001;
@@ -8721,7 +8822,10 @@ function drawProfileBadges(p, editing) {
       const row = elx("div", "pbadges");
       show.slice(0, 6).forEach((id) => {
         const s = elx("span", "pbadge");
-        s.appendChild(badgeImg(badgeDefs[id], 40));
+        const im = badgeImg(badgeDefs[id], profileCfg.badgeSize || 40);
+        im.removeAttribute("title");
+        s.appendChild(im);
+        badgeTipOn(s, badgeDefs[id], d.have[id]);
         row.appendChild(s);
       });
       fs.appendChild(row);
@@ -8730,6 +8834,53 @@ function drawProfileBadges(p, editing) {
     $("albList").parentNode.parentNode.insertBefore(fs, $("albList").parentNode);
   });
 }
+
+// ---------- the text box when you point at a badge ----------
+var tipTimer = 0, tipFor = null;
+function badgeWhy(b, have) {
+  if (!have) return "";
+  const when = have.ts ? new Date(have.ts).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const how = have.by === "auto" ? "Earned" : have.by === "shop" ? "Bought" : "Given by a mod";
+  return how + (when ? " on " + when : "");
+}
+function showBadgeTip(el, b, have) {
+  const t = $("badgeTip");
+  t.innerHTML = "";
+  t.appendChild(elx("div", "bt-desc", b.desc || b.name));
+  const why = badgeWhy(b, have);
+  if (why) t.appendChild(elx("div", "bt-why", why));
+  t.style.fontSize = 12 * (profileCfg.tipScale || 100) / 100 + "px";
+  t.hidden = false;
+  const r = el.getBoundingClientRect();
+  const x = Math.max(4, Math.min(window.innerWidth - t.offsetWidth - 4, r.left + r.width / 2 - t.offsetWidth / 2));
+  let y = r.bottom + 8;
+  if (y + t.offsetHeight > window.innerHeight - 4) y = r.top - t.offsetHeight - 8;
+  t.style.left = x + "px";
+  t.style.top = y + "px";
+  tipFor = el;
+}
+function hideBadgeTip() {
+  clearTimeout(tipTimer);
+  $("badgeTip").hidden = true;
+  tipFor = null;
+}
+function badgeTipOn(el, b, have) {
+  el.addEventListener("mouseenter", () => {
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => showBadgeTip(el, b, have), profileCfg.tipDelay === void 0 ? 150 : profileCfg.tipDelay);
+  });
+  el.addEventListener("mouseleave", hideBadgeTip);
+  el.addEventListener("click", (e) => {
+    if (profileCfg.tipClick === false) return;
+    e.stopPropagation();
+    if (tipFor === el && !$("badgeTip").hidden) hideBadgeTip();
+    else showBadgeTip(el, b, have);
+  });
+}
+document.addEventListener("click", () => {
+  if (!$("badgeTip").hidden) hideBadgeTip();
+});
+document.addEventListener("scroll", hideBadgeTip, true);
 
 // ---------- what's for sale now ----------
 function hashStr(s) {
@@ -9195,10 +9346,68 @@ function buyButton(id, offer, cost) {
   b.onclick = () => openBuy(id, offer, cost);
   return b;
 }
+// a small copy of a profile, to show how a background or color would look
+function mockProfile(o) {
+  const w = elx("div", "mockprof");
+  const body = elx("div", "mp-body");
+  if (o.img) {
+    body.style.backgroundImage = 'url("' + o.img + '")';
+    body.classList.add("img");
+  } else if (COLOR_RE.test(o.bg || "")) {
+    body.style.backgroundColor = o.bg;
+    if (isDarkColor(o.bg)) body.classList.add("dark");
+  }
+  const top = elx("div", "mp-top");
+  const av = elx("div", "mp-av");
+  if (PHOTO_RE.test(o.photo || "")) {
+    const im = document.createElement("img");
+    im.src = o.photo;
+    im.alt = "";
+    av.appendChild(im);
+  } else {
+    av.style.background = colorFor(o.name);
+    av.textContent = o.name.charAt(0).toUpperCase();
+  }
+  top.appendChild(av);
+  const info = elx("div", "mp-info");
+  if (o.img) info.style.background = "rgba(255,255,255," + (o.op === void 0 ? 0.86 : o.op / 100) + ")";
+  const nm = elx("div", "mp-name", o.name);
+  if (COLOR_RE.test(o.color || "")) nm.style.color = o.color;
+  info.appendChild(nm);
+  if (o.card) info.appendChild(cardEl(o.card));
+  info.appendChild(elx("div", "mp-status", "💬 " + (o.status || "No status")));
+  info.appendChild(elx("div", "mp-meta", "Online now"));
+  top.appendChild(info);
+  body.appendChild(top);
+  const fs = elx("div", "mp-box");
+  if (o.img) fs.style.background = info.style.background;
+  fs.appendChild(elx("div", "mp-leg", "Top 5 Albums"));
+  fs.appendChild(elx("div", "mp-list", "1. …"));
+  body.appendChild(fs);
+  w.appendChild(body);
+  return w;
+}
+function showMock(title, opts, hint) {
+  $("mockTtl").textContent = title;
+  $("mockBox").innerHTML = "";
+  $("mockBox").appendChild(mockProfile(opts));
+  $("mockHint").textContent = hint || "";
+  openWin("mockWin");
+}
+function myMockOpts(extra) {
+  const pb = profBg.uid === me.uid ? profBg : {};
+  const card = cardCache[me.uid] && cardCache[me.uid].id && shopData.items[cardCache[me.uid].id];
+  return Object.assign({ name: me.name, color: me.color, photo: (profileCache[me.uid] && profileCache[me.uid].p || {}).photo, status: (profileCache[me.uid] && profileCache[me.uid].p || {}).status, card: card || null, img: pb.img || "", bg: pb.color || "", op: pb.op }, extra || {});
+}
+
 // ---------- the "Buy …?" dialog with a before/after preview ----------
+var buyingId = "";
+const o_id = () => buyingId;
 function openBuy(id, offer, cost) {
   const it = shopData.items[id];
   if (!it || !me) return;
+  buyingId = id;
+  $("buyWin").classList.toggle("wide", it.kind === "bgcolor" || it.kind === "bgpreset");
   $("buyTtl").textContent = "Buy " + it.name + "?";
   const now = $("buyNow"), after = $("buyAfter");
   now.innerHTML = after.innerHTML = "";
@@ -9217,19 +9426,13 @@ function openBuy(id, offer, cost) {
   } else if (it.kind === "card") {
     now.appendChild(nameEl(me.color, curCard));
     after.appendChild(nameEl(me.color, it));
-  } else if (it.kind === "bgcolor") {
-    now.appendChild(nameEl(me.color));
-    const b = nameEl(me.color);
-    b.style.background = it.hex;
-    b.className = "bp-bg";
-    if (isDarkColor(it.hex)) b.style.color = "#fff";
-    after.appendChild(b);
-  } else if (it.kind === "bgpreset") {
-    now.appendChild(nameEl(me.color));
-    const b = nameEl(me.color);
-    b.className = "bp-bg";
-    if (it.thumb) b.style.backgroundImage = 'url("' + it.thumb + '")';
-    after.appendChild(b);
+  } else if (it.kind === "bgcolor" || it.kind === "bgpreset") {
+    now.appendChild(mockProfile(myMockOpts()));
+    const m = mockProfile(myMockOpts(it.kind === "bgcolor" ? { img: "", bg: it.hex } : { img: it.thumb || "" }));
+    after.appendChild(m);
+    if (it.kind === "bgpreset") getShopImg(o_id(it)).then((img) => {
+      if (img && m.firstChild) m.firstChild.style.backgroundImage = 'url("' + img + '")';
+    });
   } else {
     now.appendChild(elx("div", "bp-txt", "Not yet"));
     after.appendChild(itemPreview(it));
@@ -9745,6 +9948,12 @@ $("mtItemSave").onclick = () => {
   mtSaveRoot(up, (mtItemEdit ? "Saved " : "Added ") + it.name + ".").then(() => mtItemFill(""));
 };
 // ---------- the background maker: a picture or GIF that people can buy ----------
+$("mtItemPicLook").onclick = () => {
+  const show = (img) => showMock("How \u201C" + ($("mtItemName").value || "this background") + "\u201D looks", { name: "Example", color: "#1f55c6", status: "This is how a profile looks with this background", img, op: 86 }, "This is a made-up profile.");
+  if (mtPresetImg) return show(mtPresetImg);
+  if (mtItemEdit) getShopImg(mtItemEdit).then((img) => img ? show(img) : mtDone("Pick a picture or GIF first.", true));
+  else mtDone("Pick a picture or GIF first.", true);
+};
 var mtPresetImg = "", mtPresetThumb = "", mtPresetGif = false;
 $("mtItemPicBtn").onclick = () => {
   $("mtItemPicFile").value = "";
@@ -9788,6 +9997,7 @@ $("mtItemPicFile").addEventListener("change", () => {
       mtPresetThumb = thumb;
       $("mtItemPicPrev").style.backgroundImage = 'url("' + thumb + '")';
       $("mtItemPicInfo").textContent = (mtPresetGif ? "Moving GIF" : "Picture") + " ready (" + Math.round(mtPresetImg.length / 1365) + " KB). Press Add to shop.";
+      showMock("How \u201C" + ($("mtItemName").value || f.name) + "\u201D looks", { name: "Example", color: "#1f55c6", status: "This is how a profile looks with this background", img: mtPresetImg, op: 86 }, "This is a made-up profile. People who buy it can make the boxes more or less see-through.");
       if (!$("mtItemName").value) $("mtItemName").value = f.name.replace(/\.[^.]+$/, "").slice(0, 40);
     };
     im.onerror = () => mtDone("That picture couldn't be opened.", true);
@@ -10086,10 +10296,12 @@ var mtBadgeSel = "", mtBadgeDraft = null;
 function mtBadgesDraw() {
   const list = $("mtBadgeList");
   list.innerHTML = "";
-  const ids = badgeIds();
-  $("mtBadgeExamples").hidden = ids.length > 0;
-  if (!ids.length) list.appendChild(elx("div", "empty-note", "No badges yet."));
-  if (!mtBadgeSel || !badgeDefs[mtBadgeSel]) mtBadgeSel = ids[0] || "";
+  const all = badgeIds(), q = $("mtBadgeSearch").value.trim().toLowerCase();
+  const ids = q ? all.filter((id) => (badgeDefs[id].name + " " + (badgeDefs[id].desc || "")).toLowerCase().indexOf(q) >= 0) : all;
+  $("mtBadgeExamples").hidden = all.length > 0;
+  if (!all.length) list.appendChild(elx("div", "empty-note", "No badges yet."));
+  else if (!ids.length) list.appendChild(elx("div", "empty-note", "No badge matches \u201C" + q + "\u201D."));
+  if (!mtBadgeSel || !badgeDefs[mtBadgeSel]) mtBadgeSel = all[0] || "";
   ids.forEach((id) => {
     const b = badgeDefs[id], r = elx("button", "mtbadge" + (id === mtBadgeSel ? " on" : ""));
     r.type = "button";
@@ -10209,6 +10421,11 @@ function mtCondsSave(list) {
   mtBadgeDraft.auto.conds = o;
   mtCondsDraw();
 }
+$("mtBadgeSearch").oninput = () => {
+  const keep = mtBadgeDraft;
+  mtBadgesDraw();
+  mtBadgeDraft = keep;
+};
 $("mtbAddCond").onclick = () => {
   const cs = condList(mtBadgeDraft);
   cs.push({ type: "msgs", cmp: "least", n: 10, period: "ever" });
